@@ -24,6 +24,55 @@ Kōshi is designed to fit your exact workflow. You do not need AI, Astro, Vue, o
 
 Kōshi is first and foremost a human-first CSS composition architecture. To use it in any web page:
 
+### Thinking in Kōshi
+
+Start with spatial intent, not class names. Ask these questions before choosing a layout primitive:
+
+| Question | Primitive | Responsibility |
+| :--- | :--- | :--- |
+| How much space do I have? | `.kos-container` | Boundaries |
+| How should I adapt to that space? | `.kos-composition` | Context |
+| How should I organize that space? | `.kos-grid` | Structure |
+| How should content flow through that space? | `.kos-flex-grid` | Flow |
+| How should nested content align within that space? | `kos-subgrid` | Alignment |
+
+The container is a spatial foundation, not a fifth architectural pillar. Choose only the primitives your layout needs; these questions are a decision framework, not a mandatory nesting order.
+
+#### Boundaries are not responsive context
+
+Use `.kos-container` for centered, fluid content boundaries and maximum widths (default 75rem, narrow 48rem, wide 90rem). It does not establish a container query context.
+
+Use `.kos-composition` when a direct child `.kos-grid` should stack based on local available width. The default collapse threshold is 48rem; `kos-collapse="sm"` uses 32rem, `kos-collapse="lg"` uses 64rem, and `kos-collapse="none"` disables stacking. For a custom query context without the composition stacking contract, use `.kos-cq`.
+
+| Layout intent | Choose |
+| :--- | :--- |
+| Centered reading column | Container |
+| Full-bleed responsive editorial grid | Composition + Grid |
+| Centered responsive feature | Container + Composition + Grid |
+| Naturally wrapping items | Flexbox |
+| Shared header, body and footer tracks across cards | Grid + Subgrid |
+
+#### Compose from intent
+
+For a centered editorial feature, combine boundaries, context and structure:
+
+```html
+<section class="kos-container">
+  <div class="kos-composition">
+    <div class="kos-grid" kos-cols="12">
+      <article kos-col-span="8">Feature content</article>
+      <aside kos-col-span="4">Supporting content</aside>
+    </div>
+  </div>
+</section>
+```
+
+The container constrains the section; the composition measures its local width; the grid defines the track relationships. At the default collapse threshold, the two items stack. Keep the grid a direct child of the composition wrapper.
+
+Choose Flexbox instead when items should distribute and wrap naturally rather than occupy deliberate two-dimensional tracks. Explicit numeric flex spans preserve unoccupied space unless growth is opted into. Use Subgrid when nested items need to inherit parent tracks, not merely because a grid is nested.
+
+Respect *Yohaku*: empty space is a valid design decision. Do not force spans to fill every row. Preserve meaningful DOM order and test layouts at narrow local widths, including inside sidebars on wide viewports.
+
 ### Quick Start HTML Template
 ```html
 <!DOCTYPE html>
