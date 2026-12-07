@@ -24,6 +24,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
       <nav class="docs-toc" aria-label="Documentation sections">
         <a href="/docs/tutorial/" class="toc-tutorial-link">★ Editorial Tutorial →</a>
         <span class="eyebrow">ON THIS PAGE</span>
+        <a href="#thinking">Thinking in Kōshi</a>
         <a href="#system">Understanding the system</a>
         <a href="#installation">Installation & cascade layers</a>
         <a href="#containers">Containers</a>
@@ -38,6 +39,78 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
         <a href="#utilities">Other utilities</a>
       </nav>
       <article class="docs-body">
+        <section id="thinking">
+          <span class="eyebrow">SPATIAL INTENT / START HERE</span>
+          <h2>Thinking in Kōshi</h2>
+          <p>Start with spatial intent, not class names. Ask five questions to choose the right primitive. The container is the spatial foundation of the four architectural pillars, not a fifth pillar.</p>
+          <div class="docs-examples">
+            <div class="docs-example">
+              <div class="docs-example-top"><span>01 / BOUNDARIES</span><strong>Container</strong></div>
+              <h3>How much space do I have?</h3>
+              <p>Use <code>.kos-container</code>. Set centered, fluid content boundaries and a maximum width.</p>
+              <div style="border:1px dashed currentColor;padding-block:.75rem"><div class="kos-container" style="--container-max-width-default:75%"><div class="docs-block">CONTENT</div></div></div>
+              <p><a href="#containers">Explore Container →</a></p>
+            </div>
+            <div class="docs-example">
+              <div class="docs-example-top"><span>02 / CONTEXT</span><strong>Composition</strong></div>
+              <h3>How should I adapt to that space?</h3>
+              <p>Use <code>.kos-composition</code>. Stack direct child grids based on local width, not the viewport.</p>
+              <div class="kos-grid" style="--kos-grid-min-item-size:8rem;--kos-gutter:.5rem"><div><div class="kos-grid docs-block-grid" kos-cols="3" style="--kos-gutter:.25rem"><div kos-col-span="2" class="docs-block">A</div><div kos-col-span="1" class="docs-block docs-block--light">B</div></div><p class="docs-small-note">Wide arrangement (schematic)</p></div><div class="kos-composition" kos-collapse="sm" style="max-width:12rem"><div class="kos-grid docs-block-grid" kos-cols="3"><div kos-col-span="2" class="docs-block">A</div><div kos-col-span="1" class="docs-block docs-block--light">B</div></div><p class="docs-small-note">Narrow context (live)</p></div></div>
+              <p><a href="#responsive">Explore Composition →</a></p>
+            </div>
+            <div class="docs-example">
+              <div class="docs-example-top"><span>03 / STRUCTURE</span><strong>Grid</strong></div>
+              <h3>How should I organize that space?</h3>
+              <p>Use <code>.kos-grid</code>. Define deliberate track relationships and asymmetric layouts.</p>
+              <div class="kos-grid docs-block-grid" kos-cols="3" style="--kos-gutter:.25rem"><div kos-col-span="2" class="docs-block">2</div><div kos-col-span="1" class="docs-block docs-block--light">1</div></div>
+              <p><a href="#columns">Explore Grid →</a></p>
+            </div>
+            <div class="docs-example">
+              <div class="docs-example-top"><span>04 / FLOW</span><strong>Flexbox</strong></div>
+              <h3>How should content flow through that space?</h3>
+              <p>Use <code>.kos-flex-grid</code>. Distribute and wrap items naturally. Explicit numeric spans preserve empty space unless growth is opted into.</p>
+              <div class="kos-flex-grid" style="--kos-grid-min-item-size:5rem;--kos-gutter:.25rem"><div class="docs-block">A</div><div class="docs-block docs-block--light">B</div><div class="docs-block">C</div></div>
+              <p><a href="#flex">Explore Flexbox →</a></p>
+            </div>
+            <div class="docs-example">
+              <div class="docs-example-top"><span>05 / ALIGNMENT</span><strong>Subgrid</strong></div>
+              <h3>How should nested content align within that space?</h3>
+              <p>Use <code>kos-subgrid</code>. Inherit parent tracks when nested components need shared alignment.</p>
+              <div class="kos-grid" kos-cols="2" style="--kos-gutter:.5rem"><div kos-col-span="1" kos-row-span="3" kos-subgrid="rows"><div class="docs-block">Title</div><p>Short copy.</p><div class="docs-block docs-block--light">Action</div></div><div kos-col-span="1" kos-row-span="3" kos-subgrid="rows"><div class="docs-block">Title</div><p>Longer copy that wraps onto additional lines.</p><div class="docs-block docs-block--light">Action</div></div></div>
+              <p><a href="#subgrid">Explore Subgrid →</a></p>
+            </div>
+          </div>
+          <h3>Container or composition?</h3>
+          <p><strong>Container sets boundaries; composition establishes responsive context.</strong> A container does not activate container queries. A composition does not impose a page maximum width. Use both when you need both responsibilities, or use <code>.kos-cq</code> for custom query context without automatic composition stacking.</p>
+          <ul>
+            <li>Centered reading column: container only.</li>
+            <li>Full-bleed responsive editorial grid: composition + grid.</li>
+            <li>Centered responsive feature: container + composition + grid.</li>
+            <li>Naturally wrapping collection: Flexbox.</li>
+            <li>Shared card tracks: grid + Subgrid.</li>
+          </ul>
+          <h3>Combine primitives with intention</h3>
+          <div class="docs-composition-demo">
+            <div class="kos-container">
+              <div class="kos-composition">
+                <div class="kos-grid docs-block-grid" kos-cols="12">
+                  <div kos-col-span="8" class="docs-block">FEATURE</div>
+                  <div kos-col-span="4" class="docs-block docs-block--light">SUPPORT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <pre><code>{`<section class="kos-container">
+  <div class="kos-composition">
+    <div class="kos-grid" kos-cols="12">
+      <article kos-col-span="8">Feature</article>
+      <aside kos-col-span="4">Support</aside>
+    </div>
+  </div>
+</section>`}</code></pre>
+          <p>The grid is a direct child of the composition and stacks at the default local width of 48rem. These questions are a decision framework, not a mandatory nesting order. Respect <em>Yohaku</em>: empty tracks can be intentional. Preserve meaningful DOM order and test narrow local widths.</p>
+          <p><a href="/lab/">Experiment in the Composition Lab →</a></p>
+        </section>
         <section id="system" class="docs-system">
           <span class="eyebrow">01 / THE FOUNDATION</span>
           <h2>Understanding the system</h2>

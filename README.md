@@ -34,6 +34,22 @@ All four pillars are governed by the **[Seven Architectural Laws of Kōshi](docs
 
 ---
 
+### Thinking in Kōshi
+
+Start with spatial intent, not class names. Ask these questions before choosing a layout primitive:
+
+| Question | Primitive | Responsibility |
+| :--- | :--- | :--- |
+| How much space do I have? | `.kos-container` | Boundaries |
+| How should I adapt to that space? | `.kos-composition` | Context |
+| How should I organize that space? | `.kos-grid` | Structure |
+| How should content flow through that space? | `.kos-flex-grid` | Flow |
+| How should nested content align within that space? | `kos-subgrid` | Alignment |
+
+The container is a spatial foundation, not a fifth architectural pillar. Choose only the primitives your layout needs; these questions are a decision framework, not a mandatory nesting order.
+
+---
+
 ## 3. Quick Start (Using Kōshi Without AI)
 
 Kōshi Core requires **zero runtime JavaScript**, **zero build steps**, and **zero dependencies**. It works in plain HTML, Astro, React, Vue, Svelte, Django, Rails, or WordPress.
@@ -118,7 +134,7 @@ See **[Agent Skill Installation](docs/agent-skill-installation.md)** to install 
 - **Subgrid:** `kos-subgrid="rows"`
 - **Flexbox Growth:** `kos-grow="0|1|2|3"` (explicit spans default to `0` to preserve *Yohaku*)
 - **Aspect Ratios:** `kos-ratio="1:1|4:3|16:9|21:9"`
-- **Responsive Collapse:** `kos-collapse="never|tablet|mobile"`
+- **Responsive Collapse:** `kos-collapse="sm|lg|none"` (omit for the default threshold)
 - **Lattice Debug:** `kos-debug`
 
 ### Architectural Boundaries & Safe Practices
