@@ -4,7 +4,7 @@ description: >-
   Architectural layout system for intentional web composition using native
   CSS Grid, Flexbox, Subgrid, and Container Queries. Use when designing,
   authoring, refining, or diagnosing layouts, responsive scaffolds,
-  editorial compositions, or bento grids in projects using Kōshi.
+  editorial compositions, web-based game interfaces, or bento grids in projects using Kōshi.
 ---
 
 # Kōshi (格子) — Intentional Web Composition
@@ -73,6 +73,8 @@ Load ONLY the operational files required for your specific task:
 | **API Syntax / Properties** | [API Contracts](./references/api-contracts.md) | [Architectural Laws](./references/architectural-laws.md) |
 | **Engineering Invariants & Bounds** | [Architectural Laws](./references/architectural-laws.md) | [Anti-Patterns](./principles/anti-patterns.md) |
 | **Layout Design & Spatial Reasoning** | [Composition Guide](./principles/composition-guide.md) | [Curated Specimens](./examples/curated-specimens.md) |
+| **Editorial Design / Visual References** | [Editorial Reference Index](./editorial/index.md) | [Composition Guide](./principles/composition-guide.md) |
+| **Game UI / Interactive Screen Composition** | [Game UI Index](./game-ui/index.md) | [API Contracts](./references/api-contracts.md) |
 | **Authoring New Composition** | [Compose & Refine](./workflows/compose-and-refine.md) | [Composition Guide](./principles/composition-guide.md) |
 | **Debugging / Layout Triage** | [Diagnose & Fix](./workflows/diagnose-and-fix.md) | [Anti-Patterns](./principles/anti-patterns.md) |
 | **Code Examples & Specimen Patterns** | [Curated Specimens](./examples/curated-specimens.md) | [API Contracts](./references/api-contracts.md) |
