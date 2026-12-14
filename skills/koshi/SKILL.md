@@ -73,6 +73,7 @@ Load ONLY the operational files required for your specific task:
 | **API Syntax / Properties** | [API Contracts](./references/api-contracts.md) | [Architectural Laws](./references/architectural-laws.md) |
 | **Engineering Invariants & Bounds** | [Architectural Laws](./references/architectural-laws.md) | [Anti-Patterns](./principles/anti-patterns.md) |
 | **Layout Design & Spatial Reasoning** | [Composition Guide](./principles/composition-guide.md) | [Curated Specimens](./examples/curated-specimens.md) |
+| **Editorial Design / Visual References** | [Editorial Reference Index](./editorial/index.md) | [Composition Guide](./principles/composition-guide.md) |
 | **Authoring New Composition** | [Compose & Refine](./workflows/compose-and-refine.md) | [Composition Guide](./principles/composition-guide.md) |
 | **Debugging / Layout Triage** | [Diagnose & Fix](./workflows/diagnose-and-fix.md) | [Anti-Patterns](./principles/anti-patterns.md) |
 | **Code Examples & Specimen Patterns** | [Curated Specimens](./examples/curated-specimens.md) | [API Contracts](./references/api-contracts.md) |

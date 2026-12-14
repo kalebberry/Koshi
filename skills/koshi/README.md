@@ -35,6 +35,8 @@ koshi/
 
 ---
 
+Optional editorial context: [Editorial Reference Library](./editorial/index.md). The eight canonical files remain the technical baseline; editorial studies are loaded only for relevant design tasks.
+
 ## 3. How It Works: Progressive Context Disclosure
 
 The entry point `SKILL.md` contains concise routing rules (maintained under an internal design budget of $\le 100$ lines). When an assistant is asked a question or given a layout task:
