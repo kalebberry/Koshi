@@ -4,364 +4,399 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
 <SiteLayout
   title="Structure with intention"
-  description="Vaelis is a lightweight, dependency-free CSS grid system for thoughtful responsive layouts. Explore the documentation, tutorial, and interactive Composition Lab."
+  description="Vaelis is a small, dependency-free CSS layout system for thoughtful responsive layouts. Explore the documentation, tutorial, and interactive Composition Lab."
 >
-  <div class="shell">
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="hero-header-bar">
-        <span class="eyebrow">A modern CSS grid system — <span lang="ja">格子</span></span>
-        <button
-          type="button"
-          class="lattice-toggle-btn"
-          data-lattice-toggle
-          aria-pressed="false"
-          aria-label="Toggle 12-Track Lattice Grid Overlay"
-        >
-          <span class="toggle-icon">⊞</span>
-          <span class="toggle-text">Toggle 12-Track Lattice</span>
-        </button>
-      </div>
-
-      <div class="vl-grid hero-grid" vl-cols="12">
-        <div class="hero-main" vl-col-span="8">
-          <h1 class="display">Structure<br /><em>with intention.</em></h1>
-          <p class="lead">
-            A lightweight, flexible CSS grid system for crafting thoughtful, responsive layouts.
-            Built on CSS Grid Level 2, Subgrid, and Japanese spatial proportions.
-            No framework required. Just CSS, proportion, and room to experiment.
-          </p>
-          <div class="actions">
-            <a class="action action-primary" href="/docs/">Get started ↗</a>
-            <a class="action action-outline" href="/downloads/vaelis.css" download="vaelis.css">Download CSS ↓</a>
+  <div class="shell home">
+    <!-- SHEET 01 · Hero: copy beside a plan drawing (all CSS, no images) -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="vl-composition">
+        <div class="vl-grid hero-grid" vl-cols="12">
+          <div class="hero-main" vl-col-span="7">
+            <p class="eyebrow">Sheet 01 · A CSS composition system</p>
+            <h1 class="display" id="hero-title">Structure <em>with intention.</em></h1>
+            <p class="lead">
+              Vaelis is a small, dependency-free stylesheet for layouts that stay calm at every width.
+              Describe the grid in plain HTML attributes and let native CSS Grid, Subgrid, Flexbox and
+              container queries do the work.
+            </p>
+            <div class="actions">
+              <a class="action action-primary" href="/docs/">Get started ↗</a>
+              <a class="action action-outline" href="/downloads/vaelis.css" download="vaelis.css">Download CSS ↓</a>
+            </div>
+            <ul class="hero-facts" aria-label="Vaelis in numbers">
+              <li><b>0 KB</b><span>JavaScript at runtime</span></li>
+              <li><b>3.5 KB</b><span>gzipped, one file</span></li>
+              <li><b>72</b><span>compositions in the Lab</span></li>
+            </ul>
+            <button
+              type="button"
+              class="lattice-toggle-btn"
+              data-lattice-toggle
+              aria-pressed="false"
+              aria-label="Toggle the 12-track lattice overlay"
+            >
+              <span class="toggle-icon">⊞</span>
+              <span class="toggle-text">Toggle 12-Track Lattice</span>
+            </button>
           </div>
-        </div>
 
-        <div class="hero-aside" vl-col-span="4">
-          <div class="hero-specimen-card">
-            <div class="specimen-card-header">
-              <span class="specimen-tag">0.00 KB RUNTIME</span>
-              <span class="specimen-lattice-state">12 TRACKS ACTIVE</span>
-            </div>
-            <div class="specimen-diagram" aria-hidden="true">
-              <div class="diag-col"></div>
-              <div class="diag-col"></div>
-              <div class="diag-col"></div>
-              <div class="diag-col"></div>
-              <div class="diag-col"></div>
-              <div class="diag-col"></div>
-              <div class="diag-col"></div>
-              <div class="diag-col"></div>
-              <div class="diag-col"></div>
-              <div class="diag-col"></div>
-              <div class="diag-col"></div>
-              <div class="diag-col"></div>
-            </div>
-            <div class="specimen-card-body">
-              <div class="specimen-concept">
-                <strong>Negative Space</strong>
-                <span>The intentional beauty of breathing negative space.</span>
+          <figure class="plan" vl-col-span="5" aria-labelledby="plan-caption">
+            <div class="plan-sheet">
+              <i class="plan-reg plan-reg-tl" aria-hidden="true"></i>
+              <i class="plan-reg plan-reg-tr" aria-hidden="true"></i>
+              <i class="plan-reg plan-reg-bl" aria-hidden="true"></i>
+              <i class="plan-reg plan-reg-br" aria-hidden="true"></i>
+              <div class="vl-grid plan-dim" vl-cols="12" aria-hidden="true">
+                <span class="dim" vl-col-span="8">8 tracks</span>
+                <span class="dim" vl-col-span="4">4</span>
               </div>
-              <div class="specimen-metrics">
-                <div>
-                  <span class="metric-val">12</span>
-                  <span class="metric-lbl">Columns</span>
-                </div>
-                <div>
-                  <span class="metric-val">100%</span>
-                  <span class="metric-lbl">Native CSS</span>
-                </div>
-                <div>
-                  <span class="metric-val">0</span>
-                  <span class="metric-lbl">Dependencies</span>
-                </div>
+              <div class="vl-grid plan-grid" vl-cols="12" aria-hidden="true">
+                <span class="plan-col" style="--i: 0"></span>
+                <span class="plan-col" style="--i: 1"></span>
+                <span class="plan-col" style="--i: 2"></span>
+                <span class="plan-col" style="--i: 3"></span>
+                <span class="plan-col" style="--i: 4"></span>
+                <span class="plan-col" style="--i: 5"></span>
+                <span class="plan-col" style="--i: 6"></span>
+                <span class="plan-col" style="--i: 7"></span>
+                <span class="plan-col" style="--i: 8"></span>
+                <span class="plan-col" style="--i: 9"></span>
+                <span class="plan-col" style="--i: 10"></span>
+                <span class="plan-col" style="--i: 11"></span>
+                <div class="plan-block plan-block-a"><span>08 / 12</span></div>
+                <div class="plan-block plan-block-b"><span>04 / 12</span></div>
               </div>
             </div>
-          </div>
+            <figcaption id="plan-caption">
+              Fig. 1 — Twelve tracks, a 24&nbsp;px gutter, split 8&nbsp;+&nbsp;4.
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- 01 / The System & Interactive Ratio Selector -->
-    <section class="section-container" aria-labelledby="system-title">
-      <div class="section-label">
-        <span class="eyebrow">01 / THE SYSTEM</span>
-        <span class="eyebrow">12 COLUMNS · DELIBERATE PROPORTIONS</span>
-      </div>
-      <h2 id="system-title" class="section-title">An underlying rhythm.</h2>
-      <p class="lead">
-        Start with twelve tracks. Divide the space into deliberate proportions, or let an intrinsic grid respond to the room. Click any proportion below to see the lattice rebalance in real time.
-      </p>
-
-      <!-- Ratio Selector Pills -->
-      <div class="ratio-selector-container" data-ratio-selector>
-        <span class="ratio-selector-label">Select Proportion:</span>
-        <div class="ratio-pills">
-          <button type="button" class="ratio-pill" data-ratio="8-4" aria-pressed="true">8 + 4 (Editorial)</button>
-          <button type="button" class="ratio-pill" data-ratio="7-5" aria-pressed="false">7 + 5 (Golden Ratio)</button>
-          <button type="button" class="ratio-pill" data-ratio="4-4-4" aria-pressed="false">4 + 4 + 4 (Triptych)</button>
-          <button type="button" class="ratio-pill" data-ratio="6-6" aria-pressed="false">6 + 6 (Diptych)</button>
-          <button type="button" class="ratio-pill" data-ratio="3-6-3" aria-pressed="false">3 + 6 + 3 (Focus Chamber)</button>
-        </div>
-      </div>
-
-      <div class="grid-demonstration">
-        <div class="demo-meta">
-          <span>GRID / 12 COLUMNS</span>
-          <span class="demo-formula" data-ratio-formula>8 + 4 = 12</span>
-        </div>
-        <div class="demo-grid" data-demo-grid aria-label="12-column interactive proportion demonstration">
-          <div class="feature" vl-col-span="8" style="grid-column: span 8;">
-            <div class="col-spec">
-              <span class="col-num">08 / 12</span>
-              <span class="col-desc">Primary Content</span>
+    <!-- SHEET 02 · The system: a sticky caption beside the drawing board (4 / 8) -->
+    <section class="home-section" aria-labelledby="system-title">
+      <div class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <header class="system-side" vl-col-span="4">
+            <p class="eyebrow">Sheet 02 · The system</p>
+            <h2 id="system-title" class="section-title">An underlying rhythm.</h2>
+            <p class="lead">
+              Start with twelve tracks and divide the space into deliberate proportions. Choose one to
+              see the lattice rebalance, and the markup that produces it.
+            </p>
+            <div class="ratio-selector-container" data-ratio-selector>
+              <span class="ratio-selector-label" id="ratio-label">Proportion</span>
+              <div class="ratio-pills" role="group" aria-labelledby="ratio-label">
+                <button type="button" class="ratio-pill" data-ratio="8-4" aria-pressed="true">8 + 4 · Editorial</button>
+                <button type="button" class="ratio-pill" data-ratio="7-5" aria-pressed="false">7 + 5 · Asymmetric</button>
+                <button type="button" class="ratio-pill" data-ratio="4-4-4" aria-pressed="false">4 + 4 + 4 · Triptych</button>
+                <button type="button" class="ratio-pill" data-ratio="6-6" aria-pressed="false">6 + 6 · Diptych</button>
+                <button type="button" class="ratio-pill" data-ratio="3-6-3" aria-pressed="false">3 + 6 + 3 · Centered</button>
+              </div>
             </div>
-          </div>
-          <div class="aside" vl-col-span="4" style="grid-column: span 4;">
-            <div class="col-spec">
-              <span class="col-num">04 / 12</span>
-              <span class="col-desc">Supporting Space</span>
-            </div>
-          </div>
-        </div>
+          </header>
 
-        <div class="demo-code-wrapper">
-          <div class="demo-code-header">
-            <span>CORRESPONDING VAELIS HTML MARKUP</span>
-            <span>PURE CSS GRID LEVEL 2</span>
-          </div>
-          <pre class="code-sample demo-code"><code data-ratio-code>{`<div class="vl-grid" vl-cols="12">
+          <div class="board" vl-col-span="8">
+            <div class="demo-meta">
+              <span>Fig. 2 — 12 columns</span>
+              <span class="demo-formula" data-ratio-formula>8 + 4 = 12</span>
+            </div>
+            <div class="demo-grid" data-demo-grid aria-label="Interactive proportion demonstration, 12 columns">
+              <div class="feature" vl-col-span="8" style="grid-column: span 8;">
+                <div class="col-spec">
+                  <span class="col-num">08 / 12</span>
+                  <span class="col-desc">Primary Content</span>
+                </div>
+              </div>
+              <div class="aside" vl-col-span="4" style="grid-column: span 4;">
+                <div class="col-spec">
+                  <span class="col-num">04 / 12</span>
+                  <span class="col-desc">Supporting Space</span>
+                </div>
+              </div>
+            </div>
+            <div class="demo-code-wrapper">
+              <div class="demo-code-header">
+                <span>The markup</span>
+                <span>Plain HTML + CSS</span>
+              </div>
+              <pre class="code-sample demo-code"><code data-ratio-code>{`<div class="vl-grid" vl-cols="12">
   <main vl-col-span="8">Primary Content</main>
   <aside vl-col-span="4">Supporting Space</aside>
 </div>`}</code></pre>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 02 / Spatial Specimen Strip (Live Compositions) -->
-    <section class="section-container" aria-labelledby="specimens-title">
-      <div class="section-label">
-        <span class="eyebrow">02 / SPATIAL SPECIMENS</span>
-        <span class="eyebrow">LIVE ARCHETYPES IN CONTEXT</span>
-      </div>
-      <div class="section-head-split">
-        <div>
-          <h2 id="specimens-title" class="section-title">Proportions that breathe.</h2>
-          <p class="lead">
-            Every archetype in Vaelis is engineered with mathematical poise. Experience how three foundational layouts respond dynamically to the viewport.
-          </p>
+    <!-- SHEET 03 · Four ideas: unboxed columns that share rows (subgrid) -->
+    <section class="home-section" aria-labelledby="ideas-title">
+      <div class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <header vl-col-span="7">
+            <p class="eyebrow">Sheet 03 · The ideas</p>
+            <h2 id="ideas-title" class="section-title">Four ideas, one lattice.</h2>
+            <p class="lead">Each is a native CSS feature with one job. Vaelis gives them a shared vocabulary so they compose instead of compete.</p>
+          </header>
         </div>
-        <div class="section-head-action">
-          <a class="action action-outline" href="/lab/">Browse all 72 Compositions ↗</a>
+        <div class="vl-grid pillars" vl-cols="12">
+          <article class="pillar" vl-col-span="3" vl-row-span="3" vl-subgrid="rows">
+            <div><span class="pillar-no">01 · Architecture</span><h3>Grid</h3></div>
+            <p>Deliberate, two-dimensional structure: twelve tracks, asymmetric spans and offsets that never collide.</p>
+            <code>.vl-grid · vl-col-span</code>
+          </article>
+          <article class="pillar" vl-col-span="3" vl-row-span="3" vl-subgrid="rows">
+            <div><span class="pillar-no">02 · Flow</span><h3>Flexbox</h3></div>
+            <p>Content-driven distribution. Explicit spans keep their proportion, so empty space stays intentional.</p>
+            <code>.vl-flex-grid · vl-grow</code>
+          </article>
+          <article class="pillar" vl-col-span="3" vl-row-span="3" vl-subgrid="rows">
+            <div><span class="pillar-no">03 · Alignment</span><h3>Subgrid</h3></div>
+            <p>Nested cards share their parent's rows, so headings, copy and actions line up across a whole row.</p>
+            <code>vl-subgrid="rows"</code>
+          </article>
+          <article class="pillar" vl-col-span="3" vl-row-span="3" vl-subgrid="rows">
+            <div><span class="pillar-no">04 · Context</span><h3>Container queries</h3></div>
+            <p>Components respond to the space they are given, not only to the size of the window.</p>
+            <code>.vl-composition · vl-collapse</code>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHEET 04 · Plates: three live compositions, captions placed left, right, then above -->
+    <section class="home-section plates" aria-labelledby="plates-title">
+      <div class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <header vl-col-span="8">
+            <p class="eyebrow">Sheet 04 · Plates</p>
+            <h2 id="plates-title" class="section-title">Proportions that breathe.</h2>
+            <p class="lead">Three archetypes, built live with the library, responding to the space around them.</p>
+          </header>
+          <div class="plates-link" vl-col-span="4">
+            <a class="action action-outline" href="/lab/">Browse all 72 compositions ↗</a>
+          </div>
         </div>
       </div>
 
-      <div class="specimens-list">
-        <!-- Specimen A: Asymmetric Cinema Hero (7:5) -->
-        <article class="specimen-card">
-          <div class="specimen-card-meta">
-            <span class="specimen-num">SPECIMEN 01 / CINEMA ARCHETYPE</span>
-            <span class="specimen-formula">7 + 5 ASYMMETRIC CINEMA HERO</span>
+      <!-- Plate 01: caption left (3), stage right (9) -->
+      <article class="vl-composition plate" aria-labelledby="plate-1">
+        <div class="vl-grid" vl-cols="12">
+          <div class="plate-caption" vl-col-span="3">
+            <span class="plate-no">Plate 01 · Cinema</span>
+            <h3 id="plate-1">An asymmetric hero</h3>
+            <p>Seven tracks of story beside five of image. Read it as a lead, not a layout.</p>
+            <code class="plate-code">vl-col-span="7" + "5"</code>
           </div>
-          <div class="specimen-live-stage">
+          <div class="plate-stage vl-composition" vl-col-span="9">
             <div class="vl-grid specimen-cinema" vl-cols="12">
               <div class="cinema-content" vl-col-span="7">
-                <span class="mini-tag">GINKAKU-JI MONOGRAPH</span>
-                <h3 class="cinema-title">The silver pavilion, moonlit sand, and pine shadow.</h3>
-                <p class="cinema-body">
-                  In 1482, Ashikaga Yoshimasa withdrew to Kyoto’s eastern mountains. Rather than overwhelming stone, the pavilion breathes through deliberate asymmetry and quiet light.
-                </p>
-                <div class="cinema-link">Read monograph ↗</div>
+                <span class="mini-tag">Field notes</span>
+                <h4 class="cinema-title">An observatory drawn on a single sheet of paper.</h4>
+                <p class="cinema-body">Every wall is a line and every window an interval. The plan is finished when nothing more can be taken away.</p>
+                <span class="cinema-link">Read the essay ↗</span>
               </div>
               <div class="cinema-plate" vl-col-span="5">
-                <div class="plate-inner">
-                  <div class="plate-accent">05 / 12</div>
-                  <span class="plate-label">VISUAL PLATE</span>
-                </div>
+                <span>Visual plate · placeholder</span>
               </div>
             </div>
           </div>
-          <div class="specimen-footer">
-            <code>&lt;div class="vl-grid" vl-cols="12"&gt; &lt;div vl-col-span="7"&gt; ... &lt;div vl-col-span="5"&gt;</code>
-          </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Specimen B: Bento Mosaic (Multi-row spans) -->
-        <article class="specimen-card">
-          <div class="specimen-card-meta">
-            <span class="specimen-num">SPECIMEN 02 / BENTO ARCHETYPE</span>
-            <span class="specimen-formula">8:4 MULTI-ROW BENTO MOSAIC</span>
-          </div>
-          <div class="specimen-live-stage">
+      <!-- Plate 02: stage left (8), caption right (4) -->
+      <article class="vl-composition plate" aria-labelledby="plate-2">
+        <div class="vl-grid" vl-cols="12">
+          <div class="plate-stage vl-composition" vl-col-span="8">
             <div class="vl-grid specimen-bento" vl-cols="12">
               <div class="bento-hero" vl-col-span="8" vl-row-span="2">
-                <span class="mini-tag">PRIMARY ANCHOR · SPAN 8 × 2</span>
+                <span class="mini-tag">Primary anchor · span 8 × 2</span>
                 <h4>Modular harmony through 2D grid cells</h4>
-                <p>Grid rows combine seamlessly with column spans without negative margin gymnastics.</p>
-                <div class="bento-badge">Multi-Row Span 2</div>
+                <p>Rows combine with column spans without negative-margin gymnastics.</p>
               </div>
               <div class="bento-card" vl-col-span="4">
-                <span class="metric-num">0.00 KB</span>
-                <span class="metric-desc">Zero JavaScript runtime</span>
+                <span class="metric-num">0 KB</span>
+                <span class="metric-desc">JavaScript at runtime</span>
               </div>
-              <div class="bento-card bento-card-sub" vl-col-span="4">
-                <span class="metric-num">12 Tracks</span>
-                <span class="metric-desc">Pure fractional calculation</span>
+              <div class="bento-card" vl-col-span="4">
+                <span class="metric-num">12</span>
+                <span class="metric-desc">Fractional tracks</span>
               </div>
             </div>
           </div>
-          <div class="specimen-footer">
-            <code>&lt;div vl-col-span="8" vl-row-span="2"&gt; &lt;div vl-col-span="4"&gt; ...</code>
+          <div class="plate-caption plate-caption-end" vl-col-span="4">
+            <span class="plate-no">Plate 02 · Bento</span>
+            <h3 id="plate-2">A multi-row mosaic</h3>
+            <p>One tile spans two rows; the others tuck beside it. No spacer elements.</p>
+            <code class="plate-code">vl-col-span="8" vl-row-span="2"</code>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Specimen C: Synchronized Subgrid Card Triad (4:4:4) -->
-        <article class="specimen-card">
-          <div class="specimen-card-meta">
-            <span class="specimen-num">SPECIMEN 03 / SUBGRID ARCHETYPE</span>
-            <span class="specimen-formula">4 + 4 + 4 SYNCHRONIZED BASES (CSS SUBGRID)</span>
+      <!-- Plate 03: caption above, full-width stage -->
+      <article class="vl-composition plate" aria-labelledby="plate-3">
+        <div class="vl-grid" vl-cols="12">
+          <div class="plate-caption plate-caption-wide" vl-col-span="8">
+            <span class="plate-no">Plate 03 · Subgrid</span>
+            <h3 id="plate-3">Three cards, one baseline</h3>
+            <p>Titles, copy and actions share rows across all three, so nothing drifts when the text does.</p>
+            <code class="plate-code">vl-col-span="4" vl-row-span="4" vl-subgrid="rows"</code>
           </div>
-          <div class="specimen-live-stage">
+          <div class="plate-stage vl-composition" vl-col-span="12">
             <div class="vl-grid specimen-subgrid" vl-cols="12">
-              <div class="subgrid-card" vl-col-span="4" vl-subgrid="rows">
-                <span class="card-kicker">01 / DISCIPLINE</span>
-                <h4 class="card-head">Direct Column Math</h4>
+              <div class="subgrid-card" vl-col-span="4" vl-row-span="4" vl-subgrid="rows">
+                <span class="card-kicker">01 · Discipline</span>
+                <h4 class="card-head">Direct column math</h4>
                 <p class="card-desc">No percentage rounding drift or broken fractional margins across screen sizes.</p>
-                <button type="button" class="card-action">Learn more</button>
+                <span class="card-action">Learn more</span>
               </div>
-              <div class="subgrid-card" vl-col-span="4" vl-subgrid="rows">
-                <span class="card-kicker">02 / EXTENSION</span>
-                <h4 class="card-head">Subgrid Alignment</h4>
-                <p class="card-desc">Headings, text blocks, and buttons align row-by-row across columns effortlessly with true CSS subgrid.</p>
-                <button type="button" class="card-action">Learn more</button>
+              <div class="subgrid-card" vl-col-span="4" vl-row-span="4" vl-subgrid="rows">
+                <span class="card-kicker">02 · Extension</span>
+                <h4 class="card-head">Subgrid alignment</h4>
+                <p class="card-desc">Headings, text blocks and actions align row by row across columns with true CSS subgrid.</p>
+                <span class="card-action">Learn more</span>
               </div>
-              <div class="subgrid-card" vl-col-span="4" vl-subgrid="rows">
-                <span class="card-kicker">03 / HARMONY</span>
-                <h4 class="card-head">Fluid Negative Space</h4>
-                <p class="card-desc">Offsets and empty tracks participate natively in layout flow without fragile spacer DOM nodes.</p>
-                <button type="button" class="card-action">Learn more</button>
+              <div class="subgrid-card" vl-col-span="4" vl-row-span="4" vl-subgrid="rows">
+                <span class="card-kicker">03 · Harmony</span>
+                <h4 class="card-head">Open space</h4>
+                <p class="card-desc">Offsets and empty tracks take part in the layout natively, with no spacer nodes.</p>
+                <span class="card-action">Learn more</span>
               </div>
             </div>
           </div>
-          <div class="specimen-footer">
-            <code>&lt;div class="vl-grid" vl-cols="12"&gt; &lt;div vl-col-span="4" vl-subgrid="rows"&gt;</code>
-          </div>
-        </article>
-      </div>
+        </div>
+      </article>
     </section>
+  </div>
 
-    <!-- 03 / Paradigm Shift: Why Vaelis? -->
-    <section class="section-container" aria-labelledby="paradigm-title">
-      <div class="section-label">
-        <span class="eyebrow">03 / PARADIGM SHIFT</span>
-        <span class="eyebrow">WHY THE WEB OUTGREW 2010s GRIDS</span>
+  <!-- SHEET 05 · The one dark band: why Vaelis -->
+  <section class="night" aria-labelledby="paradigm-title">
+    <div class="shell">
+      <div class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <header vl-col-span="7">
+            <p class="eyebrow">Sheet 05 · Why Vaelis</p>
+            <h2 id="paradigm-title" class="section-title">The architectural shift.</h2>
+            <p class="lead">
+              For over a decade, frontend teams wrestled with negative margins, percentage rounding bugs and
+              bloated utility classes. Vaelis is built for CSS Grid Level 2.
+            </p>
+          </header>
+        </div>
       </div>
-      <h2 id="paradigm-title" class="section-title">The architectural shift.</h2>
-      <p class="lead">
-        For over a decade, frontend teams wrestled with negative margins, percentage rounding bugs, and bloated utility classes. Vaelis represents the modern foundation built for CSS Grid Level 2.
-      </p>
 
       <div class="matrix-wrapper">
         <table class="comparison-matrix" aria-label="Comparison between legacy CSS grid frameworks and Vaelis">
           <thead>
             <tr>
-              <th scope="col" class="th-aspect">ARCHITECTURAL CRITERIA</th>
-              <th scope="col" class="th-legacy">LEGACY 12-COL (2011–2020)</th>
-              <th scope="col" class="th-vaelis">VAELIS (CSS GRID LEVEL 2)</th>
+              <th scope="col" class="th-aspect">Criterion</th>
+              <th scope="col" class="th-legacy">Legacy 12-column (2011–2020)</th>
+              <th scope="col" class="th-vaelis">Vaelis (CSS Grid Level 2)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row" class="matrix-criterion">
-                <strong>Gutter Management</strong>
+                <strong>Gutter management</strong>
                 <span>Spacing between column tracks</span>
               </th>
-              <td class="legacy-cell">
-                <span class="status-cross">✕</span>
+              <td class="legacy-cell" data-label="Legacy">
+                <span class="status-cross" aria-hidden="true">✕</span>
                 Negative row margins (<code>margin: 0 -15px</code>) and column padding. Prone to horizontal scrollbar overflows.
               </td>
-              <td class="vaelis-cell">
-                <span class="status-check">✓</span>
-                Native <code>gap: var(--vl-gutter)</code>. Zero negative margins, zero outer container overflow bugs.
+              <td class="vaelis-cell" data-label="Vaelis">
+                <span class="status-check" aria-hidden="true">✓</span>
+                Native <code>gap: var(--vl-gutter)</code>. No negative margins and no outer overflow bugs.
               </td>
             </tr>
             <tr>
               <th scope="row" class="matrix-criterion">
-                <strong>Track Precision</strong>
-                <span>Sub-pixel rendering across Retina displays</span>
+                <strong>Track precision</strong>
+                <span>Sub-pixel rendering on high-density displays</span>
               </th>
-              <td class="legacy-cell">
-                <span class="status-cross">✕</span>
-                Percentage widths (<code>33.333333%</code>, <code>8.333333%</code>). Causes 1px wrapping drops on high-DPI viewports.
+              <td class="legacy-cell" data-label="Legacy">
+                <span class="status-cross" aria-hidden="true">✕</span>
+                Percentage widths (<code>33.333333%</code>, <code>8.333333%</code>) can drop a pixel and wrap on high-DPI viewports.
               </td>
-              <td class="vaelis-cell">
-                <span class="status-check">✓</span>
-                Native fractional <code>fr</code> units computed by the browser layout engine with zero rounding jitter.
+              <td class="vaelis-cell" data-label="Vaelis">
+                <span class="status-check" aria-hidden="true">✓</span>
+                Native fractional <code>fr</code> units computed by the browser's layout engine.
               </td>
             </tr>
             <tr>
               <th scope="row" class="matrix-criterion">
-                <strong>Multi-Row Baseline Synchronization</strong>
-                <span>Aligning buttons and headers across sibling cards</span>
+                <strong>Multi-row baseline sync</strong>
+                <span>Aligning buttons and headings across sibling cards</span>
               </th>
-              <td class="legacy-cell">
-                <span class="status-cross">✕</span>
-                Impossible without JavaScript plugins (e.g. <code>matchHeight.js</code>) or awkward fixed heights.
+              <td class="legacy-cell" data-label="Legacy">
+                <span class="status-cross" aria-hidden="true">✕</span>
+                Needs JavaScript plugins (for example <code>matchHeight.js</code>) or awkward fixed heights.
               </td>
-              <td class="vaelis-cell">
-                <span class="status-check">✓</span>
-                True <code>subgrid</code> inheritance (<code>vl-subgrid="rows"</code>). Baselines lock across all columns natively.
+              <td class="vaelis-cell" data-label="Vaelis">
+                <span class="status-check" aria-hidden="true">✓</span>
+                True <code>subgrid</code> inheritance (<code>vl-subgrid="rows"</code>). Rows line up across all columns natively.
               </td>
             </tr>
             <tr>
               <th scope="row" class="matrix-criterion">
-                <strong>Negative Space</strong>
-                <span>Offsets and empty track positioning</span>
+                <strong>Negative space</strong>
+                <span>Offsets and empty tracks</span>
               </th>
-              <td class="legacy-cell">
-                <span class="status-cross">✕</span>
-                Fragile <code>offset-md-4</code> classes using <code>margin-left: %</code>, breaking if elements wrap.
+              <td class="legacy-cell" data-label="Legacy">
+                <span class="status-cross" aria-hidden="true">✕</span>
+                Fragile <code>offset-md-4</code> classes built on <code>margin-left: %</code> that break when items wrap.
               </td>
-              <td class="vaelis-cell">
-                <span class="status-check">✓</span>
-                Explicit <code>vl-col-start</code> or natural track placement that preserves structural grid integrity.
+              <td class="vaelis-cell" data-label="Vaelis">
+                <span class="status-check" aria-hidden="true">✓</span>
+                Explicit <code>vl-offset</code> or natural track placement that keeps the grid's structure intact.
               </td>
             </tr>
             <tr>
               <th scope="row" class="matrix-criterion">
-                <strong>Bundle Weight & Runtime</strong>
-                <span>Cost shipped to client devices</span>
+                <strong>Weight and runtime</strong>
+                <span>What ships to the client</span>
               </th>
-              <td class="legacy-cell">
-                <span class="status-cross">✕</span>
-                50 KB – 150 KB bloated SCSS/JS bundles with thousands of utility classes and pre-processors.
+              <td class="legacy-cell" data-label="Legacy">
+                <span class="status-cross" aria-hidden="true">✕</span>
+                50 KB to 150 KB of SCSS and JavaScript with thousands of utility classes and a pre-processor.
               </td>
-              <td class="vaelis-cell">
-                <span class="status-check">✓</span>
-                <strong>0.00 KB JavaScript</strong>. Pure, elegant, standard CSS that works out of the box in any framework.
+              <td class="vaelis-cell" data-label="Vaelis">
+                <span class="status-check" aria-hidden="true">✓</span>
+                <strong>0 KB of JavaScript.</strong> About 3.5 KB of standard CSS that works in any framework.
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 04 / Get Started -->
-    <section class="start-section" aria-labelledby="start-title">
-      <div class="section-label">
-        <span class="eyebrow">04 / GET STARTED</span>
-        <span class="eyebrow">PLAIN HTML + CSS</span>
-      </div>
-      <h2 id="start-title" class="section-title">Start with the grid.</h2>
-      <pre class="code-sample"><code>{`<link rel="stylesheet" href="/css/vaelis.css" />
+  <!-- SHEET 06 · Get started -->
+  <div class="shell home">
+    <section class="home-section start-section" aria-labelledby="start-title">
+      <div class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <header vl-col-span="5">
+            <p class="eyebrow">Sheet 06 · Get started</p>
+            <h2 id="start-title" class="section-title">Start with the grid.</h2>
+            <p class="lead">One stylesheet, two attributes. No framework and no build step.</p>
+            <div class="actions">
+              <a class="action action-primary" href="/docs/">Read the docs ↗</a>
+              <a class="action action-outline" href="/downloads/vaelis.css" download="vaelis.css">Download CSS ↓</a>
+            </div>
+          </header>
+          <div vl-col-span="7">
+            <pre class="code-sample"><code>{`<link rel="stylesheet" href="vaelis.css" />
 
 <div class="vl-grid" vl-cols="12">
   <main vl-col-span="8">Your primary content</main>
   <aside vl-col-span="4">A supporting space</aside>
 </div>`}</code></pre>
-      <div class="actions">
-        <a class="action action-primary" href="/docs/">Get started ↗</a>
-        <a class="action action-outline" href="/downloads/vaelis.css" download="vaelis.css">Download CSS ↓</a>
+          </div>
+        </div>
       </div>
     </section>
   </div>
