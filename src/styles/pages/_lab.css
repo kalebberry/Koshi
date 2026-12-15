@@ -126,7 +126,7 @@ button {
 		overflow-wrap: anywhere;
 	}
 
-	&--detail {
+	&.section-heading--detail {
 		margin-bottom: 0;
 	}
 
@@ -149,7 +149,7 @@ button {
 		background: #e6e3da;
 	}
 
-	&--primary {
+	&.button--primary {
 		background: #262521;
 		color: #fff;
 
@@ -192,7 +192,7 @@ button {
 		border-color: #79776f;
 	}
 
-	&--selected {
+	&.study-card--selected {
 		outline: 1px solid #252521;
 		border-color: #252521;
 	}
@@ -244,7 +244,7 @@ button {
 	color: #99958c;
 	font-size: 25px;
 
-	&--text {
+	&.sketch-block--text {
 		background: #efede7;
 		display: flex;
 		align-items: start;
@@ -268,13 +268,13 @@ button {
 		}
 	}
 
-	&--quote {
+	&.sketch-block--quote {
 		font-family: var(--font-heading);
 		font-size: 26px;
 		background: #f1efe9;
 	}
 
-	&--space {
+	&.sketch-block--space {
 		background: transparent;
 	}
 }
@@ -289,7 +289,7 @@ button {
 	padding-top: 38px;
 	min-width: 0;
 
-	&-counter {
+	& .detail-counter {
 		font: 400 28px var(--font-heading);
 
 		& span {
@@ -622,7 +622,7 @@ button {
 		border-color: #8c897f;
 	}
 
-	&--active {
+	&.category-pill--active {
 		background: #262521;
 		color: #ffffff;
 		border-color: #262521;
@@ -758,19 +758,19 @@ button {
 	border-top: 3px solid #23221e;
 	padding: 18px;
 
-	&__val {
+	& .sample-stat__val {
 		font: 700 clamp(24px, 3.5vw, 36px)/1 var(--font-heading);
 		color: #23221e;
 		margin-bottom: 4px;
 	}
 
-	&__label {
+	& .sample-stat__label {
 		font-size: 12px;
 		font-weight: 500;
 		color: #68665f;
 	}
 
-	&__note {
+	& .sample-stat__note {
 		font-size: 10px;
 		color: #8e8a80;
 		display: block;
@@ -780,7 +780,7 @@ button {
 
 /* Sample Image with Aspect Ratio */
 .sample-image {
-	&__badge {
+	& .sample-image__badge {
 		font-family: ui-monospace, monospace;
 		font-size: 10px;
 		letter-spacing: 0.08em;
@@ -791,7 +791,7 @@ button {
 		margin-bottom: 6px;
 	}
 
-	&__title {
+	& .sample-image__title {
 		font-family: var(--font-heading);
 		font-size: 13px;
 		letter-spacing: 0.08em;

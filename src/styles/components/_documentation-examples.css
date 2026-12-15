@@ -117,12 +117,12 @@
 		border-color: #24231f;
 	}
 
-	&--light {
+	&.docs-block--light {
 		background: #fbfaf7;
 		color: #67645d;
 	}
 
-	&--feature {
+	&.docs-block--feature {
 		min-height: 160px;
 		flex-direction: column;
 		justify-content: space-between;
@@ -278,7 +278,7 @@
 		padding: 12px;
 		font-size: 12px;
 
-		&--feature {
+		&.docs-composition-demo--feature {
 			min-height: 120px;
 
 			& strong {

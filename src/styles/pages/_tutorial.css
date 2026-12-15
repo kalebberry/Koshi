@@ -246,7 +246,7 @@
 	padding: 18px 22px;
 	margin: 26px 0;
 
-	&--shuiro {
+	&.tutorial-callout--vermilion {
 		border-left-color: #c33b3b;
 		background: #fbf7f7;
 	}
@@ -342,7 +342,7 @@
 		color: #23221e;
 	}
 
-	&--active {
+	&.view-btn--active {
 		background: #23221e;
 		color: #ffffff !important;
 	}
