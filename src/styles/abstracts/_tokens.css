@@ -29,6 +29,11 @@
 	--night: #19284c;
 	--night-text: #f7f5ee;
 	--night-soft: #c4cbe0;
+	--night-stars:
+		radial-gradient(1.5px 1.5px at 40px 60px, rgb(247 245 238 / 0.55), transparent) 0 0 / 220px 180px,
+		radial-gradient(2px 2px at 190px 140px, rgb(217 168 78 / 0.7), transparent) 0 0 / 300px 240px,
+		radial-gradient(1px 1px at 120px 20px, rgb(247 245 238 / 0.4), transparent) 0 0 / 260px 190px,
+		radial-gradient(1px 1px at 70px 210px, rgb(196 203 224 / 0.5), transparent) 0 0 / 340px 280px;
 	--night-rule: rgb(247 245 238 / 0.2);
 
 	/* Lines */
