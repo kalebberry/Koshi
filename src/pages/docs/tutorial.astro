@@ -51,8 +51,8 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             Most modern websites resemble generic marketing templates: identical 3-column card grids, centered 50/50 splits, and arbitrary whitespace. Editorial design—the discipline seen in classic publications, architectural monographs, and Swiss exhibition posters—operates on very different principles:
           </p>
           <ul>
-            <li><strong>Asymmetry with Intent:</strong> An asymmetric 7:5 or 8:4 division creates optical momentum and guides the reader's eye forward through the narrative.</li>
-            <li><strong>Proportional Harmony:</strong> Layout dimensions are derived from classical geometric ratios (such as the Golden Ratio <code>1:1.618</code> and the Japanese Silver Ratio <em>Hakugin-hi</em> <code>1:1.414</code>) rather than arbitrary pixel numbers.</li>
+            <li><strong>Intentional Proportion:</strong> Symmetry works well for equal peers, while asymmetric splits (such as 7:5, 8:4, or 9:3) establish clear focal momentum when one element should lead.</li>
+            <li><strong>Proportional Harmony:</strong> Layout dimensions can draw from classical geometric ratios (such as the Golden Ratio <code>1:1.618</code> and the Japanese Silver Ratio <em>Hakugin-hi</em> <code>1:1.414</code>) or non-12-column tracks rather than arbitrary pixel numbers.</li>
             <li><strong>Shared Vertical Baselines:</strong> Multi-column cards and adjacent text blocks align to horizontal grid lines across the page, maintaining typographic calm even when content lengths vary.</li>
             <li><strong>Negative Space as an Element (余白 Yohaku):</strong> Empty space is not "unused space"—it is the structural boundary that gives the written word its authority and clarity.</li>
           </ul>
@@ -132,7 +132,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           <span class="step-badge">STAGE 03 · STEP 2</span>
           <h2>The Asymmetric Hero (7:5 Cinema Split)</h2>
           <p>
-            A symmetrical 50/50 split feels static and predictable. An <strong>asymmetric 7:5 ratio</strong> gives the primary visual dominant optical weight (spanning 7 of 12 fractional tracks) while leaving 5 tracks for crisp editorial typography.
+            For this monograph, a <strong>7:5 split</strong> is one effective way to give the primary photograph dominant optical weight (spanning 7 of 12 fractional tracks) while leaving 5 tracks for crisp editorial typography. Depending on your brief, a 9:3 split, a full-bleed band, or a balanced 6:6 layout can be equally valid.
           </p>
           <p>
             We also attach <code>kos-ratio="16/9"</code> to the media container. This locks the cinematic proportions before photographs finish loading, completely preventing Cumulative Layout Shift (CLS).
@@ -577,7 +577,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           </div>
 
           <p>
-            Look at the complete website preview above: from the fluid masthead to the 7:5 cinema hero, multi-row magazine spread, subgrid triad, and Silver ratio portrait essay, every element participates in one harmonious 12-track lattice!
+            Look at the complete website preview above: from the fluid masthead to the 7:5 cinema hero, multi-row magazine spread, subgrid triad, and Silver ratio portrait essay, every element participates in one shared 12-track lattice—just one of many compositional directions Kōshi supports.
           </p>
         </section>
 
@@ -710,7 +710,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           <h2 style="font: 400 1.4rem/1.2 var(--font-heading); margin-top: 0;">The Concealed Fifteenth Stone</h2>
           <p>Fifteen moss-rimmed stones are arranged across rectangular raked white gravel so that from any vantage point on the wooden veranda, at least one stone remains hidden from view—an eternal meditation on human perception.</p>
         </div>
-        <blockquote kos-col-span="5" class="card" style="font-style: italic; background: #f0ece3;">
+        <blockquote kos-col-span="5" class="card" style="background: #f0ece3;">
           “The rock garden does not imitate mountains; it awakens the stillness within the observer.”
           <cite style="display: block; font-style: normal; font-size: 0.75rem; margin-top: 0.5rem; color: #7d7970;">— Musō Soseki, Zen Abbot</cite>
         </blockquote>

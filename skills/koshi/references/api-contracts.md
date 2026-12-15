@@ -21,6 +21,7 @@ Kōshi defaults are defined on `:root` within `@layer kos-grid`. All properties 
 | `--kos-sidebar-width` | `16rem` ($256\text{px}$) | Fixed sidebar column track width in `.kos-sidebar-grid`. |
 | `--kos-masonry-columns` | `3` | Column count in `.kos-masonry-grid`. |
 | `--kos-flow-space` | `1rem` ($16\text{px}$) | Vertical separation in `.kos-flow > * + *` (axial flow utility). |
+| `--kos-section-space` | `clamp(2.5rem, 6vw, 6rem)` | Vertical interval between consecutive `.kos-composition` bands (`.kos-composition + .kos-composition`). |
 | `--kos-subgrid-gap` | `0.75rem` ($12\text{px}$) | Vertical flex gap fallback for subgrids during mobile container collapse. |
 
 ### Gutter Utility Modifiers

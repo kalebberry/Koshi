@@ -49,7 +49,8 @@ The empirical findings from the 26-fixture benchmark demonstrate:
 ```
 evaluations/koshi-agent/
 ├── protocol/
-│   ├── benchmark-protocol.md       # 100-point rubric and browser assertion criteria
+│   ├── benchmark-protocol.md       # 100-point technical rubric and browser assertion criteria
+│   ├── creative-evaluation.md      # Separate creative composition assessment & diversity diagnostics
 │   └── conditions.md               # Definitions of Conditions A, B, C, D
 ├── tasks/
 │   ├── task-1-hero.md              # Asymmetric editorial hero composition

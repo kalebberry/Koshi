@@ -1,7 +1,9 @@
 # Kōshi Composition Guide: Spatial Reasoning & Layout Architecture
 
 **Specification Version:** 0.1.0 (Aligned with Kōshi Core v0.2.0)  
-**Scope:** Principles for choosing layout primitives, structuring visual rhythm, and reasoning about spatial relationships.
+**Scope:** Contextual principles for content-driven primitive selection, whole-page rhythm, and expressive spatial relationships.
+
+> **Laws, Principles, and Possibilities:** [Architectural Laws](../references/architectural-laws.md) are strict engineering invariants (containment, flow, alignment, accessibility). The principles below are contextual design guidance, not dogma. Specific ratios, column counts, and examples are **optional possibilities**—never default templates.
 
 ---
 
@@ -40,49 +42,64 @@ Kōshi is built on the understanding that modern layout systems are complementar
 
 ---
 
-## 2. Spatial Hierarchy & Visual Weight
+## 2. Content-Driven Composition & Track Systems
 
-Composition begins with establishing clear focal hierarchy:
+Start with the content's role, reading measure, media aspect, and audience—not a preset ratio or card template:
 
-1. **Dominant Focal Point (The Anchor):**  
-   Assign the anchor element a dominant column span (e.g., `kos-col-span="7"` or `"8"`) or a multi-row span (`kos-row-span="2"`).
-2. **Secondary Narrative (Supporting Content):**  
-   Position supporting text, stats, or satellite cards in the complementary tracks (e.g., `kos-col-span="5"` or `"4"`).
-3. **Tertiary Metadata:**  
-   Use Subgrid or intrinsic Flexbox rows to tuck metadata, tags, and timestamps beneath primary blocks without competing for visual dominance.
+- **Choose the Right Column System:** Twelve columns (`kos-cols="12"`) is versatile, not compulsory. Use `kos-cols="5"`, `"7"`, `"8"`, `"10"`, `"16"`, `kos-cols="custom"` (`--kos-cols`), or an unadorned intrinsic `.kos-grid` (`auto-fit` with `--kos-grid-min-item-size`) whenever the content calls for it.
+- **Beyond Cards:** Boxed cards work well for discrete peer objects (products, plans, comparable modules). For essays, indexes, portfolios, or announcements, unboxed typographic columns, hairline-divided flush grids (`.kos-gap-0`), bare media spreads, or `.kos-sidebar-grid` often read with greater clarity.
+- **Container Width Contrast:** Modulate `.kos-container` across sections—`container-type="narrow"` (`48rem`) for sustained reading, default (`75rem`) for balanced structure, `wide` (`90rem`) for dense indexes or galleries, and `full-bleed` for immersive bands.
 
 ---
 
-## 3. Spatial Rhythm: Ma (間) and Yohaku (余白)
+## 3. Hierarchy, Scale & Dominance
 
-Kōshi draws inspiration from traditional spatial disciplines, translating them into practical web layout decisions:
+Composition begins by deciding what leads and what supports:
+
+1. **Single Dominant Mass:** Establish clear precedence through proportion, scale, or isolation—whether that anchor is a wide photograph, an oversized display headline, a key metric, or a tall multi-row block (`kos-row-span`).
+2. **Supporting Narrative & Utility:** Allocate complementary tracks to fit comfortable reading measures ($45$–$75$ characters for body copy) rather than mechanically filling remaining columns.
+3. **Tertiary Metadata:** Tuck indices, timestamps, captions, or tags into compact rails, intrinsic Flexbox rows, or Subgrid tracks so they stay legible without competing with the anchor.
+
+*Possibilities, not rules:* A dominant-to-supporting relationship can be subtle (e.g., `7:5`), pronounced (`8:4`, `9:3`, `10:2`), inverted (`4:8` or `5:7`), or achieved via vertical scale and container width rather than side-by-side splits.
+
+---
+
+## 4. Whole-Page Rhythm, Asymmetry & Visual Tension
+
+Compose a **page**, not a stack of unrelated sections (see [Editorial Critique](../editorial/critique.md)):
+
+- **Page Pacing & Section Relationships:** Establish recurring alignment anchors across bands while varying density, weight, and vertical intervals (`--kos-section-space`, default `clamp(2.5rem, 6vw, 6rem)`). Avoid repeating identical splits or equal card grids across consecutive sections unless systematic catalog uniformity serves the brief.
+- **Symmetry vs. Asymmetry:** Symmetry (`6:6`, `4:4:4`, centered `2:8:2`) communicates stability, comparison, and calm—it is a valid choice whenever content items are true peers. Asymmetry creates directional momentum and hierarchy; it can also be expressed vertically by pairing `.kos-grid`'s default `align-items: start` with native CSS `align-self: end` or `center` on supporting blocks.
+- **Visual Tension:** Productive tension arises from deliberate contrast—tight gutters (`.kos-gap-0` or `.kos-gap-2`) against generous section intervals, a wide panoramic band above a narrow offset reading column, off-center placement (`kos-offset="1"` or `"4"`), or diagonal weight shifts across rows.
+
+---
+
+## 5. Spatial Intervals: Ma (間) and Yohaku (余白)
+
+Kōshi translates spatial discipline into practical web layout choices:
 
 ### Yohaku (余白 — Intentional Negative Space)
-In Kōshi, negative space is an active compositional element, not an accidental defect or void space waiting to be filled.
-- In `.kos-flex-grid`, explicit column spans default to `flex-grow: 0`. A 4-column card on an incomplete row preserves the remaining 8 columns as breathing room.
-- In `.kos-grid`, offsets (`kos-offset="2"`) create intentional breathing margins that draw visual focus to centered content (such as Tatami modular layouts).
-- **Distinguishing Intent from Gaps:** Unoccupied space may be intentional *Yohaku* or simply an unconsidered layout gap. Agents must **not** assume all unused space is intentional Yohaku without verifying design intent.
-- **Partial Rows are Valid:** Column spans do **not** need to sum to 12. Partial rows, single-card lines, and offset blocks are fully valid.
-- **Aesthetic Authority:** *Yohaku* is an intentional design option, not an immutable dogma. Kōshi equally supports dense commercial interfaces and data dashboards. Never force empty space when the user's intent requires dense utility.
+Negative space can act as an active compositional element—through empty left/right rails (`kos-offset`), partial rows (spans do **not** need to sum to 12), or non-growing `.kos-flex-grid` items (`flex-grow: 0`).
+- **Distinguishing Intent from Gaps:** Unoccupied space may be intentional *Yohaku* or an unconsidered gap. Verify design intent before leaving large voids.
+- **Aesthetic Authority:** *Yohaku* is an option, not dogma. Dense commercial interfaces, data dashboards, and edge-to-edge layouts (`kos-grow="1"`) are equally valid when the brief calls for them.
 
 ### Ma (間 — Meaningful Spatial Intervals)
-*Ma* refers to the cadence and relationship between structural elements:
-- Consistent native gutters (`--kos-gutter`, default `1.5rem` / $24\text{px}$).
-- Proportional aspect-ratio framing (`kos-ratio`), ensuring visual rhythm does not collapse while assets load.
+*Ma* governs the cadence between elements and sections:
+- Group related items closely (`.kos-gap-2`, `.kos-gap-4`) and separate distinct narrative units with larger intervals (`--kos-section-space` or native block margins).
+- Use proportional framing (`kos-ratio`: `16/9`, `4/3`, `1/1`, `3/4`, `golden`, `silver`) to hold visual rhythm without layout shift while media loads.
 
 ---
 
-## 4. Asymmetry & Optical Balance
+## 6. Layering & Intentional Grid Breaking
 
-Symmetrical grids ($6:6$ or $4:4:4$) provide stability, but asymmetric distributions create forward visual momentum:
+Because Kōshi Core lives inside `@layer kos-grid`, unlayered native CSS composes cleanly with Kōshi tracks for expressive work:
 
-- **The Asymmetric Split ($8 : 4$):** Highly effective for editorial headers where an 8-column media frame commands attention while a 4-column column provides concise narrative context.
-- **The Cinema Split ($7 : 5$):** A $7:5$ asymmetric split ($1.4$ ratio, close to the classical Yamato / Silver ratio of $1.414$, distinct from the golden ratio $\phi \approx 1.618$). Balances wide 16:9 media with comfortable reading lines.
-- **Counterbalanced Offsets:** Pairing an offset item (`kos-offset="2" kos-col-span="8"`) creates centered symmetry with balanced 2-track margins on either side ($2:8:2$).
+- **Controlled Layering / Overlap:** Place two grid children on overlapping tracks using native `grid-column` / `grid-row` and `z-index` (e.g., an editorial caption card overlapping the lower corner of a media frame). Ensure readable contrast over imagery and verify that container collapse (`@container`) resets overlapping items cleanly into a linear single-column stack on narrow viewports.
+- **Intentional Grid Breaking:** Break out of the standard container rhythm deliberately using `.kos-container[container-type="full-bleed"]` (with `.kos-container__inner` for aligned content) or custom asymmetric `grid-template-columns` when a focal element earns the break. Always preserve Law I (zero horizontal overflow down to `320px`) and Law V (logical DOM reading order).
 
 ---
 
-## 5. Responsive Composition & Container Context
+## 7. Responsive Composition & Container Context
 
 Responsive design in Kōshi is container-driven, but recognizes legitimate uses of viewport media queries:
 
@@ -96,7 +113,7 @@ Responsive design in Kōshi is container-driven, but recognizes legitimate uses 
 
 ---
 
-## 6. Reading Order & Accessibility Considerations
+## 8. Reading Order & Accessibility Considerations
 
 Layout geometry must never compromise accessibility:
 1. **DOM Order is Reading Order:** Screen readers and keyboard navigation follow DOM source sequence, not visual CSS coordinates.

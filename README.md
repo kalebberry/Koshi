@@ -104,16 +104,16 @@ Kōshi is completely usable by human developers without AI. However, for teams d
 ### Progressive Context Disclosure
 Rather than injecting a massive, monolithic documentation file that clutters LLM context windows, Kōshi uses **Progressive Context Disclosure**:
 - A lightweight router (`skills/koshi/SKILL.md`, maintained under an internal Kōshi budget of $\le 100$ lines) is exposed to the agent.
-- Child documents (API contracts, architectural laws, composition guides, anti-patterns, workflows, and 7 curated specimens) are loaded **on demand** only when relevant.
+- Child documents (API contracts, architectural laws, composition guides, anti-patterns, workflows, curated specimens, and editorial critique) are loaded **on demand** only when relevant.
 - A fixture-based document-selection comparison demonstrated a **63.7% reduction in selected-document word count** on matched authoring tasks (averaging 2,911 retrieved words under progressive disclosure vs. 8,029 words for monolithic context). This metric reflects document selection volume and does not represent measured live agent token or financial savings.
 
 ### Asking an Agent for a Kōshi Layout
-With the skill installed, you can prompt your AI assistant with natural architectural requirements:
+With the skill installed, you can prompt your AI assistant with content and intent rather than prescribing fixed track ratios:
 ```text
-Create an editorial bento grid showcase:
-- 1 dominant hero card spanning 8 columns and 2 rows.
-- 2 stacked secondary cards spanning 4 columns each, using Subgrid row alignment.
-- Use native Kōshi markup inside .kos-composition.
+Design a responsive exhibition landing page using Kōshi:
+- Lead with a full-bleed architectural photograph and concise title block.
+- Follow with a narrow long-form curatorial note and an unboxed 5-column exhibition schedule.
+- Use native Kōshi markup inside .kos-composition and vary section pacing with --kos-section-space.
 - Ensure Law I (Containment) holds down to 320px mobile viewports.
 ```
 
