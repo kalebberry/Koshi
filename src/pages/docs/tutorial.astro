@@ -9,35 +9,41 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   <div class="shell">
     <!-- Tutorial Masthead Header -->
     <header class="tutorial-head">
-      <span class="eyebrow">STEP-BY-STEP MASTERCLASS · VAELIS 2.0</span>
+      <span class="eyebrow">Step-by-step · Vaelis 2.0</span>
       <h1 class="display">Building an Editorial Website with Vaelis.</h1>
       <p class="lead">
-        Learn how to craft a publication from scratch—combining Swiss typographic discipline, Japanese lattice geometry, fluid containers, multi-row magazine spreads, and subgrid card baselines.
+        Learn how to craft a publication from scratch—combining Swiss typographic discipline, lattice geometry, fluid containers, multi-row magazine spreads, and subgrid card baselines.
       </p>
-      <div class="tutorial-meta-bar">
-        <span class="meta-item">ARCHETYPE: <strong>KYOTO GARDEN MONOGRAPH</strong></span>
-        <span class="meta-item">PREREQUISITE: <strong>BASIC HTML/CSS</strong></span>
-        <span class="meta-item">RUNTIME JS: <strong>ZERO (0.00 KB)</strong></span>
-        <span class="meta-item">READ TIME: <strong>~12 MIN</strong></span>
-      </div>
+      <dl class="tutorial-meta-bar">
+        <div class="meta-item"><dt>Archetype</dt><dd>Kyoto garden monograph</dd></div>
+        <div class="meta-item"><dt>You need</dt><dd>Basic HTML and CSS</dd></div>
+        <div class="meta-item"><dt>Runtime JS</dt><dd>None (0 KB)</dd></div>
+        <div class="meta-item"><dt>Reading time</dt><dd>About 12 minutes</dd></div>
+      </dl>
     </header>
 
     <div class="tutorial-layout">
       <!-- Sticky Sidebar Navigation -->
-      <aside class="tutorial-sidebar" aria-label="Tutorial table of contents">
-        <a href="/docs/" class="sidebar-back">← Back to Docs</a>
-        <span class="eyebrow">ON THIS TUTORIAL</span>
-        <nav>
-          <a href="#philosophy">01 / The Editorial Philosophy</a>
-          <a href="#step-1">02 / Step 1: The Publication Shell</a>
-          <a href="#step-2">03 / Step 2: The Asymmetric Hero (7:5)</a>
-          <a href="#step-3">04 / Step 3: Multi-Row Magazine Spread</a>
-          <a href="#step-4">05 / Step 4: Subgrid Article Triad</a>
-          <a href="#step-5">06 / Step 5: Silver Ratio & Negative Space</a>
-          <a href="#responsive-reflow">07 / Responsive Reflow</a>
-          <a href="#lattice-debugging">08 / Live Debugging (vl-debug)</a>
-          <a href="#full-template">09 / Full Production Template</a>
-        </nav>
+      <aside class="tutorial-sidebar" aria-label="Tutorial progress">
+        <a href="/docs/" class="sidebar-back">← Back to docs</a>
+        <div class="tutorial-progress">
+          <p class="tutorial-progress-label"><span>Step <b data-step-now>1</b> of 9</span> <span data-step-title>The editorial philosophy</span></p>
+          <div class="tutorial-progress-bar" role="progressbar" aria-label="Tutorial progress" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><i data-progress-fill></i></div>
+        </div>
+        <details class="tutorial-nav-details" open>
+          <summary>All steps</summary>
+          <ol class="tutorial-steps">
+            <li><a href="#philosophy"><span class="step-no">01</span><span>The editorial philosophy</span></a></li>
+            <li><a href="#step-1"><span class="step-no">02</span><span>The publication shell</span></a></li>
+            <li><a href="#step-2"><span class="step-no">03</span><span>The asymmetric hero</span></a></li>
+            <li><a href="#step-3"><span class="step-no">04</span><span>Multi-row magazine spread</span></a></li>
+            <li><a href="#step-4"><span class="step-no">05</span><span>Subgrid article cards</span></a></li>
+            <li><a href="#step-5"><span class="step-no">06</span><span>Silver ratio & negative space</span></a></li>
+            <li><a href="#responsive-reflow"><span class="step-no">07</span><span>Responsive reflow</span></a></li>
+            <li><a href="#lattice-debugging"><span class="step-no">08</span><span>Live grid debugging</span></a></li>
+            <li><a href="#full-template"><span class="step-no">09</span><span>The full template</span></a></li>
+          </ol>
+        </details>
       </aside>
 
       <!-- Main Tutorial Body -->
@@ -59,6 +65,13 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           <p>
             In this walkthrough, we will build <strong>The Lattice Review</strong>, a cultural monograph exploring the historic zen gardens and pavilion architectures of Kyoto, Japan. You can test each stage across Desktop, Tablet, and Mobile viewports using the controls on each preview.
           </p>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <span></span>
+            <a class="docs-pager-link docs-pager-next" href="#step-1" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>The publication shell</strong>
+            </a>
+          </nav>
         </section>
 
         <!-- Section 02: Step 1 - The Publication Shell -->
@@ -125,6 +138,16 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   </div>
 </body>
 </html>`}</code></pre>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#philosophy" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>The editorial philosophy</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#step-2" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>The asymmetric hero</strong>
+            </a>
+          </nav>
         </section>
 
         <!-- Section 03: Step 2 - The Asymmetric Hero -->
@@ -203,6 +226,16 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     </div>
   </div>
 </section>`}</code></pre>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#step-1" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>The publication shell</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#step-3" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>Multi-row magazine spread</strong>
+            </a>
+          </nav>
         </section>
 
         <!-- Section 04: Step 3 - Multi-Row Magazine Spread -->
@@ -305,6 +338,16 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     </blockquote>
   </div>
 </section>`}</code></pre>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#step-2" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>The asymmetric hero</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#step-4" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>Subgrid article cards</strong>
+            </a>
+          </nav>
         </section>
 
         <!-- Section 05: Step 4 - Subgrid Article Triad -->
@@ -443,6 +486,16 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     </article>
   </div>
 </section>`}</code></pre>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#step-3" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>Multi-row magazine spread</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#step-5" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>Silver ratio & negative space</strong>
+            </a>
+          </nav>
         </section>
 
         <!-- Section 06: Step 5 - Silver Ratio & Negative Space -->
@@ -579,6 +632,16 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           <p>
             Look at the complete website preview above: from the fluid masthead to the 7:5 cinema hero, multi-row magazine spread, subgrid triad, and Silver ratio portrait essay, every element participates in one shared 12-track lattice—just one of many compositional directions Vaelis supports.
           </p>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#step-4" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>Subgrid article cards</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#responsive-reflow" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>Responsive reflow</strong>
+            </a>
+          </nav>
         </section>
 
         <!-- Section 07: Responsive Reflow via Container Queries -->
@@ -604,6 +667,16 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             <li><code>vl-collapse="lg"</code>: Collapses early at <code>64rem</code> (compact laptops).</li>
             <li><code>vl-collapse="none"</code>: Retains strict 12-column layout at all widths.</li>
           </ul>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#step-5" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>Silver ratio & negative space</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#lattice-debugging" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>Live grid debugging</strong>
+            </a>
+          </nav>
         </section>
 
         <!-- Section 08: Live Debugging with vl-debug -->
@@ -630,6 +703,16 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
               3. Highlights offset lines (e.g., <code>offset 1</code>) on the bottom-left boundary.
             </p>
           </div>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#responsive-reflow" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>Responsive reflow</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#full-template" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>The full template</strong>
+            </a>
+          </nav>
         </section>
 
         <!-- Section 09: Full Production Template -->
@@ -764,11 +847,21 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   </div>
 </body>
 </html>`}</code></pre>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#lattice-debugging" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>Live grid debugging</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#further" rel="next">
+              <span class="docs-pager-dir">Finished</span>
+              <strong>Take it further</strong>
+            </a>
+          </nav>
         </section>
 
         <!-- Next Steps -->
-        <section>
-          <h2>Take It Further</h2>
+        <section id="further">
+          <h2>Take it further</h2>
           <p>Now that you understand the principles of Vaelis's editorial grid:</p>
           <ul>
             <li>Explore all 72 pre-calculated spatial compositions in the <strong><a href="/lab/">Composition Lab</a></strong>.</li>
@@ -780,6 +873,45 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
       </article>
     </div>
   </div>
+
+  <script>
+    // Progress rail: mark the step being read, fill the bar, fold the list on narrow screens.
+    const rail = document.querySelector('.tutorial-sidebar');
+    if (rail) {
+      const links = [...rail.querySelectorAll<HTMLAnchorElement>('.tutorial-steps a')];
+      const sections = links.map((a) => document.getElementById(a.hash.slice(1))).filter((el): el is HTMLElement => !!el);
+      const now = rail.querySelector('[data-step-now]');
+      const title = rail.querySelector('[data-step-title]');
+      const fill = rail.querySelector<HTMLElement>('[data-progress-fill]');
+      const bar = rail.querySelector('[role="progressbar"]');
+      const show = (i: number) => {
+        links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
+        if (now) now.textContent = String(i + 1);
+        if (title) title.textContent = links[i].querySelector('span:last-child')?.textContent ?? '';
+        if (fill) fill.style.width = ((i + 1) / links.length) * 100 + '%';
+        bar?.setAttribute('aria-valuenow', String(i + 1));
+      };
+      show(0);
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) show(sections.indexOf(entry.target as HTMLElement));
+            }
+          },
+          { rootMargin: '-20% 0px -70% 0px' },
+        );
+        sections.forEach((el) => observer.observe(el));
+      }
+      const details = rail.querySelector<HTMLDetailsElement>('.tutorial-nav-details');
+      if (details) {
+        const wide = window.matchMedia('(min-width: 52rem)');
+        const sync = () => { details.open = wide.matches; };
+        sync();
+        wide.addEventListener('change', sync);
+      }
+    }
+  </script>
 
   <!-- Interactive Responsive Preview Script -->
   <script>
