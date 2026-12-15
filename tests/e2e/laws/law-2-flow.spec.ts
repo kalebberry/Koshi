@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Kōshi Architectural Law II — Flow Acceptance Suite
+ * Vaelis Architectural Law II — Flow Acceptance Suite
  *
- * "Kōshi should provide predictable automatic sizing, proportional sizing,
+ * "Vaelis should provide predictable automatic sizing, proportional sizing,
  * growth, distribution, and wrapping."
  */
 

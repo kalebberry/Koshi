@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Kōshi Milestone 3: CSS Grid Characterization
+ * Vaelis Milestone 3: CSS Grid Characterization
  *
  * Measures and records the empirical behavior of .vl-grid:
  * - Default intrinsic auto-fit/minmax sizing

@@ -104,7 +104,7 @@ test('generateCompositions returns filtered results and deterministic batches', 
   assert.deepEqual(batch1.map((s) => s.id), batch1Again.map((s) => s.id));
 });
 
-test('exportHTML generates valid Kōshi CSS Grid markup with subgrids, ratios and spans', () => {
+test('exportHTML generates valid Vaelis CSS Grid markup with subgrids, ratios and spans', () => {
   const bentoStudy = recipes.find((r) => r.id === 'bento-hero-stack');
   assert.ok(bentoStudy);
   const html = exportHTML(bentoStudy);
@@ -126,7 +126,7 @@ test('exportBoth packages companion CSS containing container query and subgrid c
   const sample = recipes[0];
   const combined = exportBoth(sample);
 
-  assert.ok(combined.includes('<!-- Include Kōshi\'s core stylesheet (koshi.css)'));
+  assert.ok(combined.includes('<!-- Include Vaelis\'s core stylesheet (vaelis.css)'));
   assert.ok(combined.includes('<style>'));
   assert.ok(combined.includes('.vl-card'));
   assert.ok(combined.includes('.vl-media-wrapper'));

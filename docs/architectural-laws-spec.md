@@ -1,7 +1,7 @@
-# Kōshi (格子) — Architectural Laws Specification & Behavioral Contracts
+# Vaelis (格子) — Architectural Laws Specification & Behavioral Contracts
 
 **Document Version:** 2.0 (Phase 1 Milestone 7 Final Release Specification)  
-**System:** Kōshi (格子) — A system for intentional web composition under *Studio Eien*.  
+**System:** Vaelis (格子) — A system for intentional web composition under *Studio Eien*.  
 **Core Pillars:**  
 1. **CSS Grid — Architecture:** Deliberate spatial structure and track geometry.  
 2. **Flexbox — Flow:** Flexible, content-driven distribution and wrapping.  
@@ -38,7 +38,7 @@ Unspanned items and invalid, unsupported, empty, or custom span attributes retai
 
 ### 1.2 Grid Offset and Column Span Longhand Contract (Defect F-05 — Implemented)
 
-To prevent shorthand property collision where `grid-column: span ...` resets preceding `grid-column-start: N` declarations from `[vl-offset]`, all column span rules in Kōshi Core use longhand `grid-column-end: span ...`:
+To prevent shorthand property collision where `grid-column: span ...` resets preceding `grid-column-start: N` declarations from `[vl-offset]`, all column span rules in Vaelis Core use longhand `grid-column-end: span ...`:
 - Custom spans: `grid-column-end: span var(--vl-col-span, 1);`
 - Progressive typed `attr()`: `grid-column-end: span attr(vl-col-span type(<integer>), 1);`
 - Numeric spans (1–12): `grid-column-end: span N;`
@@ -62,12 +62,12 @@ To ensure author-declared custom column spans (`vl-col-span="custom"`) and custo
 ## 2. The Seven Architectural Laws
 
 ### Law I — Containment
-> *Kōshi compositions should respect their available layout space under explicitly defined and supported content and sizing conditions.*
+> *Vaelis compositions should respect their available layout space under explicitly defined and supported content and sizing conditions.*
 
 - **Compositional Purpose:** Prevent broken page scaffolds, visual tearing, and unintended horizontal scrolling across viewports from $320\text{px}$ upwards.
 - **Supported Conditions:**
   - Viewports and containers $\ge 320\text{px}$.
-  - Replaced elements (`<img>`, `<video>`, `<canvas>`, `<iframe>`) nested inside Kōshi wrappers.
+  - Replaced elements (`<img>`, `<video>`, `<canvas>`, `<iframe>`) nested inside Vaelis wrappers.
   - Native CSS `gap` and documented spacing utilities (`.vl-gap-0` through `.vl-gap-8`).
 - **Relevant CSS Primitives:**
   - `.vl-container`: `width: min(var(--max-width), calc(100% - var(--grid-container-offset))); overflow-wrap: break-word;`
@@ -83,7 +83,7 @@ To ensure author-declared custom column spans (`vl-col-span="custom"`) and custo
 ---
 
 ### Law II — Flow
-> *Kōshi should provide predictable automatic sizing, proportional sizing, growth, distribution, and wrapping.*
+> *Vaelis should provide predictable automatic sizing, proportional sizing, growth, distribution, and wrapping.*
 
 - **Compositional Purpose:** Balance structural discipline with organic, content-driven rhythm. Provide predictable item wrapping and negative space preservation.
 - **Supported Conditions:**
@@ -106,7 +106,7 @@ To ensure author-declared custom column spans (`vl-col-span="custom"`) and custo
 ---
 
 ### Law III — Alignment
-> *Kōshi should preserve declared spatial relationships and shared track alignment under supported configurations.*
+> *Vaelis should preserve declared spatial relationships and shared track alignment under supported configurations.*
 
 - **Compositional Purpose:** Synchronize grid tracks across disparate sibling cards without fixed heights or JavaScript plugins.
 - **Supported Conditions:**
@@ -126,7 +126,7 @@ To ensure author-declared custom column spans (`vl-col-span="custom"`) and custo
 ---
 
 ### Law IV — Nesting
-> *Kōshi compositions should establish predictable local layout contexts.*
+> *Vaelis compositions should establish predictable local layout contexts.*
 
 - **Compositional Purpose:** Allow multi-level component composition (Grid in Grid, Flex in Grid, Grid in Flex) without track coordinate bleed or selector collisions.
 - **Supported Conditions:**
@@ -144,7 +144,7 @@ To ensure author-declared custom column spans (`vl-col-span="custom"`) and custo
 ---
 
 ### Law V — Accessibility
-> *Kōshi should support accessible composition without making unsupported accessibility guarantees.*
+> *Vaelis should support accessible composition without making unsupported accessibility guarantees.*
 
 - **Compositional Purpose:** Ensure layout mechanics respect sequential keyboard focus navigation and programmatic reading order.
 - **Supported Conditions:**
@@ -166,14 +166,14 @@ To ensure author-declared custom column spans (`vl-col-span="custom"`) and custo
 ---
 
 ### Law VI — Portability
-> *Kōshi Core should remain usable as standalone HTML and CSS without JavaScript runtime dependencies.*
+> *Vaelis Core should remain usable as standalone HTML and CSS without JavaScript runtime dependencies.*
 
 - **Compositional Purpose:** Zero bundle footprint ($0.00\text{KB}$ JavaScript) for Core layouts, framework neutrality (works in static HTML, Astro, React, Vue, Svelte, Web Components).
 - **Supported Conditions:**
-  - Standalone HTML documents loading `koshi.css`.
+  - Standalone HTML documents loading `vaelis.css`.
   - Browser contexts with JavaScript disabled.
 - **Disclaimers & Scope Clarifications:**
-  - **Core vs. Product:** Zero runtime JavaScript applies strictly to Kōshi Core (`koshi.css`) and supported standalone exported compositions. The interactive Composition Lab and documentation website incorporate client-side JavaScript for UI interactivity, controls, and syntax highlighting.
+  - **Core vs. Product:** Zero runtime JavaScript applies strictly to Vaelis Core (`vaelis.css`) and supported standalone exported compositions. The interactive Composition Lab and documentation website incorporate client-side JavaScript for UI interactivity, controls, and syntax highlighting.
   - **Download Footprint:** Zero JavaScript runtime dependencies does **not** mean zero CSS download size.
 - **Measurable Acceptance Criteria:**
   - Standalone compositions from all 6 archetypes (Bento, Hero, Features, Editorial, Gallery, Lattice) render identical track geometry when `javaScriptEnabled: false`.

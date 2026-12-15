@@ -3,14 +3,14 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 ---
 
 <SiteLayout
-  title="Building an Editorial Website with Kōshi"
-  description="A complete step-by-step masterclass on constructing a high-density, responsive editorial publication using Kōshi CSS Grid Level 2, aspect ratios, subgrids, and container queries."
+  title="Building an Editorial Website with Vaelis"
+  description="A complete step-by-step masterclass on constructing a high-density, responsive editorial publication using Vaelis CSS Grid Level 2, aspect ratios, subgrids, and container queries."
 >
   <div class="shell">
     <!-- Tutorial Masthead Header -->
     <header class="tutorial-head">
       <span class="eyebrow">STEP-BY-STEP MASTERCLASS · KŌSHI 2.0</span>
-      <h1 class="display">Building an Editorial Website with Kōshi.</h1>
+      <h1 class="display">Building an Editorial Website with Vaelis.</h1>
       <p class="lead">
         Learn how to craft a publication from scratch—combining Swiss typographic discipline, Japanese lattice geometry, fluid containers, multi-row magazine spreads, and subgrid card baselines.
       </p>
@@ -66,10 +66,10 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           <span class="step-badge">STAGE 02 · STEP 1</span>
           <h2>The Publication Shell & Fluid Container</h2>
           <p>
-            Every Kōshi project begins by importing the core stylesheet. Kōshi is enclosed in <code>@layer vl-grid</code>, which ensures you can write custom typography and brand styles without fighting specificity wars.
+            Every Vaelis project begins by importing the core stylesheet. Vaelis is enclosed in <code>@layer vl-grid</code>, which ensures you can write custom typography and brand styles without fighting specificity wars.
           </p>
           <p>
-            Next, we establish our document boundaries using <code>.vl-container</code> and add a publication masthead. Unlike fixed-margin wrappers, Kōshi calculates its edge offsets using a fluid clamp formula: <code>clamp(1rem, 3.5vw, 3.5rem)</code>.
+            Next, we establish our document boundaries using <code>.vl-container</code> and add a publication masthead. Unlike fixed-margin wrappers, Vaelis calculates its edge offsets using a fluid clamp formula: <code>clamp(1rem, 3.5vw, 3.5rem)</code>.
           </p>
 
           <!-- Step 1 Website Preview with Responsive Iframe -->
@@ -107,7 +107,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Lattice Review — Kyoto Gardens Special Issue</title>
-  <link rel="stylesheet" href="/styles/koshi.css" />
+  <link rel="stylesheet" href="/styles/vaelis.css" />
 </head>
 <body>
   <div class="vl-container">
@@ -213,7 +213,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             In high-end print monographs, prominent photographs often extend vertically across multiple text blocks. In raw CSS, developers usually resort to nested flexbox wrappers or complex negative margins.
           </p>
           <p>
-            With Kōshi, you simply declare <code>vl-row-span="2"</code> on the media element. CSS Grid automatically routes the adjacent headline card into row 1 and the pull quote into row 2 beside the photo!
+            With Vaelis, you simply declare <code>vl-row-span="2"</code> on the media element. CSS Grid automatically routes the adjacent headline card into row 1 and the pull quote into row 2 beside the photo!
           </p>
 
           <!-- Step 3 Website Preview with Responsive Iframe -->
@@ -315,7 +315,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             Uneven card baselines are the most common visual defect on editorial websites. When article titles vary in length, cards become uneven and bottom links misalign across columns.
           </p>
           <p>
-            With Kōshi, each card adopts <code>vl-subgrid="rows"</code> and <code>vl-row-span="4"</code>. On desktop, child cards participate directly in the parent grid's shared row tracks so buttons align horizontally. Below <code>48rem</code>, Kōshi gracefully reflows into a single column with safe vertical item spacing:
+            With Vaelis, each card adopts <code>vl-subgrid="rows"</code> and <code>vl-row-span="4"</code>. On desktop, child cards participate directly in the parent grid's shared row tracks so buttons align horizontally. Below <code>48rem</code>, Vaelis gracefully reflows into a single column with safe vertical item spacing:
           </p>
 
           <!-- Step 4 Website Preview with Responsive Iframe -->
@@ -577,7 +577,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           </div>
 
           <p>
-            Look at the complete website preview above: from the fluid masthead to the 7:5 cinema hero, multi-row magazine spread, subgrid triad, and Silver ratio portrait essay, every element participates in one shared 12-track lattice—just one of many compositional directions Kōshi supports.
+            Look at the complete website preview above: from the fluid masthead to the 7:5 cinema hero, multi-row magazine spread, subgrid triad, and Silver ratio portrait essay, every element participates in one shared 12-track lattice—just one of many compositional directions Vaelis supports.
           </p>
         </section>
 
@@ -589,11 +589,11 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             Traditional websites rely on global viewport media queries (e.g., <code>@media (max-width: 768px)</code>). If a layout is embedded in a sidebar, a modal, or an iframe, viewport media queries fail because they measure the whole screen instead of the component's actual space.
           </p>
           <p>
-            Kōshi uses <strong>native CSS Container Queries</strong>. Every <code>.vl-composition</code> creates its own containment context:
+            Vaelis uses <strong>native CSS Container Queries</strong>. Every <code>.vl-composition</code> creates its own containment context:
           </p>
           <ul>
             <li>Above <code>48rem</code> container width: all 12 fractional tracks, multi-row spans, and offsets operate in full editorial richness.</li>
-            <li>Below <code>48rem</code> container width: Kōshi automatically reflows multi-column grids into a clean, comfortable single-column reading stack.</li>
+            <li>Below <code>48rem</code> container width: Vaelis automatically reflows multi-column grids into a clean, comfortable single-column reading stack.</li>
           </ul>
           <p>
             You can customize collapse thresholds per section using the <code>vl-collapse</code> attribute:
@@ -611,7 +611,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           <span class="step-badge">STAGE 08</span>
           <h2>Live Grid Debugging (vl-debug)</h2>
           <p>
-            When fine-tuning an editorial spread, seeing the underlying geometry is invaluable. Kōshi includes a built-in lattice visualizer.
+            When fine-tuning an editorial spread, seeing the underlying geometry is invaluable. Vaelis includes a built-in lattice visualizer.
           </p>
           <p>
             Simply add <code>vl-debug</code> to any <code>.vl-grid</code> or <code>.vl-composition</code>:
@@ -645,8 +645,8 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Lattice Review — Issue 04</title>
-  <!-- Kōshi Core Stylesheet -->
-  <link rel="stylesheet" href="/styles/koshi.css" />
+  <!-- Vaelis Core Stylesheet -->
+  <link rel="stylesheet" href="/styles/vaelis.css" />
   <style>
     :root {
       --font-heading: "Playfair Display", Georgia, serif;
@@ -769,10 +769,10 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
         <!-- Next Steps -->
         <section>
           <h2>Take It Further</h2>
-          <p>Now that you understand the principles of Kōshi's editorial grid:</p>
+          <p>Now that you understand the principles of Vaelis's editorial grid:</p>
           <ul>
             <li>Explore all 72 pre-calculated spatial compositions in the <strong><a href="/lab/">Composition Lab</a></strong>.</li>
-            <li>Consult the full API specification in the <strong><a href="/docs/">Kōshi Documentation</a></strong>.</li>
+            <li>Consult the full API specification in the <strong><a href="/docs/">Vaelis Documentation</a></strong>.</li>
             <li>Inspect the raw CSS source code on <strong><a href="https://github.com/kalebberry/koshi" target="_blank" rel="noopener noreferrer">GitHub</a></strong>.</li>
           </ul>
         </section>

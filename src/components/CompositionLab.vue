@@ -363,7 +363,7 @@ async function copy(type: 'html' | 'css' | 'both') {
 			<div class="export-bar">
 				<div>
 					<span class="overline">03 / TAKE IT TO PRODUCTION</span>
-					<p>Copy the Kōshi structure and drop it straight into your client project or template.</p>
+					<p>Copy the Vaelis structure and drop it straight into your client project or template.</p>
 				</div>
 				<div class="export-buttons">
 					<button type="button" class="button" @click="showCode = !showCode">

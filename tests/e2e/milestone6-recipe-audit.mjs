@@ -8,9 +8,9 @@ import { exportHTML, exportCSS, exportBoth } from '../../src/lib/export.ts';
 // Ensure screenshots directory exists
 mkdirSync(resolve('tests/e2e/screenshots'), { recursive: true });
 
-const koshiCss = readFileSync(resolve('src/styles/koshi.css'), 'utf8');
+const vaelisCss = readFileSync(resolve('src/styles/vaelis.css'), 'utf8');
 
-// Serves the full Koshi CSS + standalone export test page
+// Serves the full Vaelis CSS + standalone export test page
 function buildHtmlForRecipe(recipe, containerWidth = 1200) {
   const exported = exportHTML(recipe);
   return `<!DOCTYPE html>
@@ -20,7 +20,7 @@ function buildHtmlForRecipe(recipe, containerWidth = 1200) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${recipe.title}</title>
   <style>
-    ${koshiCss}
+    ${vaelisCss}
     ${exportCSS}
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: #faf9f6; font-family: -apple-system, sans-serif; padding: 24px; }
@@ -165,7 +165,7 @@ server.listen(4331, '127.0.0.1', async () => {
 <head>
   <meta charset="utf-8">
   <style>
-    ${koshiCss}
+    ${vaelisCss}
     ${exportCSS}
   </style>
 </head>

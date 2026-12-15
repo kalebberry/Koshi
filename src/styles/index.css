@@ -1,4 +1,4 @@
-/* Kōshi website styles: modern 7–1 CSS architecture with Cascade Layers */
+/* Vaelis website styles: modern 7–1 CSS architecture with Cascade Layers */
 @layer vendors, abstracts, base, layout, components, pages, themes;
 
 @import './vendors/index.css' layer(vendors);

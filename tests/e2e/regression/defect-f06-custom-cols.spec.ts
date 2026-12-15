@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
  * Defect F-06 Regression Suite
  *
  * Problem Statement:
- * In styles/koshi.css, the typed attr() progressive enhancement rule:
+ * In styles/vaelis.css, the typed attr() progressive enhancement rule:
  *   .vl-grid[vl-cols] { grid-template-columns: repeat(attr(vl-cols type(<integer>), 12), minmax(0, 1fr)); }
  * appears at line 174, AFTER line 160:
  *   .vl-grid[style*='--vl-cols'], .vl-grid[vl-cols='custom'] { grid-template-columns: repeat(var(--vl-cols, 12), ...); }

@@ -41,7 +41,7 @@ function blockContent(block: Block): string {
 }
 
 /**
- * Build Kōshi attributes string for a block element.
+ * Build Vaelis attributes string for a block element.
  */
 function buildBlockAttrs(block: Block): string {
   const parts: string[] = [`vl-col-span="${block.span}"`];
@@ -85,7 +85,7 @@ function blockClass(block: Block): string {
 }
 
 /**
- * Export a composition's markup as standalone Kōshi HTML.
+ * Export a composition's markup as standalone Vaelis HTML.
  */
 export function exportHTML(study: Composition): string {
   const rows = study.rows
@@ -104,8 +104,8 @@ export function exportHTML(study: Composition): string {
   return `<!-- ${study.title} · ${study.categoryLabel} -->\n<section class="vl-composition">\n${rows}\n</section>`;
 }
 
-/** Companion styles. Include src/styles/koshi.css from the repository first. */
-export const exportCSS = `/* Requires Kōshi CSS: src/styles/koshi.css */
+/** Companion styles. Include src/styles/vaelis.css from the repository first. */
+export const exportCSS = `/* Requires Vaelis CSS: src/styles/vaelis.css */
 .vl-composition {
   container-type: inline-size;
 }
@@ -230,5 +230,5 @@ export const exportCSS = `/* Requires Kōshi CSS: src/styles/koshi.css */
  * Export both the HTML structure and its companion CSS in a single copyable snippet.
  */
 export function exportBoth(study: Composition): string {
-  return `<!-- Include Kōshi's core stylesheet (koshi.css) before this HTML -->\n${exportHTML(study)}\n\n<style>\n${exportCSS}\n</style>`;
+  return `<!-- Include Vaelis's core stylesheet (vaelis.css) before this HTML -->\n${exportHTML(study)}\n\n<style>\n${exportCSS}\n</style>`;
 }

@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Kōshi Architectural Law VI — Portability Acceptance Suite
+ * Vaelis Architectural Law VI — Portability Acceptance Suite
  *
- * "Kōshi Core should remain usable as standalone HTML and CSS without
+ * "Vaelis Core should remain usable as standalone HTML and CSS without
  * JavaScript runtime dependencies."
  */
 
@@ -21,7 +21,7 @@ test.describe('Law VI — Portability', () => {
       <html lang="en">
       <head>
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="/src/styles/koshi.css">
+        <link rel="stylesheet" href="/src/styles/vaelis.css">
         <style>body { margin: 0; padding: 20px; }</style>
       </head>
       <body>

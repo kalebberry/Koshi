@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Kōshi Milestone 3: Container Query Characterization
+ * Vaelis Milestone 3: Container Query Characterization
  *
  * Measures and records empirical behavior of .vl-composition container queries:
  * - 32rem threshold (512px at 16px root font size) with vl-collapse="sm"

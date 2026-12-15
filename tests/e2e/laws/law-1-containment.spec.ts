@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Kōshi Architectural Law I — Containment Acceptance Suite
+ * Vaelis Architectural Law I — Containment Acceptance Suite
  *
- * "Kōshi compositions should respect their available layout space
+ * "Vaelis compositions should respect their available layout space
  * under explicitly defined and supported content and sizing conditions."
  */
 

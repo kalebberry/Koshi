@@ -4,7 +4,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
 <SiteLayout
   title="Structure with intention"
-  description="Kōshi is a lightweight, dependency-free CSS grid system for thoughtful responsive layouts. Explore the documentation, tutorial, and interactive Composition Lab."
+  description="Vaelis is a lightweight, dependency-free CSS grid system for thoughtful responsive layouts. Explore the documentation, tutorial, and interactive Composition Lab."
 >
   <div class="shell">
     <!-- Hero Section -->
@@ -33,7 +33,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           </p>
           <div class="actions">
             <a class="action action-primary" href="/docs/">Get started ↗</a>
-            <a class="action action-outline" href="/downloads/koshi.css" download="koshi.css">Download CSS ↓</a>
+            <a class="action action-outline" href="/downloads/vaelis.css" download="vaelis.css">Download CSS ↓</a>
           </div>
         </div>
 
@@ -148,7 +148,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <div>
           <h2 id="specimens-title" class="section-title">Proportions that breathe.</h2>
           <p class="lead">
-            Every archetype in Kōshi is engineered with mathematical poise. Experience how three foundational layouts respond dynamically to the viewport.
+            Every archetype in Vaelis is engineered with mathematical poise. Experience how three foundational layouts respond dynamically to the viewport.
           </p>
         </div>
         <div class="section-head-action">
@@ -250,7 +250,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       </div>
     </section>
 
-    <!-- 03 / Paradigm Shift: Why Kōshi? -->
+    <!-- 03 / Paradigm Shift: Why Vaelis? -->
     <section class="section-container" aria-labelledby="paradigm-title">
       <div class="section-label">
         <span class="eyebrow">03 / PARADIGM SHIFT</span>
@@ -258,16 +258,16 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       </div>
       <h2 id="paradigm-title" class="section-title">The architectural shift.</h2>
       <p class="lead">
-        For over a decade, frontend teams wrestled with negative margins, percentage rounding bugs, and bloated utility classes. Kōshi represents the modern foundation built for CSS Grid Level 2.
+        For over a decade, frontend teams wrestled with negative margins, percentage rounding bugs, and bloated utility classes. Vaelis represents the modern foundation built for CSS Grid Level 2.
       </p>
 
       <div class="matrix-wrapper">
-        <table class="comparison-matrix" aria-label="Comparison between legacy CSS grid frameworks and Kōshi">
+        <table class="comparison-matrix" aria-label="Comparison between legacy CSS grid frameworks and Vaelis">
           <thead>
             <tr>
               <th scope="col" class="th-aspect">ARCHITECTURAL CRITERIA</th>
               <th scope="col" class="th-legacy">LEGACY 12-COL (2011–2020)</th>
-              <th scope="col" class="th-koshi">KŌSHI (CSS GRID LEVEL 2)</th>
+              <th scope="col" class="th-vaelis">KŌSHI (CSS GRID LEVEL 2)</th>
             </tr>
           </thead>
           <tbody>
@@ -280,7 +280,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                 <span class="status-cross">✕</span>
                 Negative row margins (<code>margin: 0 -15px</code>) and column padding. Prone to horizontal scrollbar overflows.
               </td>
-              <td class="koshi-cell">
+              <td class="vaelis-cell">
                 <span class="status-check">✓</span>
                 Native <code>gap: var(--vl-gutter)</code>. Zero negative margins, zero outer container overflow bugs.
               </td>
@@ -294,7 +294,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                 <span class="status-cross">✕</span>
                 Percentage widths (<code>33.333333%</code>, <code>8.333333%</code>). Causes 1px wrapping drops on high-DPI viewports.
               </td>
-              <td class="koshi-cell">
+              <td class="vaelis-cell">
                 <span class="status-check">✓</span>
                 Native fractional <code>fr</code> units computed by the browser layout engine with zero rounding jitter.
               </td>
@@ -308,7 +308,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                 <span class="status-cross">✕</span>
                 Impossible without JavaScript plugins (e.g. <code>matchHeight.js</code>) or awkward fixed heights.
               </td>
-              <td class="koshi-cell">
+              <td class="vaelis-cell">
                 <span class="status-check">✓</span>
                 True <code>subgrid</code> inheritance (<code>vl-subgrid="rows"</code>). Baselines lock across all columns natively.
               </td>
@@ -322,7 +322,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                 <span class="status-cross">✕</span>
                 Fragile <code>offset-md-4</code> classes using <code>margin-left: %</code>, breaking if elements wrap.
               </td>
-              <td class="koshi-cell">
+              <td class="vaelis-cell">
                 <span class="status-check">✓</span>
                 Explicit <code>vl-col-start</code> or natural track placement that preserves structural grid integrity.
               </td>
@@ -336,7 +336,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                 <span class="status-cross">✕</span>
                 50 KB – 150 KB bloated SCSS/JS bundles with thousands of utility classes and pre-processors.
               </td>
-              <td class="koshi-cell">
+              <td class="vaelis-cell">
                 <span class="status-check">✓</span>
                 <strong>0.00 KB JavaScript</strong>. Pure, elegant, standard CSS that works out of the box in any framework.
               </td>
@@ -353,7 +353,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <span class="eyebrow">PLAIN HTML + CSS</span>
       </div>
       <h2 id="start-title" class="section-title">Start with the grid.</h2>
-      <pre class="code-sample"><code>{`<link rel="stylesheet" href="/css/koshi.css" />
+      <pre class="code-sample"><code>{`<link rel="stylesheet" href="/css/vaelis.css" />
 
 <div class="vl-grid" vl-cols="12">
   <main vl-col-span="8">Your primary content</main>
@@ -361,7 +361,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 </div>`}</code></pre>
       <div class="actions">
         <a class="action action-primary" href="/docs/">Get started ↗</a>
-        <a class="action action-outline" href="/downloads/koshi.css" download="koshi.css">Download CSS ↓</a>
+        <a class="action action-outline" href="/downloads/vaelis.css" download="vaelis.css">Download CSS ↓</a>
       </div>
     </section>
   </div>

@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Kōshi Architectural Law III — Alignment Acceptance Suite
+ * Vaelis Architectural Law III — Alignment Acceptance Suite
  *
- * "Kōshi should preserve declared spatial relationships and shared track alignment
+ * "Vaelis should preserve declared spatial relationships and shared track alignment
  * under supported configurations."
  */
 

@@ -1,4 +1,4 @@
-# Kōshi (格子)
+# Vaelis (格子)
 
 **A human-first, native CSS spatial composition system for intentional web layouts.**
 
@@ -6,13 +6,13 @@ Crafted by **Studio Eien** · Released as **v0.2.0** (Core) and **v0.1.0** (Opti
 
 ---
 
-## 1. What is Kōshi?
+## 1. What is Vaelis?
 
-Kōshi (格子, Japanese for *lattice* or *grid*) is a framework-independent CSS layout architecture founded on mathematical rigor, intentional spatial rhythm, and respectful white space.
+Vaelis (格子, Japanese for *lattice* or *grid*) is a framework-independent CSS layout architecture founded on mathematical rigor, intentional spatial rhythm, and respectful white space.
 
-Instead of drowning markup in dozens of utility classes or relying on heavy JavaScript layout runtimes, Kōshi uses clean semantic HTML with declarative attribute modifiers (`vl-cols`, `vl-col-span`, `vl-offset`, `vl-subgrid`, `vl-grow`) powered by modern native CSS.
+Instead of drowning markup in dozens of utility classes or relying on heavy JavaScript layout runtimes, Vaelis uses clean semantic HTML with declarative attribute modifiers (`vl-cols`, `vl-col-span`, `vl-offset`, `vl-subgrid`, `vl-grow`) powered by modern native CSS.
 
-### Who is Kōshi for?
+### Who is Vaelis for?
 - **Design Engineers & Frontend Architects:** Developers who care about proportional geometry, baseline alignment, and container responsiveness.
 - **Minimalists & Modern Web Advocates:** Teams building fast, resilient websites with zero JavaScript runtime overhead.
 - **Engineers Pairing with AI Assistants:** Developers seeking disciplined, contract-backed layout authoring when pairing with AI coding assistants.
@@ -21,20 +21,20 @@ Instead of drowning markup in dozens of utility classes or relying on heavy Java
 
 ## 2. The Four Architectural Pillars
 
-Kōshi integrates four complementary native CSS specifications into a unified composition language:
+Vaelis integrates four complementary native CSS specifications into a unified composition language:
 
-| Pillar | Underlying CSS Standard | Compositional Role in Kōshi |
+| Pillar | Underlying CSS Standard | Compositional Role in Vaelis |
 | :--- | :--- | :--- |
 | **1. Grid — Architecture** | CSS Grid Layout Level 1 & 2 | Deliberate spatial structure, proportional 12-track rows, asymmetric feature layouts, and custom ratios. |
 | **2. Flexbox — Flow** | CSS Flexible Box Layout Level 1 | Content-driven distribution, natural wrapping, proportional bases, and deliberate negative space. |
 | **3. Subgrid — Alignment** | CSS Grid Layout Level 2 (`subgrid`) | Shared track relationships across independent nested components without flattening semantic DOM hierarchies. |
 | **4. Container Queries — Context** | CSS Containment Level 3 (`@container`) | Self-contained component responsiveness based on available spatial container width rather than fragile viewport queries. |
 
-All four pillars are governed by the **[Seven Architectural Laws of Kōshi](docs/architectural-laws-spec.md)** (Containment, Flow, Alignment, Context, Accessibility, Graceful Degradation, Zero Runtime Dependencies).
+All four pillars are governed by the **[Seven Architectural Laws of Vaelis](docs/architectural-laws-spec.md)** (Containment, Flow, Alignment, Context, Accessibility, Graceful Degradation, Zero Runtime Dependencies).
 
 ---
 
-### Thinking in Kōshi
+### Thinking in Vaelis
 
 Start with spatial intent, not class names. Ask these questions before choosing a layout primitive:
 
@@ -50,14 +50,14 @@ The container is a spatial foundation, not a fifth architectural pillar. Choose 
 
 ---
 
-## 3. Quick Start (Using Kōshi Without AI)
+## 3. Quick Start (Using Vaelis Without AI)
 
-Kōshi Core requires **zero runtime JavaScript**, **zero build steps**, and **zero dependencies**. It works in plain HTML, Astro, React, Vue, Svelte, Django, Rails, or WordPress.
+Vaelis Core requires **zero runtime JavaScript**, **zero build steps**, and **zero dependencies**. It works in plain HTML, Astro, React, Vue, Svelte, Django, Rails, or WordPress.
 
 ### 1. Include the Stylesheet
-Download `koshi.css` or link it directly in your HTML `<head>`:
+Download `vaelis.css` or link it directly in your HTML `<head>`:
 ```html
-<link rel="stylesheet" href="path/to/koshi.css" />
+<link rel="stylesheet" href="path/to/vaelis.css" />
 ```
 
 ### 2. Compose an Editorial Layout
@@ -69,7 +69,7 @@ Download `koshi.css` or link it directly in your HTML `<head>`:
     <article vl-col-span="8">
       <span class="eyebrow">Architecture</span>
       <h1>Structure Shapes Experience</h1>
-      <p>Kōshi provides proportional spatial balance across responsive viewports.</p>
+      <p>Vaelis provides proportional spatial balance across responsive viewports.</p>
     </article>
 
     <!-- Supporting Sidebar (spans 4 columns on desktop) -->
@@ -85,13 +85,13 @@ Download `koshi.css` or link it directly in your HTML `<head>`:
 
 ## 4. The Five Developer Entry Points
 
-Kōshi is organized so you can adopt only what you need:
+Vaelis is organized so you can adopt only what you need:
 
-1. **[Kōshi Core (`koshi.css`)](dist/downloads/koshi.css):** Standalone, production-ready stylesheet (~17 KB unminified, ~3.5 KB gzip).
+1. **[Vaelis Core (`vaelis.css`)](dist/downloads/vaelis.css):** Standalone, production-ready stylesheet (~17 KB unminified, ~3.5 KB gzip).
 2. **[Documentation (`/docs/`)](https://koshi.eien.studio/docs/):** Comprehensive API reference, mathematical formulas, and tutorial guides.
 3. **[Composition Lab (`/lab/`)](https://koshi.eien.studio/lab/):** Interactive visual sandbox with live lattice grid overlay and responsive container resizing.
 4. **Exported Compositions:** Self-contained, framework-agnostic HTML/CSS specimens ready to paste into any project.
-5. **[Optional Agent Skill (`skills/koshi/`)](docs/agent-skill-installation.md):** 8-file Interpretable Context Architecture (ICM) for AI coding assistants.
+5. **[Optional Agent Skill (`skills/vaelis/`)](docs/agent-skill-installation.md):** 8-file Interpretable Context Architecture (ICM) for AI coding assistants.
 
 For details on each entry point, see the **[Developer Guide](docs/developer-guide.md)**.
 
@@ -99,25 +99,25 @@ For details on each entry point, see the **[Developer Guide](docs/developer-guid
 
 ## 5. The Optional Agent Skill (ICM Architecture)
 
-Kōshi is completely usable by human developers without AI. However, for teams developing with AI coding tools (Claude Code, Cursor, Google Antigravity, OpenAI Codex), Kōshi provides an optional, modular agent skill.
+Vaelis is completely usable by human developers without AI. However, for teams developing with AI coding tools (Claude Code, Cursor, Google Antigravity, OpenAI Codex), Vaelis provides an optional, modular agent skill.
 
 ### Progressive Context Disclosure
-Rather than injecting a massive, monolithic documentation file that clutters LLM context windows, Kōshi uses **Progressive Context Disclosure**:
-- A lightweight router (`skills/koshi/SKILL.md`, maintained under an internal Kōshi budget of $\le 100$ lines) is exposed to the agent.
+Rather than injecting a massive, monolithic documentation file that clutters LLM context windows, Vaelis uses **Progressive Context Disclosure**:
+- A lightweight router (`skills/vaelis/SKILL.md`, maintained under an internal Vaelis budget of $\le 100$ lines) is exposed to the agent.
 - Child documents (API contracts, architectural laws, composition guides, anti-patterns, workflows, curated specimens, and editorial critique) are loaded **on demand** only when relevant.
 - A fixture-based document-selection comparison demonstrated a **63.7% reduction in selected-document word count** on matched authoring tasks (averaging 2,911 retrieved words under progressive disclosure vs. 8,029 words for monolithic context). This metric reflects document selection volume and does not represent measured live agent token or financial savings.
 
-### Asking an Agent for a Kōshi Layout
+### Asking an Agent for a Vaelis Layout
 With the skill installed, you can prompt your AI assistant with content and intent rather than prescribing fixed track ratios:
 ```text
-Design a responsive exhibition landing page using Kōshi:
+Design a responsive exhibition landing page using Vaelis:
 - Lead with a full-bleed architectural photograph and concise title block.
 - Follow with a narrow long-form curatorial note and an unboxed 5-column exhibition schedule.
-- Use native Kōshi markup inside .vl-composition and vary section pacing with --vl-section-space.
+- Use native Vaelis markup inside .vl-composition and vary section pacing with --vl-section-space.
 - Ensure Law I (Containment) holds down to 320px mobile viewports.
 ```
 
-The agent loads the appropriate reference files and writes precise, valid Kōshi markup adhering to documented API contracts and avoiding common traps like invented attributes (`vl-span`) or invalid CSS properties (`grid-row: subgrid`).
+The agent loads the appropriate reference files and writes precise, valid Vaelis markup adhering to documented API contracts and avoiding common traps like invented attributes (`vl-span`) or invalid CSS properties (`grid-row: subgrid`).
 
 See **[Agent Skill Installation](docs/agent-skill-installation.md)** to install the skill in Claude Code, Cursor, Antigravity, or Codex.
 
@@ -180,5 +180,5 @@ npm run build
 
 ## 9. License & Attribution
 
-Kōshi is open-source software licensed under the **[MIT License](LICENSE)**.  
+Vaelis is open-source software licensed under the **[MIT License](LICENSE)**.  
 Crafted with intention by **Sourumeiji / Studio Eien** (2026).

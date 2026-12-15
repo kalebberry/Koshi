@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Kōshi Architectural Law V — Accessibility Acceptance Suite
+ * Vaelis Architectural Law V — Accessibility Acceptance Suite
  *
- * "Kōshi should support accessible composition without making
+ * "Vaelis should support accessible composition without making
  * unsupported accessibility guarantees."
  */
 

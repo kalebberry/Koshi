@@ -1,6 +1,6 @@
-# Kōshi Developer Guide — Entry Points & Workflows
+# Vaelis Developer Guide — Entry Points & Workflows
 
-**Product:** Kōshi (格子) — Studio Eien  
+**Product:** Vaelis (格子) — Studio Eien  
 **Core Version:** v0.2.0 | **Skill Version:** v0.1.0  
 **Design Philosophy:** Human-First · Native CSS · Progressive Enhancement · Zero Runtime JavaScript
 
@@ -8,11 +8,11 @@
 
 ## 1. Choosing Your Entry Point
 
-Kōshi is designed to fit your exact workflow. You do not need AI, Astro, Vue, or a node build step to use Kōshi. Choose the entry point that matches your needs:
+Vaelis is designed to fit your exact workflow. You do not need AI, Astro, Vue, or a node build step to use Vaelis. Choose the entry point that matches your needs:
 
 | Entry Point | What It Is | Best For | Prerequisites |
 | :--- | :--- | :--- | :--- |
-| **1. Kōshi Core** | Pure standalone CSS stylesheet (`koshi.css`, ~17 KB unminified, ~3.5 KB gzip). | Any web project (HTML, React, Svelte, Vue, Django, Rails, static sites). | None. Just a `<link>` tag. |
+| **1. Vaelis Core** | Pure standalone CSS stylesheet (`vaelis.css`, ~17 KB unminified, ~3.5 KB gzip). | Any web project (HTML, React, Svelte, Vue, Django, Rails, static sites). | None. Just a `<link>` tag. |
 | **2. Public Documentation** | In-depth technical guides, API reference, and architectural laws. | Understanding grid math, subgrid baselines, and container query responsive behavior. | Browser. |
 | **3. Composition Lab** | Interactive visual sandbox with real-time resizing and lattice overlay. | Exploring spatial relationships, testing responsive breakpoints, and visual prototyping. | Modern browser (`/lab/`). |
 | **4. Exported Compositions** | Curated, self-contained HTML/CSS specimens. | Copy-pasting production-ready magazine layouts, bento grids, and hero sections. | None. Copy HTML/CSS. |
@@ -20,11 +20,11 @@ Kōshi is designed to fit your exact workflow. You do not need AI, Astro, Vue, o
 
 ---
 
-## 2. Using Kōshi Core Without AI
+## 2. Using Vaelis Core Without AI
 
-Kōshi is first and foremost a human-first CSS composition architecture. To use it in any web page:
+Vaelis is first and foremost a human-first CSS composition architecture. To use it in any web page:
 
-### Thinking in Kōshi
+### Thinking in Vaelis
 
 Start with spatial intent, not class names. Ask these questions before choosing a layout primitive:
 
@@ -80,9 +80,9 @@ Respect negative space: empty space is a valid design decision. Do not force spa
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kōshi Composition</title>
+  <title>Vaelis Composition</title>
   <!-- Link the standalone CSS -->
-  <link rel="stylesheet" href="path/to/koshi.css" />
+  <link rel="stylesheet" href="path/to/vaelis.css" />
   <style>
     /* Optional project aesthetic styling */
     body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem; }
@@ -113,7 +113,7 @@ Respect negative space: empty space is a valid design decision. Do not force spa
 
 ## 3. Pairing with an AI Assistant (Optional Skill)
 
-When working with an AI coding assistant equipped with the Kōshi skill, the assistant will write idiomatic Kōshi markup adhering to the 7 Architectural Laws and will avoid common CSS grid anti-patterns.
+When working with an AI coding assistant equipped with the Vaelis skill, the assistant will write idiomatic Vaelis markup adhering to the 7 Architectural Laws and will avoid common CSS grid anti-patterns.
 
 ### Example Human Request to Agent
 ```text
@@ -122,7 +122,7 @@ I need an editorial product showcase section for a modern ceramics studio:
 - Two stacked secondary cards on the right (each spanning 4 columns).
 - The secondary cards should align their header baselines using Subgrid.
 - Preserve intentional negative space below the feature card.
-- Use native Kōshi markup and ensure clean responsive stacking on mobile.
+- Use native Vaelis markup and ensure clean responsive stacking on mobile.
 ```
 
 ### What the Agent Produces
@@ -159,4 +159,4 @@ The agent reads `SKILL.md`, consults `references/api-contracts.md` and `referenc
 - **Grid Spans:** Numeric column spans are `1` through `12`. Row spans are `1` through `6`.
 - **Offsets:** Offsets are `1` through `6`. For positions beyond track 7, use CSS `grid-column-start: N;`.
 - **Flexbox Spans:** In `.vl-flex-grid`, explicit spans (`vl-col-span="1..12"`) default to `flex-grow: 0` to preserve negative space. To make cards expand into empty row space, explicitly add `vl-grow="1"`.
-- **Mobile Containment:** Do not combine fixed inline pixel widths with Kōshi grids. If using `aspect-ratio: 16/9`, omit rigid `min-height: 220px` or apply it conditionally via `@container (min-width: 480px)` to avoid horizontal overflow traps.
+- **Mobile Containment:** Do not combine fixed inline pixel widths with Vaelis grids. If using `aspect-ratio: 16/9`, omit rigid `min-height: 220px` or apply it conditionally via `@container (min-width: 480px)` to avoid horizontal overflow traps.

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Kōshi Architectural Law VII — Determinism Acceptance Suite
+ * Vaelis Architectural Law VII — Determinism Acceptance Suite
  *
  * "Equivalent supported inputs and rendering conditions should produce
  * predictable compositional behavior."

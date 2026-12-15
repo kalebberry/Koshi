@@ -1,6 +1,6 @@
 /**
  * Composition recipes are data structures representing pure architectural layout archetypes.
- * The underlying grid attributes belong to Kōshi; the lab explores spatial proportions,
+ * The underlying grid attributes belong to Vaelis; the lab explores spatial proportions,
  * fractional rhythm, aspect ratios, subgrids, multi-row spans, and negative space.
  */
 
@@ -351,7 +351,7 @@ export const recipes: Composition[] = [
     rows: [
       [
         b(8, 'image', { ratio: 'golden', title: 'GOLDEN VISUAL 1:1.618' }),
-        b(4, 'quote', { quote: 'Space is not emptiness; it is the structure that gives form meaning.', author: 'Kōshi Grid Manifesto' }),
+        b(4, 'quote', { quote: 'Space is not emptiness; it is the structure that gives form meaning.', author: 'Vaelis Grid Manifesto' }),
       ],
     ],
   },
@@ -604,7 +604,7 @@ export const recipes: Composition[] = [
     description: 'Product overview sidebar with hero visual, followed by a 3-part benefit row.',
     rows: [
       [
-        b(4, 'text', { subtitle: 'PRODUCT OVERVIEW', title: 'Kōshi Grid Engine', text: 'A proportional layout system engineered for modern web design.' }),
+        b(4, 'text', { subtitle: 'PRODUCT OVERVIEW', title: 'Vaelis Grid Engine', text: 'A proportional layout system engineered for modern web design.' }),
         b(8, 'image', { ratio: '16/9', title: 'ENGINE SCHEMATIC 16:9' }),
       ],
       [
@@ -763,7 +763,7 @@ export const recipes: Composition[] = [
         b(7, 'image', { ratio: '16/9', title: 'IDENTITY SPECIMEN 16:9' }),
       ],
       [
-        b(12, 'quote', { quote: 'Kōshi allowed our design and engineering teams to speak the exact same language of fractional tracks.', author: 'Lead Architect, Studio Eien' }),
+        b(12, 'quote', { quote: 'Vaelis allowed our design and engineering teams to speak the exact same language of fractional tracks.', author: 'Lead Architect, Studio Eien' }),
       ],
     ],
   },
@@ -1165,7 +1165,7 @@ export const recipes: Composition[] = [
     description: 'Japanese kanji mark card paired with 8-column architectural typography specimen.',
     rows: [
       [
-        b(4, 'card', { cardData: { eyebrow: 'KANJI MARK', title: '格子 · Kōshi', description: 'Traditional Japanese lattice geometry translated into modern CSS Grid fractional tracks.' } }),
+        b(4, 'card', { cardData: { eyebrow: 'KANJI MARK', title: '格子 · Vaelis', description: 'Traditional Japanese lattice geometry translated into modern CSS Grid fractional tracks.' } }),
         b(8, 'text', { subtitle: 'TYPOGRAPHIC SPECIMEN', title: 'Proportional Grid Standards', text: 'A system where line-heights, column spans, and margins synchronize across viewports.' }),
       ],
     ],

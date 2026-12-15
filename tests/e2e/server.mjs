@@ -75,6 +75,6 @@ if (isDirectExecution) {
   const port = Number(process.env.PORT) || 4173;
   const { start } = createTestServer(port);
   start().then(() => {
-    console.log(`Kōshi test server running at http://127.0.0.1:${port}/harness.html`);
+    console.log(`Vaelis test server running at http://127.0.0.1:${port}/harness.html`);
   });
 }

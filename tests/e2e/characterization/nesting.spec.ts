@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Kōshi Milestone 3: Nested Layout Characterization
+ * Vaelis Milestone 3: Nested Layout Characterization
  *
  * Measures and records empirical behavior of nested compositions:
  * - Grid nested inside Grid

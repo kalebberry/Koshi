@@ -3,7 +3,7 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
 import '../../../styles/layout-studies-entry.css';
 
 /**
- * Editorial layout studies showcasing Kōshi grid primitives.
+ * Editorial layout studies showcasing Vaelis grid primitives.
  */
 const studies = [
   {
@@ -101,13 +101,13 @@ const snippets = {
 };
 ---
 
-<SiteLayout title="Layout Studies" description="Explore responsive compositions built with the real Kōshi CSS grid.">
+<SiteLayout title="Layout Studies" description="Explore responsive compositions built with the real Vaelis CSS grid.">
   <div class="studies-shell shell">
     <!-- Header -->
     <header class="studies-intro">
       <p class="studies-kicker">KŌSHI / COMPOSITION LAB / 001—007</p>
       <h1>Layouts with <em>intention.</em></h1>
-      <p>Seven responsive compositions built with Kōshi's actual grid primitives. The structure belongs to Kōshi; the art direction belongs to each study.</p>
+      <p>Seven responsive compositions built with Vaelis's actual grid primitives. The structure belongs to Vaelis; the art direction belongs to each study.</p>
       <a href="/lab/" class="studies-back">← Back to Composition Lab</a>
     </header>
 
@@ -361,11 +361,11 @@ const snippets = {
 
         {/* Source Markup Code */}
         <details class="study-source">
-          <summary>View Kōshi structure <span>+</span></summary>
+          <summary>View Vaelis structure <span>+</span></summary>
           <pre><code>{snippets[s.id as keyof typeof snippets]}</code></pre>
           <p>
             The markup above shows the structural grid. Composition-specific CSS controls the visual proportions,
-            offsets, and responsive presentation. All examples load the project's actual <code>src/styles/koshi.css</code> through SiteLayout.
+            offsets, and responsive presentation. All examples load the project's actual <code>src/styles/vaelis.css</code> through SiteLayout.
           </p>
         </details>
       </section>
@@ -373,7 +373,7 @@ const snippets = {
 
     <!-- Footer -->
     <footer class="studies-end">
-      <p>Structure by Kōshi. Art direction by you.</p>
+      <p>Structure by Vaelis. Art direction by you.</p>
       <a href="/lab/">Explore Composition Lab ↗</a>
     </footer>
   </div>

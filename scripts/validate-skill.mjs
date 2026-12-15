@@ -1,7 +1,7 @@
 /**
  * scripts/validate-skill.mjs
  * 
- * Lightweight automated verification for Kōshi Agent Context Architecture.
+ * Lightweight automated verification for Vaelis Agent Context Architecture.
  * Verifies:
  * - Presence of 8 canonical context files + README + LICENSE
  * - YAML frontmatter validity in SKILL.md
@@ -14,9 +14,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const TARGET_DIR = process.argv[2] || path.resolve('skills/koshi');
+const TARGET_DIR = process.argv[2] || path.resolve('skills/vaelis');
 
-console.log(`\n=== Validating Kōshi Skill Context in: ${TARGET_DIR} ===\n`);
+console.log(`\n=== Validating Vaelis Skill Context in: ${TARGET_DIR} ===\n`);
 
 const REQUIRED_FILES = [
   'SKILL.md',
@@ -92,14 +92,14 @@ if (fs.existsSync(skillMdPath)) {
   const lines = content.split('\n');
   assert(lines.length <= 100, `SKILL.md must be <= 100 lines (actual: ${lines.length} lines)`);
 
-  const hasName = /name:\s*koshi/.test(content);
-  assert(hasName, 'SKILL.md frontmatter must declare "name: koshi"');
+  const hasName = /name:\s*vaelis/.test(content);
+  assert(hasName, 'SKILL.md frontmatter must declare "name: vaelis"');
 
   const hasDescription = /description:\s*/.test(content);
   assert(hasDescription, 'SKILL.md frontmatter must contain a description');
 
   const hasCoreCompat = /v0\.2\.0/.test(content);
-  assert(hasCoreCompat, 'SKILL.md must declare compatibility with Kōshi Core v0.2.0');
+  assert(hasCoreCompat, 'SKILL.md must declare compatibility with Vaelis Core v0.2.0');
 }
 
 // 3. Validate Markdown Relative Links

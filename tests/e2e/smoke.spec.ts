@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Kōshi Harness & Core Stylesheet Smoke Suite', () => {
+test.describe('Vaelis Harness & Core Stylesheet Smoke Suite', () => {
   test.beforeEach(async ({ page }) => {
     // Navigate to the test harness served by the local HTTP server
     const response = await page.goto('/harness.html');
@@ -8,22 +8,22 @@ test.describe('Kōshi Harness & Core Stylesheet Smoke Suite', () => {
   });
 
   test('test harness loads and document title is correct', async ({ page }) => {
-    await expect(page).toHaveTitle('Kōshi Layout Test Harness');
+    await expect(page).toHaveTitle('Vaelis Layout Test Harness');
     const stage = page.locator('#stage');
     await expect(stage).toBeAttached();
   });
 
-  test('production koshi.css stylesheet is loaded and active in the cascade', async ({ page }) => {
-    // Verify that /src/styles/koshi.css was requested and parsed into document.styleSheets
+  test('production vaelis.css stylesheet is loaded and active in the cascade', async ({ page }) => {
+    // Verify that /src/styles/vaelis.css was requested and parsed into document.styleSheets
     const stylesheetLoaded = await page.evaluate(() => {
       const links = Array.from(document.querySelectorAll('link[rel="stylesheet"]')) as HTMLLinkElement[];
-      const koshiLink = links.find((l) => l.href.includes('koshi.css'));
-      if (!koshiLink) return false;
+      const vaelisLink = links.find((l) => l.href.includes('vaelis.css'));
+      if (!vaelisLink) return false;
 
       // Check whether CSS rules are accessible and @layer vl-grid is present
       for (const sheet of Array.from(document.styleSheets)) {
         try {
-          if (sheet.href && sheet.href.includes('koshi.css')) {
+          if (sheet.href && sheet.href.includes('vaelis.css')) {
             const rules = Array.from(sheet.cssRules);
             const hasVlGridLayer = rules.some((rule) => {
               return (

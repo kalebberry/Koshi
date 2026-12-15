@@ -29,6 +29,6 @@ Higher layers consistently override lower layers without requiring specificity h
 - `layout-studies-entry.css`: Page-only aggregator for layout studies utilizing `@layer components, pages;`.
 - `pages/_lab.css`: Imported only on the Composition Lab page.
 
-**Important:** `koshi.css` is the distributable Kōshi grid API, not website art direction. Keep it independent from the website architecture.
+**Important:** `vaelis.css` is the distributable Vaelis grid API, not website art direction. Keep it independent from the website architecture.
 
 The layout gallery uses `container: study / inline-size` on each preview. Slider changes update the canvas width, and container queries plus `cqi` typography adapt inside that canvas. Do not replace this with viewport-only `vw` font sizes, which do not respond to the slider.

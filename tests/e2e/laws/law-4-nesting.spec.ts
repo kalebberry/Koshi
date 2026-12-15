@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Kōshi Architectural Law IV — Nesting Acceptance Suite
+ * Vaelis Architectural Law IV — Nesting Acceptance Suite
  *
- * "Kōshi compositions should establish predictable local layout contexts."
+ * "Vaelis compositions should establish predictable local layout contexts."
  */
 
 test.describe('Law IV — Nesting', () => {

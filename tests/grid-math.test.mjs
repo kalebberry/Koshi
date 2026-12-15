@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const rawCss = readFileSync(new URL('../src/styles/koshi.css', import.meta.url), 'utf8');
+const rawCss = readFileSync(new URL('../src/styles/vaelis.css', import.meta.url), 'utf8');
 const normalizedCss = rawCss.replace(/\s+/g, ' ');
 const columns = 12;
 const gutterSizes = [0, 8, 16, 24, 40];
@@ -81,7 +81,7 @@ test('lattice visualizer projects debug outlines and badges under vl-debug', () 
   assert.match(normalizedCss, /content:\s*attr\(vl-col-span\)\s*'\s*\/ 12'/);
 });
 
-test('koshi rules are enclosed in the vl-grid cascade layer', () => {
+test('vaelis rules are enclosed in the vl-grid cascade layer', () => {
   assert.match(normalizedCss, /@layer\s+vl-grid\s*\{/);
 });
 

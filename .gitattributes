@@ -1,4 +1,4 @@
-# Kōshi Cross-Platform Line-Ending Configuration
+# Vaelis Cross-Platform Line-Ending Configuration
 # Enforce LF normalization across repository source, scripts, and documentation
 * text=auto eol=lf
 
@@ -25,4 +25,4 @@
 
 # Published Core v0.2.0 Downloadable Distribution Release Asset
 # Preserves exact published distribution byte-for-byte baseline (17,757 bytes, CRLF, SHA-256: 07abbaedb54132bff9288de58c6ab60733a06f82a5274d828433a1bb481dd135)
-/public/downloads/koshi.css text eol=crlf
+/public/downloads/vaelis.css text eol=crlf

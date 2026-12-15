@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Kōshi Milestone 3: Subgrid Characterization
+ * Vaelis Milestone 3: Subgrid Characterization
  *
  * Measures and records empirical behavior of CSS Subgrid inheritance:
  * - Row subgrid ([vl-subgrid="rows"], [vl-subgrid])

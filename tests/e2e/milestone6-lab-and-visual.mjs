@@ -175,12 +175,12 @@ server.listen(4332, '127.0.0.1', async () => {
 
   // A. Corrected Offset + Span
   const artifactPage = await browser.newPage({ viewport: { width: 1200, height: 400 } });
-  const koshiCss = readFileSync(resolve('src/styles/koshi.css'), 'utf8');
+  const vaelisCss = readFileSync(resolve('src/styles/vaelis.css'), 'utf8');
 
   await artifactPage.setContent(`
     <!DOCTYPE html>
     <html><head><meta charset="utf-8"><style>
-      ${koshiCss}
+      ${vaelisCss}
       body { background: #faf9f6; font-family: sans-serif; padding: 40px; }
       .vl-grid > div { background: #e8e3d8; border: 1px solid #c8c2b5; padding: 16px; border-radius: 4px; }
       .active { background: #2b3a4a !important; color: white !important; font-weight: bold; }
@@ -201,7 +201,7 @@ server.listen(4332, '127.0.0.1', async () => {
   await artifactPage.setContent(`
     <!DOCTYPE html>
     <html><head><meta charset="utf-8"><style>
-      ${koshiCss}
+      ${vaelisCss}
       body { background: #faf9f6; font-family: sans-serif; padding: 40px; }
       .vl-grid > div { background: #4a5d4e; color: white; padding: 16px; border-radius: 4px; text-align: center; }
     </style></head>
@@ -221,7 +221,7 @@ server.listen(4332, '127.0.0.1', async () => {
   await artifactPage.setContent(`
     <!DOCTYPE html>
     <html><head><meta charset="utf-8"><style>
-      ${koshiCss}
+      ${vaelisCss}
       body { background: #faf9f6; font-family: sans-serif; padding: 40px; }
       .vl-flex-grid > div { background: #8b3a2b; color: white; padding: 16px; border-radius: 4px; text-align: center; }
     </style></head>
@@ -241,7 +241,7 @@ server.listen(4332, '127.0.0.1', async () => {
   await artifactPage.setContent(`
     <!DOCTYPE html>
     <html><head><meta charset="utf-8"><style>
-      ${koshiCss}
+      ${vaelisCss}
       body { background: #faf9f6; font-family: sans-serif; padding: 40px; }
       .vl-card { background: white; border: 1px solid #dcd7ce; padding: 1.5rem; display: grid; grid-template-rows: subgrid; }
       .eyebrow { font-size: 0.75rem; text-transform: uppercase; color: #888; }

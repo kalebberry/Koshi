@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Kōshi Milestone 3: Flexbox Characterization
+ * Vaelis Milestone 3: Flexbox Characterization
  *
  * Measures and records empirical behavior of .vl-flex-grid:
  * - Default unspanned child styling: flex: 1 1 var(--vl-grid-min-item-size)
