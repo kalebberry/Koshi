@@ -118,7 +118,7 @@ async function copy(type: 'html' | 'css' | 'both') {
 			<h1>
 				Explore the space
 				<br />
-				<em>between elements.</em>
+				<span class="accent">between elements.</span>
 			</h1>
 			<p>
 				Production-ready editorial, hero, subgrid, and ratio compositions. Built on twelve harmonized

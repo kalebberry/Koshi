@@ -28,7 +28,7 @@
 	margin: 1.5rem 0 2rem;
 	overflow-wrap: anywhere;
 }
-.studies-intro h1 em {
+.studies-intro h1 .accent {
 	font-style: normal;
 	font-weight: 500;
 	color: var(--ultramarine);

@@ -54,7 +54,7 @@ button {
 	overflow-wrap: anywhere;
 }
 
-.hero h1 em {
+.hero h1 .accent {
 	color: var(--ultramarine);
 	font-style: normal;
 	font-weight: 500;

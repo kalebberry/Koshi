@@ -377,7 +377,7 @@
 		letter-spacing: -0.07em;
 		margin: 3rem 0;
 
-		& em {
+		& .accent {
 			color: #a39c91;
 			font-weight: 400;
 		}

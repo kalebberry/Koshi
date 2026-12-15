@@ -32,7 +32,7 @@
 	overflow-wrap: anywhere;
 }
 
-.display em {
+.display .accent {
 	color: var(--ultramarine);
 	font-style: normal;
 	font-weight: 500;
