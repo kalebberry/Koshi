@@ -270,7 +270,7 @@ async function copy(type: 'html' | 'css' | 'both') {
 				>
 					<div class="preview-paper">
 						<div class="preview-mast">
-							<span>格子 / KŌSHI 2.0 · {{ active.categoryLabel.toUpperCase() }}</span>
+							<span>格子 / VAELIS 2.0 · {{ active.categoryLabel.toUpperCase() }}</span>
 							<span>STUDY {{ String(selected + 1).padStart(2, '0') }} · {{ active.signature }}</span>
 						</div>
 						<div

@@ -887,7 +887,7 @@ function scoreTrial(metrics, trial) {
 }
 
 async function runBenchmark() {
-  console.log('=== EXECUTING KŌSHI COMPREHENSIVE BENCHMARK SUITE ===');
+  console.log('=== EXECUTING VAELIS COMPREHENSIVE BENCHMARK SUITE ===');
   console.log(`Total trials to execute: ${benchmarkTrials.length}`);
 
   const results = [];
