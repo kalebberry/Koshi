@@ -1,6 +1,6 @@
 # Vaelis Agent Context Architecture — Evaluation Suite & Research Record
 
-**System:** Vaelis (格子) — Studio Eien  
+**System:** Vaelis — Studio Eien  
 **Skill Version:** v0.1.0 | **Core Compatibility:** v0.2.0  
 **Status:** Fixture-Based Architectural Validation Completed | Comparative Agent Evaluation Preserved as Future Research
 

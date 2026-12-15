@@ -5,7 +5,7 @@
 ---
 
 ## Overview
-Vaelis (格子) is a portable, framework-independent CSS layout architecture built inside `@layer vl-grid`. It provides a 12-track fractional coordinate system, responsive container queries, flexbox flow utilities, and subgrid track alignment.
+Vaelis is a portable, framework-independent CSS layout architecture built inside `@layer vl-grid`. It provides a 12-track fractional coordinate system, responsive container queries, flexbox flow utilities, and subgrid track alignment.
 
 ## Core Principles & 12 Tracks
 Think of a row as twelve equal parts:

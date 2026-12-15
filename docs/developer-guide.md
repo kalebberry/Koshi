@@ -1,6 +1,6 @@
 # Vaelis Developer Guide — Entry Points & Workflows
 
-**Product:** Vaelis (格子) — Studio Eien  
+**Product:** Vaelis — Studio Eien  
 **Core Version:** v0.2.0 | **Skill Version:** v0.1.0  
 **Design Philosophy:** Human-First · Native CSS · Progressive Enhancement · Zero Runtime JavaScript
 

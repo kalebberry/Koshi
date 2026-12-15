@@ -15,7 +15,7 @@ description: >-
   editorial compositions, or bento grids in projects using Vaelis.
 ---
 
-# Vaelis (格子) — Intentional Web Composition
+# Vaelis — Intentional Web Composition
 
 Vaelis is an architectural composition system built on native CSS. It provides
 a disciplined layout vocabulary for humans and AI agents to construct

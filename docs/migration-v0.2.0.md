@@ -1,4 +1,4 @@
-# Kōshi (格子) — Migration Guide: v0.1.0 to v0.2.0
+# Kōshi — Migration Guide: v0.1.0 to v0.2.0
 
 This guide explains how to migrate projects from Kōshi v0.1.0 to v0.2.0.
 

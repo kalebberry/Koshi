@@ -1,7 +1,7 @@
-# Vaelis (格子) — Architectural Laws Specification & Behavioral Contracts
+# Vaelis — Architectural Laws Specification & Behavioral Contracts
 
 **Document Version:** 2.0 (Phase 1 Milestone 7 Final Release Specification)  
-**System:** Vaelis (格子) — A system for intentional web composition under *Studio Eien*.  
+**System:** Vaelis — A system for intentional web composition under *Studio Eien*.  
 **Core Pillars:**  
 1. **CSS Grid — Architecture:** Deliberate spatial structure and track geometry.  
 2. **Flexbox — Flow:** Flexible, content-driven distribution and wrapping.  

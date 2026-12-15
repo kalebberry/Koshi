@@ -1,4 +1,4 @@
-# Vaelis (格子)
+# Vaelis
 
 **A human-first, native CSS spatial composition system for intentional web layouts.**
 
@@ -8,7 +8,9 @@ Crafted by **Studio Eien** · Released as **v0.2.0** (Core) and **v0.1.0** (Opti
 
 ## 1. What is Vaelis?
 
-Vaelis (格子, Japanese for *lattice* or *grid*) is a framework-independent CSS layout architecture founded on mathematical rigor, intentional spatial rhythm, and respectful white space.
+Vaelis is a framework-independent CSS layout architecture founded on mathematical rigor, intentional spatial rhythm, and respectful white space.
+
+> **Formerly Kōshi.** The project was renamed Vaelis and the `kos-` prefix became `vl-`. If you are upgrading, see the [rename migration guide](docs/migration-vaelis-rename.md).
 
 Instead of drowning markup in dozens of utility classes or relying on heavy JavaScript layout runtimes, Vaelis uses clean semantic HTML with declarative attribute modifiers (`vl-cols`, `vl-col-span`, `vl-offset`, `vl-subgrid`, `vl-grow`) powered by modern native CSS.
 
