@@ -55,7 +55,7 @@ evaluations/koshi-agent/
 ├── tasks/
 │   ├── task-1-hero.md              # Asymmetric editorial hero composition
 │   ├── task-2-bento.md             # Bento showcase with aspect-ratio cards
-│   ├── task-3-flow.md              # Fluid wrapping tag row and Yohaku preservation
+│   ├── task-3-flow.md              # Fluid wrapping tag row and negative space preservation
 │   ├── task-4-subgrid.md           # Multi-card row-aligned subgrid comparison
 │   ├── task-5-dashboard.md         # Nested container-query responsive workspace
 │   ├── task-6-diagnostics.md       # Defect localization and repair

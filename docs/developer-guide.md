@@ -71,7 +71,7 @@ The container constrains the section; the composition measures its local width; 
 
 Choose Flexbox instead when items should distribute and wrap naturally rather than occupy deliberate two-dimensional tracks. Explicit numeric flex spans preserve unoccupied space unless growth is opted into. Use Subgrid when nested items need to inherit parent tracks, not merely because a grid is nested.
 
-Respect *Yohaku*: empty space is a valid design decision. Do not force spans to fill every row. Preserve meaningful DOM order and test layouts at narrow local widths, including inside sidebars on wide viewports.
+Respect negative space: empty space is a valid design decision. Do not force spans to fill every row. Preserve meaningful DOM order and test layouts at narrow local widths, including inside sidebars on wide viewports.
 
 ### Quick Start HTML Template
 ```html
@@ -121,7 +121,7 @@ I need an editorial product showcase section for a modern ceramics studio:
 - A dominant feature card showcasing the hero vessel (spanning 8 columns) with an accent quote.
 - Two stacked secondary cards on the right (each spanning 4 columns).
 - The secondary cards should align their header baselines using Subgrid.
-- Preserve intentional negative space (Yohaku) below the feature card.
+- Preserve intentional negative space below the feature card.
 - Use native Kōshi markup and ensure clean responsive stacking on mobile.
 ```
 
@@ -158,5 +158,5 @@ The agent reads `SKILL.md`, consults `references/api-contracts.md` and `referenc
 
 - **Grid Spans:** Numeric column spans are `1` through `12`. Row spans are `1` through `6`.
 - **Offsets:** Offsets are `1` through `6`. For positions beyond track 7, use CSS `grid-column-start: N;`.
-- **Flexbox Spans:** In `.kos-flex-grid`, explicit spans (`kos-col-span="1..12"`) default to `flex-grow: 0` to preserve negative space (*Yohaku*). To make cards expand into empty row space, explicitly add `kos-grow="1"`.
+- **Flexbox Spans:** In `.kos-flex-grid`, explicit spans (`kos-col-span="1..12"`) default to `flex-grow: 0` to preserve negative space. To make cards expand into empty row space, explicitly add `kos-grow="1"`.
 - **Mobile Containment:** Do not combine fixed inline pixel widths with Kōshi grids. If using `aspect-ratio: 16/9`, omit rigid `min-height: 220px` or apply it conditionally via `@container (min-width: 480px)` to avoid horizontal overflow traps.

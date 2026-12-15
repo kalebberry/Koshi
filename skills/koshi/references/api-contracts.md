@@ -75,7 +75,7 @@ Constrains layout width while maintaining responsive fluid inline padding via `m
 > 1. **Offsets & Spans (F-05):** Item column spans use longhand `grid-column-end: span N` to avoid shorthand collisions with `kos-offset` (`grid-column-start: N+1`). Shorthand `grid-column: 1 / -1` is reserved strictly for full container width resets during mobile collapse.
 > 2. **Offset Limits:** `kos-offset` strictly supports integer values `1` through `6`. Values `7` through `12` are **not** defined in Core CSS.
 > 3. **Attribute Verification:** Generic `kos-span` is unsupported; always use `kos-col-span` or `kos-row-span`.
-> 4. **Partial Rows:** Column spans do **not** need to sum to 12. Incomplete rows leave remaining tracks vacant as intentional negative space (*Yohaku*).
+> 4. **Partial Rows:** Column spans do **not** need to sum to 12. Incomplete rows leave remaining tracks vacant as intentional negative space.
 
 ---
 
@@ -97,13 +97,13 @@ Used for one-dimensional distribution, natural wrapping, and content-driven rhyt
 
 In standard native CSS Flexbox, the initial/default value of `flex-grow` is `0`. In Kōshi:
 - Direct children inherit `flex: 1 1 var(--kos-grid-min-item-size)` (`16rem`) from the `.kos-flex-grid > *` baseline rule. Unspanned children therefore grow fluidly to distribute space.
-- Supported numeric spans (`kos-col-span="1..12"`) explicitly set `flex-grow: 0`, establishing a proportional basis while preserving unoccupied space as *Yohaku*.
+- Supported numeric spans (`kos-col-span="1..12"`) explicitly set `flex-grow: 0`, establishing a proportional basis while preserving unoccupied space as negative space.
 - Invalid, unsupported, empty, or custom spans (`kos-col-span="custom"`) fall through to `flex-grow: 1`.
 
 | Item Markup | Computed `flex-basis` | Computed `flex-grow` | Layout Behavior |
 | :--- | :--- | :---: | :--- |
 | `<div>` (unspanned) | `var(--kos-grid-min-item-size)` (`16rem`) | **`1`** | Fluid automatic sizing (shares available space). |
-| `<div kos-col-span="4">` | `calc(100% * 4/12 - gutter * 8/12)` | **`0`** | Proportional 4-track basis; preserves *Yohaku*. |
+| `<div kos-col-span="4">` | `calc(100% * 4/12 - gutter * 8/12)` | **`0`** | Proportional 4-track basis; preserves negative space. |
 | `<div kos-col-span="13">` | `16rem` (fallback) | **`1`** | Out-of-range span falls through to fluid auto-growth. |
 | `<div kos-col-span="">` | `16rem` (fallback) | **`1`** | Empty attribute falls through to fluid auto-growth. |
 | `<div kos-col-span="custom">` | `16rem` (fallback) | **`1`** | Custom grid syntax in flex falls through to auto-growth. |
@@ -170,7 +170,7 @@ Prevents Cumulative Layout Shift (CLS) on media containers:
 <div kos-col-span="4" kos-ratio="silver"><img src="..." alt="..." /></div>
 ```
 
-- Supported ratios: `16/9`, `4/3`, `1/1` (or `square`), `3/4`, `golden` ($1.618:1$), `silver` ($1:1.414$, Hakugin-hi).
+- Supported ratios: `16/9`, `4/3`, `1/1` (or `square`), `3/4`, `golden` ($1.618:1$), `silver` ($1:1.414$, silver ratio).
 - Child media elements (`img`, `video`, `iframe`, `picture`) automatically receive `width: 100%; height: 100%; object-fit: cover; display: block;`.
 
 ---
@@ -180,4 +180,4 @@ Prevents Cumulative Layout Shift (CLS) on media containers:
 - **Sidebar Grid:** `.kos-sidebar-grid` $\to$ two columns: `minmax(0, var(--kos-sidebar-width, 16rem)) minmax(0, 1fr)`. Collapses to single column at `@media (max-width: 40rem)`.
 - **Masonry Grid:** `.kos-masonry-grid` $\to$ multi-column layout (`columns: var(--kos-masonry-columns, 3)`), progressively enhanced with `grid-template-rows: masonry` where supported. Collapses to 1 column at `@media (max-width: 40rem)`.
 - **Vertical Flow Utility:** `.kos-flow > * + *` $\to$ `margin-block-start: var(--kos-flow-space, 1rem)`. This is strictly an axial vertical spacing utility (the lobotomized owl pattern), completely distinct from `.kos-flex-grid`.
-- **Lattice Visualizer:** Add `kos-debug` to any grid or composition during development to project Shu-iro red guides and track badge overlays.
+- **Lattice Visualizer:** Add `kos-debug` to any grid or composition during development to project vermilion guides and track badge overlays.

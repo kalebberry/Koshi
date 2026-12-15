@@ -20,7 +20,7 @@ description: >-
 Kōshi is an architectural composition system built on native CSS. It provides
 a disciplined layout vocabulary for humans and AI agents to construct
 predictable, responsive compositions grounded in craftsmanship and intentional
-negative space (*Yohaku*).
+negative space.
 
 - **Skill Version:** 0.1.0
 - **Core Compatibility:** v0.2.0 (pure CSS in `@layer kos-grid`, zero runtime JS)
@@ -66,7 +66,7 @@ negative space (*Yohaku*).
 ## 4. Human Creative Authority
 
 - **Preserve Creative Intent:** Respect user-provided design direction, content hierarchy, and branding.
-- **Yohaku is a Principle, Not Dogma:** Unoccupied space may represent intentional *Yohaku* or an unconsidered gap; never assume all unused space is intentional without confirming intent. Do not force asymmetry, minimalism, or Japanese aesthetics where the user requires dense or conventional UI.
+- **Negative space is a Principle, Not Dogma:** Unoccupied space may represent intentional negative space or an unconsidered gap; never assume all unused space is intentional without confirming intent. Do not force asymmetry, minimalism, or Japanese aesthetics where the user requires dense or conventional UI.
 - **Autonomous vs. Gated Decisions:** Make reversible, proportional layout adjustments autonomously. Request human guidance when consequential layout direction or architectural changes are unresolved.
 - **Instruction Precedence:** Project-specific guidelines and direct human instructions always override skill recommendations.
 
@@ -176,7 +176,7 @@ Constrains layout width while maintaining responsive fluid inline padding via `m
 > 1. **Offsets & Spans (F-05):** Item column spans use longhand `grid-column-end: span N` to avoid shorthand collisions with `kos-offset` (`grid-column-start: N+1`). Shorthand `grid-column: 1 / -1` is reserved strictly for full container width resets during mobile collapse.
 > 2. **Offset Limits:** `kos-offset` strictly supports integer values `1` through `6`. Values `7` through `12` are **not** defined in Core CSS.
 > 3. **Attribute Verification:** Generic `kos-span` is unsupported; always use `kos-col-span` or `kos-row-span`.
-> 4. **Partial Rows:** Column spans do **not** need to sum to 12. Incomplete rows leave remaining tracks vacant as intentional negative space (*Yohaku*).
+> 4. **Partial Rows:** Column spans do **not** need to sum to 12. Incomplete rows leave remaining tracks vacant as intentional negative space.
 
 ---
 
@@ -198,13 +198,13 @@ Used for one-dimensional distribution, natural wrapping, and content-driven rhyt
 
 In standard native CSS Flexbox, the initial/default value of `flex-grow` is `0`. In Kōshi:
 - Direct children inherit `flex: 1 1 var(--kos-grid-min-item-size)` (`16rem`) from the `.kos-flex-grid > *` baseline rule. Unspanned children therefore grow fluidly to distribute space.
-- Supported numeric spans (`kos-col-span="1..12"`) explicitly set `flex-grow: 0`, establishing a proportional basis while preserving unoccupied space as *Yohaku*.
+- Supported numeric spans (`kos-col-span="1..12"`) explicitly set `flex-grow: 0`, establishing a proportional basis while preserving unoccupied space as negative space.
 - Invalid, unsupported, empty, or custom spans (`kos-col-span="custom"`) fall through to `flex-grow: 1`.
 
 | Item Markup | Computed `flex-basis` | Computed `flex-grow` | Layout Behavior |
 | :--- | :--- | :---: | :--- |
 | `<div>` (unspanned) | `var(--kos-grid-min-item-size)` (`16rem`) | **`1`** | Fluid automatic sizing (shares available space). |
-| `<div kos-col-span="4">` | `calc(100% * 4/12 - gutter * 8/12)` | **`0`** | Proportional 4-track basis; preserves *Yohaku*. |
+| `<div kos-col-span="4">` | `calc(100% * 4/12 - gutter * 8/12)` | **`0`** | Proportional 4-track basis; preserves negative space. |
 | `<div kos-col-span="13">` | `16rem` (fallback) | **`1`** | Out-of-range span falls through to fluid auto-growth. |
 | `<div kos-col-span="">` | `16rem` (fallback) | **`1`** | Empty attribute falls through to fluid auto-growth. |
 | `<div kos-col-span="custom">` | `16rem` (fallback) | **`1`** | Custom grid syntax in flex falls through to auto-growth. |
@@ -271,7 +271,7 @@ Prevents Cumulative Layout Shift (CLS) on media containers:
 <div kos-col-span="4" kos-ratio="silver"><img src="..." alt="..." /></div>
 ```
 
-- Supported ratios: `16/9`, `4/3`, `1/1` (or `square`), `3/4`, `golden` ($1.618:1$), `silver` ($1:1.414$, Hakugin-hi).
+- Supported ratios: `16/9`, `4/3`, `1/1` (or `square`), `3/4`, `golden` ($1.618:1$), `silver` ($1:1.414$, silver ratio).
 - Child media elements (`img`, `video`, `iframe`, `picture`) automatically receive `width: 100%; height: 100%; object-fit: cover; display: block;`.
 
 ---
@@ -281,7 +281,7 @@ Prevents Cumulative Layout Shift (CLS) on media containers:
 - **Sidebar Grid:** `.kos-sidebar-grid` $\to$ two columns: `minmax(0, var(--kos-sidebar-width, 16rem)) minmax(0, 1fr)`. Collapses to single column at `@media (max-width: 40rem)`.
 - **Masonry Grid:** `.kos-masonry-grid` $\to$ multi-column layout (`columns: var(--kos-masonry-columns, 3)`), progressively enhanced with `grid-template-rows: masonry` where supported. Collapses to 1 column at `@media (max-width: 40rem)`.
 - **Vertical Flow Utility:** `.kos-flow > * + *` $\to$ `margin-block-start: var(--kos-flow-space, 1rem)`. This is strictly an axial vertical spacing utility (the lobotomized owl pattern), completely distinct from `.kos-flex-grid`.
-- **Lattice Visualizer:** Add `kos-debug` to any grid or composition during development to project Shu-iro red guides and track badge overlays.
+- **Lattice Visualizer:** Add `kos-debug` to any grid or composition during development to project vermilion guides and track badge overlays.
 
 
 ---
@@ -316,7 +316,7 @@ Prevents Cumulative Layout Shift (CLS) on media containers:
 - **Guarantee:** 
   - Direct children of `.kos-flex-grid` distribute along one dimension with native gutter deduction.
   - In standard native CSS Flexbox, `flex-grow` defaults to `0`. In Kōshi's `.kos-flex-grid > *`, unspanned items receive `flex: 1 1 16rem`, sharing available row space fluidly.
-  - Supported numeric spans `1` through `12` explicitly default to non-growing geometry (`flex-grow: 0`), preserving unoccupied row space as intentional negative space (*Yohaku*).
+  - Supported numeric spans `1` through `12` explicitly default to non-growing geometry (`flex-grow: 0`), preserving unoccupied row space as intentional negative space.
   - Explicit growth modifiers (`kos-grow="1"`, `"2"`, `"3"`) override defaults at equal specificity `(0, 2, 0)`.
   - Invalid, empty, or custom spans fall through to fluid auto-growth (`flex-grow: 1`).
   - Column spans do **not** need to sum to 12. Incomplete rows, single-item spans, and intentional asymmetric divisions are fully supported.
@@ -444,20 +444,20 @@ Composition begins with establishing clear focal hierarchy:
 
 ---
 
-## 3. Spatial Rhythm: Ma (間) and Yohaku (余白)
+## 3. Spatial Rhythm: Intervals and Negative Space
 
-Kōshi draws inspiration from traditional spatial disciplines, translating them into practical web layout decisions:
+Kōshi treats spacing as a design decision, translating it into practical web layout choices:
 
-### Yohaku (余白 — Intentional Negative Space)
+### Negative Space (Intentional Emptiness)
 In Kōshi, negative space is an active compositional element, not an accidental defect or void space waiting to be filled.
 - In `.kos-flex-grid`, explicit column spans default to `flex-grow: 0`. A 4-column card on an incomplete row preserves the remaining 8 columns as breathing room.
-- In `.kos-grid`, offsets (`kos-offset="2"`) create intentional breathing margins that draw visual focus to centered content (such as Tatami modular layouts).
-- **Distinguishing Intent from Gaps:** Unoccupied space may be intentional *Yohaku* or simply an unconsidered layout gap. Agents must **not** assume all unused space is intentional Yohaku without verifying design intent.
+- In `.kos-grid`, offsets (`kos-offset="2"`) create intentional breathing margins that draw visual focus to centered content (such as centered modular layouts).
+- **Distinguishing Intent from Gaps:** Unoccupied space may be intentional negative space or simply an unconsidered layout gap. Agents must **not** assume all unused space is intentional negative space without verifying design intent.
 - **Partial Rows are Valid:** Column spans do **not** need to sum to 12. Partial rows, single-card lines, and offset blocks are fully valid.
-- **Aesthetic Authority:** *Yohaku* is an intentional design option, not an immutable dogma. Kōshi equally supports dense commercial interfaces and data dashboards. Never force empty space when the user's intent requires dense utility.
+- **Aesthetic Authority:** Negative space is an intentional design option, not an immutable dogma. Kōshi equally supports dense commercial interfaces and data dashboards. Never force empty space when the user's intent requires dense utility.
 
-### Ma (間 — Meaningful Spatial Intervals)
-*Ma* refers to the cadence and relationship between structural elements:
+### Spatial Intervals (Rhythm Between Elements)
+Spatial intervals describe the cadence and relationship between structural elements:
 - Consistent native gutters (`--kos-gutter`, default `1.5rem` / $24\text{px}$).
 - Proportional aspect-ratio framing (`kos-ratio`), ensuring visual rhythm does not collapse while assets load.
 
@@ -558,15 +558,15 @@ Layout geometry must never compromise accessibility:
 ### 7. The "Greedy Fill" Anti-Pattern (Unnecessary `kos-grow="1"`)
 - **Symptom:** Author automatically adds `kos-grow="1"` to every explicitly spanned Flexbox card, causing a 4-column card on an incomplete row to stretch across the entire page ($100\%$ width).
 - **Why It Occurs:** Assuming that empty space on an incomplete row is always a bug that must be filled.
-- **Constraint:** Under Decision D-1, explicit numeric spans default to `flex-grow: 0` to preserve deliberate proportional geometry and *Yohaku*.
+- **Constraint:** Under Decision D-1, explicit numeric spans default to `flex-grow: 0` to preserve deliberate proportional geometry and negative space.
 - **Correction:** Omit `kos-grow="1"` unless the user or design brief explicitly requests that cards expand to absorb remaining space.
 
 ---
 
-### 8. The "Empty Space Fallacy" (Dogmatic Yohaku)
-- **Symptom:** Refusing to allow elements to fill the container on an incomplete row when the user explicitly requested a full-width stretching layout, claiming "Yohaku forbids it."
+### 8. The "Empty Space Fallacy" (Dogmatic Negative Space)
+- **Symptom:** Refusing to allow elements to fill the container on an incomplete row when the user explicitly requested a full-width stretching layout, claiming "negative space forbids it."
 - **Why It Occurs:** Treating an aesthetic philosophy as an unbending technical dogma.
-- **Constraint:** *Yohaku* is an intentional design option, not a mandatory rule. Kōshi explicitly provides `kos-grow="1..3"` so authors can choose fluid space-filling when desired.
+- **Constraint:** Negative space is an intentional design option, not a mandatory rule. Kōshi explicitly provides `kos-grow="1..3"` so authors can choose fluid space-filling when desired.
 - **Correction:** When user intent or functional requirements call for edge-to-edge distribution, apply `kos-grow="1"` willingly.
 
 ---
@@ -653,10 +653,10 @@ The workflow is adaptable. Simple tasks (e.g. modifying a span or offset) use th
   2. **Establish Track Proportions:**
      - Asymmetric Hero $\to$ $7:5$ (editorial split) or $8:4$ (major/minor split).
      - Triad Cards $\to$ $4:4:4$.
-     - Tatami / Balanced Focal $\to$ $2:8:2$ (using `kos-offset="2"`).
+     - Centered / Balanced Focal $\to$ $2:8:2$ (using `kos-offset="2"`).
      - Partial Rows $\to$ Spans do **not** need to sum to 12. Single-card lines (e.g. span 4 alone) or partial rows are fully valid.
-  3. **Plan Negative Space (*Yohaku*):**
-     - Determine whether unoccupied space on incomplete rows should remain as breathing room (default) or expand edge-to-edge (opt-in `kos-grow="1"`). Do not assume all unused space is intentional Yohaku.
+  3. **Plan Negative Space:**
+     - Determine whether unoccupied space on incomplete rows should remain as breathing room (default) or expand edge-to-edge (opt-in `kos-grow="1"`). Do not assume all unused space is intentional negative space.
 - **Human Checkpoint:**
   - If the planned architecture involves significant trade-offs (e.g. restructuring an existing multi-column layout), briefly state the plan and confirm alignment before generating large blocks of code.
 
@@ -788,7 +788,7 @@ Check flex-grow:            shorthand grid-column?      inline fixed width?
 - Did author declare        Fix: Use longhand           Fix: Use max-width: 100%.
   kos-grow="1"?             grid-column-end: span N.    Is long text outside container?
 Fix: Remove kos-grow="1"    Is offset > 6?              Fix: Wrap in .kos-container.
-to restore Yohaku.          Fix: kos-offset only        Does min-content exceed width?
+to restore negative space.          Fix: kos-offset only        Does min-content exceed width?
                             supports 1 to 6.            Fix: Active shrink cannot prevent it.
 ```
 
@@ -997,7 +997,7 @@ Pairs a dominant 7-column 4:3 photograph spanning 2 rows with a headline block o
     <div kos-col-span="5" class="editorial-copy">
       <span class="eyebrow">ESSAY 01</span>
       <h2>The Space Between</h2>
-      <p>In Japanese architecture, yohaku is not void—it is the active relationship between walls and lattice screens.</p>
+      <p>Negative space is not void—it is the active relationship between walls and lattice screens.</p>
     </div>
 
     <!-- Row 2: Pull-Quote Block (Cols 8-12, auto-placed beside photo) -->
@@ -1011,8 +1011,8 @@ Pairs a dominant 7-column 4:3 photograph spanning 2 rows with a headline block o
 
 ---
 
-## 5. Tatami Modular Spread (2 : 8 : 2 Centered with Yohaku)
-*Origin: Recipe `lat-tatami-modular` (`src/lib/compositions.ts`)*
+## 5. Modular Spread (2 : 8 : 2 Centered with Negative Space)
+*Origin: Recipe `lat-modular-spread` (`src/lib/compositions.ts`)*
 
 ### Intended Use
 Minimalist editorial portfolios, artistic monographs, and focused landing announcements.
@@ -1025,14 +1025,14 @@ Implements balanced focal framing: the 2-column margin on the left (via `kos-off
   <div class="kos-grid" kos-cols="12">
     <!-- Centered 8-column visual with 2-column left offset -->
     <div kos-offset="2" kos-col-span="8" kos-ratio="golden">
-      <img src="/monograph.webp" alt="Tatami Proportion Study" />
+      <img src="/monograph.webp" alt="Modular Proportion Study" />
     </div>
 
     <!-- Centered 8-column text block with matching offset -->
     <div kos-offset="2" kos-col-span="8" class="text-block">
-      <span class="eyebrow">YOHAKU DISCIPLINE</span>
+      <span class="eyebrow">NEGATIVE SPACE DISCIPLINE</span>
       <h2>Negative Space as Anchor</h2>
-      <p>In Tatami arrangement, the margin defines the sanctuary within.</p>
+      <p>The margin defines the sanctuary within.</p>
     </div>
   </div>
 </section>
@@ -1048,7 +1048,7 @@ Implements balanced focal framing: the 2-column margin on the left (via `kos-off
 Interactive filter bars, tag clouds, or mixed content feeds where organic elements flow naturally and wrap alongside a structured card.
 
 ### Compositional Reasoning
-Demonstrates the **Flexbox Flow Pillar (Law II)**: unspanned items share available space fluidly (`flex: 1 1 16rem`), while an explicitly spanned card maintains proportional geometry (*Yohaku*) without greedy stretching (`flex-grow: 0`).
+Demonstrates the **Flexbox Flow Pillar (Law II)**: unspanned items share available space fluidly (`flex: 1 1 16rem`), while an explicitly spanned card maintains proportional geometry without greedy stretching (`flex-grow: 0`).
 
 ```html
 <div class="kos-flex-grid">

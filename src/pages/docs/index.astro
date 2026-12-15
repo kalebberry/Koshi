@@ -108,7 +108,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     </div>
   </div>
 </section>`}</code></pre>
-          <p>The grid is a direct child of the composition and stacks at the default local width of 48rem. These questions are a decision framework, not a mandatory nesting order. Respect <em>Yohaku</em>: empty tracks can be intentional. Preserve meaningful DOM order and test narrow local widths.</p>
+          <p>The grid is a direct child of the composition and stacks at the default local width of 48rem. These questions are a decision framework, not a mandatory nesting order. Respect negative space: empty tracks can be intentional. Preserve meaningful DOM order and test narrow local widths.</p>
           <p><a href="/lab/">Experiment in the Composition Lab →</a></p>
         </section>
         <section id="system" class="docs-system">
@@ -392,7 +392,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
         </section>
         <section id="visualizer">
           <h2>Lattice visualizer (Debug mode)</h2>
-          <p>Kōshi includes a zero-JavaScript visual debugging mode. Add the <code>kos-debug</code> attribute to any grid or composition to project subtle <em>Shu-iro</em> (traditional Japanese cinnabar red) lattice guides and automatic track badges across children.</p>
+          <p>Kōshi includes a zero-JavaScript visual debugging mode. Add the <code>kos-debug</code> attribute to any grid or composition to project subtle vermilion lattice guides and automatic track badges across children.</p>
           <div class="docs-composition-demo">
             <div class="kos-composition" kos-debug>
               <div class="kos-grid docs-block-grid" kos-cols="12">
@@ -427,7 +427,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 </div>`}</code></pre>
 
           <h3>2. Intentional proportional sizing</h3>
-          <p>Adding <code>kos-col-span</code> (supported values 1 through 12) establishes an exact gutter-deducted proportional basis (e.g. <code>kos-col-span="4"</code> is 4 of 12 tracks). Supported numeric spans default to <code>flex-grow: 0</code>. Unoccupied space on incomplete rows is intentionally preserved as <em>Yohaku</em> (negative space) rather than automatically filled. Unspanned items and invalid, empty, or custom span attributes retain automatic fluid sizing (<code>flex-grow: 1</code>).</p>
+          <p>Adding <code>kos-col-span</code> (supported values 1 through 12) establishes an exact gutter-deducted proportional basis (e.g. <code>kos-col-span="4"</code> is 4 of 12 tracks). Supported numeric spans default to <code>flex-grow: 0</code>. Unoccupied space on incomplete rows is intentionally preserved as <em>Negative space</em> (negative space) rather than automatically filled. Unspanned items and invalid, empty, or custom span attributes retain automatic fluid sizing (<code>flex-grow: 1</code>).</p>
           <pre><code>{`<div class="kos-flex-grid">
   <div kos-col-span="4">Four-column basis (384px in 1200px)</div>
   <div kos-col-span="4">Four-column basis (384px in 1200px)</div>

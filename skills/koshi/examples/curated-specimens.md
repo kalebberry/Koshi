@@ -98,7 +98,7 @@ Avoid frequent width shifts in dense dashboards or utility workspaces where cons
 ## 4. Asymmetric Negative Space (Off-Center Offset & Partial Row)
 
 ### Why It Works
-Negative space (*Yohaku*) does not require centered `2:8:2` symmetry. An off-center offset (`kos-offset="4" kos-col-span="7"`) leaves an open left rail and a 1-track right margin, creating directional tension while keeping a comfortable reading measure. Spans do not need to sum to 12.
+Negative space does not require centered `2:8:2` symmetry. An off-center offset (`kos-offset="4" kos-col-span="7"`) leaves an open left rail and a 1-track right margin, creating directional tension while keeping a comfortable reading measure. Spans do not need to sum to 12.
 
 ### When It May Be Inappropriate
 Avoid large empty rails on dense marketing or data pages where above-the-fold information density is a primary user goal.

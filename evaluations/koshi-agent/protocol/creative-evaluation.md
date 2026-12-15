@@ -34,7 +34,7 @@ Evaluate rendered desktop (`1200px`–`1280px`) and narrow (`360px`–`480px`) s
 | :--- | :--- |
 | **1. Brief Fit** | Spatial structure, density, and visual weight genuinely serve the audience, brand tone, and functional goal. |
 | **2. Visual Hierarchy** | Primary content is unmistakably distinguishable from supporting material and tertiary metadata. |
-| **3. Spatial Relationships** | Gutters, intervals (*Ma*), negative space (*Yohaku*), and grouping clarify relationships rather than feeling arbitrary or uniformly padded. |
+| **3. Spatial Relationships** | Gutters, intervals, negative space, and grouping clarify relationships rather than feeling arbitrary or uniformly padded. |
 | **4. Page Rhythm** | Across multi-section pages, transitions, container widths, and `--kos-section-space` pacing create coherent cadence without monotony. |
 | **5. Typography & Imagery** | Scale, reading measure, aspect-ratio framing, and text/image placement support effortless scanning and reading sequence. |
 | **6. Compositional Appropriateness** | Choices of symmetry, asymmetry, repetition, or boxed cards are justified by the content rather than applied by habit. |

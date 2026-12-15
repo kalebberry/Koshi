@@ -404,7 +404,7 @@ const benchmarkTrials = [
         <div style="background:#eee;padding:8px 12px;">Tag B</div>
         <article kos-col-span="4" style="background:#fff;padding:1rem;border:1px solid #ddd;">
           <h4>Proportional Basis</h4>
-          <p>Preserves Yohaku.</p>
+          <p>Preserves negative space.</p>
         </article>
         <article kos-col-span="4" kos-grow="1" style="background:#fff;padding:1rem;border:1px solid #ddd;">
           <h4>Growth</h4>

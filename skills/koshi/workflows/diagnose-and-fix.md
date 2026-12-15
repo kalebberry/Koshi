@@ -58,7 +58,7 @@ Check flex-grow:            shorthand grid-column?      inline fixed width?
 - Did author declare        Fix: Use longhand           Fix: Use max-width: 100%.
   kos-grow="1"?             grid-column-end: span N.    Is long text outside container?
 Fix: Remove kos-grow="1"    Is offset > 6?              Fix: Wrap in .kos-container.
-to restore Yohaku.          Fix: kos-offset only        Does min-content exceed width?
+to restore negative space.          Fix: kos-offset only        Does min-content exceed width?
                             supports 1 to 6.            Fix: Active shrink cannot prevent it.
 ```
 

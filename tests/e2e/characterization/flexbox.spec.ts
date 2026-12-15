@@ -6,7 +6,7 @@ import { test, expect } from '@playwright/test';
  * Measures and records empirical behavior of .kos-flex-grid:
  * - Default unspanned child styling: flex: 1 1 var(--kos-grid-min-item-size)
  * - Non-growing flex-grow: 0 default on explicitly spanned items (Decision D-1)
- * - Proportional width preservation and Yohaku when row spans sum to < 12
+ * - Proportional width preservation and negative space when row spans sum to < 12
  * - Natural wrapping behavior when row spans sum to > 12
  * - Row closure when spans sum to exactly 12
  * - Explicit growth controls via kos-grow="0..3"
@@ -48,7 +48,7 @@ test.describe('Flexbox Characterization Suite', () => {
     expect(styles.minWidth).toBe('0px');
   });
 
-  test('single span-4 item defaults to non-growing (384px), preserving 816px Yohaku', async ({ page }) => {
+  test('single span-4 item defaults to non-growing (384px), preserving 816px negative space', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
@@ -123,7 +123,7 @@ test.describe('Flexbox Characterization Suite', () => {
     const b = await page.locator('#item-4b').boundingBox();
 
     // Under D-1, explicit spans default to flex-grow: 0 (non-growing)
-    // Each 4-track span remains 384px, leaving 1200 - (384 + 24 + 384) = 408px Yohaku
+    // Each 4-track span remains 384px, leaving 1200 - (384 + 24 + 384) = 408px negative space
     expect(a!.width).toBeCloseTo(384, 0);
     expect(b!.width).toBeCloseTo(384, 0);
     expect(Math.abs(a!.y - b!.y)).toBeLessThan(1.0);
@@ -228,8 +228,8 @@ test.describe('Flexbox Characterization Suite', () => {
     expect(w10!.y).toBeGreaterThan(w4!.y + w4!.height - 1.0);
 
     // Under D-1 non-growing defaults, wrapped items preserve their declared proportional widths:
-    // Span 4 remains 384px (leaving 816px Yohaku on row 1)
-    // Span 10 remains 996px (leaving 204px Yohaku on row 2)
+    // Span 4 remains 384px (leaving 816px negative space on row 1)
+    // Span 10 remains 996px (leaving 204px negative space on row 2)
     expect(w4!.width).toBeCloseTo(384, 0);
     expect(w10!.width).toBeCloseTo(996, 0);
   });

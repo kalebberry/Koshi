@@ -11,7 +11,7 @@
  * 08. FLEXBOX GRID SYSTEM
  * 09. SPECIALIZED LAYOUTS (SIDEBAR & MASONRY)
  * 10. QUERY CONTAINERS & VERTICAL FLOW
- * 11. ASPECT RATIO FRAMING (ANTI-CLS & HAKUGIN-HI)
+ * 11. ASPECT RATIO FRAMING (ANTI-CLS & SILVER RATIO)
  * 12. LATTICE VISUALIZER (DEBUG MODE)
  * 13. RESPONSIVE COMPOSITIONS & TIERED CONTAINER QUERIES
  * 14. MOBILE FALLBACKS
@@ -324,7 +324,7 @@
 	flex: 1 1 var(--kos-grid-min-item-size);
 	min-width: 0;
 }
-/* Supported numeric spans 1-12 default to flex-grow: 0 (proportional geometry & Yohaku).
+/* Supported numeric spans 1-12 default to flex-grow: 0 (proportional geometry & negative space).
  * Invalid, unsupported, empty, or custom values fall through to flex-grow: 1.
  * Each span includes its internal gutters. A full 12/12 span is exactly 100%.
  * Width(s) = (s / 12) * width - ((12 - s) / 12) * gutter.
@@ -441,7 +441,7 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* 11. ASPECT RATIO FRAMING (ANTI-CLS & HAKUGIN-HI)                            */
+/* 11. ASPECT RATIO FRAMING (ANTI-CLS & SILVER RATIO)                            */
 /* -------------------------------------------------------------------------- */
 
 [kos-ratio='16/9'] {

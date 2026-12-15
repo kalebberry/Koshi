@@ -74,17 +74,17 @@ Compose a **page**, not a stack of unrelated sections (see [Editorial Critique](
 
 ---
 
-## 5. Spatial Intervals: Ma (間) and Yohaku (余白)
+## 5. Spatial Intervals and Negative Space
 
 Kōshi translates spatial discipline into practical web layout choices:
 
-### Yohaku (余白 — Intentional Negative Space)
+### Negative Space (Intentional Emptiness)
 Negative space can act as an active compositional element—through empty left/right rails (`kos-offset`), partial rows (spans do **not** need to sum to 12), or non-growing `.kos-flex-grid` items (`flex-grow: 0`).
-- **Distinguishing Intent from Gaps:** Unoccupied space may be intentional *Yohaku* or an unconsidered gap. Verify design intent before leaving large voids.
-- **Aesthetic Authority:** *Yohaku* is an option, not dogma. Dense commercial interfaces, data dashboards, and edge-to-edge layouts (`kos-grow="1"`) are equally valid when the brief calls for them.
+- **Distinguishing Intent from Gaps:** Unoccupied space may be intentional negative space or an unconsidered gap. Verify design intent before leaving large voids.
+- **Aesthetic Authority:** Negative space is an option, not dogma. Dense commercial interfaces, data dashboards, and edge-to-edge layouts (`kos-grow="1"`) are equally valid when the brief calls for them.
 
-### Ma (間 — Meaningful Spatial Intervals)
-*Ma* governs the cadence between elements and sections:
+### Spatial Intervals (Rhythm Between Elements)
+Spatial intervals govern the cadence between elements and sections:
 - Group related items closely (`.kos-gap-2`, `.kos-gap-4`) and separate distinct narrative units with larger intervals (`--kos-section-space` or native block margins).
 - Use proportional framing (`kos-ratio`: `16/9`, `4/3`, `1/1`, `3/4`, `golden`, `silver`) to hold visual rhythm without layout shift while media loads.
 

@@ -8,7 +8,7 @@ Crafted by **Studio Eien** · Released as **v0.2.0** (Core) and **v0.1.0** (Opti
 
 ## 1. What is Kōshi?
 
-Kōshi (格子, Japanese for *lattice* or *grid*) is a framework-independent CSS layout architecture founded on mathematical rigor, intentional spatial rhythm, and respectful white space (*Yohaku*).
+Kōshi (格子, Japanese for *lattice* or *grid*) is a framework-independent CSS layout architecture founded on mathematical rigor, intentional spatial rhythm, and respectful white space.
 
 Instead of drowning markup in dozens of utility classes or relying on heavy JavaScript layout runtimes, Kōshi uses clean semantic HTML with declarative attribute modifiers (`kos-cols`, `kos-col-span`, `kos-offset`, `kos-subgrid`, `kos-grow`) powered by modern native CSS.
 
@@ -26,7 +26,7 @@ Kōshi integrates four complementary native CSS specifications into a unified co
 | Pillar | Underlying CSS Standard | Compositional Role in Kōshi |
 | :--- | :--- | :--- |
 | **1. Grid — Architecture** | CSS Grid Layout Level 1 & 2 | Deliberate spatial structure, proportional 12-track rows, asymmetric feature layouts, and custom ratios. |
-| **2. Flexbox — Flow** | CSS Flexible Box Layout Level 1 | Content-driven distribution, natural wrapping, proportional bases, and deliberate negative space (*Yohaku*). |
+| **2. Flexbox — Flow** | CSS Flexible Box Layout Level 1 | Content-driven distribution, natural wrapping, proportional bases, and deliberate negative space. |
 | **3. Subgrid — Alignment** | CSS Grid Layout Level 2 (`subgrid`) | Shared track relationships across independent nested components without flattening semantic DOM hierarchies. |
 | **4. Container Queries — Context** | CSS Containment Level 3 (`@container`) | Self-contained component responsiveness based on available spatial container width rather than fragile viewport queries. |
 
@@ -132,7 +132,7 @@ See **[Agent Skill Installation](docs/agent-skill-installation.md)** to install 
 - **Offsets:** `kos-offset="1..6"`
 - **Visual Order:** `kos-order="-1|0|1|2|first|last"`
 - **Subgrid:** `kos-subgrid="rows"`
-- **Flexbox Growth:** `kos-grow="0|1|2|3"` (explicit spans default to `0` to preserve *Yohaku*)
+- **Flexbox Growth:** `kos-grow="0|1|2|3"` (explicit spans default to `0` to preserve negative space)
 - **Aspect Ratios:** `kos-ratio="1:1|4:3|16:9|21:9"`
 - **Responsive Collapse:** `kos-collapse="sm|lg|none"` (omit for the default threshold)
 - **Lattice Debug:** `kos-debug`

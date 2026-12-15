@@ -33,7 +33,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           <a href="#step-2">03 / Step 2: The Asymmetric Hero (7:5)</a>
           <a href="#step-3">04 / Step 3: Multi-Row Magazine Spread</a>
           <a href="#step-4">05 / Step 4: Subgrid Article Triad</a>
-          <a href="#step-5">06 / Step 5: Hakugin-hi & Yohaku</a>
+          <a href="#step-5">06 / Step 5: Silver Ratio & Negative Space</a>
           <a href="#responsive-reflow">07 / Responsive Reflow</a>
           <a href="#lattice-debugging">08 / Live Debugging (kos-debug)</a>
           <a href="#full-template">09 / Full Production Template</a>
@@ -52,9 +52,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           </p>
           <ul>
             <li><strong>Intentional Proportion:</strong> Symmetry works well for equal peers, while asymmetric splits (such as 7:5, 8:4, or 9:3) establish clear focal momentum when one element should lead.</li>
-            <li><strong>Proportional Harmony:</strong> Layout dimensions can draw from classical geometric ratios (such as the Golden Ratio <code>1:1.618</code> and the Japanese Silver Ratio <em>Hakugin-hi</em> <code>1:1.414</code>) or non-12-column tracks rather than arbitrary pixel numbers.</li>
+            <li><strong>Proportional Harmony:</strong> Layout dimensions can draw from classical geometric ratios (such as the Golden Ratio <code>1:1.618</code> and the Silver Ratio <code>1:1.414</code>) or non-12-column tracks rather than arbitrary pixel numbers.</li>
             <li><strong>Shared Vertical Baselines:</strong> Multi-column cards and adjacent text blocks align to horizontal grid lines across the page, maintaining typographic calm even when content lengths vary.</li>
-            <li><strong>Negative Space as an Element (余白 Yohaku):</strong> Empty space is not "unused space"—it is the structural boundary that gives the written word its authority and clarity.</li>
+            <li><strong>Negative Space as an Element:</strong> Empty space is not "unused space"—it is the structural boundary that gives the written word its authority and clarity.</li>
           </ul>
           <p>
             In this walkthrough, we will build <strong>The Lattice Review</strong>, a cultural monograph exploring the historic zen gardens and pavilion architectures of Kyoto, Japan. You can test each stage across Desktop, Tablet, and Mobile viewports using the controls on each preview.
@@ -445,15 +445,15 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 </section>`}</code></pre>
         </section>
 
-        <!-- Section 06: Step 5 - Hakugin-hi & Yohaku -->
+        <!-- Section 06: Step 5 - Silver Ratio & Negative Space -->
         <section id="step-5">
           <span class="step-badge">STAGE 06 · STEP 5</span>
-          <h2>Hakugin-hi (Silver Ratio) & Yohaku (Negative Space)</h2>
+          <h2>Silver Ratio & Negative Space</h2>
           <p>
-            In Japanese architecture, space is measured by <em>Tatami</em> modularity and the Silver Ratio (<em>Hakugin-hi</em>, <code>1:1.414</code>). Root-two proportion represents the exact ratio found in international A-series paper formats (A4, A5, A3).
+            The Silver Ratio (<code>1:1.414</code>) is the root-two proportion, the exact ratio found in international A-series paper formats (A4, A5, A3).
           </p>
           <p>
-            By pairing <code>kos-ratio="silver"</code> with <code>kos-offset="1"</code>, we introduce an intentional negative space channel (*yohaku*) that separates portrait photography from longform prose.
+            By pairing <code>kos-ratio="silver"</code> with <code>kos-offset="1"</code>, we introduce an intentional negative space channel that separates portrait photography from longform prose.
           </p>
 
           <!-- Step 5: Full Finished Website Preview with Responsive Iframe -->
@@ -548,7 +548,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
                     </div>
                   </section>
 
-                  <!-- 05. Silver Ratio Portrait & Yohaku Offset -->
+                  <!-- 05. Silver Ratio Portrait & negative space Offset -->
                   <section class="kos-composition pub-essay-section">
                     <div class="kos-grid" kos-cols="12">
                       <div kos-col-span="4" kos-ratio="silver" class="portrait-frame">
@@ -558,10 +558,10 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
                         </div>
                       </div>
                       <div kos-col-span="7" kos-offset="1" class="essay-content">
-                        <span class="topic">SPATIAL ESSAY · 余白 YOHAKU</span>
+                        <span class="topic">SPATIAL ESSAY · NEGATIVE SPACE</span>
                         <h3>The Moon-Viewing Cone of Ginkaku-ji</h3>
                         <p>Rising two meters beside the Silver Pavilion, the sculpted cone of white sand (Kogetsudai) was engineered to reflect moonlight onto the lacquered timber screens during mid-autumn moon viewings.</p>
-                        <p>By leaving an intentional empty track between portrait frame and essay (<code>kos-offset="1"</code>), the layout honors Yohaku (余白)—the quiet interval that allows the eye to rest and absorb the composition without visual fatigue.</p>
+                        <p>By leaving an intentional empty track between portrait frame and essay (<code>kos-offset="1"</code>), the layout leaves a quiet interval that allows the eye to rest and absorb the composition without visual fatigue.</p>
                       </div>
                     </div>
                   </section>
@@ -625,7 +625,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           <div class="tutorial-callout tutorial-callout--shuiro">
             <strong>What kos-debug reveals:</strong>
             <p>
-              1. Projects <em>Shu-iro</em> (traditional Japanese cinnabar red) dashed bounding boxes around your grid containers.<br />
+              1. Projects vermilion dashed bounding boxes around your grid containers.<br />
               2. Generates automatic column badge counters (e.g., <code>7 / 12</code> or <code>4 / 12 · subgrid</code>) pinned to the top-right corner of each element.<br />
               3. Highlights offset lines (e.g., <code>offset 1</code>) on the bottom-left boundary.
             </p>
@@ -741,16 +741,16 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
       </div>
     </section>
 
-    <!-- 04. Silver Ratio Portrait & Yohaku Offset -->
+    <!-- 04. Silver Ratio Portrait & negative space Offset -->
     <section class="kos-composition" style="margin-top: 3rem; border-top: 1px solid #dcd7ce; padding-top: 2.5rem;">
       <div class="kos-grid" kos-cols="12">
         <div kos-col-span="4" kos-ratio="silver">
           <img src="/images/ginkaku-ji.jpg" alt="Ginkaku-ji Kogetsudai" />
         </div>
         <div kos-col-span="7" kos-offset="1">
-          <span style="font-size: 0.7rem; color: #8a867e;">SPATIAL ESSAY · 余白 YOHAKU</span>
+          <span style="font-size: 0.7rem; color: #8a867e;">SPATIAL ESSAY · NEGATIVE SPACE</span>
           <h2 style="font: 400 1.8rem/1.2 var(--font-heading); margin: 0.5rem 0;">The Moon-Viewing Cone of Ginkaku-ji</h2>
-          <p style="font-size: 0.95rem; line-height: 1.7; color: #5c5952;">Rising two meters beside the Silver Pavilion, the sculpted cone of white sand (Kogetsudai) reflects moonlight onto lacquered timber screens. The intentional empty track honors Yohaku—the quiet interval that allows the eye to rest and absorb the composition without visual fatigue.</p>
+          <p style="font-size: 0.95rem; line-height: 1.7; color: #5c5952;">Rising two meters beside the Silver Pavilion, the sculpted cone of white sand (Kogetsudai) reflects moonlight onto lacquered timber screens. The intentional empty track leaves a quiet interval that allows the eye to rest and absorb the composition without visual fatigue.</p>
         </div>
       </div>
     </section>

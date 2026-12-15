@@ -26,7 +26,7 @@
 - **Guarantee:** 
   - Direct children of `.kos-flex-grid` distribute along one dimension with native gutter deduction.
   - In standard native CSS Flexbox, `flex-grow` defaults to `0`. In Kōshi's `.kos-flex-grid > *`, unspanned items receive `flex: 1 1 16rem`, sharing available row space fluidly.
-  - Supported numeric spans `1` through `12` explicitly default to non-growing geometry (`flex-grow: 0`), preserving unoccupied row space as intentional negative space (*Yohaku*).
+  - Supported numeric spans `1` through `12` explicitly default to non-growing geometry (`flex-grow: 0`), preserving unoccupied row space as intentional negative space.
   - Explicit growth modifiers (`kos-grow="1"`, `"2"`, `"3"`) override defaults at equal specificity `(0, 2, 0)`.
   - Invalid, empty, or custom spans fall through to fluid auto-growth (`flex-grow: 1`).
   - Column spans do **not** need to sum to 12. Incomplete rows, single-item spans, and intentional asymmetric divisions are fully supported.

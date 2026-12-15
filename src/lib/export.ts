@@ -37,7 +37,7 @@ function blockContent(block: Block): string {
     return `\n      ${subtitle}<h2>${title}</h2>\n      <p>${text}</p>\n    `;
   }
 
-  return '<!-- intentional yohaku negative space -->';
+  return '<!-- intentional negative space -->';
 }
 
 /**

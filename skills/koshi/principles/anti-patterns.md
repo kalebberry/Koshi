@@ -57,15 +57,15 @@
 ### 7. The "Greedy Fill" Anti-Pattern (Unnecessary `kos-grow="1"`)
 - **Symptom:** Author automatically adds `kos-grow="1"` to every explicitly spanned Flexbox card, causing a 4-column card on an incomplete row to stretch across the entire page ($100\%$ width).
 - **Why It Occurs:** Assuming that empty space on an incomplete row is always a bug that must be filled.
-- **Constraint:** Under Decision D-1, explicit numeric spans default to `flex-grow: 0` to preserve deliberate proportional geometry and *Yohaku*.
+- **Constraint:** Under Decision D-1, explicit numeric spans default to `flex-grow: 0` to preserve deliberate proportional geometry and negative space.
 - **Correction:** Omit `kos-grow="1"` unless the user or design brief explicitly requests that cards expand to absorb remaining space.
 
 ---
 
-### 8. The "Empty Space Fallacy" (Dogmatic Yohaku)
-- **Symptom:** Refusing to allow elements to fill the container on an incomplete row when the user explicitly requested a full-width stretching layout, claiming "Yohaku forbids it."
+### 8. The "Empty Space Fallacy" (Dogmatic Negative Space)
+- **Symptom:** Refusing to allow elements to fill the container on an incomplete row when the user explicitly requested a full-width stretching layout, claiming "negative space forbids it."
 - **Why It Occurs:** Treating an aesthetic philosophy as an unbending technical dogma.
-- **Constraint:** *Yohaku* is an intentional design option, not a mandatory rule. Kōshi explicitly provides `kos-grow="1..3"` so authors can choose fluid space-filling when desired.
+- **Constraint:** Negative space is an intentional design option, not a mandatory rule. Kōshi explicitly provides `kos-grow="1..3"` so authors can choose fluid space-filling when desired.
 - **Correction:** When user intent or functional requirements call for edge-to-edge distribution, apply `kos-grow="1"` willingly.
 
 ---

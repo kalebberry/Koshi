@@ -35,7 +35,7 @@ test.describe('Decision D-1 — Explicit Flexbox Span Growth Contract', () => {
     expect(s2).toBe('1');
   });
 
-  test('D-1.2: single span-4 item defaults to non-growing (384px, leaving 816px Yohaku)', async ({ page }) => {
+  test('D-1.2: single span-4 item defaults to non-growing (384px, leaving 816px negative space)', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
@@ -56,7 +56,7 @@ test.describe('Decision D-1 — Explicit Flexbox Span Growth Contract', () => {
     expect(rect!.width).toBeCloseTo(384, 0);
   });
 
-  test('D-1.3: span 4 + span 4 defaults to non-growing (384px each, 24px gap, 408px Yohaku)', async ({ page }) => {
+  test('D-1.3: span 4 + span 4 defaults to non-growing (384px each, 24px gap, 408px negative space)', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';

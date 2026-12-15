@@ -119,7 +119,7 @@ server.listen(4331, '127.0.0.1', async () => {
     'feat-subgrid-triad',
     'edit-magazine-asymmetric',
     'gal-asymmetric-mosaic',
-    'lat-tatami-modular'
+    'lat-modular-spread'
   ];
   const responsiveResults = [];
 

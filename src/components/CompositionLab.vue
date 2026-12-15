@@ -84,7 +84,7 @@ function ratioLabel(ratio: AspectRatio): string {
 		case 'golden':
 			return '1 : 1.618 Golden';
 		case 'silver':
-			return '1 : 1.414 Hakugin-hi';
+			return '1 : 1.414 Silver';
 		case '3/4':
 			return '3 : 4 Portrait';
 		default:

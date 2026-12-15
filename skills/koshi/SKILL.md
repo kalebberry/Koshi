@@ -12,7 +12,7 @@ description: >-
 Kōshi is an architectural composition system built on native CSS. It provides
 a disciplined layout vocabulary for humans and AI agents to construct
 predictable, responsive compositions grounded in craftsmanship and intentional
-negative space (*Yohaku*).
+negative space.
 
 - **Skill Version:** 0.1.0
 - **Core Compatibility:** v0.2.0 (pure CSS in `@layer kos-grid`, zero runtime JS)
@@ -59,7 +59,7 @@ negative space (*Yohaku*).
 
 - **Laws vs. Principles vs. Possibilities:** [Architectural Laws](./references/architectural-laws.md) are strict engineering invariants. Principles are contextual design guidance. Proportions, track counts, and specimens are optional possibilities—never default formulas.
 - **Preserve Creative Intent:** Respect user-provided design direction, content hierarchy, and branding. Symmetry, dense grids, and cards are valid when justified by content.
-- **Yohaku is a Principle, Not Dogma:** Unoccupied space may represent intentional *Yohaku* or an unconsidered gap; never force asymmetry, minimalism, or Japanese aesthetics where the brief calls for something else.
+- **Negative space is a Principle, Not Dogma:** Unoccupied space may represent intentional negative space or an unconsidered gap; never force asymmetry, minimalism, or any particular aesthetic where the brief calls for something else.
 - **Autonomous vs. Gated Decisions:** Make reversible, proportional adjustments autonomously; confirm consequential architectural direction with the user. Project guidelines always override skill recommendations.
 
 ---

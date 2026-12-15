@@ -14,14 +14,14 @@
 
 ### 1.1 The Flexbox Growth Behavioral Contract (Decision D-1 — Finalized Contract)
 
-Under the approved architectural contract (Option A, implemented directly on supported numeric spans `.kos-flex-grid > [kos-col-span='1']` through `['12'] { flex-grow: 0; }`), explicit numeric column spans represent deliberate geometric decisions rather than fluid auto-fill blocks. Growth is opt-in, preserving intentional negative space (*Yohaku*).
+Under the approved architectural contract (Option A, implemented directly on supported numeric spans `.kos-flex-grid > [kos-col-span='1']` through `['12'] { flex-grow: 0; }`), explicit numeric column spans represent deliberate geometric decisions rather than fluid auto-fill blocks. Growth is opt-in, preserving intentional negative space.
 
 Unspanned items and invalid, unsupported, empty, or custom span attributes retain automatic sizing behavior (`flex-grow: 1`). Explicit growth modifiers (`kos-grow="0..3"`) are declared after numeric span rules at equal specificity `(0, 2, 0)`, ensuring author overrides take precedence in the cascade.
 
 | Declaration Syntax | Computed `flex-grow` | Computed `flex-shrink` | Resulting Layout Behavior |
 | :--- | :---: | :---: | :--- |
 | `.kos-flex-grid > *` (unspanned) | **1** | **1** | Fluid intrinsic item sharing available row space equally. |
-| `.kos-flex-grid > [kos-col-span='1'..'12']` | **0** | **1** | Deliberate proportional basis; unoccupied space is preserved as *Yohaku*. |
+| `.kos-flex-grid > [kos-col-span='1'..'12']` | **0** | **1** | Deliberate proportional basis; unoccupied space is preserved as negative space. |
 | `.kos-flex-grid > [kos-col-span='13']` (invalid) | **1** | **1** | Falls through to fluid automatic sizing (`flex: 1 1 16rem`). |
 | `.kos-flex-grid > [kos-col-span='']` (empty) | **1** | **1** | Falls through to fluid automatic sizing (`flex: 1 1 16rem`). |
 | `.kos-flex-grid > [kos-col-span='custom']` | **1** | **1** | Falls through to fluid automatic sizing (custom spans are Grid-only). |

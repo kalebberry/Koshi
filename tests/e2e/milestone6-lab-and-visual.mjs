@@ -70,7 +70,7 @@ server.listen(4332, '127.0.0.1', async () => {
     { id: 'features', label: 'Structural Subgrids' },
     { id: 'editorial', label: 'Editorial Spreads' },
     { id: 'gallery', label: 'Media & Ratios' },
-    { id: 'lattice', label: 'Lattice & Yohaku' },
+    { id: 'lattice', label: 'Lattice & Negative Space' },
   ];
 
   for (const cat of categoryLabels) {
@@ -217,7 +217,7 @@ server.listen(4332, '127.0.0.1', async () => {
   await artifactPage.screenshot({ path: resolve('tests/e2e/screenshots/custom-cols-5.png') });
   console.log('Captured custom-cols-5.png');
 
-  // C. D-1 Flexbox Yohaku (Non-growing span 4 leaving negative space)
+  // C. D-1 Flexbox negative space (Non-growing span 4 leaving negative space)
   await artifactPage.setContent(`
     <!DOCTYPE html>
     <html><head><meta charset="utf-8"><style>
@@ -227,15 +227,15 @@ server.listen(4332, '127.0.0.1', async () => {
     </style></head>
     <body>
       <h3 style="margin-bottom: 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: #666;">
-        D-1 Approved: Single span-4 in Flexbox (Strict 384px basis, preserving 816px Yohaku)
+        D-1 Approved: Single span-4 in Flexbox (Strict 384px basis, preserving 816px negative space)
       </h3>
       <div class="kos-flex-grid" style="background: white; border: 1px dashed #bbb; padding: 12px; min-height: 80px;">
         <div kos-col-span="4">Span 4 (Strict Non-Growing)</div>
       </div>
     </body></html>
   `);
-  await artifactPage.screenshot({ path: resolve('tests/e2e/screenshots/flex-yohaku.png') });
-  console.log('Captured flex-yohaku.png');
+  await artifactPage.screenshot({ path: resolve('tests/e2e/screenshots/flex-negative-space.png') });
+  console.log('Captured flex-negative-space.png');
 
   // D. Subgrid card alignment
   await artifactPage.setContent(`

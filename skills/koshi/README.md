@@ -24,7 +24,7 @@ koshi/
 │   ├── api-contracts.md              # Technical attribute specifications and syntax contracts
 │   └── architectural-laws.md         # The 7 Architectural Laws of Kōshi
 ├── principles/
-│   ├── composition-guide.md          # Compositional philosophy, hierarchy, and Yohaku
+│   ├── composition-guide.md          # Compositional philosophy, hierarchy, and negative space
 │   └── anti-patterns.md              # 13 documented failure modes, traps, and remedies
 ├── workflows/
 │   ├── compose-and-refine.md         # Step-by-step layout authoring workflow
@@ -74,7 +74,7 @@ The entry point `SKILL.md` contains concise routing rules (maintained under an i
 
 - Grid column spans: `1` through `12`. Row spans: `1` through `6`.
 - Offsets: `1` through `6`.
-- Flexbox spans: explicit spans `1` through `12` default to `flex-grow: 0` to preserve *Yohaku*. Use `kos-grow="1"` to fill remaining space.
+- Flexbox spans: explicit spans `1` through `12` default to `flex-grow: 0` to preserve negative space. Use `kos-grow="1"` to fill remaining space.
 - Multi-axis sizing: when using `aspect-ratio: 16/9`, omit rigid `min-height: 220px` to prevent horizontal overflow in narrow mobile viewports.
 
 ---

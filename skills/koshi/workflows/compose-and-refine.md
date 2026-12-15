@@ -46,8 +46,8 @@ The workflow is adaptable. Simple tasks (e.g. modifying a span or offset) use th
   3. **Derive Proportions & Whole-Page Pacing:**
      - Let content length, reading measure, and focal priority determine spans, offsets, and row spans—not a fixed ratio menu. Spans do **not** need to sum to 12; partial rows, symmetric peer grids, and pronounced asymmetries are all valid when justified by content.
      - For multi-section pages, plan how consecutive `.kos-composition` bands contrast in density, container width, and vertical rhythm (`--kos-section-space`) while preserving shared alignment anchors.
-  4. **Plan Negative Space (*Yohaku*):**
-     - Decide whether unoccupied space on incomplete rows should remain as breathing room (default) or expand edge-to-edge (opt-in `kos-grow="1"`). Do not assume all unused space is intentional Yohaku.
+  4. **Plan Negative Space:**
+     - Decide whether unoccupied space on incomplete rows should remain as breathing room (default) or expand edge-to-edge (opt-in `kos-grow="1"`). Do not assume all unused space is intentional negative space.
 - **Human Checkpoint:**
   - If the planned architecture involves significant trade-offs (e.g. restructuring an existing multi-column layout or choosing between distinct creative directions), briefly state the plan and confirm alignment before generating large blocks of code.
 
