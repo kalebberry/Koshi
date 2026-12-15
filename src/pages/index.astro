@@ -23,8 +23,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         </button>
       </div>
 
-      <div class="kos-grid hero-grid" kos-cols="12">
-        <div class="hero-main" kos-col-span="8">
+      <div class="vl-grid hero-grid" vl-cols="12">
+        <div class="hero-main" vl-col-span="8">
           <h1 class="display">Structure<br /><em>with intention.</em></h1>
           <p class="lead">
             A lightweight, flexible CSS grid system for crafting thoughtful, responsive layouts.
@@ -37,7 +37,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           </div>
         </div>
 
-        <div class="hero-aside" kos-col-span="4">
+        <div class="hero-aside" vl-col-span="4">
           <div class="hero-specimen-card">
             <div class="specimen-card-header">
               <span class="specimen-tag">0.00 KB RUNTIME</span>
@@ -111,13 +111,13 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <span class="demo-formula" data-ratio-formula>8 + 4 = 12</span>
         </div>
         <div class="demo-grid" data-demo-grid aria-label="12-column interactive proportion demonstration">
-          <div class="feature" kos-col-span="8" style="grid-column: span 8;">
+          <div class="feature" vl-col-span="8" style="grid-column: span 8;">
             <div class="col-spec">
               <span class="col-num">08 / 12</span>
               <span class="col-desc">Primary Content</span>
             </div>
           </div>
-          <div class="aside" kos-col-span="4" style="grid-column: span 4;">
+          <div class="aside" vl-col-span="4" style="grid-column: span 4;">
             <div class="col-spec">
               <span class="col-num">04 / 12</span>
               <span class="col-desc">Supporting Space</span>
@@ -130,9 +130,9 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             <span>CORRESPONDING KŌSHI HTML MARKUP</span>
             <span>PURE CSS GRID LEVEL 2</span>
           </div>
-          <pre class="code-sample demo-code"><code data-ratio-code>{`<div class="kos-grid" kos-cols="12">
-  <main kos-col-span="8">Primary Content</main>
-  <aside kos-col-span="4">Supporting Space</aside>
+          <pre class="code-sample demo-code"><code data-ratio-code>{`<div class="vl-grid" vl-cols="12">
+  <main vl-col-span="8">Primary Content</main>
+  <aside vl-col-span="4">Supporting Space</aside>
 </div>`}</code></pre>
         </div>
       </div>
@@ -164,8 +164,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             <span class="specimen-formula">7 + 5 ASYMMETRIC CINEMA HERO</span>
           </div>
           <div class="specimen-live-stage">
-            <div class="kos-grid specimen-cinema" kos-cols="12">
-              <div class="cinema-content" kos-col-span="7">
+            <div class="vl-grid specimen-cinema" vl-cols="12">
+              <div class="cinema-content" vl-col-span="7">
                 <span class="mini-tag">GINKAKU-JI MONOGRAPH</span>
                 <h3 class="cinema-title">The silver pavilion, moonlit sand, and pine shadow.</h3>
                 <p class="cinema-body">
@@ -173,7 +173,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                 </p>
                 <div class="cinema-link">Read monograph ↗</div>
               </div>
-              <div class="cinema-plate" kos-col-span="5">
+              <div class="cinema-plate" vl-col-span="5">
                 <div class="plate-inner">
                   <div class="plate-accent">05 / 12</div>
                   <span class="plate-label">VISUAL PLATE</span>
@@ -182,7 +182,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             </div>
           </div>
           <div class="specimen-footer">
-            <code>&lt;div class="kos-grid" kos-cols="12"&gt; &lt;div kos-col-span="7"&gt; ... &lt;div kos-col-span="5"&gt;</code>
+            <code>&lt;div class="vl-grid" vl-cols="12"&gt; &lt;div vl-col-span="7"&gt; ... &lt;div vl-col-span="5"&gt;</code>
           </div>
         </article>
 
@@ -193,25 +193,25 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             <span class="specimen-formula">8:4 MULTI-ROW BENTO MOSAIC</span>
           </div>
           <div class="specimen-live-stage">
-            <div class="kos-grid specimen-bento" kos-cols="12">
-              <div class="bento-hero" kos-col-span="8" kos-row-span="2">
+            <div class="vl-grid specimen-bento" vl-cols="12">
+              <div class="bento-hero" vl-col-span="8" vl-row-span="2">
                 <span class="mini-tag">PRIMARY ANCHOR · SPAN 8 × 2</span>
                 <h4>Modular harmony through 2D grid cells</h4>
                 <p>Grid rows combine seamlessly with column spans without negative margin gymnastics.</p>
                 <div class="bento-badge">Multi-Row Span 2</div>
               </div>
-              <div class="bento-card" kos-col-span="4">
+              <div class="bento-card" vl-col-span="4">
                 <span class="metric-num">0.00 KB</span>
                 <span class="metric-desc">Zero JavaScript runtime</span>
               </div>
-              <div class="bento-card bento-card-sub" kos-col-span="4">
+              <div class="bento-card bento-card-sub" vl-col-span="4">
                 <span class="metric-num">12 Tracks</span>
                 <span class="metric-desc">Pure fractional calculation</span>
               </div>
             </div>
           </div>
           <div class="specimen-footer">
-            <code>&lt;div kos-col-span="8" kos-row-span="2"&gt; &lt;div kos-col-span="4"&gt; ...</code>
+            <code>&lt;div vl-col-span="8" vl-row-span="2"&gt; &lt;div vl-col-span="4"&gt; ...</code>
           </div>
         </article>
 
@@ -222,20 +222,20 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             <span class="specimen-formula">4 + 4 + 4 SYNCHRONIZED BASES (CSS SUBGRID)</span>
           </div>
           <div class="specimen-live-stage">
-            <div class="kos-grid specimen-subgrid" kos-cols="12">
-              <div class="subgrid-card" kos-col-span="4" kos-subgrid="rows">
+            <div class="vl-grid specimen-subgrid" vl-cols="12">
+              <div class="subgrid-card" vl-col-span="4" vl-subgrid="rows">
                 <span class="card-kicker">01 / DISCIPLINE</span>
                 <h4 class="card-head">Direct Column Math</h4>
                 <p class="card-desc">No percentage rounding drift or broken fractional margins across screen sizes.</p>
                 <button type="button" class="card-action">Learn more</button>
               </div>
-              <div class="subgrid-card" kos-col-span="4" kos-subgrid="rows">
+              <div class="subgrid-card" vl-col-span="4" vl-subgrid="rows">
                 <span class="card-kicker">02 / EXTENSION</span>
                 <h4 class="card-head">Subgrid Alignment</h4>
                 <p class="card-desc">Headings, text blocks, and buttons align row-by-row across columns effortlessly with true CSS subgrid.</p>
                 <button type="button" class="card-action">Learn more</button>
               </div>
-              <div class="subgrid-card" kos-col-span="4" kos-subgrid="rows">
+              <div class="subgrid-card" vl-col-span="4" vl-subgrid="rows">
                 <span class="card-kicker">03 / HARMONY</span>
                 <h4 class="card-head">Fluid Negative Space</h4>
                 <p class="card-desc">Offsets and empty tracks participate natively in layout flow without fragile spacer DOM nodes.</p>
@@ -244,7 +244,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             </div>
           </div>
           <div class="specimen-footer">
-            <code>&lt;div class="kos-grid" kos-cols="12"&gt; &lt;div kos-col-span="4" kos-subgrid="rows"&gt;</code>
+            <code>&lt;div class="vl-grid" vl-cols="12"&gt; &lt;div vl-col-span="4" vl-subgrid="rows"&gt;</code>
           </div>
         </article>
       </div>
@@ -282,7 +282,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
               </td>
               <td class="koshi-cell">
                 <span class="status-check">✓</span>
-                Native <code>gap: var(--kos-gutter)</code>. Zero negative margins, zero outer container overflow bugs.
+                Native <code>gap: var(--vl-gutter)</code>. Zero negative margins, zero outer container overflow bugs.
               </td>
             </tr>
             <tr>
@@ -310,7 +310,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
               </td>
               <td class="koshi-cell">
                 <span class="status-check">✓</span>
-                True <code>subgrid</code> inheritance (<code>kos-subgrid="rows"</code>). Baselines lock across all columns natively.
+                True <code>subgrid</code> inheritance (<code>vl-subgrid="rows"</code>). Baselines lock across all columns natively.
               </td>
             </tr>
             <tr>
@@ -324,7 +324,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
               </td>
               <td class="koshi-cell">
                 <span class="status-check">✓</span>
-                Explicit <code>kos-col-start</code> or natural track placement that preserves structural grid integrity.
+                Explicit <code>vl-col-start</code> or natural track placement that preserves structural grid integrity.
               </td>
             </tr>
             <tr>
@@ -355,9 +355,9 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       <h2 id="start-title" class="section-title">Start with the grid.</h2>
       <pre class="code-sample"><code>{`<link rel="stylesheet" href="/css/koshi.css" />
 
-<div class="kos-grid" kos-cols="12">
-  <main kos-col-span="8">Your primary content</main>
-  <aside kos-col-span="4">A supporting space</aside>
+<div class="vl-grid" vl-cols="12">
+  <main vl-col-span="8">Your primary content</main>
+  <aside vl-col-span="4">A supporting space</aside>
 </div>`}</code></pre>
       <div class="actions">
         <a class="action action-primary" href="/docs/">Get started ↗</a>

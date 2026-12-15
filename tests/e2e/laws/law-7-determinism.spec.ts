@@ -19,9 +19,9 @@ test.describe('Law VII — Determinism', () => {
         const stage = document.getElementById('stage')!;
         stage.style.width = `${w}px`;
         stage.innerHTML = `
-          <div class="kos-grid" kos-cols="12" id="grid-${w}">
-            <div kos-col-span="6" id="left-${w}">Left</div>
-            <div kos-col-span="6" id="right-${w}">Right</div>
+          <div class="vl-grid" vl-cols="12" id="grid-${w}">
+            <div vl-col-span="6" id="left-${w}">Left</div>
+            <div vl-col-span="6" id="right-${w}">Right</div>
           </div>
         `;
       }, width);
@@ -47,10 +47,10 @@ test.describe('Law VII — Determinism', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '768px';
       stage.innerHTML = `
-        <div class="kos-composition" id="comp-thresh">
-          <div class="kos-grid" kos-cols="12">
-            <div kos-col-span="6" id="t-a">A</div>
-            <div kos-col-span="6" id="t-b">B</div>
+        <div class="vl-composition" id="comp-thresh">
+          <div class="vl-grid" vl-cols="12">
+            <div vl-col-span="6" id="t-a">A</div>
+            <div vl-col-span="6" id="t-b">B</div>
           </div>
         </div>
       `;

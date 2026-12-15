@@ -539,7 +539,7 @@ export const recipes: Composition[] = [
     description: 'Dominant 8-column primary showcase card paired with 4-column stacked secondary feature cards.',
     rows: [
       [
-        b(8, 'card', { subgrid: 'rows', rowSpan: 2, cardData: { eyebrow: 'FLAGSHIP CAPABILITY', title: 'Full Lattice Visualization', description: 'Interactive kos-debug visualizer projects cinnabar red lattice lines, column span badges, and offset indicators across the active composition.', cta: 'Launch Studio Visualizer →' } }),
+        b(8, 'card', { subgrid: 'rows', rowSpan: 2, cardData: { eyebrow: 'FLAGSHIP CAPABILITY', title: 'Full Lattice Visualization', description: 'Interactive vl-debug visualizer projects cinnabar red lattice lines, column span badges, and offset indicators across the active composition.', cta: 'Launch Studio Visualizer →' } }),
         b(4, 'card', { cardData: { eyebrow: 'INTEGRATION', title: 'Astro & Vue Ready', description: 'First-class components with reactive previews and instant export.', cta: 'View Guide →' } }),
       ],
       [
@@ -574,7 +574,7 @@ export const recipes: Composition[] = [
         b(7, 'card', { cardData: { eyebrow: '01 / PRECISION', title: 'Zero Rounding Jitter', description: 'By maintaining fractional fr tracks, columns absorb sub-pixel rendering discrepancies smoothly across modern monitors.', cta: 'Inspect Math →' } }),
       ],
       [
-        b(7, 'card', { cardData: { eyebrow: '02 / PERFORMANCE', title: 'Zero Runtime JavaScript', description: 'Styles compile into pure native CSS Grid rules inside the @layer kos-grid cascade layer without external dependencies.', cta: 'Benchmark Tests →' } }),
+        b(7, 'card', { cardData: { eyebrow: '02 / PERFORMANCE', title: 'Zero Runtime JavaScript', description: 'Styles compile into pure native CSS Grid rules inside the @layer vl-grid cascade layer without external dependencies.', cta: 'Benchmark Tests →' } }),
         b(5, 'image', { ratio: '1/1', title: 'SQUARE 1:1' }),
       ],
     ],

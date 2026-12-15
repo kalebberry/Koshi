@@ -5,20 +5,20 @@
 Desktop hypothesis: 3 tracks for equipment, 5 for character presentation, 4 for selected item details. At the default container collapse, panels stack in source order; for a production handheld interface consider drill-down instead. Character imagery is optional; prioritize actual player decisions. This is structural markup, not a working inventory system.
 
 ```html
-<section class="kos-composition" aria-labelledby="equipment-title">
+<section class="vl-composition" aria-labelledby="equipment-title">
   <h1 id="equipment-title">Equipment</h1>
-  <div class="kos-grid" kos-cols="12">
-    <section kos-col-span="3" aria-labelledby="slots-title">
+  <div class="vl-grid" vl-cols="12">
+    <section vl-col-span="3" aria-labelledby="slots-title">
       <h2 id="slots-title">Slots</h2>
       <button type="button">Weapon: Ashblade</button>
       <button type="button">Armor: Linen coat</button>
     </section>
-    <section kos-col-span="5" aria-labelledby="character-title">
+    <section vl-col-span="5" aria-labelledby="character-title">
       <h2 id="character-title">Character</h2>
       <p>Level 12 · Wanderer</p>
-      <div kos-ratio="3/4">Character artwork placeholder</div>
+      <div vl-ratio="3/4">Character artwork placeholder</div>
     </section>
-    <section kos-col-span="4" aria-labelledby="details-title">
+    <section vl-col-span="4" aria-labelledby="details-title">
       <h2 id="details-title">Ashblade</h2>
       <dl><dt>Attack</dt><dd>24</dd></dl>
       <p>Currently equipped</p>

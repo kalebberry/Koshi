@@ -83,7 +83,7 @@
 	min-width: 0;
 }
 .study-portfolio {
-	--kos-gutter: clamp(0.75rem, 2vw, 2rem);
+	--vl-gutter: clamp(0.75rem, 2vw, 2rem);
 	align-items: start;
 }
 .study-project {
@@ -177,7 +177,7 @@
 	color: #969287;
 }
 .study-feature {
-	--kos-gutter: 0;
+	--vl-gutter: 0;
 	background: #eeeae2;
 }
 .feature-visual {
@@ -227,7 +227,7 @@
 	letter-spacing: 0.12em;
 }
 .study-schedule {
-	--kos-gutter: 0;
+	--vl-gutter: 0;
 	border: 1px solid #aaa7a3;
 	background: #eceaf0;
 }

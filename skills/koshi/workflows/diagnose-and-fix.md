@@ -52,43 +52,43 @@ Use browser developer tools or computed style evaluations:
 [ UNEXPECTED STRETCH ]      [ OFFSET BROKEN ]           [ OVERFLOW / SCROLL ]
     │                               │                               │
     ▼                               ▼                               ▼
-Is it .kos-flex-grid?       Is custom CSS using         Is an element setting
+Is it .vl-flex-grid?       Is custom CSS using         Is an element setting
 Check flex-grow:            shorthand grid-column?      inline fixed width?
 - Spans 1-12 default to 0.  - Shorthand resets start.   - Overrides min-width: 0.
 - Did author declare        Fix: Use longhand           Fix: Use max-width: 100%.
-  kos-grow="1"?             grid-column-end: span N.    Is long text outside container?
-Fix: Remove kos-grow="1"    Is offset > 6?              Fix: Wrap in .kos-container.
-to restore negative space.          Fix: kos-offset only        Does min-content exceed width?
+  vl-grow="1"?             grid-column-end: span N.    Is long text outside container?
+Fix: Remove vl-grow="1"    Is offset > 6?              Fix: Wrap in .vl-container.
+to restore negative space.          Fix: vl-offset only        Does min-content exceed width?
                             supports 1 to 6.            Fix: Active shrink cannot prevent it.
 ```
 
 #### Diagnostic Scenarios:
 
 #### Scenario A: Offset Collision (Shorthand Conflict)
-- **Symptom:** `kos-offset="2"` has no effect when combined with a span.
+- **Symptom:** `vl-offset="2"` has no effect when combined with a span.
 - **Root Cause:** A CSS rule declares shorthand `grid-column: span 4` (or `grid-column: auto / span 4`), which silently resets `grid-column-start` to `auto`.
-- **Correction:** Use longhand `grid-column-end: span 4`. Verify that `[kos-offset="2"]` sets `grid-column-start: 3`. Verify that the offset value is between `1` and `6` (offsets 7–12 are not in Core).
+- **Correction:** Use longhand `grid-column-end: span 4`. Verify that `[vl-offset="2"]` sets `grid-column-start: 3`. Verify that the offset value is between `1` and `6` (offsets 7–12 are not in Core).
 
 #### Scenario B: Unexpected Flexbox Growth
-- **Symptom:** A card with `kos-col-span="4"` stretches to $100\%$ width on an incomplete row.
-- **Root Cause:** An explicit `kos-grow="1"` was applied, or the item is declared without a supported numeric span (unspanned, invalid `"13"`, or custom `"custom"`).
-- **Correction:** For strict proportional sizing, ensure the span is an integer between `1` and `12`, and remove `kos-grow="1"`.
+- **Symptom:** A card with `vl-col-span="4"` stretches to $100\%$ width on an incomplete row.
+- **Root Cause:** An explicit `vl-grow="1"` was applied, or the item is declared without a supported numeric span (unspanned, invalid `"13"`, or custom `"custom"`).
+- **Correction:** For strict proportional sizing, ensure the span is an integer between `1` and `12`, and remove `vl-grow="1"`.
 
 #### Scenario C: Subgrid Track Misalignment
 - **Symptom:** Card titles or CTAs do not align horizontally across adjacent columns.
-- **Root Cause:** The cards do not declare an explicit multi-row span (e.g. `kos-row-span="3"`), or the CSS uses invalid `grid-row: subgrid`, or internal elements do not map to parent rows.
-- **Correction:** Ensure parent `.kos-grid` has rows defined, each card declares `kos-row-span="3" kos-subgrid="rows"` (`grid-template-rows: subgrid`), and internal elements align with the 3 rows.
+- **Root Cause:** The cards do not declare an explicit multi-row span (e.g. `vl-row-span="3"`), or the CSS uses invalid `grid-row: subgrid`, or internal elements do not map to parent rows.
+- **Correction:** Ensure parent `.vl-grid` has rows defined, each card declares `vl-row-span="3" vl-subgrid="rows"` (`grid-template-rows: subgrid`), and internal elements align with the 3 rows.
 
 #### Scenario D: Mobile Collapse Failure
 - **Symptom:** Multi-column grid squeezes into tiny columns on mobile viewports instead of stacking vertically.
-- **Root Cause:** The grid is not wrapped in `.kos-composition`, or is marked with `kos-collapse="none"`.
-- **Note on Sidebars:** `.kos-sidebar-grid` collapses via `@media (max-width: 40rem)`, not `.kos-composition`. For container-query sidebar collapse, use `.kos-composition > .kos-grid` with spans `3` and `9`.
-- **Correction:** Wrap the `.kos-grid` inside `<section class="kos-composition">` to enable container query collapse at $48\text{rem}$ (or `kos-collapse="sm"` at $32\text{rem}$).
+- **Root Cause:** The grid is not wrapped in `.vl-composition`, or is marked with `vl-collapse="none"`.
+- **Note on Sidebars:** `.vl-sidebar-grid` collapses via `@media (max-width: 40rem)`, not `.vl-composition`. For container-query sidebar collapse, use `.vl-composition > .vl-grid` with spans `3` and `9`.
+- **Correction:** Wrap the `.vl-grid` inside `<section class="vl-composition">` to enable container query collapse at $48\text{rem}$ (or `vl-collapse="sm"` at $32\text{rem}$).
 
 #### Scenario E: Unintentional Horizontal Overflow (Breaking Law I)
 - **Symptom:** Page scrolls horizontally on viewports $\le 480\text{px}$.
-- **Root Cause:** An inner element specifies an inline fixed width (`style="width: 500px;"`), an unbroken string exists outside `.kos-container`, or minimum content size exceeds container width.
-- **Correction:** Replace fixed widths with `width: 100%; max-width: 500px;`. Enclose layout in `.kos-container` for `overflow-wrap: break-word`.
+- **Root Cause:** An inner element specifies an inline fixed width (`style="width: 500px;"`), an unbroken string exists outside `.vl-container`, or minimum content size exceeds container width.
+- **Correction:** Replace fixed widths with `width: 100%; max-width: 500px;`. Enclose layout in `.vl-container` for `overflow-wrap: break-word`.
 
 ---
 

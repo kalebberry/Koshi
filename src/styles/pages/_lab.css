@@ -230,8 +230,8 @@ button {
 	justify-content: center;
 	gap: 6px;
 
-	& .kos-grid {
-		--kos-gutter: 6px;
+	& .vl-grid {
+		--vl-gutter: 6px;
 	}
 }
 
@@ -822,7 +822,7 @@ button {
    ----------------------------------------------------------------------------- */
 
 @container (max-width: 30rem) {
-	.kos-composition {
+	.vl-composition {
 		& .sample-copy h3 {
 			font-size: clamp(1.25rem, 7cqi, 2rem);
 		}

@@ -175,5 +175,5 @@ The script verifies:
 1. All 8 canonical files are present with non-zero size.
 2. `SKILL.md` frontmatter adheres to specification.
 3. All internal Markdown relative links resolve to existing files.
-4. No invented attributes (`kos-span`) or invalid properties (`grid-row: subgrid`) are present.
-5. All attribute ranges (`kos-cols="1..12|custom"`, `kos-offset="1..6"`, `kos-row-span="1..6"`, `kos-grow="0..3"`) match Core v0.2.0.
+4. No invented attributes (`vl-span`) or invalid properties (`grid-row: subgrid`) are present.
+5. All attribute ranges (`vl-cols="1..12|custom"`, `vl-offset="1..6"`, `vl-row-span="1..6"`, `vl-grow="0..3"`) match Core v0.2.0.

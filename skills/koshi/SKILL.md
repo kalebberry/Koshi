@@ -15,23 +15,23 @@ predictable, responsive compositions grounded in craftsmanship and intentional
 negative space.
 
 - **Skill Version:** 0.1.0
-- **Core Compatibility:** v0.2.0 (pure CSS in `@layer kos-grid`, zero runtime JS)
+- **Core Compatibility:** v0.2.0 (pure CSS in `@layer vl-grid`, zero runtime JS)
 
 ---
 
 ## 1. The Four Foundational Pillars
 
-1. **CSS Grid — Architecture:** Multi-axis spatial structure, deliberate track geometry (`.kos-grid`).
-2. **Flexbox — Flow:** Content-driven distribution, natural wrapping, proportional bases (`.kos-flex-grid`).
-3. **Subgrid — Alignment:** Shared track relationships across nested DOM cards (`[kos-subgrid]`).
-4. **Container Queries — Context:** Responsive adaptation based on local available space (`.kos-composition`, `.kos-cq`).
+1. **CSS Grid — Architecture:** Multi-axis spatial structure, deliberate track geometry (`.vl-grid`).
+2. **Flexbox — Flow:** Content-driven distribution, natural wrapping, proportional bases (`.vl-flex-grid`).
+3. **Subgrid — Alignment:** Shared track relationships across nested DOM cards (`[vl-subgrid]`).
+4. **Container Queries — Context:** Responsive adaptation based on local available space (`.vl-composition`, `.vl-cq`).
 
 ---
 
 ## 2. Activation Boundaries
 
 ### Activate This Skill When:
-- The project imports `koshi.css` or declares Kōshi markup (`.kos-grid`, `.kos-flex-grid`, `.kos-composition`).
+- The project imports `koshi.css` or declares Kōshi markup (`.vl-grid`, `.vl-flex-grid`, `.vl-composition`).
 - The user explicitly asks to use, convert to, or troubleshoot Kōshi.
 - Designing responsive scaffolds, bento grids, magazine layouts, or media galleries with Kōshi.
 
@@ -45,13 +45,13 @@ negative space.
 
 ## 3. Essential Technical Constraints
 
-1. **Never Invent Attributes:** Only use verified attributes documented in [API Contracts](./references/api-contracts.md). Never use hallucinated attributes like `kos-span`, `kos-width`, `kos-columns`, `kos-flex-col`, or `kos-container="inline-size"`.
-2. **Flexbox Growth Contract (Decision D-1):** In `.kos-flex-grid`, supported numeric spans (`kos-col-span="1..12"`) default to `flex-grow: 0` (proportional basis). Unspanned items receive Kōshi's rule `flex: 1 1 16rem` (growing automatically). Opt-in growth requires explicit `kos-grow="1"`. (Note: In standard native CSS Flexbox, `flex-grow` defaults to `0`).
+1. **Never Invent Attributes:** Only use verified attributes documented in [API Contracts](./references/api-contracts.md). Never use hallucinated attributes like `vl-span`, `vl-width`, `vl-columns`, `vl-flex-col`, or `vl-container="inline-size"`.
+2. **Flexbox Growth Contract (Decision D-1):** In `.vl-flex-grid`, supported numeric spans (`vl-col-span="1..12"`) default to `flex-grow: 0` (proportional basis). Unspanned items receive Kōshi's rule `flex: 1 1 16rem` (growing automatically). Opt-in growth requires explicit `vl-grow="1"`. (Note: In standard native CSS Flexbox, `flex-grow` defaults to `0`).
 3. **Shrinking & Containment:** `flex-shrink: 1` allows items to shrink, but active shrinking does not guarantee overflow prevention if minimum content size exceeds container width.
-4. **Valid Attribute Ranges:** `kos-col-span` supports `1..12` and `custom`. `kos-row-span` supports `1..6` and `custom`. `kos-offset` strictly supports `1..6`. Spans do NOT need to sum to 12; partial rows and intentional asymmetric layouts are fully supported.
-5. **Preserve Offsets (F-05):** Grid item spans use longhand `grid-column-end: span N` to avoid shorthand collisions with `kos-offset` (`grid-column-start: N+1`). Native shorthand declarations (such as `grid-column: 1 / -1` in container collapse) remain valid and intentional where full track resetting is desired.
-6. **Subgrid Syntax:** Subgrid uses `grid-template-rows: subgrid` (via `kos-subgrid="rows"`). Never write `grid-row: subgrid` (invalid CSS).
-7. **Configurable Defaults:** Gutter (`--kos-gutter`), min item size (`--kos-grid-min-item-size`), and container widths are configurable custom properties, not hardcoded constants.
+4. **Valid Attribute Ranges:** `vl-col-span` supports `1..12` and `custom`. `vl-row-span` supports `1..6` and `custom`. `vl-offset` strictly supports `1..6`. Spans do NOT need to sum to 12; partial rows and intentional asymmetric layouts are fully supported.
+5. **Preserve Offsets (F-05):** Grid item spans use longhand `grid-column-end: span N` to avoid shorthand collisions with `vl-offset` (`grid-column-start: N+1`). Native shorthand declarations (such as `grid-column: 1 / -1` in container collapse) remain valid and intentional where full track resetting is desired.
+6. **Subgrid Syntax:** Subgrid uses `grid-template-rows: subgrid` (via `vl-subgrid="rows"`). Never write `grid-row: subgrid` (invalid CSS).
+7. **Configurable Defaults:** Gutter (`--vl-gutter`), min item size (`--vl-grid-min-item-size`), and container widths are configurable custom properties, not hardcoded constants.
 
 ---
 

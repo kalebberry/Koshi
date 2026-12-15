@@ -26,7 +26,7 @@ To maintain the highest standards of scientific honesty, this suite explicitly d
    - 26 curated HTML/CSS implementation fixtures were mounted into automated Playwright test harnesses and evaluated across Chromium, Firefox, and WebKit at 360px, 768px, and 1200px viewports.
    - Assertions evaluated layout containment (`scrollWidth <= clientWidth`), column reflow, subgrid alignment, reading order, and responsive stacking.
 2. **Structural Context Validation (Completed):**
-   - The 8 context files under `skills/koshi/` were audited and verified for exact API fidelity with Core v0.2.0, zero broken relative links, zero hallucinated syntax (`kos-span`), and strict attribute bounds (`kos-cols="1..12|custom"`, `kos-offset="1..6"`, `kos-row-span="1..6"`).
+   - The 8 context files under `skills/koshi/` were audited and verified for exact API fidelity with Core v0.2.0, zero broken relative links, zero hallucinated syntax (`vl-span`), and strict attribute bounds (`vl-cols="1..12|custom"`, `vl-offset="1..6"`, `vl-row-span="1..6"`).
 3. **Preliminary Agent Smoke Testing (Completed):**
    - Interactive sessions verified that the agent correctly parses `SKILL.md` (<100 lines) and loads leaf documents on demand.
 4. **Independent Comparative Agent Evaluation (Not Completed):**

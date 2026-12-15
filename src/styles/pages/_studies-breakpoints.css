@@ -1,5 +1,5 @@
 @container study (max-width:58rem) {
-	.kos-grid.study-portfolio[kos-cols='4'] {
+	.vl-grid.study-portfolio[vl-cols='4'] {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 	.study-project:nth-child(2) {
@@ -11,12 +11,12 @@
 	.study-project:nth-child(4) {
 		padding-top: 3rem;
 	}
-	.study-feature > [kos-col-span='8'],
-	.study-feature > [kos-col-span='4'] {
+	.study-feature > [vl-col-span='8'],
+	.study-feature > [vl-col-span='4'] {
 		grid-column: span 6;
 	}
-	.study-schedule > [kos-col-span='5'],
-	.study-schedule > [kos-col-span='7'] {
+	.study-schedule > [vl-col-span='5'],
+	.study-schedule > [vl-col-span='7'] {
 		grid-column: span 6;
 	}
 	.schedule-row {
@@ -27,9 +27,9 @@
 	}
 }
 @container study (max-width:42rem) {
-	.kos-grid.study-portfolio[kos-cols='4'] {
+	.vl-grid.study-portfolio[vl-cols='4'] {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		--kos-gutter: 0.8rem;
+		--vl-gutter: 0.8rem;
 	}
 	.study-project:nth-child(2),
 	.study-project:nth-child(4) {
@@ -41,10 +41,10 @@
 	.study-art {
 		min-height: 8rem;
 	}
-	.study-feature > [kos-col-span='8'],
-	.study-feature > [kos-col-span='4'],
-	.study-schedule > [kos-col-span='5'],
-	.study-schedule > [kos-col-span='7'] {
+	.study-feature > [vl-col-span='8'],
+	.study-feature > [vl-col-span='4'],
+	.study-schedule > [vl-col-span='5'],
+	.study-schedule > [vl-col-span='7'] {
 		grid-column: 1/-1;
 	}
 	.feature-visual {
@@ -69,7 +69,7 @@
 	}
 }
 @container study (max-width:24rem) {
-	.kos-grid.study-portfolio[kos-cols='4'] {
+	.vl-grid.study-portfolio[vl-cols='4'] {
 		grid-template-columns: minmax(0, 1fr);
 	}
 	.study-project:nth-child(n) {

@@ -175,16 +175,16 @@ async function copy(type: 'html' | 'css' | 'both') {
 					<div
 						v-for="(row, rowIndex) in study.rows"
 						:key="rowIndex"
-						class="kos-grid"
-						kos-cols="12"
+						class="vl-grid"
+						vl-cols="12"
 					>
 						<div
 							v-for="(block, blockIndex) in row"
 							:key="blockIndex"
 							class="sketch-block"
 							:class="'sketch-block--' + block.kind"
-							:kos-col-span="block.span"
-							:kos-offset="block.offset || undefined"
+							:vl-col-span="block.span"
+							:vl-offset="block.offset || undefined"
 						>
 							<template v-if="block.kind === 'text'">
 								<i></i>
@@ -253,7 +253,7 @@ async function copy(type: 'html' | 'css' | 'both') {
 				</label>
 				<label class="switch-label">
 					<input v-model="showDebug" type="checkbox" />
-					Lattice guides (kos-debug)
+					Lattice guides (vl-debug)
 				</label>
 				<label class="gap-label">
 					Gap
@@ -274,31 +274,31 @@ async function copy(type: 'html' | 'css' | 'both') {
 							<span>STUDY {{ String(selected + 1).padStart(2, '0') }} · {{ active.signature }}</span>
 						</div>
 						<div
-							class="kos-composition"
-							:kos-debug="showDebug ? '' : undefined"
-							:style="{ '--kos-gutter': gap + 'px' }"
+							class="vl-composition"
+							:vl-debug="showDebug ? '' : undefined"
+							:style="{ '--vl-gutter': gap + 'px' }"
 						>
 							<div
 								v-for="(row, rowIndex) in active.rows"
 								:key="rowIndex"
-								class="kos-grid"
-								kos-cols="12"
+								class="vl-grid"
+								vl-cols="12"
 							>
 								<div
 									v-for="(block, blockIndex) in row"
 									:key="blockIndex"
 									class="preview-block"
 									:class="kindClass(block)"
-									:kos-col-span="block.span"
-									:kos-row-span="block.rowSpan || undefined"
-									:kos-ratio="block.ratio || undefined"
-									:kos-subgrid="block.subgrid || undefined"
-									:kos-offset="block.offset || undefined"
+									:vl-col-span="block.span"
+									:vl-row-span="block.rowSpan || undefined"
+									:vl-ratio="block.ratio || undefined"
+									:vl-subgrid="block.subgrid || undefined"
+									:vl-offset="block.offset || undefined"
 								>
 									<template v-if="showContent">
 										<!-- Subgrid Card -->
 										<template v-if="block.kind === 'card'">
-											<div class="sample-card" :kos-subgrid="block.subgrid || undefined">
+											<div class="sample-card" :vl-subgrid="block.subgrid || undefined">
 												<span class="card-eyebrow">{{ block.cardData?.eyebrow || 'Feature ' + (blockIndex + 1) }}</span>
 												<h4 class="card-title">{{ block.cardData?.title || block.title || 'Harmonized Track' }}</h4>
 												<p class="card-desc">{{ block.cardData?.description || block.text || 'Card body copy snaps to shared row tracks across columns.' }}</p>

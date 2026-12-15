@@ -47,41 +47,41 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             <div class="docs-example">
               <div class="docs-example-top"><span>01 / BOUNDARIES</span><strong>Container</strong></div>
               <h3>How much space do I have?</h3>
-              <p>Use <code>.kos-container</code>. Set centered, fluid content boundaries and a maximum width.</p>
-              <div style="border:1px dashed currentColor;padding-block:.75rem"><div class="kos-container" style="--container-max-width-default:75%"><div class="docs-block">CONTENT</div></div></div>
+              <p>Use <code>.vl-container</code>. Set centered, fluid content boundaries and a maximum width.</p>
+              <div style="border:1px dashed currentColor;padding-block:.75rem"><div class="vl-container" style="--container-max-width-default:75%"><div class="docs-block">CONTENT</div></div></div>
               <p><a href="#containers">Explore Container →</a></p>
             </div>
             <div class="docs-example">
               <div class="docs-example-top"><span>02 / CONTEXT</span><strong>Composition</strong></div>
               <h3>How should I adapt to that space?</h3>
-              <p>Use <code>.kos-composition</code>. Stack direct child grids based on local width, not the viewport.</p>
-              <div class="kos-grid" style="--kos-grid-min-item-size:8rem;--kos-gutter:.5rem"><div><div class="kos-grid docs-block-grid" kos-cols="3" style="--kos-gutter:.25rem"><div kos-col-span="2" class="docs-block">A</div><div kos-col-span="1" class="docs-block docs-block--light">B</div></div><p class="docs-small-note">Wide arrangement (schematic)</p></div><div class="kos-composition" kos-collapse="sm" style="max-width:12rem"><div class="kos-grid docs-block-grid" kos-cols="3"><div kos-col-span="2" class="docs-block">A</div><div kos-col-span="1" class="docs-block docs-block--light">B</div></div><p class="docs-small-note">Narrow context (live)</p></div></div>
+              <p>Use <code>.vl-composition</code>. Stack direct child grids based on local width, not the viewport.</p>
+              <div class="vl-grid" style="--vl-grid-min-item-size:8rem;--vl-gutter:.5rem"><div><div class="vl-grid docs-block-grid" vl-cols="3" style="--vl-gutter:.25rem"><div vl-col-span="2" class="docs-block">A</div><div vl-col-span="1" class="docs-block docs-block--light">B</div></div><p class="docs-small-note">Wide arrangement (schematic)</p></div><div class="vl-composition" vl-collapse="sm" style="max-width:12rem"><div class="vl-grid docs-block-grid" vl-cols="3"><div vl-col-span="2" class="docs-block">A</div><div vl-col-span="1" class="docs-block docs-block--light">B</div></div><p class="docs-small-note">Narrow context (live)</p></div></div>
               <p><a href="#responsive">Explore Composition →</a></p>
             </div>
             <div class="docs-example">
               <div class="docs-example-top"><span>03 / STRUCTURE</span><strong>Grid</strong></div>
               <h3>How should I organize that space?</h3>
-              <p>Use <code>.kos-grid</code>. Define deliberate track relationships and asymmetric layouts.</p>
-              <div class="kos-grid docs-block-grid" kos-cols="3" style="--kos-gutter:.25rem"><div kos-col-span="2" class="docs-block">2</div><div kos-col-span="1" class="docs-block docs-block--light">1</div></div>
+              <p>Use <code>.vl-grid</code>. Define deliberate track relationships and asymmetric layouts.</p>
+              <div class="vl-grid docs-block-grid" vl-cols="3" style="--vl-gutter:.25rem"><div vl-col-span="2" class="docs-block">2</div><div vl-col-span="1" class="docs-block docs-block--light">1</div></div>
               <p><a href="#columns">Explore Grid →</a></p>
             </div>
             <div class="docs-example">
               <div class="docs-example-top"><span>04 / FLOW</span><strong>Flexbox</strong></div>
               <h3>How should content flow through that space?</h3>
-              <p>Use <code>.kos-flex-grid</code>. Distribute and wrap items naturally. Explicit numeric spans preserve empty space unless growth is opted into.</p>
-              <div class="kos-flex-grid" style="--kos-grid-min-item-size:5rem;--kos-gutter:.25rem"><div class="docs-block">A</div><div class="docs-block docs-block--light">B</div><div class="docs-block">C</div></div>
+              <p>Use <code>.vl-flex-grid</code>. Distribute and wrap items naturally. Explicit numeric spans preserve empty space unless growth is opted into.</p>
+              <div class="vl-flex-grid" style="--vl-grid-min-item-size:5rem;--vl-gutter:.25rem"><div class="docs-block">A</div><div class="docs-block docs-block--light">B</div><div class="docs-block">C</div></div>
               <p><a href="#flex">Explore Flexbox →</a></p>
             </div>
             <div class="docs-example">
               <div class="docs-example-top"><span>05 / ALIGNMENT</span><strong>Subgrid</strong></div>
               <h3>How should nested content align within that space?</h3>
-              <p>Use <code>kos-subgrid</code>. Inherit parent tracks when nested components need shared alignment.</p>
-              <div class="kos-grid" kos-cols="2" style="--kos-gutter:.5rem"><div kos-col-span="1" kos-row-span="3" kos-subgrid="rows"><div class="docs-block">Title</div><p>Short copy.</p><div class="docs-block docs-block--light">Action</div></div><div kos-col-span="1" kos-row-span="3" kos-subgrid="rows"><div class="docs-block">Title</div><p>Longer copy that wraps onto additional lines.</p><div class="docs-block docs-block--light">Action</div></div></div>
+              <p>Use <code>vl-subgrid</code>. Inherit parent tracks when nested components need shared alignment.</p>
+              <div class="vl-grid" vl-cols="2" style="--vl-gutter:.5rem"><div vl-col-span="1" vl-row-span="3" vl-subgrid="rows"><div class="docs-block">Title</div><p>Short copy.</p><div class="docs-block docs-block--light">Action</div></div><div vl-col-span="1" vl-row-span="3" vl-subgrid="rows"><div class="docs-block">Title</div><p>Longer copy that wraps onto additional lines.</p><div class="docs-block docs-block--light">Action</div></div></div>
               <p><a href="#subgrid">Explore Subgrid →</a></p>
             </div>
           </div>
           <h3>Container or composition?</h3>
-          <p><strong>Container sets boundaries; composition establishes responsive context.</strong> A container does not activate container queries. A composition does not impose a page maximum width. Use both when you need both responsibilities, or use <code>.kos-cq</code> for custom query context without automatic composition stacking.</p>
+          <p><strong>Container sets boundaries; composition establishes responsive context.</strong> A container does not activate container queries. A composition does not impose a page maximum width. Use both when you need both responsibilities, or use <code>.vl-cq</code> for custom query context without automatic composition stacking.</p>
           <ul>
             <li>Centered reading column: container only.</li>
             <li>Full-bleed responsive editorial grid: composition + grid.</li>
@@ -91,20 +91,20 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           </ul>
           <h3>Combine primitives with intention</h3>
           <div class="docs-composition-demo">
-            <div class="kos-container">
-              <div class="kos-composition">
-                <div class="kos-grid docs-block-grid" kos-cols="12">
-                  <div kos-col-span="8" class="docs-block">FEATURE</div>
-                  <div kos-col-span="4" class="docs-block docs-block--light">SUPPORT</div>
+            <div class="vl-container">
+              <div class="vl-composition">
+                <div class="vl-grid docs-block-grid" vl-cols="12">
+                  <div vl-col-span="8" class="docs-block">FEATURE</div>
+                  <div vl-col-span="4" class="docs-block docs-block--light">SUPPORT</div>
                 </div>
               </div>
             </div>
           </div>
-          <pre><code>{`<section class="kos-container">
-  <div class="kos-composition">
-    <div class="kos-grid" kos-cols="12">
-      <article kos-col-span="8">Feature</article>
-      <aside kos-col-span="4">Support</aside>
+          <pre><code>{`<section class="vl-container">
+  <div class="vl-composition">
+    <div class="vl-grid" vl-cols="12">
+      <article vl-col-span="8">Feature</article>
+      <aside vl-col-span="4">Support</aside>
     </div>
   </div>
 </section>`}</code></pre>
@@ -124,78 +124,78 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           <div class="docs-examples">
             <div class="docs-example">
               <div class="docs-example-top"><span>01 / BALANCED</span><strong>6 + 6</strong></div>
-              <div class="kos-grid docs-block-grid">
-                <div kos-col-span="6" class="docs-block">06 / 12</div>
-                <div kos-col-span="6" class="docs-block docs-block--light">06 / 12</div>
+              <div class="vl-grid docs-block-grid">
+                <div vl-col-span="6" class="docs-block">06 / 12</div>
+                <div vl-col-span="6" class="docs-block docs-block--light">06 / 12</div>
               </div>
-              <pre><code>{`<div class="kos-grid">
-  <div kos-col-span="6">Left</div>
-  <div kos-col-span="6">Right</div>
+              <pre><code>{`<div class="vl-grid">
+  <div vl-col-span="6">Left</div>
+  <div vl-col-span="6">Right</div>
 </div>`}</code></pre>
             </div>
             <div class="docs-example">
               <div class="docs-example-top"><span>02 / ASYMMETRIC</span><strong>8 + 4</strong></div>
-              <div class="kos-grid docs-block-grid">
-                <div kos-col-span="8" class="docs-block">08 / 12</div>
-                <div kos-col-span="4" class="docs-block docs-block--light">04 / 12</div>
+              <div class="vl-grid docs-block-grid">
+                <div vl-col-span="8" class="docs-block">08 / 12</div>
+                <div vl-col-span="4" class="docs-block docs-block--light">04 / 12</div>
               </div>
-              <pre><code>{`<div class="kos-grid">
-  <main kos-col-span="8">Main</main>
-  <aside kos-col-span="4">Aside</aside>
+              <pre><code>{`<div class="vl-grid">
+  <main vl-col-span="8">Main</main>
+  <aside vl-col-span="4">Aside</aside>
 </div>`}</code></pre>
             </div>
             <div class="docs-example">
               <div class="docs-example-top"><span>03 / EVEN RHYTHM</span><strong>4 + 4 + 4</strong></div>
-              <div class="kos-grid docs-block-grid">
-                <div kos-col-span="4" class="docs-block">04 / 12</div>
-                <div kos-col-span="4" class="docs-block docs-block--light">04 / 12</div>
-                <div kos-col-span="4" class="docs-block">04 / 12</div>
+              <div class="vl-grid docs-block-grid">
+                <div vl-col-span="4" class="docs-block">04 / 12</div>
+                <div vl-col-span="4" class="docs-block docs-block--light">04 / 12</div>
+                <div vl-col-span="4" class="docs-block">04 / 12</div>
               </div>
-              <pre><code>{`<div class="kos-grid">
-  <div kos-col-span="4">One</div>
-  <div kos-col-span="4">Two</div>
-  <div kos-col-span="4">Three</div>
+              <pre><code>{`<div class="vl-grid">
+  <div vl-col-span="4">One</div>
+  <div vl-col-span="4">Two</div>
+  <div vl-col-span="4">Three</div>
 </div>`}</code></pre>
             </div>
           </div>
-          <p><strong>No <code>kos-cols="12"</code> required.</strong> A direct child with <code>kos-col-span</code> tells Kōshi to use twelve proportional tracks. Without spans, the grid stays automatic. You can still explicitly set <code>kos-cols</code> when you want a different fixed track count.</p>
+          <p><strong>No <code>vl-cols="12"</code> required.</strong> A direct child with <code>vl-col-span</code> tells Kōshi to use twelve proportional tracks. Without spans, the grid stays automatic. You can still explicitly set <code>vl-cols</code> when you want a different fixed track count.</p>
 
           <h3>Build an editorial composition</h3>
-          <p>Combine rows to create a larger structure. The example below uses two independent grids inside <code>.kos-composition</code>: a wide feature beside supporting copy, followed by three equal blocks. The container query stacks the blocks when the composition becomes narrow.</p>
+          <p>Combine rows to create a larger structure. The example below uses two independent grids inside <code>.vl-composition</code>: a wide feature beside supporting copy, followed by three equal blocks. The container query stacks the blocks when the composition becomes narrow.</p>
           <div class="docs-composition-demo">
-            <div class="kos-composition">
-              <div class="kos-grid docs-block-grid">
-                <div kos-col-span="8" class="docs-block docs-block--feature"><span>FEATURE / 08</span><strong>Space shapes the story.</strong></div>
-                <div kos-col-span="4" class="docs-block docs-block--light docs-block--feature"><span>TEXT / 04</span><strong>A considered balance.</strong></div>
+            <div class="vl-composition">
+              <div class="vl-grid docs-block-grid">
+                <div vl-col-span="8" class="docs-block docs-block--feature"><span>FEATURE / 08</span><strong>Space shapes the story.</strong></div>
+                <div vl-col-span="4" class="docs-block docs-block--light docs-block--feature"><span>TEXT / 04</span><strong>A considered balance.</strong></div>
               </div>
-              <div class="kos-grid docs-block-grid">
-                <div kos-col-span="4" class="docs-block">01 / 04</div>
-                <div kos-col-span="4" class="docs-block docs-block--light">02 / 04</div>
-                <div kos-col-span="4" class="docs-block">03 / 04</div>
+              <div class="vl-grid docs-block-grid">
+                <div vl-col-span="4" class="docs-block">01 / 04</div>
+                <div vl-col-span="4" class="docs-block docs-block--light">02 / 04</div>
+                <div vl-col-span="4" class="docs-block">03 / 04</div>
               </div>
             </div>
           </div>
-          <pre><code>{`<section class="kos-composition">
-  <div class="kos-grid">
-    <div kos-col-span="8">Feature</div>
-    <div kos-col-span="4">Supporting copy</div>
+          <pre><code>{`<section class="vl-composition">
+  <div class="vl-grid">
+    <div vl-col-span="8">Feature</div>
+    <div vl-col-span="4">Supporting copy</div>
   </div>
-  <div class="kos-grid">
-    <div kos-col-span="4">One</div>
-    <div kos-col-span="4">Two</div>
-    <div kos-col-span="4">Three</div>
+  <div class="vl-grid">
+    <div vl-col-span="4">One</div>
+    <div vl-col-span="4">Two</div>
+    <div vl-col-span="4">Three</div>
   </div>
 </section>`}</code></pre>
           <p class="docs-small-note">Resize the browser to see the composition adapt. The breakpoint is based on its container width, not only the viewport.</p>
 
           <h3>Automatic layout versus proportional layout</h3>
-          <p>For cards that should fit as space allows, leave off span attributes. Kōshi uses <code>auto-fit</code> and <code>--kos-grid-min-item-size</code>. Add spans when the relationship between blocks matters.</p>
-          <div class="kos-grid docs-auto-demo" style="--kos-grid-min-item-size: 9rem; --kos-gutter: .75rem">
+          <p>For cards that should fit as space allows, leave off span attributes. Kōshi uses <code>auto-fit</code> and <code>--vl-grid-min-item-size</code>. Add spans when the relationship between blocks matters.</p>
+          <div class="vl-grid docs-auto-demo" style="--vl-grid-min-item-size: 9rem; --vl-gutter: .75rem">
             <div class="docs-block">AUTO / 01</div>
             <div class="docs-block docs-block--light">AUTO / 02</div>
             <div class="docs-block">AUTO / 03</div>
           </div>
-          <pre><code>{`<div class="kos-grid" style="--kos-grid-min-item-size: 9rem">
+          <pre><code>{`<div class="vl-grid" style="--vl-grid-min-item-size: 9rem">
   <article>Card one</article>
   <article>Card two</article>
   <article>Card three</article>
@@ -208,28 +208,28 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           <pre><code>{`<link rel="stylesheet" href="/downloads/koshi.css" />`}</code></pre>
           <p>For an Astro project, you can instead import the source stylesheet directly from <code>src/styles/koshi.css</code>. The Composition Lab itself uses Vue, but the grid system does not.</p>
           <h3>Cascade Layer Integration</h3>
-          <p>Kōshi's rules are enclosed in <code>@layer kos-grid</code>. This allows modern web applications using CSS cascade layers to integrate Kōshi into their layer priority hierarchy with zero specificity conflicts:</p>
+          <p>Kōshi's rules are enclosed in <code>@layer vl-grid</code>. This allows modern web applications using CSS cascade layers to integrate Kōshi into their layer priority hierarchy with zero specificity conflicts:</p>
           <pre><code>{`/* Define your application's cascade layer order */
-@layer reset, kos-grid, components, utilities;
+@layer reset, vl-grid, components, utilities;
 
-@import url("/downloads/koshi.css") layer(kos-grid);`}</code></pre>
+@import url("/downloads/koshi.css") layer(vl-grid);`}</code></pre>
           <p>Standalone unlayered stylesheets can override Kōshi rules naturally without resorting to <code>!important</code>.</p>
         </section>
         <section id="containers">
           <h2>Containers</h2>
-          <p><code>.kos-container</code> centers content and applies a maximum width. Choose a width with the <code>container-type</code> attribute.</p>
-          <pre><code>{`<div class="kos-container">Default width</div>
-<div class="kos-container" container-type="narrow">Narrow</div>
-<div class="kos-container" container-type="wide">Wide</div>
-<div class="kos-container" container-type="full-bleed">Full bleed</div>`}</code></pre>
+          <p><code>.vl-container</code> centers content and applies a maximum width. Choose a width with the <code>container-type</code> attribute.</p>
+          <pre><code>{`<div class="vl-container">Default width</div>
+<div class="vl-container" container-type="narrow">Narrow</div>
+<div class="vl-container" container-type="wide">Wide</div>
+<div class="vl-container" container-type="full-bleed">Full bleed</div>`}</code></pre>
           <p>Default maximum widths are 75rem (default), 48rem (narrow), and 90rem (wide). Edge gutters scale continuously via <code>clamp(1rem, 3.5vw, 3.5rem)</code> without abrupt media-query jumps. Maximum widths and offsets can be customized with CSS custom properties.</p>
         </section>
         <section id="columns">
           <h2>Columns & spans</h2>
-          <p>By default, <code>.kos-grid</code> creates an intrinsic auto-fit layout. Adding <code>kos-col-span</code> to a direct child automatically switches the grid to twelve proportional tracks, without needing <code>kos-cols="12"</code>. Use <code>kos-cols</code> to explicitly choose a fixed track count from 1 to 12 (plus widescreen 16).</p>
-          <pre><code>{`<div class="kos-grid" kos-cols="12">
-  <article kos-col-span="8">Main</article>
-  <aside kos-col-span="4">Aside</aside>
+          <p>By default, <code>.vl-grid</code> creates an intrinsic auto-fit layout. Adding <code>vl-col-span</code> to a direct child automatically switches the grid to twelve proportional tracks, without needing <code>vl-cols="12"</code>. Use <code>vl-cols</code> to explicitly choose a fixed track count from 1 to 12 (plus widescreen 16).</p>
+          <pre><code>{`<div class="vl-grid" vl-cols="12">
+  <article vl-col-span="8">Main</article>
+  <aside vl-col-span="4">Aside</aside>
 </div>`}</code></pre>
           <p>Explicit column counts remain fixed unless you opt into a responsive composition context. Narrow viewports may need an appropriate responsive wrapper.</p>
 
@@ -237,21 +237,21 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           <p>Need 16 columns for widescreen dashboards, 24 for dense Swiss typography, or an unusual number of tracks? Kōshi provides two ways to break out of the 12-column foundation without SCSS or build steps:</p>
           
           <h4>1. Universal CSS Variable Pipeline (All Browsers)</h4>
-          <p>Set <code>--kos-cols</code> on the grid and <code>--kos-col-span</code> on any item. This works in 100% of browsers today with zero dependencies:</p>
+          <p>Set <code>--vl-cols</code> on the grid and <code>--vl-col-span</code> on any item. This works in 100% of browsers today with zero dependencies:</p>
           <pre><code>{`<!-- 16-column widescreen dashboard -->
-<div class="kos-grid" style="--kos-cols: 16">
-  <main style="--kos-col-span: 11">Main content (11 of 16)</main>
-  <aside style="--kos-col-span: 5">Sidebar (5 of 16)</aside>
+<div class="vl-grid" style="--vl-cols: 16">
+  <main style="--vl-col-span: 11">Main content (11 of 16)</main>
+  <aside style="--vl-col-span: 5">Sidebar (5 of 16)</aside>
 </div>`}</code></pre>
 
           <h4>2. Progressive Enhancement with Typed <code>attr()</code> (Chrome 133+)</h4>
           <p>In browsers supporting modern <strong>CSS Values and Units Level 5</strong>, Kōshi automatically parses integer attribute values natively without hardcoded classes:</p>
           <pre><code>{`<!-- Automatically resolves dynamic integer counts in modern browsers -->
-<div class="kos-grid" kos-cols="16">
-  <div kos-col-span="10">10 tracks</div>
-  <div kos-col-span="6">6 tracks</div>
+<div class="vl-grid" vl-cols="16">
+  <div vl-col-span="10">10 tracks</div>
+  <div vl-col-span="6">6 tracks</div>
 </div>`}</code></pre>
-          <p class="docs-small-note">For guaranteed cross-browser consistency across legacy Safari and Firefox, use the <code>style="--kos-cols: N"</code> custom property pattern for arbitrary tracks beyond 12.</p>
+          <p class="docs-small-note">For guaranteed cross-browser consistency across legacy Safari and Firefox, use the <code>style="--vl-cols: N"</code> custom property pattern for arbitrary tracks beyond 12.</p>
         </section>
         <section id="subgrid">
           <h2>Subgrid alignment</h2>
@@ -259,22 +259,22 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             When building cards side-by-side, differing headline lengths and paragraph copy usually push action buttons down unevenly. Native CSS Subgrid solves this by letting nested card elements participate directly in the parent grid's tracks.
           </p>
           <p>
-            Add <code>kos-subgrid</code> (or <code>kos-subgrid="rows"</code>) along with <code>kos-row-span="3"</code> to each card. Notice in the live example below how every headline row, body text block, and bottom action link locks onto the exact same horizontal alignment across all three columns—regardless of how much text is inside:
+            Add <code>vl-subgrid</code> (or <code>vl-subgrid="rows"</code>) along with <code>vl-row-span="3"</code> to each card. Notice in the live example below how every headline row, body text block, and bottom action link locks onto the exact same horizontal alignment across all three columns—regardless of how much text is inside:
           </p>
 
           <div class="docs-subgrid-demo">
-            <div class="kos-grid" kos-cols="3">
-              <article kos-col-span="1" kos-row-span="3" kos-subgrid class="docs-subgrid-card">
+            <div class="vl-grid" vl-cols="3">
+              <article vl-col-span="1" vl-row-span="3" vl-subgrid class="docs-subgrid-card">
                 <h4>01 / Concise Thought</h4>
                 <p>A compact single-sentence thought.</p>
                 <a href="#subgrid" class="docs-subgrid-action">Explore track ↗</a>
               </article>
-              <article kos-col-span="1" kos-row-span="3" kos-subgrid class="docs-subgrid-card">
+              <article vl-col-span="1" vl-row-span="3" vl-subgrid class="docs-subgrid-card">
                 <h4>02 / Variable Multi-Line Headline Across Columns</h4>
                 <p>Card descriptions and headings frequently vary in length. Subgrid guarantees that neighboring rows expand to match the tallest sibling automatically.</p>
                 <a href="#subgrid" class="docs-subgrid-action">Explore track ↗</a>
               </article>
-              <article kos-col-span="1" kos-row-span="3" kos-subgrid class="docs-subgrid-card">
+              <article vl-col-span="1" vl-row-span="3" vl-subgrid class="docs-subgrid-card">
                 <h4>03 / Balanced Baseline</h4>
                 <p>The action links below are perfectly locked to the same horizontal line.</p>
                 <a href="#subgrid" class="docs-subgrid-action">Explore track ↗</a>
@@ -282,173 +282,173 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             </div>
           </div>
 
-          <pre><code>{`<div class="kos-grid" kos-cols="3">
+          <pre><code>{`<div class="vl-grid" vl-cols="3">
   <!-- Each card spans 3 rows and participates in parent row tracks -->
-  <article kos-col-span="1" kos-row-span="3" kos-subgrid class="card">
+  <article vl-col-span="1" vl-row-span="3" vl-subgrid class="card">
     <h4>Short Title</h4>
     <p>Compact copy.</p>
     <a href="#">Action ↗</a>
   </article>
 
-  <article kos-col-span="1" kos-row-span="3" kos-subgrid class="card">
+  <article vl-col-span="1" vl-row-span="3" vl-subgrid class="card">
     <h4>Much Longer Headline Across Multiple Lines</h4>
     <p>Longer body copy that expands row 2 for all cards...</p>
     <a href="#">Action ↗</a>
   </article>
 
-  <article kos-col-span="1" kos-row-span="3" kos-subgrid class="card">
+  <article vl-col-span="1" vl-row-span="3" vl-subgrid class="card">
     <h4>Balanced Form</h4>
     <p>Aligned automatically via native CSS Subgrid tracks.</p>
     <a href="#">Action ↗</a>
   </article>
 </div>`}</code></pre>
-          <p class="docs-small-note">Subgrid requires the element to span multiple tracks on the parent grid (e.g. <code>kos-row-span="3"</code>). Use <code>kos-subgrid="cols"</code> to inherit column tracks instead, or <code>kos-subgrid="both"</code> for full 2D track synchronization.</p>
+          <p class="docs-small-note">Subgrid requires the element to span multiple tracks on the parent grid (e.g. <code>vl-row-span="3"</code>). Use <code>vl-subgrid="cols"</code> to inherit column tracks instead, or <code>vl-subgrid="both"</code> for full 2D track synchronization.</p>
         </section>
         <section id="gaps">
           <h2>Gutters</h2>
-          <p>Gaps default to 1.5rem. Use the gap utilities or override <code>--kos-gutter</code> for custom spacing.</p>
-          <pre><code>{`<div class="kos-grid kos-gap-4" kos-cols="3">...</div>
-<div class="kos-grid" kos-cols="12" style="--kos-gutter: 2rem">...</div>`}</code></pre>
-          <p>Available utilities are <code>.kos-gap-0</code>, <code>.kos-gap-2</code>, <code>.kos-gap-4</code>, <code>.kos-gap-6</code>, and <code>.kos-gap-8</code>. Native CSS Grid fractional tracks account for gutters automatically.</p>
+          <p>Gaps default to 1.5rem. Use the gap utilities or override <code>--vl-gutter</code> for custom spacing.</p>
+          <pre><code>{`<div class="vl-grid vl-gap-4" vl-cols="3">...</div>
+<div class="vl-grid" vl-cols="12" style="--vl-gutter: 2rem">...</div>`}</code></pre>
+          <p>Available utilities are <code>.vl-gap-0</code>, <code>.vl-gap-2</code>, <code>.vl-gap-4</code>, <code>.vl-gap-6</code>, and <code>.vl-gap-8</code>. Native CSS Grid fractional tracks account for gutters automatically.</p>
         </section>
         <section id="offsets">
           <h2>Offsets</h2>
-          <p>Use <code>kos-offset</code> values 1–6 to set a child's starting grid line. Offsets are explicit positions, not additive margins: ensure the offset and span fit within the grid.</p>
-          <pre><code>{`<div class="kos-grid" kos-cols="12">
-  <article kos-col-span="6" kos-offset="3">Shifted content</article>
+          <p>Use <code>vl-offset</code> values 1–6 to set a child's starting grid line. Offsets are explicit positions, not additive margins: ensure the offset and span fit within the grid.</p>
+          <pre><code>{`<div class="vl-grid" vl-cols="12">
+  <article vl-col-span="6" vl-offset="3">Shifted content</article>
 </div>`}</code></pre>
           <p>For example, offset 3 starts on grid line 4; with span 6 it ends at line 10. An offset plus a span that exceeds the grid can create implicit tracks, so choose combinations deliberately.</p>
         </section>
         <section id="responsive">
           <h2>Responsive compositions</h2>
-          <p>Add <code>.kos-composition</code> around one or more fixed grids to opt into container-query responsiveness. Direct child columns stack into a single column according to the container's width, not the global viewport.</p>
-          <pre><code>{`<section class="kos-composition">
-  <div class="kos-grid" kos-cols="12">
-    <div kos-col-span="7">Visual</div>
-    <div kos-col-span="5">Copy</div>
+          <p>Add <code>.vl-composition</code> around one or more fixed grids to opt into container-query responsiveness. Direct child columns stack into a single column according to the container's width, not the global viewport.</p>
+          <pre><code>{`<section class="vl-composition">
+  <div class="vl-grid" vl-cols="12">
+    <div vl-col-span="7">Visual</div>
+    <div vl-col-span="5">Copy</div>
   </div>
 </section>`}</code></pre>
           <h3>Tiered Collapse Breakpoints</h3>
-          <p>Control exactly when stacking occurs with <code>kos-collapse</code>:</p>
+          <p>Control exactly when stacking occurs with <code>vl-collapse</code>:</p>
           <ul>
-            <li><code>kos-collapse="sm"</code>: Collapses at <strong>32rem</strong> (compact widgets, card containers).</li>
-            <li>Default / <code>kos-collapse="md"</code>: Standard collapse at <strong>48rem</strong>.</li>
-            <li><code>kos-collapse="lg"</code>: Collapses early at <strong>64rem</strong> (dense multi-track layouts).</li>
-            <li><code>kos-collapse="none"</code>: Prevents stacking entirely, preserving fixed columns at all container sizes.</li>
+            <li><code>vl-collapse="sm"</code>: Collapses at <strong>32rem</strong> (compact widgets, card containers).</li>
+            <li>Default / <code>vl-collapse="md"</code>: Standard collapse at <strong>48rem</strong>.</li>
+            <li><code>vl-collapse="lg"</code>: Collapses early at <strong>64rem</strong> (dense multi-track layouts).</li>
+            <li><code>vl-collapse="none"</code>: Prevents stacking entirely, preserving fixed columns at all container sizes.</li>
           </ul>
           <pre><code>{`<!-- Small container collapse (e.g. sidebar widget) -->
-<section class="kos-composition" kos-collapse="sm">
-  <div class="kos-grid" kos-cols="3">...</div>
+<section class="vl-composition" vl-collapse="sm">
+  <div class="vl-grid" vl-cols="3">...</div>
 </section>
 
 <!-- Fixed layout that never collapses -->
-<section class="kos-composition" kos-collapse="none">
-  <div class="kos-grid" kos-cols="4">...</div>
+<section class="vl-composition" vl-collapse="none">
+  <div class="vl-grid" vl-cols="4">...</div>
 </section>`}</code></pre>
           <p>This opt-in behavior leaves other fixed grids unchanged and respects container boundaries wherever the composition is embedded.</p>
         </section>
         <section id="ratios">
           <h2>Aspect ratio framing</h2>
-          <p>Prevent Cumulative Layout Shift (CLS) and maintain visual cadence using <code>kos-ratio</code>. Useful on image containers, video embeds, and editorial hero slots.</p>
+          <p>Prevent Cumulative Layout Shift (CLS) and maintain visual cadence using <code>vl-ratio</code>. Useful on image containers, video embeds, and editorial hero slots.</p>
           <div class="docs-ratio-demo">
-            <div class="kos-grid" style="--kos-grid-min-item-size: 130px; --kos-gutter: 14px">
-              <div kos-ratio="16/9" class="docs-ratio-card">
+            <div class="vl-grid" style="--vl-grid-min-item-size: 130px; --vl-gutter: 14px">
+              <div vl-ratio="16/9" class="docs-ratio-card">
                 <strong>16 / 9</strong>
                 <span>Widescreen · 1.77:1</span>
               </div>
-              <div kos-ratio="4/3" class="docs-ratio-card">
+              <div vl-ratio="4/3" class="docs-ratio-card">
                 <strong>4 / 3</strong>
                 <span>Classic · 1.33:1</span>
               </div>
-              <div kos-ratio="1/1" class="docs-ratio-card">
+              <div vl-ratio="1/1" class="docs-ratio-card">
                 <strong>1 / 1</strong>
                 <span>Square · 1:1</span>
               </div>
-              <div kos-ratio="silver" class="docs-ratio-card">
+              <div vl-ratio="silver" class="docs-ratio-card">
                 <strong>Silver</strong>
                 <span>Compact · 1:1.414</span>
               </div>
-              <div kos-ratio="golden" class="docs-ratio-card">
+              <div vl-ratio="golden" class="docs-ratio-card">
                 <strong>Golden</strong>
                 <span>Portrait · 1.618:1</span>
               </div>
             </div>
           </div>
           <pre><code>{`<!-- Media container with aspect-ratio framing -->
-<div kos-ratio="16/9">
+<div vl-ratio="16/9">
   <img src="/visual.webp" alt="Editorial scene" />
 </div>
 
 <!-- Silver ratio portrait / column card (1:1.414) -->
-<article kos-col-span="4" kos-ratio="silver">
+<article vl-col-span="4" vl-ratio="silver">
   <img src="/portrait.webp" alt="Feature portrait" />
 </article>
 
 <!-- Golden ratio framing (1.618:1) -->
-<article kos-col-span="4" kos-ratio="golden">
+<article vl-col-span="4" vl-ratio="golden">
   <img src="/editorial.webp" alt="Editorial feature" />
 </article>`}</code></pre>
           <p>Available values: <code>16/9</code>, <code>4/3</code>, <code>1/1</code> (or <code>square</code>), <code>3/4</code>, <code>golden</code> (1.618:1), and <code>silver</code> (1:1.414). Inner media automatically expands to fill the container with <code>object-fit: cover</code>.</p>
         </section>
         <section id="visualizer">
           <h2>Lattice visualizer (Debug mode)</h2>
-          <p>Kōshi includes a zero-JavaScript visual debugging mode. Add the <code>kos-debug</code> attribute to any grid or composition to project subtle vermilion lattice guides and automatic track badges across children.</p>
+          <p>Kōshi includes a zero-JavaScript visual debugging mode. Add the <code>vl-debug</code> attribute to any grid or composition to project subtle vermilion lattice guides and automatic track badges across children.</p>
           <div class="docs-composition-demo">
-            <div class="kos-composition" kos-debug>
-              <div class="kos-grid docs-block-grid" kos-cols="12">
-                <div kos-col-span="8" class="docs-block docs-block--feature"><span>FEATURE / 08</span><strong>Lattice visualizer active.</strong></div>
-                <div kos-col-span="4" class="docs-block docs-block--light docs-block--feature"><span>SIDEBAR / 04</span><strong>Automatic badge tags.</strong></div>
+            <div class="vl-composition" vl-debug>
+              <div class="vl-grid docs-block-grid" vl-cols="12">
+                <div vl-col-span="8" class="docs-block docs-block--feature"><span>FEATURE / 08</span><strong>Lattice visualizer active.</strong></div>
+                <div vl-col-span="4" class="docs-block docs-block--light docs-block--feature"><span>SIDEBAR / 04</span><strong>Automatic badge tags.</strong></div>
               </div>
-              <div class="kos-grid docs-block-grid" kos-cols="12">
-                <div kos-col-span="4" class="docs-block">01 / 04</div>
-                <div kos-col-span="4" class="docs-block docs-block--light">02 / 04</div>
-                <div kos-col-span="4" class="docs-block">03 / 04</div>
+              <div class="vl-grid docs-block-grid" vl-cols="12">
+                <div vl-col-span="4" class="docs-block">01 / 04</div>
+                <div vl-col-span="4" class="docs-block docs-block--light">02 / 04</div>
+                <div vl-col-span="4" class="docs-block">03 / 04</div>
               </div>
             </div>
           </div>
-          <pre><code>{`<!-- Add kos-debug while designing; remove for production -->
-<section class="kos-composition" kos-debug>
-  <div class="kos-grid">
-    <div kos-col-span="8">Feature</div>
-    <div kos-col-span="4">Sidebar</div>
+          <pre><code>{`<!-- Add vl-debug while designing; remove for production -->
+<section class="vl-composition" vl-debug>
+  <div class="vl-grid">
+    <div vl-col-span="8">Feature</div>
+    <div vl-col-span="4">Sidebar</div>
   </div>
 </section>`}</code></pre>
           <p>Every column card automatically displays its track span (e.g. <code>08 / 12</code>) in a non-destructive overlay that doesn't affect page layout or pointer events.</p>
         </section>
         <section id="flex">
           <h2>Flexbox & intentional flow</h2>
-          <p>Use <code>.kos-flex-grid</code> for dynamic, content-driven distribution and wrapping. In Kōshi, automatic sizing is fluid, explicit sizing is deliberate, and growth is intentional.</p>
+          <p>Use <code>.vl-flex-grid</code> for dynamic, content-driven distribution and wrapping. In Kōshi, automatic sizing is fluid, explicit sizing is deliberate, and growth is intentional.</p>
 
           <h3>1. Automatic fluid sizing</h3>
           <p>Unspanned items share available space with automatic fluid sizing (<code>flex: 1 1 16rem</code>). Each item grows equally to fill the row.</p>
-          <pre><code>{`<div class="kos-flex-grid">
+          <pre><code>{`<div class="vl-flex-grid">
   <div>Automatic item A</div>
   <div>Automatic item B</div>
 </div>`}</code></pre>
 
           <h3>2. Intentional proportional sizing</h3>
-          <p>Adding <code>kos-col-span</code> (supported values 1 through 12) establishes an exact gutter-deducted proportional basis (e.g. <code>kos-col-span="4"</code> is 4 of 12 tracks). Supported numeric spans default to <code>flex-grow: 0</code>. Unoccupied space on incomplete rows is intentionally preserved as <em>Negative space</em> (negative space) rather than automatically filled. Unspanned items and invalid, empty, or custom span attributes retain automatic fluid sizing (<code>flex-grow: 1</code>).</p>
-          <pre><code>{`<div class="kos-flex-grid">
-  <div kos-col-span="4">Four-column basis (384px in 1200px)</div>
-  <div kos-col-span="4">Four-column basis (384px in 1200px)</div>
+          <p>Adding <code>vl-col-span</code> (supported values 1 through 12) establishes an exact gutter-deducted proportional basis (e.g. <code>vl-col-span="4"</code> is 4 of 12 tracks). Supported numeric spans default to <code>flex-grow: 0</code>. Unoccupied space on incomplete rows is intentionally preserved as <em>Negative space</em> (negative space) rather than automatically filled. Unspanned items and invalid, empty, or custom span attributes retain automatic fluid sizing (<code>flex-grow: 1</code>).</p>
+          <pre><code>{`<div class="vl-flex-grid">
+  <div vl-col-span="4">Four-column basis (384px in 1200px)</div>
+  <div vl-col-span="4">Four-column basis (384px in 1200px)</div>
   <!-- Remaining 408px is preserved as intentional negative space -->
 </div>`}</code></pre>
 
           <h3>3. Explicit growth (opt-in expansion)</h3>
-          <p>When you want an explicitly spanned item to expand and consume positive free space on an incomplete row, opt into growth using <code>kos-grow="1"</code>. This also serves as the migration path for authors upgrading from v0.1.0 who relied on automatic expansion.</p>
-          <pre><code>{`<div class="kos-flex-grid">
-  <div kos-col-span="4" kos-grow="1">
+          <p>When you want an explicitly spanned item to expand and consume positive free space on an incomplete row, opt into growth using <code>vl-grow="1"</code>. This also serves as the migration path for authors upgrading from v0.1.0 who relied on automatic expansion.</p>
+          <pre><code>{`<div class="vl-flex-grid">
+  <div vl-col-span="4" vl-grow="1">
     Fluid expansion (consumes available positive free space)
   </div>
 </div>`}</code></pre>
 
           <h3>4. Weighted growth</h3>
-          <p>When multiple items opt into growth, <code>kos-grow="1"</code>, <code>kos-grow="2"</code>, and <code>kos-grow="3"</code> distribute positive free space proportionally. A weight of 2 receives double the free space of weight 1.</p>
-          <pre><code>{`<div class="kos-flex-grid">
-  <div kos-col-span="4" kos-grow="1">
+          <p>When multiple items opt into growth, <code>vl-grow="1"</code>, <code>vl-grow="2"</code>, and <code>vl-grow="3"</code> distribute positive free space proportionally. A weight of 2 receives double the free space of weight 1.</p>
+          <pre><code>{`<div class="vl-flex-grid">
+  <div vl-col-span="4" vl-grow="1">
     One share of free space
   </div>
-  <div kos-col-span="4" kos-grow="2">
+  <div vl-col-span="4" vl-grow="2">
     Two shares of free space
   </div>
 </div>`}</code></pre>
@@ -456,9 +456,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 
           <h3>5. Natural wrapping</h3>
           <p>When the combined spans of items exceed 12 tracks, items wrap naturally to the next line. Each wrapped item preserves its non-growing proportional basis under supported conditions.</p>
-          <pre><code>{`<div class="kos-flex-grid">
-  <div kos-col-span="4">Span 4 (Row 1)</div>
-  <div kos-col-span="10">Span 10 (Wraps to Row 2, stays 10 tracks wide)</div>
+          <pre><code>{`<div class="vl-flex-grid">
+  <div vl-col-span="4">Span 4 (Row 1)</div>
+  <div vl-col-span="10">Span 10 (Wraps to Row 2, stays 10 tracks wide)</div>
 </div>`}</code></pre>
 
           <p class="docs-small-note">Note: Custom fractional spans via CSS variables apply specifically to CSS Grid. In Flexbox, explicit column spans 1 through 12 establish the gutter-calculated proportional basis and default to non-growing (<code>flex-grow: 0</code>); invalid or custom values fall through to automatic fluid sizing.</p>
@@ -477,116 +477,116 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             </thead>
             <tbody>
               <tr>
-                <td><code>kos-cols</code></td>
+                <td><code>vl-cols</code></td>
                 <td><code>"1"</code>–<code>"12"</code> | <code>"16"</code> | <code>"custom"</code></td>
                 <td><code>auto-fit</code> (or <code>12</code> if spans exist)</td>
                 <td>Grid</td>
                 <td>Fixed or custom column track counts</td>
               </tr>
               <tr>
-                <td><code>--kos-cols</code></td>
+                <td><code>--vl-cols</code></td>
                 <td>Integer (e.g. <code>5</code>, <code>16</code>, <code>24</code>)</td>
                 <td><code>12</code></td>
                 <td>Grid</td>
-                <td>Custom column count when <code>kos-cols="custom"</code></td>
+                <td>Custom column count when <code>vl-cols="custom"</code></td>
               </tr>
               <tr>
-                <td><code>kos-col-span</code></td>
+                <td><code>vl-col-span</code></td>
                 <td><code>"1"</code>–<code>"12"</code> | <code>"custom"</code></td>
                 <td><code>1</code> (or auto)</td>
                 <td>Grid & Flex</td>
                 <td>Column track span (Grid) or proportional basis (Flex)</td>
               </tr>
               <tr>
-                <td><code>--kos-col-span</code></td>
+                <td><code>--vl-col-span</code></td>
                 <td>Integer (e.g. <code>6</code>, <code>8</code>)</td>
                 <td><code>1</code></td>
                 <td>Grid</td>
-                <td>Custom column track span when <code>kos-col-span="custom"</code></td>
+                <td>Custom column track span when <code>vl-col-span="custom"</code></td>
               </tr>
               <tr>
-                <td><code>kos-row-span</code></td>
+                <td><code>vl-row-span</code></td>
                 <td><code>"1"</code>–<code>"6"</code> | <code>"custom"</code></td>
                 <td><code>1</code></td>
                 <td>Grid</td>
                 <td>Span CSS Grid row tracks</td>
               </tr>
               <tr>
-                <td><code>--kos-row-span</code></td>
+                <td><code>--vl-row-span</code></td>
                 <td>Integer (e.g. <code>2</code>, <code>3</code>)</td>
                 <td><code>1</code></td>
                 <td>Grid</td>
-                <td>Custom row track span when <code>kos-row-span="custom"</code></td>
+                <td>Custom row track span when <code>vl-row-span="custom"</code></td>
               </tr>
               <tr>
-                <td><code>kos-offset</code></td>
+                <td><code>vl-offset</code></td>
                 <td><code>"1"</code>–<code>"6"</code></td>
                 <td>None</td>
                 <td>Grid</td>
                 <td>Shift starting column track line (e.g. 2 starts at line 3)</td>
               </tr>
               <tr>
-                <td><code>kos-grow</code></td>
+                <td><code>vl-grow</code></td>
                 <td><code>"0"</code> | <code>"1"</code> | <code>"2"</code> | <code>"3"</code></td>
                 <td><code>1</code> (unspanned / invalid), <code>0</code> (spanned 1–12)</td>
                 <td>Flex</td>
                 <td>Opt-in and weighted positive free space distribution</td>
               </tr>
               <tr>
-                <td><code>kos-subgrid</code></td>
+                <td><code>vl-subgrid</code></td>
                 <td><code>"rows"</code> | <code>"cols"</code> | <code>"both"</code></td>
                 <td>None</td>
                 <td>Grid</td>
                 <td>Inherit parent grid tracks (CSS Subgrid)</td>
               </tr>
               <tr>
-                <td><code>kos-collapse</code></td>
+                <td><code>vl-collapse</code></td>
                 <td><code>"sm"</code> | <code>"md"</code> | <code>"lg"</code> | <code>"none"</code></td>
                 <td><code>md</code> (48rem / 768px)</td>
                 <td>Composition</td>
-                <td>Container query collapse threshold for .kos-composition</td>
+                <td>Container query collapse threshold for .vl-composition</td>
               </tr>
               <tr>
-                <td><code>kos-ratio</code></td>
+                <td><code>vl-ratio</code></td>
                 <td><code>"16/9"</code> | <code>"4/3"</code> | <code>"1/1"</code> | <code>"3/4"</code> | <code>"golden"</code> | <code>"silver"</code></td>
                 <td>None</td>
                 <td>All</td>
                 <td>Aspect ratio framing and anti-CLS media containment</td>
               </tr>
               <tr>
-                <td><code>kos-order</code></td>
+                <td><code>vl-order</code></td>
                 <td><code>"-4"</code>–<code>"4"</code></td>
                 <td><code>0</code></td>
                 <td>Grid & Flex</td>
                 <td>Visual display order (DOM source order preserved for focus)</td>
               </tr>
               <tr>
-                <td><code>kos-debug</code></td>
+                <td><code>vl-debug</code></td>
                 <td>Boolean attribute</td>
                 <td>None</td>
                 <td>All</td>
                 <td>Project pure-CSS lattice guides and column span badges</td>
               </tr>
               <tr>
-                <td><code>.kos-container</code></td>
+                <td><code>.vl-container</code></td>
                 <td><code>container-type="narrow|wide|full-bleed"</code></td>
                 <td>Default (75rem)</td>
                 <td>Container</td>
                 <td>Fluid centered container with clamp-scaled padding</td>
               </tr>
               <tr>
-                <td><code>.kos-flow</code></td>
+                <td><code>.vl-flow</code></td>
                 <td>CSS Class</td>
                 <td>None</td>
                 <td>Content</td>
                 <td>Vertical flow rhythm between sibling elements</td>
               </tr>
               <tr>
-                <td><code>--kos-section-space</code></td>
+                <td><code>--vl-section-space</code></td>
                 <td>CSS Length / <code>clamp()</code></td>
                 <td><code>clamp(2.5rem, 6vw, 6rem)</code></td>
                 <td>Composition</td>
-                <td>Vertical pacing between consecutive <code>.kos-composition</code> sections</td>
+                <td>Vertical pacing between consecutive <code>.vl-composition</code> sections</td>
               </tr>
             </tbody>
           </table>

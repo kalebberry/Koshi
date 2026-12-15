@@ -8,10 +8,10 @@ These diagrams are original abstractions, not screenshots or reproductions. The 
 Choose equal weight for peers; choose an anchor when one story leads. An 8:4 split is one option, not a requirement.
 
 ```html
-<section class="kos-composition">
-  <div class="kos-grid">
-    <article kos-col-span="8"><h2>Lead story</h2><p>Primary narrative.</p></article>
-    <aside kos-col-span="4"><h3>Related stories</h3><p>Supporting context.</p></aside>
+<section class="vl-composition">
+  <div class="vl-grid">
+    <article vl-col-span="8"><h2>Lead story</h2><p>Primary narrative.</p></article>
+    <aside vl-col-span="4"><h3>Related stories</h3><p>Supporting context.</p></aside>
   </div>
 </section>
 ```
@@ -22,9 +22,9 @@ Choose equal weight for peers; choose an anchor when one story leads. An 8:4 spl
 Retain shared alignment while varying section density. Use a centered reading passage between wider features if appropriate.
 
 ```html
-<section class="kos-composition">
-  <div class="kos-grid">
-    <article kos-col-span="8" kos-offset="2"><h2>Reading passage</h2><p>Supporting narrative.</p></article>
+<section class="vl-composition">
+  <div class="vl-grid">
+    <article vl-col-span="8" vl-offset="2"><h2>Reading passage</h2><p>Supporting narrative.</p></article>
   </div>
 </section>
 ```

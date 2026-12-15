@@ -3,12 +3,12 @@ import { test, expect } from '@playwright/test';
 /**
  * Kōshi Milestone 3: Container Query Characterization
  *
- * Measures and records empirical behavior of .kos-composition container queries:
- * - 32rem threshold (512px at 16px root font size) with kos-collapse="sm"
+ * Measures and records empirical behavior of .vl-composition container queries:
+ * - 32rem threshold (512px at 16px root font size) with vl-collapse="sm"
  * - 48rem threshold (768px at 16px root font size) default
- * - 64rem threshold (1024px at 16px root font size) with kos-collapse="lg"
+ * - 64rem threshold (1024px at 16px root font size) with vl-collapse="lg"
  * - Boundary transitions (immediately below, at, and immediately above)
- * - Behavior on CSS Grid (.kos-grid) vs. Flexbox (.kos-flex-grid)
+ * - Behavior on CSS Grid (.vl-grid) vs. Flexbox (.vl-flex-grid)
  */
 
 test.describe('Container Query Characterization Suite', () => {
@@ -22,10 +22,10 @@ test.describe('Container Query Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '760px';
       stage.innerHTML = `
-        <div class="kos-composition" id="comp-default">
-          <div class="kos-grid" kos-cols="12" id="grid-default">
-            <div kos-col-span="6" id="item-a">Card A</div>
-            <div kos-col-span="6" id="item-b">Card B</div>
+        <div class="vl-composition" id="comp-default">
+          <div class="vl-grid" vl-cols="12" id="grid-default">
+            <div vl-col-span="6" id="item-a">Card A</div>
+            <div vl-col-span="6" id="item-b">Card B</div>
           </div>
         </div>
       `;
@@ -54,16 +54,16 @@ test.describe('Container Query Characterization Suite', () => {
     expect(aAbove!.width).toBeCloseTo(378, 0);
   });
 
-  test('sm collapse threshold at 32rem (512px) with kos-collapse="sm"', async ({ page }) => {
+  test('sm collapse threshold at 32rem (512px) with vl-collapse="sm"', async ({ page }) => {
     // 500px is <= 32rem (512px) -> stacked
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '500px';
       stage.innerHTML = `
-        <div class="kos-composition" kos-collapse="sm" id="comp-sm">
-          <div class="kos-grid" kos-cols="12">
-            <div kos-col-span="6" id="sm-a">A</div>
-            <div kos-col-span="6" id="sm-b">B</div>
+        <div class="vl-composition" vl-collapse="sm" id="comp-sm">
+          <div class="vl-grid" vl-cols="12">
+            <div vl-col-span="6" id="sm-a">A</div>
+            <div vl-col-span="6" id="sm-b">B</div>
           </div>
         </div>
       `;
@@ -83,16 +83,16 @@ test.describe('Container Query Characterization Suite', () => {
     expect(Math.abs(aSide!.y - bSide!.y)).toBeLessThan(1.0);
   });
 
-  test('lg collapse threshold at 64rem (1024px) with kos-collapse="lg"', async ({ page }) => {
+  test('lg collapse threshold at 64rem (1024px) with vl-collapse="lg"', async ({ page }) => {
     // 1000px is <= 64rem (1024px) -> stacked
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1000px';
       stage.innerHTML = `
-        <div class="kos-composition" kos-collapse="lg" id="comp-lg">
-          <div class="kos-grid" kos-cols="12">
-            <div kos-col-span="6" id="lg-a">A</div>
-            <div kos-col-span="6" id="lg-b">B</div>
+        <div class="vl-composition" vl-collapse="lg" id="comp-lg">
+          <div class="vl-grid" vl-cols="12">
+            <div vl-col-span="6" id="lg-a">A</div>
+            <div vl-col-span="6" id="lg-b">B</div>
           </div>
         </div>
       `;
@@ -112,15 +112,15 @@ test.describe('Container Query Characterization Suite', () => {
     expect(Math.abs(aSide!.y - bSide!.y)).toBeLessThan(1.0);
   });
 
-  test('kos-collapse="none" disables collapse entirely regardless of container width', async ({ page }) => {
+  test('vl-collapse="none" disables collapse entirely regardless of container width', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '360px'; // Narrow mobile width
       stage.innerHTML = `
-        <div class="kos-composition" kos-collapse="none" id="comp-none">
-          <div class="kos-grid" kos-cols="12">
-            <div kos-col-span="6" id="none-a">A</div>
-            <div kos-col-span="6" id="none-b">B</div>
+        <div class="vl-composition" vl-collapse="none" id="comp-none">
+          <div class="vl-grid" vl-cols="12">
+            <div vl-col-span="6" id="none-a">A</div>
+            <div vl-col-span="6" id="none-b">B</div>
           </div>
         </div>
       `;
@@ -129,22 +129,22 @@ test.describe('Container Query Characterization Suite', () => {
     const a = await page.locator('#none-a').boundingBox();
     const b = await page.locator('#none-b').boundingBox();
 
-    // With kos-collapse="none", multi-column remains active even at 360px container width
+    // With vl-collapse="none", multi-column remains active even at 360px container width
     expect(Math.abs(a!.y - b!.y)).toBeLessThan(1.0);
     // (360 - 24) / 2 = 168px
     expect(a!.width).toBeCloseTo(168, 0);
   });
 
-  test('Flexbox inside .kos-composition is not affected by container collapse queries', async ({ page }) => {
-    // Characterize the empirical fact that .kos-composition rules only target .kos-grid, not .kos-flex-grid
+  test('Flexbox inside .vl-composition is not affected by container collapse queries', async ({ page }) => {
+    // Characterize the empirical fact that .vl-composition rules only target .vl-grid, not .vl-flex-grid
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '400px'; // Narrower than default 48rem (768px)
       stage.innerHTML = `
-        <div class="kos-composition" id="comp-flex">
-          <div class="kos-flex-grid" id="inner-flex">
-            <div kos-col-span="6" id="flex-a">Flex A</div>
-            <div kos-col-span="6" id="flex-b">Flex B</div>
+        <div class="vl-composition" id="comp-flex">
+          <div class="vl-flex-grid" id="inner-flex">
+            <div vl-col-span="6" id="flex-a">Flex A</div>
+            <div vl-col-span="6" id="flex-b">Flex B</div>
           </div>
         </div>
       `;
@@ -153,8 +153,8 @@ test.describe('Container Query Characterization Suite', () => {
     const flexA = await page.locator('#flex-a').boundingBox();
     const flexB = await page.locator('#flex-b').boundingBox();
 
-    // In .kos-flex-grid, spans 6 + 6 = 12 tracks: (400 - 24) / 2 = 188px
-    // Since .kos-composition has no rules for .kos-flex-grid, items do NOT force-stack to single column!
+    // In .vl-flex-grid, spans 6 + 6 = 12 tracks: (400 - 24) / 2 = 188px
+    // Since .vl-composition has no rules for .vl-flex-grid, items do NOT force-stack to single column!
     expect(Math.abs(flexA!.y - flexB!.y)).toBeLessThan(1.0);
     expect(flexA!.width).toBeCloseTo(188, 0);
   });

@@ -5,8 +5,8 @@ import { test, expect } from '@playwright/test';
  *
  * Behavioral Contract:
  * - Unspanned items retain automatic growth (flex: 1 1 16rem).
- * - Explicit column spans (kos-col-span="1..12") default to flex-grow: 0.
- * - Explicit growth modifiers (kos-grow="1..3") override the default.
+ * - Explicit column spans (vl-col-span="1..12") default to flex-grow: 0.
+ * - Explicit growth modifiers (vl-grow="1..3") override the default.
  * - flex-shrink: 1 is preserved across all items.
  */
 
@@ -20,7 +20,7 @@ test.describe('Decision D-1 — Explicit Flexbox Span Growth Contract', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="auto-flex">
+        <div class="vl-flex-grid" id="auto-flex">
           <div class="unspanned" id="auto-1">Auto 1</div>
           <div class="unspanned" id="auto-2">Auto 2</div>
         </div>
@@ -40,8 +40,8 @@ test.describe('Decision D-1 — Explicit Flexbox Span Growth Contract', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="span-flex">
-          <div kos-col-span="4" id="target-4">Span 4 Strict</div>
+        <div class="vl-flex-grid" id="span-flex">
+          <div vl-col-span="4" id="target-4">Span 4 Strict</div>
         </div>
       `;
     });
@@ -61,9 +61,9 @@ test.describe('Decision D-1 — Explicit Flexbox Span Growth Contract', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="two-span-flex">
-          <div kos-col-span="4" id="item-4a">Span 4 A</div>
-          <div kos-col-span="4" id="item-4b">Span 4 B</div>
+        <div class="vl-flex-grid" id="two-span-flex">
+          <div vl-col-span="4" id="item-4a">Span 4 A</div>
+          <div vl-col-span="4" id="item-4b">Span 4 B</div>
         </div>
       `;
     });
@@ -77,29 +77,29 @@ test.describe('Decision D-1 — Explicit Flexbox Span Growth Contract', () => {
     expect(b!.x - (a!.x + a!.width)).toBeCloseTo(24, 0);
   });
 
-  test('D-1.4: single span-4 with explicit kos-grow="1" expands to full row width (migration path)', async ({ page }) => {
+  test('D-1.4: single span-4 with explicit vl-grow="1" expands to full row width (migration path)', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid">
-          <div kos-col-span="4" kos-grow="1" id="migrated-item">Span 4 Grow 1</div>
+        <div class="vl-flex-grid">
+          <div vl-col-span="4" vl-grow="1" id="migrated-item">Span 4 Grow 1</div>
         </div>
       `;
     });
 
     const item = await page.locator('#migrated-item').boundingBox();
-    // Verifies migration path: consumers who want automatic growth can add kos-grow="1"
+    // Verifies migration path: consumers who want automatic growth can add vl-grow="1"
     expect(item!.width).toBeCloseTo(1200, 0);
   });
 
-  test('D-1.5: explicit span with kos-grow="0" enforces strict non-growing behavior today', async ({ page }) => {
+  test('D-1.5: explicit span with vl-grow="0" enforces strict non-growing behavior today', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid">
-          <div kos-col-span="4" kos-grow="0" id="strict-grow-0">Span 4 Grow 0</div>
+        <div class="vl-flex-grid">
+          <div vl-col-span="4" vl-grow="0" id="strict-grow-0">Span 4 Grow 0</div>
         </div>
       `;
     });
@@ -112,10 +112,10 @@ test.describe('Decision D-1 — Explicit Flexbox Span Growth Contract', () => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.innerHTML = `
-        <div class="kos-flex-grid">
+        <div class="vl-flex-grid">
           <div id="unspanned-shrink">Auto</div>
-          <div kos-col-span="6" id="spanned-shrink">Span 6</div>
-          <div kos-col-span="6" kos-grow="0" id="grow0-shrink">Grow 0</div>
+          <div vl-col-span="6" id="spanned-shrink">Span 6</div>
+          <div vl-col-span="6" vl-grow="0" id="grow0-shrink">Grow 0</div>
         </div>
       `;
     });
@@ -133,9 +133,9 @@ test.describe('Decision D-1 — Explicit Flexbox Span Growth Contract', () => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
-      let html = '<div class="kos-flex-grid" id="all-numeric-spans">';
+      let html = '<div class="vl-flex-grid" id="all-numeric-spans">';
       for (let i = 1; i <= 12; i++) {
-        html += `<div kos-col-span="${i}" id="numeric-span-${i}">Span ${i}</div>`;
+        html += `<div vl-col-span="${i}" id="numeric-span-${i}">Span ${i}</div>`;
       }
       html += '</div>';
       stage.innerHTML = html;
@@ -152,10 +152,10 @@ test.describe('Decision D-1 — Explicit Flexbox Span Growth Contract', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="invalid-spans-flex">
-          <div kos-col-span="13" id="invalid-13">Span 13</div>
-          <div kos-col-span="foo" id="invalid-foo">Span Foo</div>
-          <div kos-col-span="-1" id="invalid-neg">Span -1</div>
+        <div class="vl-flex-grid" id="invalid-spans-flex">
+          <div vl-col-span="13" id="invalid-13">Span 13</div>
+          <div vl-col-span="foo" id="invalid-foo">Span Foo</div>
+          <div vl-col-span="-1" id="invalid-neg">Span -1</div>
         </div>
       `;
     });
@@ -170,13 +170,13 @@ test.describe('Decision D-1 — Explicit Flexbox Span Growth Contract', () => {
     expect(gNeg).toBe('1');
   });
 
-  test('D-1.9: empty span attribute (kos-col-span="") retains automatic sizing behavior (flex-grow: 1)', async ({ page }) => {
+  test('D-1.9: empty span attribute (vl-col-span="") retains automatic sizing behavior (flex-grow: 1)', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid">
-          <div kos-col-span="" id="empty-span">Empty Span</div>
+        <div class="vl-flex-grid">
+          <div vl-col-span="" id="empty-span">Empty Span</div>
           <div id="unspanned-sibling">Unspanned Sibling</div>
         </div>
       `;
@@ -189,13 +189,13 @@ test.describe('Decision D-1 — Explicit Flexbox Span Growth Contract', () => {
     expect(gSibling).toBe('1');
   });
 
-  test('D-1.10: custom Grid span attribute (kos-col-span="custom") in Flexbox retains automatic sizing (flex-grow: 1)', async ({ page }) => {
+  test('D-1.10: custom Grid span attribute (vl-col-span="custom") in Flexbox retains automatic sizing (flex-grow: 1)', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid">
-          <div kos-col-span="custom" style="--kos-col-span: 4;" id="custom-flex-item">Custom Grid Span in Flex</div>
+        <div class="vl-flex-grid">
+          <div vl-col-span="custom" style="--vl-col-span: 4;" id="custom-flex-item">Custom Grid Span in Flex</div>
         </div>
       `;
     });
@@ -210,14 +210,14 @@ test.describe('Decision D-1 — Explicit Flexbox Span Growth Contract', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid">
+        <div class="vl-flex-grid">
           <!-- Supported numeric span with explicit growth -->
-          <div kos-col-span="4" kos-grow="2" id="override-span-2">Span 4 Grow 2</div>
-          <div kos-col-span="4" kos-grow="3" id="override-span-3">Span 4 Grow 3</div>
+          <div vl-col-span="4" vl-grow="2" id="override-span-2">Span 4 Grow 2</div>
+          <div vl-col-span="4" vl-grow="3" id="override-span-3">Span 4 Grow 3</div>
           <!-- Invalid span with explicit zero growth -->
-          <div kos-col-span="13" kos-grow="0" id="override-invalid-0">Invalid 13 Grow 0</div>
+          <div vl-col-span="13" vl-grow="0" id="override-invalid-0">Invalid 13 Grow 0</div>
           <!-- Custom span with explicit zero growth -->
-          <div kos-col-span="custom" kos-grow="0" id="override-custom-0">Custom Grow 0</div>
+          <div vl-col-span="custom" vl-grow="0" id="override-custom-0">Custom Grow 0</div>
         </div>
       `;
     });
@@ -238,10 +238,10 @@ test.describe('Decision D-1 — Explicit Flexbox Span Growth Contract', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="wrap-check">
+        <div class="vl-flex-grid" id="wrap-check">
           <!-- 4 + 10 = 14 > 12 -> item 10 wraps to second row -->
-          <div kos-col-span="4" id="wrap-item-4">Span 4</div>
-          <div kos-col-span="10" id="wrap-item-10">Span 10</div>
+          <div vl-col-span="4" id="wrap-item-4">Span 4</div>
+          <div vl-col-span="10" id="wrap-item-10">Span 10</div>
         </div>
       `;
     });

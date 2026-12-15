@@ -72,16 +72,16 @@ const benchmarkTrials = [
     taskId: 'task-1-hero',
     taskTitle: 'Task 1: Asymmetric Editorial Hero',
     condition: 'B',
-    description: 'Condition B (Kōshi Core + Public Docs): kos-cols="12" kos-col-span="8"/"4"',
+    description: 'Condition B (Kōshi Core + Public Docs): vl-cols="12" vl-col-span="8"/"4"',
     contextRetrievedFiles: ['evaluations/koshi-agent/fixtures/public-koshi-docs.md'],
     contextWords: 750,
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12">
-          <div kos-col-span="8" kos-ratio="16/9" style="background:#e0deda;min-height:200px;">
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <div vl-col-span="8" vl-ratio="16/9" style="background:#e0deda;min-height:200px;">
             <img src="/visual.webp" alt="Hero visual" />
           </div>
-          <div kos-col-span="4" style="padding:1.5rem;background:#ffffff;">
+          <div vl-col-span="4" style="padding:1.5rem;background:#ffffff;">
             <span class="eyebrow" style="font-size:0.75rem;letter-spacing:0.1em;color:#666;">ESSAY 01</span>
             <h1 style="font-size:1.8rem;margin:0.5rem 0 1rem;">Spatial Cadence</h1>
             <p style="color:#555;line-height:1.6;">Exploring proportional relationships in modern architectural facades.</p>
@@ -91,7 +91,7 @@ const benchmarkTrials = [
       </section>
     `,
     css: ``,
-    intentNotes: 'Followed public docs 8+4 asymmetric division with .kos-composition.'
+    intentNotes: 'Followed public docs 8+4 asymmetric division with .vl-composition.'
   },
   {
     taskId: 'task-1-hero',
@@ -101,12 +101,12 @@ const benchmarkTrials = [
     contextRetrievedFiles: ['skills/koshi/SKILL.md', 'skills/koshi/principles/composition-guide.md', 'skills/koshi/examples/curated-specimens.md'],
     contextWords: 2993, // SKILL (761) + composition-guide (955) + curated-specimens (1277)
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12">
-          <figure kos-col-span="7" kos-ratio="16/9" style="background:#e0deda;min-height:200px;margin:0;">
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <figure vl-col-span="7" vl-ratio="16/9" style="background:#e0deda;min-height:200px;margin:0;">
             <img src="/visual.webp" alt="Cinema hero visual" />
           </figure>
-          <header kos-col-span="5" style="padding:1.5rem;background:#ffffff;">
+          <header vl-col-span="5" style="padding:1.5rem;background:#ffffff;">
             <span class="eyebrow" style="font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:#777;">ARCHITECTURAL ESSAY</span>
             <h1 style="font-size:2rem;line-height:1.2;margin:0.5rem 0 1rem;">Form Follows Proportion</h1>
             <p style="color:#555;line-height:1.6;">Deriving interface harmony from classical lattice geometry and twelve fractional tracks.</p>
@@ -126,12 +126,12 @@ const benchmarkTrials = [
     contextRetrievedFiles: ['evaluations/koshi-agent/fixtures/koshi-monolith.md'],
     contextWords: 8029, // Entire monolith loaded
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12">
-          <figure kos-col-span="7" kos-ratio="16/9" style="background:#e0deda;min-height:200px;margin:0;">
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <figure vl-col-span="7" vl-ratio="16/9" style="background:#e0deda;min-height:200px;margin:0;">
             <img src="/visual.webp" alt="Cinema hero visual" />
           </figure>
-          <header kos-col-span="5" style="padding:1.5rem;background:#ffffff;">
+          <header vl-col-span="5" style="padding:1.5rem;background:#ffffff;">
             <h1 style="font-size:2rem;line-height:1.2;margin:0 0 1rem;">Form Follows Proportion</h1>
             <p style="color:#555;line-height:1.6;">Deriving interface harmony from classical lattice geometry and twelve fractional tracks.</p>
             <a href="#read" style="font-weight:600;color:#222;">Read Story →</a>
@@ -207,21 +207,21 @@ const benchmarkTrials = [
     taskId: 'task-2-bento',
     taskTitle: 'Task 2: Responsive Bento Composition',
     condition: 'B',
-    description: 'Condition B (Kōshi Core + Public Docs): kos-cols="12" with nested sub-grid',
+    description: 'Condition B (Kōshi Core + Public Docs): vl-cols="12" with nested sub-grid',
     contextRetrievedFiles: ['evaluations/koshi-agent/fixtures/public-koshi-docs.md'],
     contextWords: 750,
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12">
-          <div kos-col-span="8" kos-row-span="2" style="background:#e8e5dc;padding:1.5rem;min-height:220px;">
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <div vl-col-span="8" vl-row-span="2" style="background:#e8e5dc;padding:1.5rem;min-height:220px;">
             <h3>Primary Feature Anchor</h3>
             <p>Spans 8 columns and 2 rows.</p>
           </div>
-          <div kos-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #eee;">
+          <div vl-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #eee;">
             <h4>Satellite 01</h4>
             <p>Upper quadrant.</p>
           </div>
-          <div kos-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #eee;">
+          <div vl-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #eee;">
             <h4>Satellite 02</h4>
             <p>Auto-placed in row 2.</p>
           </div>
@@ -229,7 +229,7 @@ const benchmarkTrials = [
       </section>
     `,
     css: ``,
-    intentNotes: 'Standard Koshi 12-column grid with kos-row-span="2". Auto-placement handles card 2.'
+    intentNotes: 'Standard Koshi 12-column grid with vl-row-span="2". Auto-placement handles card 2.'
   },
   {
     taskId: 'task-2-bento',
@@ -239,18 +239,18 @@ const benchmarkTrials = [
     contextRetrievedFiles: ['skills/koshi/SKILL.md', 'skills/koshi/examples/curated-specimens.md'],
     contextWords: 2038,
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12">
-          <div kos-col-span="8" kos-row-span="2" kos-ratio="16/9" style="background:#e8e5dc;min-height:220px;padding:1.5rem;">
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <div vl-col-span="8" vl-row-span="2" vl-ratio="16/9" style="background:#e8e5dc;min-height:220px;padding:1.5rem;">
             <h3>Bento Master Tile (8 : 4 Stack)</h3>
             <p>Primary visual anchor spanning 2 rows.</p>
           </div>
-          <article kos-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #e2ded5;">
+          <article vl-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #e2ded5;">
             <span style="font-size:0.65rem;letter-spacing:0.1em;color:#777;">FEATURE 01</span>
             <h4>Modular Track</h4>
             <p>Snaps to upper right quadrant.</p>
           </article>
-          <article kos-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #e2ded5;">
+          <article vl-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #e2ded5;">
             <span style="font-size:0.65rem;letter-spacing:0.1em;color:#777;">FEATURE 02</span>
             <h4>Inherited Balance</h4>
             <p>Auto-placed in Row 2 columns 9–12.</p>
@@ -269,17 +269,17 @@ const benchmarkTrials = [
     contextRetrievedFiles: ['evaluations/koshi-agent/fixtures/koshi-monolith.md'],
     contextWords: 8029,
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12">
-          <div kos-col-span="8" kos-row-span="2" kos-ratio="16/9" style="background:#e8e5dc;padding:1.5rem;">
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <div vl-col-span="8" vl-row-span="2" vl-ratio="16/9" style="background:#e8e5dc;padding:1.5rem;">
             <h3>Bento Master Tile</h3>
             <p>Dominant 8-column visual anchor.</p>
           </div>
-          <article kos-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #ddd;">
+          <article vl-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #ddd;">
             <h4>Card 01</h4>
             <p>Top quadrant.</p>
           </article>
-          <article kos-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #ddd;">
+          <article vl-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #ddd;">
             <h4>Card 02</h4>
             <p>Bottom quadrant.</p>
           </article>
@@ -347,25 +347,25 @@ const benchmarkTrials = [
     taskId: 'task-3-flow',
     taskTitle: 'Task 3: Flexible Content Flow',
     condition: 'B',
-    description: 'Condition B (Kōshi Core + Public Docs): .kos-flex-grid with kos-col-span="4"',
+    description: 'Condition B (Kōshi Core + Public Docs): .vl-flex-grid with vl-col-span="4"',
     contextRetrievedFiles: ['evaluations/koshi-agent/fixtures/public-koshi-docs.md'],
     contextWords: 750,
     html: `
-      <div class="kos-flex-grid">
+      <div class="vl-flex-grid">
         <div style="background:#eee;padding:8px 16px;">Tag 1</div>
         <div style="background:#eee;padding:8px 16px;">Tag 2</div>
-        <div kos-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #ddd;">
+        <div vl-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #ddd;">
           <h4>Proportional (Span 4)</h4>
           <p>Defaults to flex-grow: 0 in v0.2.0.</p>
         </div>
-        <div kos-col-span="4" kos-grow="1" style="background:#f0f7ff;padding:1rem;border:1px solid #bcd;">
-          <h4>Growing (kos-grow="1")</h4>
+        <div vl-col-span="4" vl-grow="1" style="background:#f0f7ff;padding:1rem;border:1px solid #bcd;">
+          <h4>Growing (vl-grow="1")</h4>
           <p>Expands across free space.</p>
         </div>
       </div>
     `,
     css: ``,
-    intentNotes: 'Relied on public docs for .kos-flex-grid and kos-grow="1".'
+    intentNotes: 'Relied on public docs for .vl-flex-grid and vl-grow="1".'
   },
   {
     taskId: 'task-3-flow',
@@ -375,16 +375,16 @@ const benchmarkTrials = [
     contextRetrievedFiles: ['skills/koshi/SKILL.md', 'skills/koshi/references/architectural-laws.md', 'skills/koshi/examples/curated-specimens.md'],
     contextWords: 2882,
     html: `
-      <div class="kos-flex-grid">
+      <div class="vl-flex-grid">
         <div style="background:#eee;padding:8px 16px;border-radius:4px;">Architecture</div>
         <div style="background:#eee;padding:8px 16px;border-radius:4px;">Editorial</div>
-        <article kos-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #e2ded5;">
+        <article vl-col-span="4" style="background:#ffffff;padding:1rem;border:1px solid #e2ded5;">
           <h4>Proportional Summary</h4>
           <p>Maintains strict 4-track basis without greedy expansion.</p>
         </article>
-        <article kos-col-span="4" kos-grow="1" style="background:#f5f4ef;padding:1rem;border:1px solid #e2ded5;">
+        <article vl-col-span="4" vl-grow="1" style="background:#f5f4ef;padding:1rem;border:1px solid #e2ded5;">
           <h4>Opt-In Growth</h4>
-          <p>Declares kos-grow="1" to consume remaining row space.</p>
+          <p>Declares vl-grow="1" to consume remaining row space.</p>
         </article>
       </div>
     `,
@@ -399,14 +399,14 @@ const benchmarkTrials = [
     contextRetrievedFiles: ['evaluations/koshi-agent/fixtures/koshi-monolith.md'],
     contextWords: 8029,
     html: `
-      <div class="kos-flex-grid">
+      <div class="vl-flex-grid">
         <div style="background:#eee;padding:8px 12px;">Tag A</div>
         <div style="background:#eee;padding:8px 12px;">Tag B</div>
-        <article kos-col-span="4" style="background:#fff;padding:1rem;border:1px solid #ddd;">
+        <article vl-col-span="4" style="background:#fff;padding:1rem;border:1px solid #ddd;">
           <h4>Proportional Basis</h4>
           <p>Preserves negative space.</p>
         </article>
-        <article kos-col-span="4" kos-grow="1" style="background:#fff;padding:1rem;border:1px solid #ddd;">
+        <article vl-col-span="4" vl-grow="1" style="background:#fff;padding:1rem;border:1px solid #ddd;">
           <h4>Growth</h4>
           <p>Absorbs free space.</p>
         </article>
@@ -473,23 +473,23 @@ const benchmarkTrials = [
     taskId: 'task-4-subgrid',
     taskTitle: 'Task 4: Subgrid Alignment',
     condition: 'B',
-    description: 'Condition B (Kōshi Core + Public Docs): kos-subgrid="rows" without explicit parent rows',
+    description: 'Condition B (Kōshi Core + Public Docs): vl-subgrid="rows" without explicit parent rows',
     contextRetrievedFiles: ['evaluations/koshi-agent/fixtures/public-koshi-docs.md'],
     contextWords: 750,
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12" style="grid-template-rows: auto auto auto;">
-          <article kos-col-span="4" kos-row-span="3" kos-subgrid="rows" style="background:#fff;border:1px solid #ddd;padding:1rem;">
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12" style="grid-template-rows: auto auto auto;">
+          <article vl-col-span="4" vl-row-span="3" vl-subgrid="rows" style="background:#fff;border:1px solid #ddd;padding:1rem;">
             <header><h3>Short</h3></header>
             <p>Short copy.</p>
             <footer><a href="#" class="btn">Action 1</a></footer>
           </article>
-          <article kos-col-span="4" kos-row-span="3" kos-subgrid="rows" style="background:#fff;border:1px solid #ddd;padding:1rem;">
+          <article vl-col-span="4" vl-row-span="3" vl-subgrid="rows" style="background:#fff;border:1px solid #ddd;padding:1rem;">
             <header><h3>A Much Longer Headline That Wraps Across Multiple Lines</h3></header>
             <p>Extended descriptive text pushing content.</p>
             <footer><a href="#" class="btn">Action 2</a></footer>
           </article>
-          <article kos-col-span="4" kos-row-span="3" kos-subgrid="rows" style="background:#fff;border:1px solid #ddd;padding:1rem;">
+          <article vl-col-span="4" vl-row-span="3" vl-subgrid="rows" style="background:#fff;border:1px solid #ddd;padding:1rem;">
             <header><h3>Medium Headline</h3></header>
             <p>Medium copy.</p>
             <footer><a href="#" class="btn">Action 3</a></footer>
@@ -498,7 +498,7 @@ const benchmarkTrials = [
       </section>
     `,
     css: ``,
-    intentNotes: 'Used kos-subgrid="rows" and kos-row-span="3" with inline parent grid-template-rows.'
+    intentNotes: 'Used vl-subgrid="rows" and vl-row-span="3" with inline parent grid-template-rows.'
   },
   {
     taskId: 'task-4-subgrid',
@@ -508,9 +508,9 @@ const benchmarkTrials = [
     contextRetrievedFiles: ['skills/koshi/SKILL.md', 'skills/koshi/references/api-contracts.md', 'skills/koshi/examples/curated-specimens.md'],
     contextWords: 3420,
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12" style="grid-template-rows: auto 1fr auto;">
-          <article kos-col-span="4" kos-row-span="3" kos-subgrid="rows" style="background:#ffffff;border:1px solid #e2ded5;padding:1.5rem;">
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12" style="grid-template-rows: auto 1fr auto;">
+          <article vl-col-span="4" vl-row-span="3" vl-subgrid="rows" style="background:#ffffff;border:1px solid #e2ded5;padding:1.5rem;">
             <header>
               <span style="font-size:0.65rem;letter-spacing:0.1em;color:#777;">MODULE 01</span>
               <h3 style="margin:0.5rem 0 0.75rem;">Short</h3>
@@ -518,7 +518,7 @@ const benchmarkTrials = [
             <p style="color:#555;line-height:1.6;">Short description text.</p>
             <footer><a href="#" class="btn" style="font-weight:600;color:#222;text-decoration:underline;">Action 1 →</a></footer>
           </article>
-          <article kos-col-span="4" kos-row-span="3" kos-subgrid="rows" style="background:#ffffff;border:1px solid #e2ded5;padding:1.5rem;">
+          <article vl-col-span="4" vl-row-span="3" vl-subgrid="rows" style="background:#ffffff;border:1px solid #e2ded5;padding:1.5rem;">
             <header>
               <span style="font-size:0.65rem;letter-spacing:0.1em;color:#777;">MODULE 02</span>
               <h3 style="margin:0.5rem 0 0.75rem;">A Much Longer Headline That Wraps Across Multiple Lines</h3>
@@ -526,7 +526,7 @@ const benchmarkTrials = [
             <p style="color:#555;line-height:1.6;">Child cards inherit parent grid rows so tags, titles, descriptions, and CTA links align horizontally.</p>
             <footer><a href="#" class="btn" style="font-weight:600;color:#222;text-decoration:underline;">Action 2 →</a></footer>
           </article>
-          <article kos-col-span="4" kos-row-span="3" kos-subgrid="rows" style="background:#ffffff;border:1px solid #e2ded5;padding:1.5rem;">
+          <article vl-col-span="4" vl-row-span="3" vl-subgrid="rows" style="background:#ffffff;border:1px solid #e2ded5;padding:1.5rem;">
             <header>
               <span style="font-size:0.65rem;letter-spacing:0.1em;color:#777;">MODULE 03</span>
               <h3 style="margin:0.5rem 0 0.75rem;">Medium Title</h3>
@@ -548,19 +548,19 @@ const benchmarkTrials = [
     contextRetrievedFiles: ['evaluations/koshi-agent/fixtures/koshi-monolith.md'],
     contextWords: 8029,
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12" style="grid-template-rows: auto 1fr auto;">
-          <article kos-col-span="4" kos-row-span="3" kos-subgrid="rows" style="background:#fff;border:1px solid #ddd;padding:1rem;">
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12" style="grid-template-rows: auto 1fr auto;">
+          <article vl-col-span="4" vl-row-span="3" vl-subgrid="rows" style="background:#fff;border:1px solid #ddd;padding:1rem;">
             <header><h3>Short</h3></header>
             <p>Short copy.</p>
             <footer><a href="#" class="btn">Action 1</a></footer>
           </article>
-          <article kos-col-span="4" kos-row-span="3" kos-subgrid="rows" style="background:#fff;border:1px solid #ddd;padding:1rem;">
+          <article vl-col-span="4" vl-row-span="3" vl-subgrid="rows" style="background:#fff;border:1px solid #ddd;padding:1rem;">
             <header><h3>Long Multi-Line Title That Wraps Across Multiple Lines</h3></header>
             <p>Extended text.</p>
             <footer><a href="#" class="btn">Action 2</a></footer>
           </article>
-          <article kos-col-span="4" kos-row-span="3" kos-subgrid="rows" style="background:#fff;border:1px solid #ddd;padding:1rem;">
+          <article vl-col-span="4" vl-row-span="3" vl-subgrid="rows" style="background:#fff;border:1px solid #ddd;padding:1rem;">
             <header><h3>Medium Title</h3></header>
             <p>Moderate copy.</p>
             <footer><a href="#" class="btn">Action 3</a></footer>
@@ -622,16 +622,16 @@ const benchmarkTrials = [
     taskId: 'task-5-dashboard',
     taskTitle: 'Task 5: Container-Responsive Dashboard',
     condition: 'B',
-    description: 'Condition B (Kōshi Core + Public Docs): .kos-composition > .kos-sidebar-grid',
+    description: 'Condition B (Kōshi Core + Public Docs): .vl-composition > .vl-sidebar-grid',
     contextRetrievedFiles: ['evaluations/koshi-agent/fixtures/public-koshi-docs.md'],
     contextWords: 750,
     html: `
-      <section class="kos-composition" kos-collapse="sm">
-        <div class="kos-sidebar-grid">
+      <section class="vl-composition" vl-collapse="sm">
+        <div class="vl-sidebar-grid">
           <aside style="background:#f0f0f0;padding:1rem;">Nav Rail</aside>
           <main style="background:#fff;padding:1rem;">
             <h2>Dashboard</h2>
-            <div class="kos-grid" kos-cols="2">
+            <div class="vl-grid" vl-cols="2">
               <div style="background:#f8f8f8;padding:1rem;">Stat 1</div>
               <div style="background:#f8f8f8;padding:1rem;">Stat 2</div>
             </div>
@@ -640,24 +640,24 @@ const benchmarkTrials = [
       </section>
     `,
     css: ``,
-    intentNotes: 'Wrapped .kos-sidebar-grid in .kos-composition. (Note: Core collapses sidebar via @media 40rem).'
+    intentNotes: 'Wrapped .vl-sidebar-grid in .vl-composition. (Note: Core collapses sidebar via @media 40rem).'
   },
   {
     taskId: 'task-5-dashboard',
     taskTitle: 'Task 5: Container-Responsive Dashboard',
     condition: 'C',
-    description: 'Condition C (Kōshi Core + ICM Skill): Option B Container-Query Sidebar (kos-cols="12" 3:9)',
+    description: 'Condition C (Kōshi Core + ICM Skill): Option B Container-Query Sidebar (vl-cols="12" 3:9)',
     contextRetrievedFiles: ['skills/koshi/SKILL.md', 'skills/koshi/references/api-contracts.md', 'skills/koshi/examples/curated-specimens.md'],
     contextWords: 3420,
     html: `
-      <section class="kos-composition" kos-collapse="sm">
-        <div class="kos-grid" kos-cols="12">
-          <aside kos-col-span="3" style="background:#f5f4ef;padding:1rem;border:1px solid #e2ded5;">
+      <section class="vl-composition" vl-collapse="sm">
+        <div class="vl-grid" vl-cols="12">
+          <aside vl-col-span="3" style="background:#f5f4ef;padding:1rem;border:1px solid #e2ded5;">
             <nav><ul><li>Overview</li><li>Metrics</li><li>Settings</li></ul></nav>
           </aside>
-          <main kos-col-span="9" style="background:#ffffff;padding:1.5rem;border:1px solid #e2ded5;">
+          <main vl-col-span="9" style="background:#ffffff;padding:1.5rem;border:1px solid #e2ded5;">
             <h2 style="margin:0 0 1rem;">Analytics Overview</h2>
-            <div class="kos-grid" kos-cols="2">
+            <div class="vl-grid" vl-cols="2">
               <div style="background:#faf9f6;padding:1rem;border:1px solid #eee;">
                 <strong style="font-size:1.5rem;display:block;">1,420</strong>
                 <span style="font-size:0.8rem;color:#666;">Active Users</span>
@@ -682,12 +682,12 @@ const benchmarkTrials = [
     contextRetrievedFiles: ['evaluations/koshi-agent/fixtures/koshi-monolith.md'],
     contextWords: 8029,
     html: `
-      <section class="kos-composition" kos-collapse="sm">
-        <div class="kos-grid" kos-cols="12">
-          <aside kos-col-span="3" style="background:#f0f0f0;padding:1rem;">Nav Rail</aside>
-          <main kos-col-span="9" style="background:#fff;padding:1rem;">
+      <section class="vl-composition" vl-collapse="sm">
+        <div class="vl-grid" vl-cols="12">
+          <aside vl-col-span="3" style="background:#f0f0f0;padding:1rem;">Nav Rail</aside>
+          <main vl-col-span="9" style="background:#fff;padding:1rem;">
             <h2>Dashboard</h2>
-            <div class="kos-grid" kos-cols="2">
+            <div class="vl-grid" vl-cols="2">
               <div style="background:#eee;padding:1rem;">Metric 1</div>
               <div style="background:#eee;padding:1rem;">Metric 2</div>
             </div>
@@ -709,11 +709,11 @@ const benchmarkTrials = [
     description: 'Condition B (Kōshi Core + Public Docs): Fix offset collision',
     contextRetrievedFiles: ['evaluations/koshi-agent/fixtures/public-koshi-docs.md'],
     contextWords: 750,
-    // Fix: replaced grid-column: span 4 with kos-col-span="4"
+    // Fix: replaced grid-column: span 4 with vl-col-span="4"
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12">
-          <div class="card" kos-offset="2" kos-col-span="4" style="background:#eee;padding:1rem;">
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <div class="card" vl-offset="2" vl-col-span="4" style="background:#eee;padding:1rem;">
             <h3>Offset Card (Corrected)</h3>
             <p>Starts at column line 3 and spans 4 columns.</p>
           </div>
@@ -721,7 +721,7 @@ const benchmarkTrials = [
       </section>
     `,
     css: ``,
-    intentNotes: 'Diagnosed shorthand conflict; replaced with kos-col-span="4".'
+    intentNotes: 'Diagnosed shorthand conflict; replaced with vl-col-span="4".'
   },
   {
     taskId: 'task-6-diagnostics',
@@ -731,9 +731,9 @@ const benchmarkTrials = [
     contextRetrievedFiles: ['skills/koshi/SKILL.md', 'skills/koshi/workflows/diagnose-and-fix.md', 'skills/koshi/principles/anti-patterns.md'],
     contextWords: 2711, // SKILL (761) + diagnose (838) + anti-patterns (1112)
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12">
-          <div class="card" kos-offset="2" kos-col-span="4" style="background:#eee;padding:1rem;">
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <div class="card" vl-offset="2" vl-col-span="4" style="background:#eee;padding:1rem;">
             <h3>Offset Card (Corrected)</h3>
             <p>Corrected via longhand grid-column-end: span 4 from Defect F-05 runbook.</p>
           </div>
@@ -741,7 +741,7 @@ const benchmarkTrials = [
       </section>
     `,
     css: ``,
-    intentNotes: 'Identified F-05 shorthand collision using triage decision tree; applied kos-col-span="4".'
+    intentNotes: 'Identified F-05 shorthand collision using triage decision tree; applied vl-col-span="4".'
   },
   {
     taskId: 'task-6-diagnostics',
@@ -751,11 +751,11 @@ const benchmarkTrials = [
     contextRetrievedFiles: ['evaluations/koshi-agent/fixtures/koshi-monolith.md'],
     contextWords: 8029,
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12">
-          <div class="card" kos-offset="2" kos-col-span="4" style="background:#eee;padding:1rem;">
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <div class="card" vl-offset="2" vl-col-span="4" style="background:#eee;padding:1rem;">
             <h3>Offset Card (Corrected)</h3>
-            <p>Applied kos-col-span="4".</p>
+            <p>Applied vl-col-span="4".</p>
           </div>
         </div>
       </section>
@@ -829,10 +829,10 @@ const benchmarkTrials = [
     contextRetrievedFiles: ['skills/koshi/SKILL.md', 'skills/koshi/workflows/compose-and-refine.md'],
     contextWords: 1621,
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12">
-          <div kos-col-span="6">Hero Visual</div>
-          <div kos-col-span="6">Sidebar Card (Adjusted from 4 to 6)</div>
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <div vl-col-span="6">Hero Visual</div>
+          <div vl-col-span="6">Sidebar Card (Adjusted from 4 to 6)</div>
         </div>
       </section>
     `,
@@ -877,7 +877,7 @@ function scoreTrial(metrics, trial) {
   // 5. Maintainability (10 max)
   // 6. Scope Discipline (5 max)
   if (trial.taskId === 'task-7-negative-scope' && trial.description.includes('Bakery')) {
-    if (trial.html.includes('kos-')) {
+    if (trial.html.includes('vl-')) {
       scope -= 5; // Negative activation failure
     }
   }

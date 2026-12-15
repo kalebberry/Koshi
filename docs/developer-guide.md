@@ -30,19 +30,19 @@ Start with spatial intent, not class names. Ask these questions before choosing 
 
 | Question | Primitive | Responsibility |
 | :--- | :--- | :--- |
-| How much space do I have? | `.kos-container` | Boundaries |
-| How should I adapt to that space? | `.kos-composition` | Context |
-| How should I organize that space? | `.kos-grid` | Structure |
-| How should content flow through that space? | `.kos-flex-grid` | Flow |
-| How should nested content align within that space? | `kos-subgrid` | Alignment |
+| How much space do I have? | `.vl-container` | Boundaries |
+| How should I adapt to that space? | `.vl-composition` | Context |
+| How should I organize that space? | `.vl-grid` | Structure |
+| How should content flow through that space? | `.vl-flex-grid` | Flow |
+| How should nested content align within that space? | `vl-subgrid` | Alignment |
 
 The container is a spatial foundation, not a fifth architectural pillar. Choose only the primitives your layout needs; these questions are a decision framework, not a mandatory nesting order.
 
 #### Boundaries are not responsive context
 
-Use `.kos-container` for centered, fluid content boundaries and maximum widths (default 75rem, narrow 48rem, wide 90rem). It does not establish a container query context.
+Use `.vl-container` for centered, fluid content boundaries and maximum widths (default 75rem, narrow 48rem, wide 90rem). It does not establish a container query context.
 
-Use `.kos-composition` when a direct child `.kos-grid` should stack based on local available width. The default collapse threshold is 48rem; `kos-collapse="sm"` uses 32rem, `kos-collapse="lg"` uses 64rem, and `kos-collapse="none"` disables stacking. For a custom query context without the composition stacking contract, use `.kos-cq`.
+Use `.vl-composition` when a direct child `.vl-grid` should stack based on local available width. The default collapse threshold is 48rem; `vl-collapse="sm"` uses 32rem, `vl-collapse="lg"` uses 64rem, and `vl-collapse="none"` disables stacking. For a custom query context without the composition stacking contract, use `.vl-cq`.
 
 | Layout intent | Choose |
 | :--- | :--- |
@@ -57,11 +57,11 @@ Use `.kos-composition` when a direct child `.kos-grid` should stack based on loc
 For a centered editorial feature, combine boundaries, context and structure:
 
 ```html
-<section class="kos-container">
-  <div class="kos-composition">
-    <div class="kos-grid" kos-cols="12">
-      <article kos-col-span="8">Feature content</article>
-      <aside kos-col-span="4">Supporting content</aside>
+<section class="vl-container">
+  <div class="vl-composition">
+    <div class="vl-grid" vl-cols="12">
+      <article vl-col-span="8">Feature content</article>
+      <aside vl-col-span="4">Supporting content</aside>
     </div>
   </div>
 </section>
@@ -91,14 +91,14 @@ Respect negative space: empty space is a valid design decision. Do not force spa
 </head>
 <body>
 
-  <!-- The .kos-composition wrapper activates responsive container-query stacking -->
-  <section class="kos-composition">
-    <div class="kos-grid" kos-cols="12">
-      <article kos-col-span="8" class="card">
+  <!-- The .vl-composition wrapper activates responsive container-query stacking -->
+  <section class="vl-composition">
+    <div class="vl-grid" vl-cols="12">
+      <article vl-col-span="8" class="card">
         <h1>Asymmetric Feature</h1>
         <p>Spans 8 columns on wide screens, automatically collapses to a full stack on narrow screens.</p>
       </article>
-      <aside kos-col-span="4" class="card">
+      <aside vl-col-span="4" class="card">
         <h2>Sidebar</h2>
         <p>Spans 4 columns.</p>
       </aside>
@@ -128,23 +128,23 @@ I need an editorial product showcase section for a modern ceramics studio:
 ### What the Agent Produces
 The agent reads `SKILL.md`, consults `references/api-contracts.md` and `references/architectural-laws.md`, and generates verified, valid markup:
 ```html
-<section class="kos-composition">
-  <div class="kos-grid" kos-cols="12">
+<section class="vl-composition">
+  <div class="vl-grid" vl-cols="12">
     <!-- Dominant Hero Card -->
-    <article kos-col-span="8" kos-row-span="2" class="hero-card">
+    <article vl-col-span="8" vl-row-span="2" class="hero-card">
       <span class="eyebrow">Studio Edition</span>
       <h2>The Kuro Vessel</h2>
       <p>Hand-thrown stoneware with matte iron glaze.</p>
     </article>
 
     <!-- Secondary Card 1 with Subgrid row alignment -->
-    <article kos-col-span="4" kos-subgrid="rows" class="detail-card">
+    <article vl-col-span="4" vl-subgrid="rows" class="detail-card">
       <h3>Materiality</h3>
       <p>Locally sourced high-fire grogged stoneware.</p>
     </article>
 
     <!-- Secondary Card 2 with Subgrid row alignment -->
-    <article kos-col-span="4" kos-subgrid="rows" class="detail-card">
+    <article vl-col-span="4" vl-subgrid="rows" class="detail-card">
       <h3>Firing Process</h3>
       <p>72-hour reduction in an anagama wood kiln.</p>
     </article>
@@ -158,5 +158,5 @@ The agent reads `SKILL.md`, consults `references/api-contracts.md` and `referenc
 
 - **Grid Spans:** Numeric column spans are `1` through `12`. Row spans are `1` through `6`.
 - **Offsets:** Offsets are `1` through `6`. For positions beyond track 7, use CSS `grid-column-start: N;`.
-- **Flexbox Spans:** In `.kos-flex-grid`, explicit spans (`kos-col-span="1..12"`) default to `flex-grow: 0` to preserve negative space. To make cards expand into empty row space, explicitly add `kos-grow="1"`.
+- **Flexbox Spans:** In `.vl-flex-grid`, explicit spans (`vl-col-span="1..12"`) default to `flex-grow: 0` to preserve negative space. To make cards expand into empty row space, explicitly add `vl-grow="1"`.
 - **Mobile Containment:** Do not combine fixed inline pixel widths with Kōshi grids. If using `aspect-ratio: 16/9`, omit rigid `min-height: 220px` or apply it conditionally via `@container (min-width: 480px)` to avoid horizontal overflow traps.

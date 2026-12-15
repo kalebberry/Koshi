@@ -17,7 +17,7 @@ test.describe('Law II — Flow', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="auto-flex">
+        <div class="vl-flex-grid" id="auto-flex">
           <div class="auto-item">Item 1</div>
           <div class="auto-item">Item 2</div>
           <div class="auto-item">Item 3</div>
@@ -42,22 +42,22 @@ test.describe('Law II — Flow', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="closure-flex">
+        <div class="vl-flex-grid" id="closure-flex">
           <!-- Row 1: 4 + 4 + 4 -->
-          <div kos-col-span="4" id="r1-a">4</div>
-          <div kos-col-span="4" id="r1-b">4</div>
-          <div kos-col-span="4" id="r1-c">4</div>
+          <div vl-col-span="4" id="r1-a">4</div>
+          <div vl-col-span="4" id="r1-b">4</div>
+          <div vl-col-span="4" id="r1-c">4</div>
           <!-- Row 2: 7 + 5 -->
-          <div kos-col-span="7" id="r2-a">7</div>
-          <div kos-col-span="5" id="r2-b">5</div>
+          <div vl-col-span="7" id="r2-a">7</div>
+          <div vl-col-span="5" id="r2-b">5</div>
           <!-- Row 3: 8 + 4 -->
-          <div kos-col-span="8" id="r3-a">8</div>
-          <div kos-col-span="4" id="r3-b">4</div>
+          <div vl-col-span="8" id="r3-a">8</div>
+          <div vl-col-span="4" id="r3-b">4</div>
           <!-- Row 4: 6 + 6 -->
-          <div kos-col-span="6" id="r4-a">6</div>
-          <div kos-col-span="6" id="r4-b">6</div>
+          <div vl-col-span="6" id="r4-a">6</div>
+          <div vl-col-span="6" id="r4-b">6</div>
           <!-- Row 5: 12 -->
-          <div kos-col-span="12" id="r5">12</div>
+          <div vl-col-span="12" id="r5">12</div>
         </div>
       `;
     });
@@ -94,9 +94,9 @@ test.describe('Law II — Flow', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="wrap-flex">
-          <div kos-col-span="4" id="wrap-4">4</div>
-          <div kos-col-span="10" id="wrap-10">10</div>
+        <div class="vl-flex-grid" id="wrap-flex">
+          <div vl-col-span="4" id="wrap-4">4</div>
+          <div vl-col-span="10" id="wrap-10">10</div>
         </div>
       `;
     });
@@ -108,30 +108,30 @@ test.describe('Law II — Flow', () => {
     expect(w10!.y).toBeGreaterThan(w4!.y + w4!.height - 1.0);
   });
 
-  test('opt-in growth: single span 4 with explicit kos-grow="1" expands to available row width', async ({ page }) => {
+  test('opt-in growth: single span 4 with explicit vl-grow="1" expands to available row width', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="opt-in-growth">
-          <div kos-col-span="4" kos-grow="1" id="grow-item">Span 4 Grow 1</div>
+        <div class="vl-flex-grid" id="opt-in-growth">
+          <div vl-col-span="4" vl-grow="1" id="grow-item">Span 4 Grow 1</div>
         </div>
       `;
     });
 
     const item = await page.locator('#grow-item').boundingBox();
-    // With kos-grow="1", the item intentionally expands to 1200px
+    // With vl-grow="1", the item intentionally expands to 1200px
     expect(item!.width).toBeCloseTo(1200, 0);
   });
 
-  test('weighted growth: kos-grow="2" receives double the positive free space of kos-grow="1"', async ({ page }) => {
+  test('weighted growth: vl-grow="2" receives double the positive free space of vl-grow="1"', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="weighted-flex">
-          <div kos-col-span="4" kos-grow="1" id="w1">Weight 1</div>
-          <div kos-col-span="4" kos-grow="2" id="w2">Weight 2</div>
+        <div class="vl-flex-grid" id="weighted-flex">
+          <div vl-col-span="4" vl-grow="1" id="w1">Weight 1</div>
+          <div vl-col-span="4" vl-grow="2" id="w2">Weight 2</div>
         </div>
       `;
     });

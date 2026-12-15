@@ -3,14 +3,14 @@ import { test, expect } from '@playwright/test';
 /**
  * Kōshi Milestone 3: CSS Grid Characterization
  *
- * Measures and records the empirical behavior of .kos-grid:
+ * Measures and records the empirical behavior of .vl-grid:
  * - Default intrinsic auto-fit/minmax sizing
  * - Automatic transition to 12-track explicit grid when child spans exist
- * - Explicit column count overrides (kos-cols="1..12, 16")
- * - Explicit column spans (kos-col-span="1..12")
+ * - Explicit column count overrides (vl-cols="1..12, 16")
+ * - Explicit column spans (vl-col-span="1..12")
  * - Combined spans exceeding row width and row wrapping
  * - Oversized spans and implicit track handling
- * - Offsets (kos-offset) and row spans (kos-row-span)
+ * - Offsets (vl-offset) and row spans (vl-row-span)
  * - Custom column/span properties via style* attributes
  */
 
@@ -25,7 +25,7 @@ test.describe('CSS Grid Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" id="intrinsic-grid">
+        <div class="vl-grid" id="intrinsic-grid">
           <div class="item">Item 1</div>
           <div class="item">Item 2</div>
           <div class="item">Item 3</div>
@@ -51,13 +51,13 @@ test.describe('CSS Grid Characterization Suite', () => {
     expect(firstRect!.width).toBeCloseTo(282, 0);
   });
 
-  test('ordinary grid automatically transitions to 12 tracks when child has kos-col-span', async ({ page }) => {
+  test('ordinary grid automatically transitions to 12 tracks when child has vl-col-span', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" id="auto-12-grid">
-          <div kos-col-span="4" id="item-span-4">Span 4</div>
+        <div class="vl-grid" id="auto-12-grid">
+          <div vl-col-span="4" id="item-span-4">Span 4</div>
           <div id="item-unspanned">Unspanned</div>
         </div>
       `;
@@ -68,7 +68,7 @@ test.describe('CSS Grid Characterization Suite', () => {
       return window.getComputedStyle(el).gridTemplateColumns.split(' ').length;
     });
 
-    // .kos-grid:not([kos-cols]):has(> [kos-col-span]) activates 12 tracks
+    // .vl-grid:not([vl-cols]):has(> [vl-col-span]) activates 12 tracks
     expect(cols).toBe(12);
 
     // In a 1200px container with 24px gap (11 gaps = 264px):
@@ -83,12 +83,12 @@ test.describe('CSS Grid Characterization Suite', () => {
     expect(unspannedRect!.width).toBeCloseTo(78, 0);
   });
 
-  test('explicit kos-cols="12" enforces 12-track layout regardless of child spans', async ({ page }) => {
+  test('explicit vl-cols="12" enforces 12-track layout regardless of child spans', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" id="explicit-12-grid">
+        <div class="vl-grid" vl-cols="12" id="explicit-12-grid">
           <div class="track" id="track-1">1</div>
           <div class="track" id="track-2">2</div>
         </div>
@@ -109,9 +109,9 @@ test.describe('CSS Grid Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" id="spans-grid">
-          <div kos-col-span="6" id="s6-a">Span 6 A</div>
-          <div kos-col-span="6" id="s6-b">Span 6 B</div>
+        <div class="vl-grid" vl-cols="12" id="spans-grid">
+          <div vl-col-span="6" id="s6-a">Span 6 A</div>
+          <div vl-col-span="6" id="s6-b">Span 6 B</div>
         </div>
       `;
     });
@@ -134,9 +134,9 @@ test.describe('CSS Grid Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" id="wrap-grid">
-          <div kos-col-span="4" id="item-4">Span 4</div>
-          <div kos-col-span="10" id="item-10">Span 10</div>
+        <div class="vl-grid" vl-cols="12" id="wrap-grid">
+          <div vl-col-span="4" id="item-4">Span 4</div>
+          <div vl-col-span="10" id="item-10">Span 10</div>
         </div>
       `;
     });
@@ -155,19 +155,19 @@ test.describe('CSS Grid Characterization Suite', () => {
     expect(item10!.width).toBeCloseTo(996, 0);
   });
 
-  test('offsets (kos-offset) shift grid item starting track position', async ({ page }) => {
-    // Characterize empirical behavior of kos-offset alone:
+  test('offsets (vl-offset) shift grid item starting track position', async ({ page }) => {
+    // Characterize empirical behavior of vl-offset alone:
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" id="offset-grid">
-          <div kos-offset="2" id="offset-item">Offset 2 Alone</div>
+        <div class="vl-grid" vl-cols="12" id="offset-grid">
+          <div vl-offset="2" id="offset-item">Offset 2 Alone</div>
         </div>
       `;
     });
 
-    // kos-offset="2" sets grid-column-start: 3 (starts at track 3 line)
+    // vl-offset="2" sets grid-column-start: 3 (starts at track 3 line)
     // 2 preceding tracks + 2 gaps = 2 * 78 + 2 * 24 = 156 + 48 = 204px
     const item = await page.locator('#offset-item').boundingBox();
     expect(item!.x).toBeCloseTo(204, 0);
@@ -175,15 +175,15 @@ test.describe('CSS Grid Characterization Suite', () => {
     expect(item!.width).toBeCloseTo(78, 0);
   });
 
-  test('row spans (kos-row-span) extend vertically across grid tracks', async ({ page }) => {
+  test('row spans (vl-row-span) extend vertically across grid tracks', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" id="row-span-grid">
-          <div kos-col-span="6" kos-row-span="2" id="tall-item" style="height: 200px;">Tall</div>
-          <div kos-col-span="6" id="row1-item" style="height: 80px;">R1</div>
-          <div kos-col-span="6" id="row2-item" style="height: 80px;">R2</div>
+        <div class="vl-grid" vl-cols="12" id="row-span-grid">
+          <div vl-col-span="6" vl-row-span="2" id="tall-item" style="height: 200px;">Tall</div>
+          <div vl-col-span="6" id="row1-item" style="height: 80px;">R1</div>
+          <div vl-col-span="6" id="row2-item" style="height: 80px;">R2</div>
         </div>
       `;
     });
@@ -198,12 +198,12 @@ test.describe('CSS Grid Characterization Suite', () => {
     expect(r2!.y).toBeGreaterThan(r1!.y);
   });
 
-  test('custom tracks via kos-cols="custom" and style="--kos-cols: 5" render 5 columns', async ({ page }) => {
+  test('custom tracks via vl-cols="custom" and style="--vl-cols: 5" render 5 columns', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1000px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="custom" style="--kos-cols: 5;" id="custom-grid">
+        <div class="vl-grid" vl-cols="custom" style="--vl-cols: 5;" id="custom-grid">
           <div class="item">1</div>
           <div class="item">2</div>
         </div>
@@ -214,7 +214,7 @@ test.describe('CSS Grid Characterization Suite', () => {
       return window.getComputedStyle(el).gridTemplateColumns.split(' ').length;
     });
 
-    // With F-06 fixed, kos-cols="custom" avoids typed attr cascade collision and renders 5 tracks
+    // With F-06 fixed, vl-cols="custom" avoids typed attr cascade collision and renders 5 tracks
     expect(cols).toBe(5);
   });
 });

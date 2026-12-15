@@ -59,7 +59,7 @@
 	padding: clamp(14px, 2.5vw, 24px);
 	container-type: inline-size;
 
-	& > .kos-grid {
+	& > .vl-grid {
 		min-width: 0;
 		max-width: 100%;
 	}
@@ -97,7 +97,7 @@
    ========================================================================== */
 
 .docs-block-grid {
-	--kos-gutter: 12px;
+	--vl-gutter: 12px;
 }
 
 .docs-block {
@@ -151,13 +151,13 @@
 	border: 1px solid #d8d5cc;
 	background: #fbfaf7;
 
-	& .kos-grid {
+	& .vl-grid {
 		column-gap: 1.25rem;
 		row-gap: 14px;
 	}
 
 	@media (max-width: 600px) {
-		& .kos-grid[kos-cols='3'] {
+		& .vl-grid[vl-cols='3'] {
 			grid-template-columns: minmax(0, 1fr);
 		}
 
@@ -262,8 +262,8 @@
 	min-width: 0;
 	max-width: 100%;
 
-	& .kos-composition,
-	& .kos-grid {
+	& .vl-composition,
+	& .vl-grid {
 		min-width: 0;
 		max-width: 100%;
 	}

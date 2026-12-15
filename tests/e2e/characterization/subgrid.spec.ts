@@ -4,9 +4,9 @@ import { test, expect } from '@playwright/test';
  * Kōshi Milestone 3: Subgrid Characterization
  *
  * Measures and records empirical behavior of CSS Subgrid inheritance:
- * - Row subgrid ([kos-subgrid="rows"], [kos-subgrid])
- * - Column subgrid ([kos-subgrid="cols"])
- * - Combined row and column subgrid ([kos-subgrid="both"])
+ * - Row subgrid ([vl-subgrid="rows"], [vl-subgrid])
+ * - Column subgrid ([vl-subgrid="cols"])
+ * - Combined row and column subgrid ([vl-subgrid="both"])
  * - Sibling cards with disparate content lengths locking row tracks
  * - Scope of track inheritance: subgrids only inherit tracks their box spans in parent
  */
@@ -21,16 +21,16 @@ test.describe('Subgrid Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" id="parent-subgrid" style="grid-template-rows: auto auto auto;">
+        <div class="vl-grid" vl-cols="12" id="parent-subgrid" style="grid-template-rows: auto auto auto;">
           <!-- Card 1: Short Header, Long Body -->
-          <div kos-col-span="6" kos-subgrid="rows" id="card-1" style="grid-row: span 3;">
+          <div vl-col-span="6" vl-subgrid="rows" id="card-1" style="grid-row: span 3;">
             <div class="header" id="h1" style="height: 50px;">Short Header</div>
             <div class="body" id="b1" style="height: 180px;">Long Body Content</div>
             <div class="footer" id="f1" style="height: 40px;">Footer 1</div>
           </div>
 
           <!-- Card 2: Tall Header, Short Body -->
-          <div kos-col-span="6" kos-subgrid="rows" id="card-2" style="grid-row: span 3;">
+          <div vl-col-span="6" vl-subgrid="rows" id="card-2" style="grid-row: span 3;">
             <div class="header" id="h2" style="height: 100px;">Taller Multi-line Header</div>
             <div class="body" id="b2" style="height: 60px;">Short Body Content</div>
             <div class="footer" id="f2" style="height: 40px;">Footer 2</div>
@@ -65,9 +65,9 @@ test.describe('Subgrid Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" id="parent-col-grid">
+        <div class="vl-grid" vl-cols="12" id="parent-col-grid">
           <!-- Item spanning 6 parent tracks that inherits columns via subgrid -->
-          <div kos-col-span="6" kos-subgrid="cols" id="col-subgrid-card">
+          <div vl-col-span="6" vl-subgrid="cols" id="col-subgrid-card">
             <div class="child" id="sub-item-1" style="grid-column: span 3;">Sub 3</div>
             <div class="child" id="sub-item-2" style="grid-column: span 3;">Sub 3</div>
           </div>
@@ -100,8 +100,8 @@ test.describe('Subgrid Characterization Suite', () => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12">
-          <div kos-col-span="6" kos-row-span="2" kos-subgrid="both" id="both-subgrid"></div>
+        <div class="vl-grid" vl-cols="12">
+          <div vl-col-span="6" vl-row-span="2" vl-subgrid="both" id="both-subgrid"></div>
         </div>
       `;
     });
@@ -122,13 +122,13 @@ test.describe('Subgrid Characterization Suite', () => {
 
   test('subgrid spanning single parent track inherits only one track, placing children in same line', async ({ page }) => {
     // Empirical demonstration: a subgrid only inherits the tracks spanned by its box in the parent
-    // If [kos-subgrid] does not declare grid-row: span N, it spans 1 row track, so inner children share track 1
+    // If [vl-subgrid] does not declare grid-row: span N, it spans 1 row track, so inner children share track 1
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" id="implicit-parent">
-          <div kos-col-span="12" kos-subgrid="rows" id="subgrid-implicit">
+        <div class="vl-grid" vl-cols="12" id="implicit-parent">
+          <div vl-col-span="12" vl-subgrid="rows" id="subgrid-implicit">
             <div id="inner-1" style="height: 40px;">Inner 1</div>
             <div id="inner-2" style="height: 60px;">Inner 2</div>
           </div>

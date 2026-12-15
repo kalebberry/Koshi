@@ -16,14 +16,14 @@ test.describe('Law IV — Nesting', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12">
-          <div kos-col-span="6" id="outer-cell">
-            <div class="kos-grid" kos-cols="12" id="inner-grid">
-              <div kos-col-span="6" id="inner-1">Inner 1</div>
-              <div kos-col-span="6" id="inner-2">Inner 2</div>
+        <div class="vl-grid" vl-cols="12">
+          <div vl-col-span="6" id="outer-cell">
+            <div class="vl-grid" vl-cols="12" id="inner-grid">
+              <div vl-col-span="6" id="inner-1">Inner 1</div>
+              <div vl-col-span="6" id="inner-2">Inner 2</div>
             </div>
           </div>
-          <div kos-col-span="6" id="outer-sibling">Sibling</div>
+          <div vl-col-span="6" id="outer-sibling">Sibling</div>
         </div>
       `;
     });
@@ -45,9 +45,9 @@ test.describe('Law IV — Nesting', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid">
-          <div kos-col-span="12" id="flex-wrapper">
-            <div class="kos-grid" kos-cols="4" id="nested-grid">
+        <div class="vl-flex-grid">
+          <div vl-col-span="12" id="flex-wrapper">
+            <div class="vl-grid" vl-cols="4" id="nested-grid">
               <div id="col-1">1</div>
               <div id="col-2">2</div>
               <div id="col-3">3</div>
@@ -68,14 +68,14 @@ test.describe('Law IV — Nesting', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12">
-          <div kos-col-span="8" id="grid-cell">
-            <div class="kos-flex-grid" id="inner-flex">
-              <div kos-col-span="6" id="flex-1">F1</div>
-              <div kos-col-span="6" id="flex-2">F2</div>
+        <div class="vl-grid" vl-cols="12">
+          <div vl-col-span="8" id="grid-cell">
+            <div class="vl-flex-grid" id="inner-flex">
+              <div vl-col-span="6" id="flex-1">F1</div>
+              <div vl-col-span="6" id="flex-2">F2</div>
             </div>
           </div>
-          <div kos-col-span="4" id="grid-side">Side</div>
+          <div vl-col-span="4" id="grid-side">Side</div>
         </div>
       `;
     });
@@ -96,10 +96,10 @@ test.describe('Law IV — Nesting', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" style="--kos-gutter: 24px;">
-          <div kos-col-span="6" id="cell-default">G24</div>
-          <div kos-col-span="6" style="--kos-gutter: 12px;" id="cell-overridden">
-            <div class="kos-grid" kos-cols="2" id="inner-grid-12">
+        <div class="vl-grid" vl-cols="12" style="--vl-gutter: 24px;">
+          <div vl-col-span="6" id="cell-default">G24</div>
+          <div vl-col-span="6" style="--vl-gutter: 12px;" id="cell-overridden">
+            <div class="vl-grid" vl-cols="2" id="inner-grid-12">
               <div id="item-a">A</div>
               <div id="item-b">B</div>
             </div>
@@ -118,14 +118,14 @@ test.describe('Law IV — Nesting', () => {
     expect(b!.x - (a!.x + a!.width)).toBeCloseTo(12, 0);
   });
 
-  test('nested .kos-container maintains documented inset compounding', async ({ page }) => {
+  test('nested .vl-container maintains documented inset compounding', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-container" id="outer-c">
-          <div class="kos-container" id="inner-c">
+        <div class="vl-container" id="outer-c">
+          <div class="vl-container" id="inner-c">
             <div id="content">Content</div>
           </div>
         </div>

@@ -10,7 +10,7 @@ Crafted by **Studio Eien** · Released as **v0.2.0** (Core) and **v0.1.0** (Opti
 
 Kōshi (格子, Japanese for *lattice* or *grid*) is a framework-independent CSS layout architecture founded on mathematical rigor, intentional spatial rhythm, and respectful white space.
 
-Instead of drowning markup in dozens of utility classes or relying on heavy JavaScript layout runtimes, Kōshi uses clean semantic HTML with declarative attribute modifiers (`kos-cols`, `kos-col-span`, `kos-offset`, `kos-subgrid`, `kos-grow`) powered by modern native CSS.
+Instead of drowning markup in dozens of utility classes or relying on heavy JavaScript layout runtimes, Kōshi uses clean semantic HTML with declarative attribute modifiers (`vl-cols`, `vl-col-span`, `vl-offset`, `vl-subgrid`, `vl-grow`) powered by modern native CSS.
 
 ### Who is Kōshi for?
 - **Design Engineers & Frontend Architects:** Developers who care about proportional geometry, baseline alignment, and container responsiveness.
@@ -40,11 +40,11 @@ Start with spatial intent, not class names. Ask these questions before choosing 
 
 | Question | Primitive | Responsibility |
 | :--- | :--- | :--- |
-| How much space do I have? | `.kos-container` | Boundaries |
-| How should I adapt to that space? | `.kos-composition` | Context |
-| How should I organize that space? | `.kos-grid` | Structure |
-| How should content flow through that space? | `.kos-flex-grid` | Flow |
-| How should nested content align within that space? | `kos-subgrid` | Alignment |
+| How much space do I have? | `.vl-container` | Boundaries |
+| How should I adapt to that space? | `.vl-composition` | Context |
+| How should I organize that space? | `.vl-grid` | Structure |
+| How should content flow through that space? | `.vl-flex-grid` | Flow |
+| How should nested content align within that space? | `vl-subgrid` | Alignment |
 
 The container is a spatial foundation, not a fifth architectural pillar. Choose only the primitives your layout needs; these questions are a decision framework, not a mandatory nesting order.
 
@@ -62,18 +62,18 @@ Download `koshi.css` or link it directly in your HTML `<head>`:
 
 ### 2. Compose an Editorial Layout
 ```html
-<!-- .kos-composition activates container-query responsive stacking -->
-<section class="kos-composition">
-  <div class="kos-grid" kos-cols="12">
+<!-- .vl-composition activates container-query responsive stacking -->
+<section class="vl-composition">
+  <div class="vl-grid" vl-cols="12">
     <!-- Asymmetric Feature Article (spans 8 columns on desktop) -->
-    <article kos-col-span="8">
+    <article vl-col-span="8">
       <span class="eyebrow">Architecture</span>
       <h1>Structure Shapes Experience</h1>
       <p>Kōshi provides proportional spatial balance across responsive viewports.</p>
     </article>
 
     <!-- Supporting Sidebar (spans 4 columns on desktop) -->
-    <aside kos-col-span="4">
+    <aside vl-col-span="4">
       <h2>Related Notes</h2>
       <p>Content stacks into a single column automatically on narrow screens.</p>
     </aside>
@@ -113,11 +113,11 @@ With the skill installed, you can prompt your AI assistant with content and inte
 Design a responsive exhibition landing page using Kōshi:
 - Lead with a full-bleed architectural photograph and concise title block.
 - Follow with a narrow long-form curatorial note and an unboxed 5-column exhibition schedule.
-- Use native Kōshi markup inside .kos-composition and vary section pacing with --kos-section-space.
+- Use native Kōshi markup inside .vl-composition and vary section pacing with --vl-section-space.
 - Ensure Law I (Containment) holds down to 320px mobile viewports.
 ```
 
-The agent loads the appropriate reference files and writes precise, valid Kōshi markup adhering to documented API contracts and avoiding common traps like invented attributes (`kos-span`) or invalid CSS properties (`grid-row: subgrid`).
+The agent loads the appropriate reference files and writes precise, valid Kōshi markup adhering to documented API contracts and avoiding common traps like invented attributes (`vl-span`) or invalid CSS properties (`grid-row: subgrid`).
 
 See **[Agent Skill Installation](docs/agent-skill-installation.md)** to install the skill in Claude Code, Cursor, Antigravity, or Codex.
 
@@ -126,19 +126,19 @@ See **[Agent Skill Installation](docs/agent-skill-installation.md)** to install 
 ## 6. Supported API & Architectural Boundaries
 
 ### Supported HTML Attributes
-- **Columns:** `kos-cols="1..12|custom"`
-- **Column Spans:** `kos-col-span="1..12|custom"`
-- **Row Spans:** `kos-row-span="1..6|custom"`
-- **Offsets:** `kos-offset="1..6"`
-- **Visual Order:** `kos-order="-1|0|1|2|first|last"`
-- **Subgrid:** `kos-subgrid="rows"`
-- **Flexbox Growth:** `kos-grow="0|1|2|3"` (explicit spans default to `0` to preserve negative space)
-- **Aspect Ratios:** `kos-ratio="1:1|4:3|16:9|21:9"`
-- **Responsive Collapse:** `kos-collapse="sm|lg|none"` (omit for the default threshold)
-- **Lattice Debug:** `kos-debug`
+- **Columns:** `vl-cols="1..12|custom"`
+- **Column Spans:** `vl-col-span="1..12|custom"`
+- **Row Spans:** `vl-row-span="1..6|custom"`
+- **Offsets:** `vl-offset="1..6"`
+- **Visual Order:** `vl-order="-1|0|1|2|first|last"`
+- **Subgrid:** `vl-subgrid="rows"`
+- **Flexbox Growth:** `vl-grow="0|1|2|3"` (explicit spans default to `0` to preserve negative space)
+- **Aspect Ratios:** `vl-ratio="1:1|4:3|16:9|21:9"`
+- **Responsive Collapse:** `vl-collapse="sm|lg|none"` (omit for the default threshold)
+- **Lattice Debug:** `vl-debug`
 
 ### Architectural Boundaries & Safe Practices
-- Responsive container stacking is activated by wrapping grids in `.kos-composition`.
+- Responsive container stacking is activated by wrapping grids in `.vl-composition`.
 - Grid item spans use longhand `grid-column-end: span N` to prevent collision with offsets.
 - When using `aspect-ratio: 16/9`, omit rigid `min-height: 220px` or apply it conditionally via container queries (`@container (min-width: 480px)`) to avoid intrinsic size transfer overflow on mobile screens.
 

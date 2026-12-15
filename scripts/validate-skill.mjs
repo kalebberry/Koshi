@@ -135,11 +135,11 @@ for (const relPath of REQUIRED_FILES.filter(f => f.endsWith('.md'))) {
 console.log('4. Verifying code blocks for API syntax contracts and hallucination absence...');
 
 const FORBIDDEN_CODE_PATTERNS = [
-  { regex: /<[^>]*\bkos-span\s*=/i, desc: 'Hallucinated HTML attribute kos-span (must use kos-col-span)' },
+  { regex: /<[^>]*\bkos-span\s*=/i, desc: 'Hallucinated HTML attribute vl-span (must use vl-col-span)' },
   { regex: /grid-row:\s*subgrid/i, desc: 'Invalid CSS property declaration grid-row: subgrid (must use grid-template-rows: subgrid)' },
-  { regex: /<[^>]*\bkos-offset=["']([7-9]|1[0-2])["']/i, desc: 'Out-of-bounds kos-offset in HTML markup (Core supports 1..6 only)' },
-  { regex: /<[^>]*\bkos-row-span=["']([7-9]|\d{2,})["']/i, desc: 'Out-of-bounds kos-row-span in HTML markup (Core supports 1..6 only)' },
-  { regex: /<[^>]*\bkos-grow=["']([4-9]|\d{2,})["']/i, desc: 'Out-of-bounds kos-grow in HTML markup (Core supports 0..3 only)' },
+  { regex: /<[^>]*\bkos-offset=["']([7-9]|1[0-2])["']/i, desc: 'Out-of-bounds vl-offset in HTML markup (Core supports 1..6 only)' },
+  { regex: /<[^>]*\bkos-row-span=["']([7-9]|\d{2,})["']/i, desc: 'Out-of-bounds vl-row-span in HTML markup (Core supports 1..6 only)' },
+  { regex: /<[^>]*\bkos-grow=["']([4-9]|\d{2,})["']/i, desc: 'Out-of-bounds vl-grow in HTML markup (Core supports 0..3 only)' },
 ];
 
 function extractCodeBlocks(markdown) {

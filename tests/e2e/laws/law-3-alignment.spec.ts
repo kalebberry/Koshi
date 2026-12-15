@@ -17,16 +17,16 @@ test.describe('Law III — Alignment', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" style="grid-template-rows: auto auto auto;">
+        <div class="vl-grid" vl-cols="12" style="grid-template-rows: auto auto auto;">
           <!-- Card 1: 1-line header, 4-line body -->
-          <div kos-col-span="6" kos-subgrid="rows" id="card-1" style="grid-row: span 3;">
+          <div vl-col-span="6" vl-subgrid="rows" id="card-1" style="grid-row: span 3;">
             <div id="h1" style="min-height: 40px;">Short Header</div>
             <div id="b1" style="min-height: 160px;">Long multi-paragraph body text that occupies substantial height</div>
             <div id="f1" style="min-height: 40px;"><button>Action 1</button></div>
           </div>
 
           <!-- Card 2: 3-line header, 1-line body -->
-          <div kos-col-span="6" kos-subgrid="rows" id="card-2" style="grid-row: span 3;">
+          <div vl-col-span="6" vl-subgrid="rows" id="card-2" style="grid-row: span 3;">
             <div id="h2" style="min-height: 90px;">Much longer multi-line card header title that wraps onto multiple lines</div>
             <div id="b2" style="min-height: 50px;">Short body text</div>
             <div id="f2" style="min-height: 40px;"><button>Action 2</button></div>
@@ -52,9 +52,9 @@ test.describe('Law III — Alignment', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" id="parent-grid">
-          <div kos-col-span="3" id="ref-track">Ref 3 Tracks</div>
-          <div kos-col-span="6" kos-subgrid="cols" id="subgrid-card">
+        <div class="vl-grid" vl-cols="12" id="parent-grid">
+          <div vl-col-span="3" id="ref-track">Ref 3 Tracks</div>
+          <div vl-col-span="6" vl-subgrid="cols" id="subgrid-card">
             <div id="sub-col-a" style="grid-column: span 3;">Sub 3</div>
             <div id="sub-col-b" style="grid-column: span 3;">Sub 3</div>
           </div>
@@ -73,8 +73,8 @@ test.describe('Law III — Alignment', () => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12">
-          <div kos-col-span="6" kos-row-span="2" kos-subgrid="both" id="both-subgrid"></div>
+        <div class="vl-grid" vl-cols="12">
+          <div vl-col-span="6" vl-row-span="2" vl-subgrid="both" id="both-subgrid"></div>
         </div>
       `;
     });

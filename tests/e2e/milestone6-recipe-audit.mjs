@@ -59,21 +59,21 @@ server.listen(4331, '127.0.0.1', async () => {
 
     const metrics = await page.evaluate(() => {
       const wrapper = document.getElementById('test-wrapper');
-      const comp = wrapper.querySelector('.kos-composition');
-      const grids = Array.from(comp.querySelectorAll('.kos-grid'));
+      const comp = wrapper.querySelector('.vl-composition');
+      const grids = Array.from(comp.querySelectorAll('.vl-grid'));
       
       const gridMetrics = grids.map((grid) => {
-        const blocks = Array.from(grid.querySelectorAll('[kos-col-span]'));
+        const blocks = Array.from(grid.querySelectorAll('[vl-col-span]'));
         return {
           blockCount: blocks.length,
           scrollWidth: grid.scrollWidth,
           clientWidth: grid.clientWidth,
           overflow: grid.scrollWidth > grid.clientWidth + 1,
           blocks: blocks.map((b) => ({
-            span: b.getAttribute('kos-col-span'),
-            offset: b.getAttribute('kos-offset'),
-            rowSpan: b.getAttribute('kos-row-span'),
-            subgrid: b.getAttribute('kos-subgrid'),
+            span: b.getAttribute('vl-col-span'),
+            offset: b.getAttribute('vl-offset'),
+            rowSpan: b.getAttribute('vl-row-span'),
+            subgrid: b.getAttribute('vl-subgrid'),
             width: b.getBoundingClientRect().width,
             x: b.getBoundingClientRect().x - grid.getBoundingClientRect().x
           }))
@@ -91,7 +91,7 @@ server.listen(4331, '127.0.0.1', async () => {
     // Also verify export HTML and CSS packaging validity
     const htmlExport = exportHTML(r);
     const bothExport = exportBoth(r);
-    const validExport = htmlExport.length > 50 && bothExport.includes(exportCSS) && bothExport.includes('class="kos-composition"');
+    const validExport = htmlExport.length > 50 && bothExport.includes(exportCSS) && bothExport.includes('class="vl-composition"');
 
     const hasOverflow = metrics.compOverflow || metrics.gridMetrics.some((g) => g.overflow);
 
@@ -133,8 +133,8 @@ server.listen(4331, '127.0.0.1', async () => {
 
       const respMetrics = await page.evaluate((w) => {
         const wrapper = document.getElementById('test-wrapper');
-        const comp = wrapper.querySelector('.kos-composition');
-        const firstGrid = comp.querySelector('.kos-grid');
+        const comp = wrapper.querySelector('.vl-composition');
+        const firstGrid = comp.querySelector('.vl-grid');
         const style = window.getComputedStyle(firstGrid);
         const cols = style.gridTemplateColumns.trim().split(/\s+/).length;
         const isSingleCol = cols === 1;
@@ -177,8 +177,8 @@ server.listen(4331, '127.0.0.1', async () => {
 </html>`;
   await page.goto('http://127.0.0.1:4331');
   const rootFontMetrics = await page.evaluate(() => {
-    const comp = document.querySelector('.kos-composition');
-    const firstGrid = comp.querySelector('.kos-grid');
+    const comp = document.querySelector('.vl-composition');
+    const firstGrid = comp.querySelector('.vl-grid');
     const cols = window.getComputedStyle(firstGrid).gridTemplateColumns.trim().split(/\s+/).length;
     // At 20px root font, default collapse threshold 48rem = 48 * 20 = 960px.
     // In a 900px container (< 960px), it should collapse to 1 column!
@@ -207,7 +207,7 @@ server.listen(4331, '127.0.0.1', async () => {
       await p.goto('http://127.0.0.1:4331');
 
       const res = await p.evaluate(() => {
-        const comp = document.querySelector('.kos-composition');
+        const comp = document.querySelector('.vl-composition');
         return {
           overflow: comp.scrollWidth > comp.clientWidth + 1
         };

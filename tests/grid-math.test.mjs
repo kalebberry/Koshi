@@ -16,9 +16,9 @@ test('every flex span has the correct gutter-aware expression and defaults to fl
   for (let span = 1; span <= columns; span++) {
     const expression = span === 12
       ? '100%'
-      : `calc(100% * ${span} / 12 - var(--kos-gutter) * ${12 - span} / 12)`;
+      : `calc(100% * ${span} / 12 - var(--vl-gutter) * ${12 - span} / 12)`;
     const escapedExpr = expression.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const pattern = new RegExp(`\\.kos-flex-grid > \\[kos-col-span=['"]${span}['"]\\] \\{[^}]*flex-basis: ${escapedExpr};[^}]*flex-grow: 0;[^}]*\\}`);
+    const pattern = new RegExp(`\\.vl-flex-grid > \\[vl-col-span=['"]${span}['"]\\] \\{[^}]*flex-basis: ${escapedExpr};[^}]*flex-grow: 0;[^}]*\\}`);
     assert.match(normalizedCss, pattern, `span ${span}`);
   }
 });
@@ -39,79 +39,79 @@ test('row combinations exactly fill their available width including gaps', () =>
 });
 
 test('CSS Grid uses native fractional tracks for 12 columns', () => {
-  assert.match(normalizedCss, /\.kos-grid\[kos-cols=['"]12['"]\] \{ grid-template-columns: repeat\(12, minmax\(0, 1fr\)\); \}/);
+  assert.match(normalizedCss, /\.vl-grid\[vl-cols=['"]12['"]\] \{ grid-template-columns: repeat\(12, minmax\(0, 1fr\)\); \}/);
 });
 
 test('ordinary grids remain intrinsic while child spans opt into twelve tracks', () => {
-  assert.match(normalizedCss, /repeat\(\s*var\(--kos-grid-placement, auto-fit\),\s*minmax\(min\(100%,\s*var\(--kos-grid-min-item-size\)\),\s*1fr\)\s*\)/);
-  assert.ok(normalizedCss.includes('.kos-grid:not([kos-cols]):has(> [kos-col-span]) {'));
+  assert.match(normalizedCss, /repeat\(\s*var\(--vl-grid-placement, auto-fit\),\s*minmax\(min\(100%,\s*var\(--vl-grid-min-item-size\)\),\s*1fr\)\s*\)/);
+  assert.ok(normalizedCss.includes('.vl-grid:not([vl-cols]):has(> [vl-col-span]) {'));
   assert.ok(normalizedCss.includes('grid-template-columns: repeat(12, minmax(0, 1fr));'));
-  assert.match(normalizedCss, /\.kos-grid\[kos-cols=['"]6['"]\] \{ grid-template-columns: repeat\(6, minmax\(0, 1fr\)\); \}/);
+  assert.match(normalizedCss, /\.vl-grid\[vl-cols=['"]6['"]\] \{ grid-template-columns: repeat\(6, minmax\(0, 1fr\)\); \}/);
 });
 
 test('span-based compositions stack at tiered container widths', () => {
   assert.match(
     normalizedCss,
-    /\.kos-composition:not\(\[kos-collapse=['"]sm['"]\]\):not\(\[kos-collapse=['"]lg['"]\]\):not\(\[kos-collapse=['"]none['"]\]\) > \.kos-grid:is\(\[kos-cols\], :has\(> \[kos-col-span\]\)\) \{ grid-template-columns: minmax\(0, 1fr\); \}/
+    /\.vl-composition:not\(\[vl-collapse=['"]sm['"]\]\):not\(\[vl-collapse=['"]lg['"]\]\):not\(\[vl-collapse=['"]none['"]\]\) > \.vl-grid:is\(\[vl-cols\], :has\(> \[vl-col-span\]\)\) \{ grid-template-columns: minmax\(0, 1fr\); \}/
   );
   assert.match(
     normalizedCss,
-    /\.kos-composition\[kos-collapse=['"]sm['"]\] > \.kos-grid:is\(\[kos-cols\], :has\(> \[kos-col-span\]\)\) \{ grid-template-columns: minmax\(0, 1fr\); \}/
+    /\.vl-composition\[vl-collapse=['"]sm['"]\] > \.vl-grid:is\(\[vl-cols\], :has\(> \[vl-col-span\]\)\) \{ grid-template-columns: minmax\(0, 1fr\); \}/
   );
   assert.match(
     normalizedCss,
-    /\.kos-composition\[kos-collapse=['"]lg['"]\] > \.kos-grid:is\(\[kos-cols\], :has\(> \[kos-col-span\]\)\) \{ grid-template-columns: minmax\(0, 1fr\); \}/
+    /\.vl-composition\[vl-collapse=['"]lg['"]\] > \.vl-grid:is\(\[vl-cols\], :has\(> \[vl-col-span\]\)\) \{ grid-template-columns: minmax\(0, 1fr\); \}/
   );
 });
 
 test('subgrid maps to CSS Grid subgrid row and column tracks', () => {
-  assert.match(normalizedCss, /\[kos-subgrid\],\s*\[kos-subgrid=['"]rows['"]\]\s*\{\s*display:\s*grid;\s*grid-template-rows:\s*subgrid;\s*\}/);
-  assert.match(normalizedCss, /\[kos-subgrid=['"]cols['"]\]\s*\{\s*display:\s*grid;\s*grid-template-columns:\s*subgrid;\s*\}/);
+  assert.match(normalizedCss, /\[vl-subgrid\],\s*\[vl-subgrid=['"]rows['"]\]\s*\{\s*display:\s*grid;\s*grid-template-rows:\s*subgrid;\s*\}/);
+  assert.match(normalizedCss, /\[vl-subgrid=['"]cols['"]\]\s*\{\s*display:\s*grid;\s*grid-template-columns:\s*subgrid;\s*\}/);
 });
 
 test('aspect ratio primitives map standard ratios', () => {
-  assert.match(normalizedCss, /\[kos-ratio=['"]16\/9['"]\]\s*\{\s*aspect-ratio:\s*16\s*\/\s*9;\s*\}/);
-  assert.match(normalizedCss, /\[kos-ratio=['"]golden['"]\]\s*\{\s*aspect-ratio:\s*1\.618\s*\/\s*1;\s*\}/);
-  assert.match(normalizedCss, /\[kos-ratio=['"]silver['"]\]\s*\{\s*aspect-ratio:\s*1\s*\/\s*1\.414;\s*\}/);
-  assert.match(normalizedCss, /:is\(img,\s*video\)\[kos-ratio\],\s*\[kos-ratio\]\s*>\s*:is\(img,\s*video,\s*iframe,\s*picture\)\s*\{\s*width:\s*100%;\s*height:\s*100%;\s*object-fit:\s*cover;\s*display:\s*block;\s*\}/);
+  assert.match(normalizedCss, /\[vl-ratio=['"]16\/9['"]\]\s*\{\s*aspect-ratio:\s*16\s*\/\s*9;\s*\}/);
+  assert.match(normalizedCss, /\[vl-ratio=['"]golden['"]\]\s*\{\s*aspect-ratio:\s*1\.618\s*\/\s*1;\s*\}/);
+  assert.match(normalizedCss, /\[vl-ratio=['"]silver['"]\]\s*\{\s*aspect-ratio:\s*1\s*\/\s*1\.414;\s*\}/);
+  assert.match(normalizedCss, /:is\(img,\s*video\)\[vl-ratio\],\s*\[vl-ratio\]\s*>\s*:is\(img,\s*video,\s*iframe,\s*picture\)\s*\{\s*width:\s*100%;\s*height:\s*100%;\s*object-fit:\s*cover;\s*display:\s*block;\s*\}/);
 });
 
-test('lattice visualizer projects debug outlines and badges under kos-debug', () => {
-  assert.match(normalizedCss, /\[kos-debug\]\.kos-grid,\s*\[kos-debug\]\s+\.kos-grid,\s*\.kos-composition\[kos-debug\]\s*\{\s*outline:\s*1px\s+dashed/);
-  assert.match(normalizedCss, /content:\s*attr\(kos-col-span\)\s*'\s*\/ 12'/);
+test('lattice visualizer projects debug outlines and badges under vl-debug', () => {
+  assert.match(normalizedCss, /\[vl-debug\]\.vl-grid,\s*\[vl-debug\]\s+\.vl-grid,\s*\.vl-composition\[vl-debug\]\s*\{\s*outline:\s*1px\s+dashed/);
+  assert.match(normalizedCss, /content:\s*attr\(vl-col-span\)\s*'\s*\/ 12'/);
 });
 
-test('koshi rules are enclosed in the kos-grid cascade layer', () => {
-  assert.match(normalizedCss, /@layer\s+kos-grid\s*\{/);
+test('koshi rules are enclosed in the vl-grid cascade layer', () => {
+  assert.match(normalizedCss, /@layer\s+vl-grid\s*\{/);
 });
 
 test('masonry grid features progressive enhancement for native CSS grid masonry', () => {
   assert.match(
     normalizedCss,
-    /@supports\s*\(grid-template-rows:\s*masonry\)\s*\{\s*\.kos-masonry-grid\s*\{\s*display:\s*grid;\s*grid-template-columns:\s*repeat\(var\(--kos-masonry-columns,\s*3\),\s*minmax\(0,\s*1fr\)\);\s*grid-template-rows:\s*masonry;/
+    /@supports\s*\(grid-template-rows:\s*masonry\)\s*\{\s*\.vl-masonry-grid\s*\{\s*display:\s*grid;\s*grid-template-columns:\s*repeat\(var\(--vl-masonry-columns,\s*3\),\s*minmax\(0,\s*1fr\)\);\s*grid-template-rows:\s*masonry;/
   );
 });
 
 test('supports arbitrary column and span counts via CSS custom properties', () => {
-  assert.match(normalizedCss, /\.kos-grid\[style\*=['"]--kos-cols['"]\]/);
-  assert.match(normalizedCss, /\[style\*=['"]--kos-col-span['"]\]/);
+  assert.match(normalizedCss, /\.vl-grid\[style\*=['"]--vl-cols['"]\]/);
+  assert.match(normalizedCss, /\[style\*=['"]--vl-col-span['"]\]/);
 });
 
 test('supports progressive enhancement for typed attr() in CSS Values Level 5', () => {
   assert.match(normalizedCss, /@supports\s*\(grid-column:\s*span\s*attr\(test\s+type\(<integer>\),\s*1\)\)/);
-  assert.match(normalizedCss, /grid-template-columns:\s*repeat\(attr\(kos-cols\s+type\(<integer>\),\s*12\),\s*minmax\(0,\s*1fr\)\);/);
+  assert.match(normalizedCss, /grid-template-columns:\s*repeat\(attr\(vl-cols\s+type\(<integer>\),\s*12\),\s*minmax\(0,\s*1fr\)\);/);
 });
 
 test('offsets map correctly to explicit grid column lines', () => {
   for (let offset = 1; offset <= 6; offset++) {
-    const pattern = new RegExp(`\\[kos-offset=['"]${offset}['"]\\]\\s*\\{\\s*grid-column-start:\\s*${offset + 1};\\s*\\}`);
+    const pattern = new RegExp(`\\[vl-offset=['"]${offset}['"]\\]\\s*\\{\\s*grid-column-start:\\s*${offset + 1};\\s*\\}`);
     assert.match(normalizedCss, pattern, `offset ${offset}`);
   }
 });
 
 test('row spans map correctly to grid row spans 1 to 6', () => {
   for (let span = 1; span <= 6; span++) {
-    const pattern = new RegExp(`\\[kos-row-span=['"]${span}['"]\\]\\s*\\{\\s*grid-row:\\s*span\\s+${span};\\s*\\}`);
+    const pattern = new RegExp(`\\[vl-row-span=['"]${span}['"]\\]\\s*\\{\\s*grid-row:\\s*span\\s+${span};\\s*\\}`);
     assert.match(normalizedCss, pattern, `row span ${span}`);
   }
 });

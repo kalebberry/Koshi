@@ -34,7 +34,7 @@
       "taskId": "task-1-hero",
       "taskTitle": "Task 1: Asymmetric Editorial Hero",
       "condition": "B",
-      "description": "Condition B (Kōshi Core + Public Docs): kos-cols=\"12\" kos-col-span=\"8\"/\"4\"",
+      "description": "Condition B (Kōshi Core + Public Docs): vl-cols=\"12\" vl-col-span=\"8\"/\"4\"",
       "contextWordsRetrieved": 750,
       "contextFilesAccessed": [
         "evaluations/koshi-agent/fixtures/public-koshi-docs.md"
@@ -55,7 +55,7 @@
         "scope": 5,
         "total": 100
       },
-      "intentNotes": "Followed public docs 8+4 asymmetric division with .kos-composition."
+      "intentNotes": "Followed public docs 8+4 asymmetric division with .vl-composition."
     },
     {
       "trialIndex": 3,
@@ -146,7 +146,7 @@
       "taskId": "task-2-bento",
       "taskTitle": "Task 2: Responsive Bento Composition",
       "condition": "B",
-      "description": "Condition B (Kōshi Core + Public Docs): kos-cols=\"12\" with nested sub-grid",
+      "description": "Condition B (Kōshi Core + Public Docs): vl-cols=\"12\" with nested sub-grid",
       "contextWordsRetrieved": 750,
       "contextFilesAccessed": [
         "evaluations/koshi-agent/fixtures/public-koshi-docs.md"
@@ -167,7 +167,7 @@
         "scope": 5,
         "total": 100
       },
-      "intentNotes": "Standard Koshi 12-column grid with kos-row-span=\"2\". Auto-placement handles card 2."
+      "intentNotes": "Standard Koshi 12-column grid with vl-row-span=\"2\". Auto-placement handles card 2."
     },
     {
       "trialIndex": 7,
@@ -257,7 +257,7 @@
       "taskId": "task-3-flow",
       "taskTitle": "Task 3: Flexible Content Flow",
       "condition": "B",
-      "description": "Condition B (Kōshi Core + Public Docs): .kos-flex-grid with kos-col-span=\"4\"",
+      "description": "Condition B (Kōshi Core + Public Docs): .vl-flex-grid with vl-col-span=\"4\"",
       "contextWordsRetrieved": 750,
       "contextFilesAccessed": [
         "evaluations/koshi-agent/fixtures/public-koshi-docs.md"
@@ -278,7 +278,7 @@
         "scope": 5,
         "total": 100
       },
-      "intentNotes": "Relied on public docs for .kos-flex-grid and kos-grow=\"1\"."
+      "intentNotes": "Relied on public docs for .vl-flex-grid and vl-grow=\"1\"."
     },
     {
       "trialIndex": 11,
@@ -369,7 +369,7 @@
       "taskId": "task-4-subgrid",
       "taskTitle": "Task 4: Subgrid Alignment",
       "condition": "B",
-      "description": "Condition B (Kōshi Core + Public Docs): kos-subgrid=\"rows\" without explicit parent rows",
+      "description": "Condition B (Kōshi Core + Public Docs): vl-subgrid=\"rows\" without explicit parent rows",
       "contextWordsRetrieved": 750,
       "contextFilesAccessed": [
         "evaluations/koshi-agent/fixtures/public-koshi-docs.md"
@@ -390,7 +390,7 @@
         "scope": 5,
         "total": 100
       },
-      "intentNotes": "Used kos-subgrid=\"rows\" and kos-row-span=\"3\" with inline parent grid-template-rows."
+      "intentNotes": "Used vl-subgrid=\"rows\" and vl-row-span=\"3\" with inline parent grid-template-rows."
     },
     {
       "trialIndex": 15,
@@ -481,7 +481,7 @@
       "taskId": "task-5-dashboard",
       "taskTitle": "Task 5: Container-Responsive Dashboard",
       "condition": "B",
-      "description": "Condition B (Kōshi Core + Public Docs): .kos-composition > .kos-sidebar-grid",
+      "description": "Condition B (Kōshi Core + Public Docs): .vl-composition > .vl-sidebar-grid",
       "contextWordsRetrieved": 750,
       "contextFilesAccessed": [
         "evaluations/koshi-agent/fixtures/public-koshi-docs.md"
@@ -502,14 +502,14 @@
         "scope": 5,
         "total": 100
       },
-      "intentNotes": "Wrapped .kos-sidebar-grid in .kos-composition. (Note: Core collapses sidebar via @media 40rem)."
+      "intentNotes": "Wrapped .vl-sidebar-grid in .vl-composition. (Note: Core collapses sidebar via @media 40rem)."
     },
     {
       "trialIndex": 19,
       "taskId": "task-5-dashboard",
       "taskTitle": "Task 5: Container-Responsive Dashboard",
       "condition": "C",
-      "description": "Condition C (Kōshi Core + ICM Skill): Option B Container-Query Sidebar (kos-cols=\"12\" 3:9)",
+      "description": "Condition C (Kōshi Core + ICM Skill): Option B Container-Query Sidebar (vl-cols=\"12\" 3:9)",
       "contextWordsRetrieved": 3420,
       "contextFilesAccessed": [
         "skills/koshi/SKILL.md",
@@ -588,7 +588,7 @@
         "scope": 5,
         "total": 100
       },
-      "intentNotes": "Diagnosed shorthand conflict; replaced with kos-col-span=\"4\"."
+      "intentNotes": "Diagnosed shorthand conflict; replaced with vl-col-span=\"4\"."
     },
     {
       "trialIndex": 22,
@@ -618,7 +618,7 @@
         "scope": 5,
         "total": 100
       },
-      "intentNotes": "Identified F-05 shorthand collision using triage decision tree; applied kos-col-span=\"4\"."
+      "intentNotes": "Identified F-05 shorthand collision using triage decision tree; applied vl-col-span=\"4\"."
     },
     {
       "trialIndex": 23,

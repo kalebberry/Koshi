@@ -4,12 +4,12 @@ import fs from 'fs';
 import path from 'path';
 import { buildTestPage } from './test-harness.mjs';
 
-const trialHtml = `<section class="kos-composition">
-  <div class="kos-grid" kos-cols="12">
-    <figure kos-col-span="7" kos-ratio="16/9" style="background:#e0deda;min-height:200px;margin:0;" id="fig">
+const trialHtml = `<section class="vl-composition">
+  <div class="vl-grid" vl-cols="12">
+    <figure vl-col-span="7" vl-ratio="16/9" style="background:#e0deda;min-height:200px;margin:0;" id="fig">
       <img src="/visual.webp" alt="Visual" />
     </figure>
-    <header kos-col-span="5" style="padding:1.5rem;background:#fdfdfc;" id="hdr">
+    <header vl-col-span="5" style="padding:1.5rem;background:#fdfdfc;" id="hdr">
       <h2>Form Follows Proportion</h2>
       <p>Deriving modern interface harmony from classical lattice geometry.</p>
     </header>

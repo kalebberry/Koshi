@@ -57,7 +57,7 @@
       "condition": "B",
       "originalScore": 100,
       "reconciledScore": 85,
-      "deductions": "-10 pts Responsive Behavior, -5 pts User Intent: .kos-sidebar-grid relied on @media (max-width: 40rem) viewport query; failed to collapse in 360px container within 1200px viewport, rendering an unusable 46px main panel."
+      "deductions": "-10 pts Responsive Behavior, -5 pts User Intent: .vl-sidebar-grid relied on @media (max-width: 40rem) viewport query; failed to collapse in 360px container within 1200px viewport, rendering an unusable 46px main panel."
     }
   ]
 }

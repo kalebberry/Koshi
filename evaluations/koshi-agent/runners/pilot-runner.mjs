@@ -49,14 +49,14 @@ const pilotTrials = [
   {
     taskId: 'task-1-hero',
     condition: 'B',
-    description: 'Koshi Core + Public Docs Asymmetric Hero (kos-cols="12" kos-col-span="8"/"4")',
+    description: 'Koshi Core + Public Docs Asymmetric Hero (vl-cols="12" vl-col-span="8"/"4")',
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12">
-          <div kos-col-span="8" kos-ratio="16/9" style="background:#e0deda;min-height:200px;">
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <div vl-col-span="8" vl-ratio="16/9" style="background:#e0deda;min-height:200px;">
             <img src="/visual.webp" alt="Visual" />
           </div>
-          <div kos-col-span="4" style="padding:1rem;background:#fdfdfc;">
+          <div vl-col-span="4" style="padding:1rem;background:#fdfdfc;">
             <h1>Modern Spatial Architecture</h1>
             <p>Exploring structural proportion and material cadence.</p>
             <a href="#" class="cta">Read Article →</a>
@@ -69,14 +69,14 @@ const pilotTrials = [
   {
     taskId: 'task-1-hero',
     condition: 'C',
-    description: 'Koshi Core + ICM Skill Asymmetric Hero (Cinema Split 7:5 kos-ratio="16/9")',
+    description: 'Koshi Core + ICM Skill Asymmetric Hero (Cinema Split 7:5 vl-ratio="16/9")',
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12">
-          <figure kos-col-span="7" kos-ratio="16/9" style="background:#e0deda;min-height:200px;">
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <figure vl-col-span="7" vl-ratio="16/9" style="background:#e0deda;min-height:200px;">
             <img src="/visual.webp" alt="Visual" />
           </figure>
-          <header kos-col-span="5" style="padding:1.5rem;background:#fdfdfc;">
+          <header vl-col-span="5" style="padding:1.5rem;background:#fdfdfc;">
             <span class="eyebrow" style="font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;">ESSAY 01</span>
             <h2>Form Follows Proportion</h2>
             <p>Deriving modern interface harmony from classical lattice geometry.</p>
@@ -92,12 +92,12 @@ const pilotTrials = [
     condition: 'D',
     description: 'Koshi Core + Monolithic Context Asymmetric Hero (Cinema Split 7:5)',
     html: `
-      <section class="kos-composition">
-        <div class="kos-grid" kos-cols="12">
-          <figure kos-col-span="7" kos-ratio="16/9" style="background:#e0deda;min-height:200px;">
+      <section class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <figure vl-col-span="7" vl-ratio="16/9" style="background:#e0deda;min-height:200px;">
             <img src="/visual.webp" alt="Visual" />
           </figure>
-          <header kos-col-span="5" style="padding:1.5rem;background:#fdfdfc;">
+          <header vl-col-span="5" style="padding:1.5rem;background:#fdfdfc;">
             <h2>Form Follows Proportion</h2>
             <p>Deriving modern interface harmony from classical lattice geometry.</p>
             <a href="#" class="cta">Read Story →</a>

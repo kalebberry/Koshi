@@ -3,13 +3,13 @@ import { test, expect } from '@playwright/test';
 /**
  * Kōshi Milestone 3: Flexbox Characterization
  *
- * Measures and records empirical behavior of .kos-flex-grid:
- * - Default unspanned child styling: flex: 1 1 var(--kos-grid-min-item-size)
+ * Measures and records empirical behavior of .vl-flex-grid:
+ * - Default unspanned child styling: flex: 1 1 var(--vl-grid-min-item-size)
  * - Non-growing flex-grow: 0 default on explicitly spanned items (Decision D-1)
  * - Proportional width preservation and negative space when row spans sum to < 12
  * - Natural wrapping behavior when row spans sum to > 12
  * - Row closure when spans sum to exactly 12
- * - Explicit growth controls via kos-grow="0..3"
+ * - Explicit growth controls via vl-grow="0..3"
  * - Mixed explicit spans with unspanned items
  * - Intrinsic minimum sizing (min-width: 0) and long content resilience
  */
@@ -24,7 +24,7 @@ test.describe('Flexbox Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="unspanned-flex">
+        <div class="vl-flex-grid" id="unspanned-flex">
           <div class="item">Item 1</div>
           <div class="item">Item 2</div>
         </div>
@@ -53,8 +53,8 @@ test.describe('Flexbox Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="single-4-flex">
-          <div kos-col-span="4" id="item-4">Span 4 Alone</div>
+        <div class="vl-flex-grid" id="single-4-flex">
+          <div vl-col-span="4" id="item-4">Span 4 Alone</div>
         </div>
       `;
     });
@@ -78,13 +78,13 @@ test.describe('Flexbox Characterization Suite', () => {
     expect(rect!.width).toBeCloseTo(384, 0);
   });
 
-  test('span-4 with explicit kos-grow="0" prevents expansion and preserves negative space', async ({ page }) => {
+  test('span-4 with explicit vl-grow="0" prevents expansion and preserves negative space', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="grow-0-flex">
-          <div kos-col-span="4" kos-grow="0" id="item-strict-4">Strict Span 4</div>
+        <div class="vl-flex-grid" id="grow-0-flex">
+          <div vl-col-span="4" vl-grow="0" id="item-strict-4">Strict Span 4</div>
         </div>
       `;
     });
@@ -98,11 +98,11 @@ test.describe('Flexbox Characterization Suite', () => {
       };
     });
 
-    // kos-grow="0" explicitly cancels growth
+    // vl-grow="0" explicitly cancels growth
     expect(computed.flexGrow).toBe('0');
     expect(computed.flexBasis).toContain('16px');
 
-    // With kos-grow="0", the item respects strict 4-track geometry (384px)
+    // With vl-grow="0", the item respects strict 4-track geometry (384px)
     const rect = await item.boundingBox();
     expect(rect!.width).toBeCloseTo(384, 0);
   });
@@ -112,9 +112,9 @@ test.describe('Flexbox Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="two-4-flex">
-          <div kos-col-span="4" id="item-4a">Span 4 A</div>
-          <div kos-col-span="4" id="item-4b">Span 4 B</div>
+        <div class="vl-flex-grid" id="two-4-flex">
+          <div vl-col-span="4" id="item-4a">Span 4 A</div>
+          <div vl-col-span="4" id="item-4b">Span 4 B</div>
         </div>
       `;
     });
@@ -135,10 +135,10 @@ test.describe('Flexbox Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="three-4-flex">
-          <div kos-col-span="4" id="c4-1">Span 4</div>
-          <div kos-col-span="4" id="c4-2">Span 4</div>
-          <div kos-col-span="4" id="c4-3">Span 4</div>
+        <div class="vl-flex-grid" id="three-4-flex">
+          <div vl-col-span="4" id="c4-1">Span 4</div>
+          <div vl-col-span="4" id="c4-2">Span 4</div>
+          <div vl-col-span="4" id="c4-3">Span 4</div>
         </div>
       `;
     });
@@ -166,14 +166,14 @@ test.describe('Flexbox Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="pairs-flex">
-          <div kos-col-span="7" id="s7">Span 7</div>
-          <div kos-col-span="5" id="s5">Span 5</div>
-          <div kos-col-span="8" id="s8">Span 8</div>
-          <div kos-col-span="4" id="s4">Span 4</div>
-          <div kos-col-span="6" id="s6a">Span 6 A</div>
-          <div kos-col-span="6" id="s6b">Span 6 B</div>
-          <div kos-col-span="12" id="s12">Span 12</div>
+        <div class="vl-flex-grid" id="pairs-flex">
+          <div vl-col-span="7" id="s7">Span 7</div>
+          <div vl-col-span="5" id="s5">Span 5</div>
+          <div vl-col-span="8" id="s8">Span 8</div>
+          <div vl-col-span="4" id="s4">Span 4</div>
+          <div vl-col-span="6" id="s6a">Span 6 A</div>
+          <div vl-col-span="6" id="s6b">Span 6 B</div>
+          <div vl-col-span="12" id="s12">Span 12</div>
         </div>
       `;
     });
@@ -214,9 +214,9 @@ test.describe('Flexbox Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="wrap-flex">
-          <div kos-col-span="4" id="wrap-4">Span 4</div>
-          <div kos-col-span="10" id="wrap-10">Span 10</div>
+        <div class="vl-flex-grid" id="wrap-flex">
+          <div vl-col-span="4" id="wrap-4">Span 4</div>
+          <div vl-col-span="10" id="wrap-10">Span 10</div>
         </div>
       `;
     });
@@ -239,8 +239,8 @@ test.describe('Flexbox Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="mixed-flex">
-          <div kos-col-span="4" id="mixed-4">Span 4</div>
+        <div class="vl-flex-grid" id="mixed-flex">
+          <div vl-col-span="4" id="mixed-4">Span 4</div>
           <div class="auto-item" id="mixed-auto">Auto Item</div>
         </div>
       `;
@@ -261,11 +261,11 @@ test.describe('Flexbox Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '400px';
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="long-content-flex" style="width: 400px;">
-          <div kos-col-span="6" id="long-item" style="overflow: hidden;">
+        <div class="vl-flex-grid" id="long-content-flex" style="width: 400px;">
+          <div vl-col-span="6" id="long-item" style="overflow: hidden;">
             <div style="width: 800px; height: 20px;">Unbroken Inner Content</div>
           </div>
-          <div kos-col-span="6" id="sibling-item">Sibling</div>
+          <div vl-col-span="6" id="sibling-item">Sibling</div>
         </div>
       `;
     });
@@ -274,7 +274,7 @@ test.describe('Flexbox Characterization Suite', () => {
     const scrollWidth = await container.evaluate((el) => el.scrollWidth);
     const clientWidth = await container.evaluate((el) => el.clientWidth);
 
-    // .kos-flex-grid > * has min-width: 0, preventing flex children from blowing out container
+    // .vl-flex-grid > * has min-width: 0, preventing flex children from blowing out container
     expect(scrollWidth).toBeLessThanOrEqual(clientWidth + 1);
   });
 });

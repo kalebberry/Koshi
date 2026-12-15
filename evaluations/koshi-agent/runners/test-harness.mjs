@@ -103,7 +103,7 @@ export async function evaluateSnippet({ html, css = '', condition = 'C', browser
         });
 
         // Check if bottom buttons / CTAs exist and measure alignment
-        const buttons = Array.from(frame.querySelectorAll('a.btn, button, .cta, .kos-card__cta, footer a'));
+        const buttons = Array.from(frame.querySelectorAll('a.btn, button, .cta, .vl-card__cta, footer a'));
         let maxDeltaY = 0;
         if (buttons.length >= 2) {
           const buttonYs = buttons.map(b => b.getBoundingClientRect().top);
