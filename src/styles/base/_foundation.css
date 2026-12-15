@@ -1,5 +1,14 @@
+html {
+	background: var(--paper);
+}
 body {
 	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--font-body);
+	font-size: var(--step-0);
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
 }
 h1,
 h2,
@@ -17,6 +26,10 @@ input {
 	font: inherit;
 }
 :focus-visible {
-	outline: 2px solid #252521;
+	outline: var(--focus);
 	outline-offset: 4px;
+}
+::selection {
+	background: var(--brass);
+	color: var(--ink);
 }

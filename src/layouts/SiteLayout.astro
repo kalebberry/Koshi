@@ -13,6 +13,17 @@ const {
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
+
+// Each page is a numbered "sheet" in the footer's title block
+const sheet = pathname === '/'
+  ? '01 · Landing'
+  : pathname.startsWith('/docs/tutorial')
+    ? '03 · Tutorial'
+    : pathname.startsWith('/docs')
+      ? '02 · Documentation'
+      : pathname.startsWith('/lab')
+        ? '04 · Composition Lab'
+        : '—';
 ---
 <!doctype html>
 <html lang="en">
@@ -67,9 +78,30 @@ const pathname = Astro.url.pathname;
 
     <!-- Site Footer -->
     <footer class="site-footer shell">
-      <span><span lang="ja">格子</span> — VAELIS</span>
-      <span>AN OPEN-SOURCE PROJECT BY <a href="https://eien.studio" target="_blank" rel="noopener noreferrer">STUDIO EIEN</a></span>
-      <span>OPEN SOURCE / <a href="https://github.com/kalebberry/koshi/blob/main/LICENSE">MIT</a></span>
+      <div class="title-block">
+        <div class="vl-composition" vl-collapse="sm">
+          <div class="vl-grid" vl-cols="12">
+            <div class="title-cell" vl-col-span="4">
+              <span class="title-label">Project</span>
+              <span class="title-value"><span lang="ja">格子</span> Vaelis</span>
+              <span class="title-note">A CSS composition system</span>
+            </div>
+            <div class="title-cell" vl-col-span="3">
+              <span class="title-label">Sheet</span>
+              <span class="title-value">{sheet}</span>
+            </div>
+            <div class="title-cell" vl-col-span="3">
+              <span class="title-label">Scale</span>
+              <span class="title-value">12 tracks · 24 px gutter</span>
+            </div>
+            <div class="title-cell" vl-col-span="2">
+              <span class="title-label">Licence</span>
+              <span class="title-value"><a href="https://github.com/kalebberry/koshi/blob/main/LICENSE">MIT</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="title-credit">An open-source project by <a href="https://eien.studio" target="_blank" rel="noopener noreferrer">Studio Eien</a>.</p>
     </footer>
 
     <script>
