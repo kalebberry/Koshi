@@ -80,35 +80,10 @@
 }
 
 .site-brand strong {
-	font: 700 22px/1 var(--font-heading);
-	letter-spacing: 0.16em;
+	font: 700 24px/1 var(--font-heading);
+	letter-spacing: 0.18em;
 }
 
-/* A tiny lattice mark drawn with gradients: a framed 3 x 3 grid and one brass pin */
-.brand-mark {
-	position: relative;
-	flex-shrink: 0;
-	width: 28px;
-	height: 28px;
-	border: 2px solid var(--ink);
-	background:
-		linear-gradient(var(--ink), var(--ink)) 33% 0 / 1.5px 100% no-repeat,
-		linear-gradient(var(--ink), var(--ink)) 66% 0 / 1.5px 100% no-repeat,
-		linear-gradient(var(--ink), var(--ink)) 0 33% / 100% 1.5px no-repeat,
-		linear-gradient(var(--ink), var(--ink)) 0 66% / 100% 1.5px no-repeat;
-}
-
-.brand-mark::after {
-	content: '';
-	position: absolute;
-	right: -6px;
-	bottom: -6px;
-	width: 10px;
-	height: 10px;
-	border: 1.5px solid var(--ink);
-	border-radius: 50%;
-	background: var(--brass);
-}
 
 @media (prefers-reduced-motion: reduce) {
 	.site-nav nav a {

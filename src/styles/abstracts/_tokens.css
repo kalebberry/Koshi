@@ -46,10 +46,10 @@
 	/* Space */
 	--space-1: 0.5rem;
 	--space-2: 1rem;
-	--space-3: 1.5rem;
-	--space-4: 2.5rem;
-	--space-5: clamp(3rem, 6vw, 5rem);
-	--space-section: clamp(4.5rem, 9vw, 9rem);
+	--space-3: 1.75rem;
+	--space-4: 3rem;
+	--space-5: clamp(3.5rem, 7vw, 6rem);
+	--space-section: clamp(5.5rem, 11vw, 11rem);
 
 	/* Reading and layout */
 	--measure: 62ch;
