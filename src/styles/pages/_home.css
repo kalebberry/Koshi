@@ -17,17 +17,25 @@
 	text-transform: uppercase;
 }
 
+.eyebrow::before {
+	content: '\25C6';
+	margin-right: 0.7em;
+	color: var(--brass);
+	font-size: 0.75em;
+	vertical-align: 0.1em;
+}
+
 .display {
 	margin: 1rem 0 1.25rem;
-	font: 400 var(--step-4) / 1.02 var(--font-heading);
-	letter-spacing: -0.045em;
+	font: 700 var(--step-4) / 1 var(--font-heading);
+	letter-spacing: -0.05em;
 	overflow-wrap: anywhere;
 }
 
 .display em {
 	color: var(--ultramarine);
 	font-style: normal;
-	font-weight: 400;
+	font-weight: 500;
 }
 
 .lead {
@@ -40,8 +48,8 @@
 
 .section-title {
 	margin: 0.75rem 0 1rem;
-	font: 400 var(--step-3) / 1.08 var(--font-heading);
-	letter-spacing: -0.035em;
+	font: 700 var(--step-3) / 1.05 var(--font-heading);
+	letter-spacing: -0.045em;
 	overflow-wrap: anywhere;
 }
 
@@ -103,7 +111,21 @@
    ========================================================================== */
 
 .hero-section {
+	position: relative;
+	isolation: isolate;
 	padding-block: clamp(2.5rem, 6vw, 5.5rem) 0;
+}
+
+/* a faint wash of starlight behind the drawing */
+.hero-section::before {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	pointer-events: none;
+	background:
+		radial-gradient(ellipse 28% 36% at 68% 42%, rgb(123 115 168 / 0.2), transparent),
+		radial-gradient(ellipse 24% 30% at 52% 74%, rgb(78 122 181 / 0.14), transparent);
 }
 
 .hero-grid {
@@ -130,8 +152,8 @@
 }
 
 .hero-facts b {
-	font: 500 var(--step-2) / 1 var(--font-heading);
-	letter-spacing: -0.02em;
+	font: 700 var(--step-2) / 1 var(--font-heading);
+	letter-spacing: -0.03em;
 }
 
 .hero-facts span {
@@ -470,7 +492,7 @@
 
 .pillar h3 {
 	margin: 0.35rem 0 0;
-	font: 500 var(--step-2) / 1.1 var(--font-heading);
+	font: 700 var(--step-2) / 1.1 var(--font-heading);
 	letter-spacing: -0.02em;
 }
 
@@ -532,7 +554,7 @@
 
 .plate h3 {
 	margin: 0.5rem 0 0.75rem;
-	font: 400 var(--step-2) / 1.15 var(--font-heading);
+	font: 700 var(--step-2) / 1.15 var(--font-heading);
 	letter-spacing: -0.025em;
 }
 
@@ -713,7 +735,12 @@
 .night {
 	margin-top: var(--space-section);
 	padding-block: var(--space-section);
-	background: var(--night);
+	background:
+		radial-gradient(1.5px 1.5px at 40px 60px, rgb(247 245 238 / 0.55), transparent) 0 0 / 220px 180px,
+		radial-gradient(2px 2px at 190px 140px, rgb(217 168 78 / 0.7), transparent) 0 0 / 300px 240px,
+		radial-gradient(1px 1px at 120px 20px, rgb(247 245 238 / 0.4), transparent) 0 0 / 260px 190px,
+		radial-gradient(1px 1px at 70px 210px, rgb(196 203 224 / 0.5), transparent) 0 0 / 340px 280px,
+		var(--night);
 	color: var(--night-text);
 }
 

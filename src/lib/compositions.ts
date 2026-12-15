@@ -1162,10 +1162,10 @@ export const recipes: Composition[] = [
     category: 'lattice',
     categoryLabel: 'Lattice & Negative Space',
     signature: '4 : 8 Mark Specimen',
-    description: 'Japanese kanji mark card paired with 8-column architectural typography specimen.',
+    description: 'Wordmark card paired with 8-column architectural typography specimen.',
     rows: [
       [
-        b(4, 'card', { cardData: { eyebrow: 'KANJI MARK', title: '格子 · Vaelis', description: 'Traditional Japanese lattice geometry translated into modern CSS Grid fractional tracks.' } }),
+        b(4, 'card', { cardData: { eyebrow: 'WORDMARK', title: 'Vaelis', description: 'Lattice geometry translated into modern CSS Grid fractional tracks.' } }),
         b(8, 'text', { subtitle: 'TYPOGRAPHIC SPECIMEN', title: 'Proportional Grid Standards', text: 'A system where line-heights, column spans, and margins synchronize across viewports.' }),
       ],
     ],
