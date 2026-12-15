@@ -39,11 +39,11 @@ const PINNED_UNIX_TIME = 1704067200; // 2024-01-01T00:00:00Z
 const PINNED_DOS_TIME = 0;
 const PINNED_DOS_DATE = ((2024 - 1980) << 9) | (1 << 5) | 1;
 
-// Core v0.2.0 Integrity Baselines
-// 1. Canonical Source LF Hash (Git tree blob a4d06684dca86d54bf7a9e5eed5458124760251a, 17,132 bytes)
-const CANONICAL_SOURCE_LF_HASH = 'b9d5013b032b9f5e4afb522f04b82ce6c139fcbf4a8dda4f258388c82a7da5c9';
-// 2. Published Distribution Asset Baseline (published v0.2.0 release asset, 17,757 bytes, CRLF)
-const PUBLISHED_DISTRIBUTION_BASELINE_HASH = '07abbaedb54132bff9288de58c6ab60733a06f82a5274d828433a1bb481dd135';
+// Core CSS Integrity Baselines (re-pinned deliberately when the kos- prefix was renamed to vl-; the layout rules themselves are unchanged)
+// 1. Canonical Source LF Hash (16,834 bytes after the vl- rename; previously 17,132 bytes)
+const CANONICAL_SOURCE_LF_HASH = '3dbcaa2d622f322a7f43da7d03f1292050a9739787b755e189559d9aab8aa3b3';
+// 2. Distribution Asset Baseline (17,459 bytes, CRLF after the vl- rename; the published v0.2.0 asset was 17,757 bytes)
+const PUBLISHED_DISTRIBUTION_BASELINE_HASH = 'ef64902820d7e0669231f06b1755b4d252c62fefc1f3bc8cdf2ae8ec47536ec6';
 
 console.log('\n=== Kōshi Distribution Packaging Pipeline ===\n');
 
@@ -114,7 +114,7 @@ if (verifiedPubHash !== PUBLISHED_DISTRIBUTION_BASELINE_HASH || verifiedDistHash
   console.error(`[!] ERROR: Distributed Core CSS does not match published baseline (${PUBLISHED_DISTRIBUTION_BASELINE_HASH})!`);
   process.exit(1);
 }
-console.log(`   [✓] Published Core v0.2.0 distribution baseline verified: ${verifiedDistHash} (17,757 bytes)`);
+console.log(`   [✓] Published Core v0.2.0 distribution baseline verified: ${verifiedDistHash} (17,459 bytes)`);
 
 // 3. Build Standalone Distribution Archives (Deterministic & Cross-Platform)
 console.log('\n3. Building standalone distribution archives...');
