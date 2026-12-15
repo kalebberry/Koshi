@@ -8,14 +8,16 @@ Identify the narrative goal and dominant content first. Establish recurring alig
 
 Rate each dimension 0 (conflicts with brief), 1 (partly effective), or 2 (effective with evidence). Use N/A for inapplicable dimensions and unassessed for unavailable evidence.
 
-- Hierarchy: primary content is distinguishable from supporting material.
-- Space: intervals and density serve content, not arbitrary emptiness.
-- Rhythm: section transitions and repeated alignments create coherent pacing.
-- Type and image relationships: scale and placement support the intended reading sequence.
-- Cohesion: sections feel related without requiring identical geometry.
 - Brief fit: visual choices serve the audience, brand and functional goals.
+- Hierarchy: primary content is distinguishable from supporting material.
+- Spatial relationships: intervals, density, and negative space serve content rather than arbitrary emptiness or uniform padding.
+- Page rhythm: section transitions, container width shifts, and repeated alignments create coherent pacing.
+- Typography and imagery: scale, framing, and placement support the intended reading sequence.
+- Compositional appropriateness: symmetry, asymmetry, repetition, or card groupings are justified by the content rather than applied by habit.
+- Cohesion: sections feel related without requiring identical geometry.
+- Meaningful refinement: critique leads to targeted, visible improvements rather than cosmetic churn.
 
-Record a short rationale and suggested improvement per dimension. Review rendered desktop and narrow-container screenshots when available; seek human review for subjective judgments. Without rendered evidence, report only a provisional critique. Do not treat a score as objective aesthetic truth or claim the reference library improves agent performance without comparative trials.
+Record a short rationale and suggested improvement per dimension. Review rendered desktop and narrow-container screenshots when available; seek human review for subjective judgments. Without rendered evidence, explicitly report a **static review** rather than rendered visual verification. Do not treat a score as objective aesthetic truth or claim the reference library improves agent performance without comparative trials.
 
 Keep technical verification separate using [Compose and Refine](../workflows/compose-and-refine.md). Never trade accessibility or containment for aesthetic effect.
 

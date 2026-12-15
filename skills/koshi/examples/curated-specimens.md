@@ -1,263 +1,273 @@
-# Kōshi Curated Specimens: Tested Architectural Patterns
+# Kōshi Curated Specimens: Illustrative Architectural Possibilities
 
 **Specification Version:** 0.1.0 (Aligned with Kōshi Core v0.2.0)  
-**Origin:** Selected and adapted directly from the 72 verified recipes in `src/lib/compositions.ts`.  
-**Purpose:** Concrete, standalone reference implementations illustrating Kōshi's four architectural pillars.
+**Purpose:** Standalone reference implementations demonstrating the breadth of Kōshi's native CSS primitives. These are **illustrative possibilities, not default templates**—choose track counts, proportions, and grouping forms from the content and brief.
 
 ---
 
-## 1. Bento Master Tile (8 : 4 Stack)
-*Origin: Recipe `bento-hero-stack` (`src/lib/compositions.ts`)*
+## 1. Non-12-Column & Intrinsic Grids
 
-### Intended Use
-Feature-rich landing pages, SaaS product showcases, or portfolio hero sections where a dominant media preview is paired with stacked contextual feature cards.
+### Why It Works
+Twelve columns is only one option. Setting `kos-cols="5"` (or `"7"`, `"8"`, `"10"`, `"custom"`) lets the grid match the content's natural rhythm directly, while an unadorned `.kos-grid` uses intrinsic `auto-fit` tracks to adapt fluidly without fixed breakpoints.
 
-### Compositional Reasoning
-Establishes a primary focal anchor using an 8-column visual container spanning 2 rows with a cinematic 16:9 aspect ratio. The remaining 4 columns house two vertically stacked secondary cards.
-
-In a unified 12-column grid, the hero occupies columns 1–8 of rows 1 and 2. Card 1 fills columns 9–12 of row 1. Card 2 automatically flows into columns 9–12 of row 2 via CSS grid auto-placement (no offset required).
+### When It May Be Inappropriate
+Avoid `kos-cols="5"` when multiple sections on the same page need fine fractional alignment across shared 12-track lines, and avoid intrinsic `auto-fit` when a strict visual hierarchy between dominant and secondary items is required.
 
 ```html
+<!-- 5-column composition: 3-track lead paired with 2-track supporting column -->
 <section class="kos-composition">
-  <div class="kos-grid" kos-cols="12">
-    <!-- Dominant 8-column media anchor spanning 2 rows -->
-    <div kos-col-span="8" kos-row-span="2" kos-ratio="16/9">
-      <img src="/visual.webp" alt="Primary Product Demonstration" />
-    </div>
-
-    <!-- Stacked 4-column satellite card 1 (Row 1, Cols 9-12) -->
-    <article kos-col-span="4" class="card">
-      <span class="eyebrow">FEATURE 01</span>
-      <h3>Modular Architecture</h3>
-      <p>Snaps to the upper right 4-column quadrant.</p>
+  <div class="kos-grid" kos-cols="5">
+    <article kos-col-span="3">
+      <span class="eyebrow">MONOGRAPH 04</span>
+      <h1>Timber Joinery Without Fasteners</h1>
+      <p>A 5-track lattice yields a natural 3:2 proportion without forcing a 12-column scaffold.</p>
     </article>
-
-    <!-- Stacked 4-column satellite card 2 (Row 2, auto-placed in Cols 9-12) -->
-    <article kos-col-span="4" class="card">
-      <span class="eyebrow">FEATURE 02</span>
-      <h3>Subgrid Inherited</h3>
-      <p>Completes the vertical stack beside the 8-column hero.</p>
-    </article>
-  </div>
-</section>
-```
-
-- **Primitives Used:** `.kos-grid`, `kos-cols="12"`, `kos-col-span`, `kos-row-span`, `kos-ratio="16/9"`, `.kos-composition`.
-- **Technical Note on Offsets:** `kos-offset` strictly supports values `1` through `6`. Values like `kos-offset="8"` do not exist in Core and are unnecessary in a unified grid because grid auto-placement handles row 2 placement naturally.
-- **Responsive Behavior:** Below $48\text{rem}$ ($768\text{px}$), the `.kos-composition` container query collapses all items into a single full-width stack (`grid-column: 1 / -1`).
-
----
-
-## 2. Cinema Split Hero (7 : 5 Asymmetric Split)
-*Origin: Recipe `hero-split-16-9` (`src/lib/compositions.ts`)*
-
-### Intended Use
-Editorial mastheads, article introductions, and high-impact landing hero sections.
-
-### Compositional Reasoning
-Subtle asymmetry ($7:5 \approx 1.4$, close to the Japanese silver ratio $1.414$, distinct from the golden ratio $\approx 1.618$) avoids the monotony of a rigid $6:6$ split. The 7-column media frame establishes visual precedence, while the 5-column text column provides an optimal reading line length ($45$–$75$ characters).
-
-```html
-<section class="kos-composition">
-  <div class="kos-grid" kos-cols="12">
-    <!-- 7-column cinematic frame -->
-    <figure kos-col-span="7" kos-ratio="16/9">
-      <img src="/cinema.webp" alt="Editorial Story Visual" />
+    <figure kos-col-span="2" kos-ratio="3/4">
+      <img src="/joinery.webp" alt="Interlocking cedar timber joint detail" />
     </figure>
+  </div>
+</section>
 
-    <!-- 5-column lead narrative block -->
-    <header kos-col-span="5" class="hero-narrative">
-      <span class="eyebrow">ARCHITECTURAL ESSAY</span>
-      <h1>Form Follows Proportion</h1>
-      <p>Deriving interface harmony from classical lattice geometry and twelve fractional tracks.</p>
-      <a href="#read" class="cta-link">Read Story →</a>
-    </header>
+<!-- Intrinsic auto-fit grid: zero explicit spans, adapts purely to item minimum width -->
+<section class="kos-composition">
+  <div class="kos-grid" style="--kos-grid-min-item-size: 14rem;">
+    <figure kos-ratio="4/3"><img src="/plate-01.webp" alt="Plate 01" /></figure>
+    <figure kos-ratio="4/3"><img src="/plate-02.webp" alt="Plate 02" /></figure>
+    <figure kos-ratio="4/3"><img src="/plate-03.webp" alt="Plate 03" /></figure>
+    <figure kos-ratio="4/3"><img src="/plate-04.webp" alt="Plate 04" /></figure>
   </div>
 </section>
 ```
 
-- **Primitives Used:** `kos-cols="12"`, `kos-col-span="7"`, `kos-col-span="5"`, `kos-ratio="16/9"`, `.kos-composition`.
-- **Responsive Behavior:** Stacks to single column below $48\text{rem}$, placing the visual first and the text directly beneath.
+---
+
+## 2. Unboxed Typographic Spread with Vertical Alignment Contrast
+
+### Why It Works
+Not every layout needs boxed cards. Pairing a flush hairline grid (`.kos-gap-0` or generous spacing) with bare typographic blocks and native `align-self: end` (contrasting against `.kos-grid`'s default `align-items: start`) creates quiet hierarchy and vertical tension through scale and placement alone.
+
+### When It May Be Inappropriate
+Avoid unboxed typographic spreads when users must scan discrete interactive objects (such as pricing tiers or product tiles) where clear container boundaries aid hit-target recognition.
+
+```html
+<section class="kos-composition">
+  <div class="kos-grid" kos-cols="12">
+    <header kos-col-span="9">
+      <span class="eyebrow">EXHIBITION INDEX · AUTUMN</span>
+      <h1>Light, Shadow, and Structural Silence</h1>
+    </header>
+    <aside kos-col-span="3" style="align-self: end;">
+      <p>Oct 12 – Jan 18 · Hall B</p>
+      <a href="#schedule">Full Program →</a>
+    </aside>
+  </div>
+</section>
+```
 
 ---
 
-## 3. Subgrid Card Triad (4 : 4 : 4 Track Alignment)
-*Origin: Recipe `feat-subgrid-triad` (`src/lib/compositions.ts`)*
+## 3. Container-Width Contrast & Whole-Page Pacing
 
-### Intended Use
-Feature comparison cards, pricing tables, or service triads where internal elements (eyebrow + title, description copy, CTA button) must align horizontally across columns regardless of varying text lengths.
+### Why It Works
+Composing a full page benefits from varying container width and vertical intervals rather than locking every band to the same `75rem` box. Transitioning from a `full-bleed` visual band into a `narrow` (`48rem`) reading column with modulated `--kos-section-space` creates unmistakable scale contrast and calm reading measure.
 
-### Compositional Reasoning
-Solves the classic uneven card height problem without brittle JavaScript line-clamping. Each card participates directly in parent row tracks via CSS Subgrid.
+### When It May Be Inappropriate
+Avoid frequent width shifts in dense dashboards or utility workspaces where consistent outer edges help users scan tabular data rapidly.
+
+```html
+<section class="kos-composition">
+  <div class="kos-container" container-type="full-bleed">
+    <figure kos-ratio="16/9" style="margin: 0;">
+      <img src="/pavilion-wide.webp" alt="Wide exterior view of timber pavilion" />
+    </figure>
+  </div>
+</section>
+
+<section class="kos-composition" style="--kos-section-space: clamp(3rem, 8vw, 7rem);">
+  <div class="kos-container" container-type="narrow">
+    <article class="kos-flow">
+      <h2>Notes on Thresholds</h2>
+      <p>Stepping from an edge-to-edge photograph into a 48rem column lets the eye settle into long-form reading without introducing extra columns or cards.</p>
+    </article>
+  </div>
+</section>
+```
+
+---
+
+## 4. Asymmetric Negative Space (Off-Center Offset & Partial Row)
+
+### Why It Works
+Negative space (*Yohaku*) does not require centered `2:8:2` symmetry. An off-center offset (`kos-offset="4" kos-col-span="7"`) leaves an open left rail and a 1-track right margin, creating directional tension while keeping a comfortable reading measure. Spans do not need to sum to 12.
+
+### When It May Be Inappropriate
+Avoid large empty rails on dense marketing or data pages where above-the-fold information density is a primary user goal.
+
+```html
+<section class="kos-composition">
+  <div class="kos-grid" kos-cols="12">
+    <div kos-offset="4" kos-col-span="7" class="kos-flow">
+      <span class="eyebrow">FIELD NOTE 07</span>
+      <h2>Leaving the Left Rail Open</h2>
+      <p>Offsetting a 7-track passage to start at column 5 creates an asymmetric margin that anchors attention without enclosing the text in a card.</p>
+    </div>
+  </div>
+</section>
+```
+
+- **Contract Note (F-05):** `kos-offset="4"` sets `grid-column-start: 5`, while `kos-col-span="7"` uses longhand `grid-column-end: span 7`, so both compose cleanly without collision.
+
+---
+
+## 5. Controlled Native CSS Overlap (Layering on `@layer kos-grid`)
+
+### Why It Works
+Because Kōshi Core lives inside `@layer kos-grid`, unlayered author CSS can place two grid items on shared tracks for deliberate editorial layering while preserving semantic DOM order. Container collapse resets both items into a clean linear stack on narrow screens.
+
+### When It May Be Inappropriate
+Avoid overlapping text directly over busy photography without an opaque surface or scrim, and avoid overlap in functional UI where obscured edges hinder legibility or touch targets.
+
+```html
+<section class="kos-composition">
+  <div class="kos-grid overlap-spread" kos-cols="12">
+    <figure class="overlap-media" kos-ratio="4/3" style="margin: 0;">
+      <img src="/courtyard.webp" alt="Stone courtyard in morning light" />
+    </figure>
+    <article class="overlap-caption">
+      <span class="eyebrow">CASE STUDY</span>
+      <h2>Courtyard Pavilion</h2>
+      <p>Overlapping tracks tie caption and photograph into a single focal unit on wide screens.</p>
+    </article>
+  </div>
+</section>
+```
+
+```css
+/* Unlayered author CSS cleanly overrides @layer kos-grid */
+.overlap-media {
+  grid-column: 1 / 9;
+  grid-row: 1 / 3;
+}
+.overlap-caption {
+  grid-column: 7 / 13;
+  grid-row: 2 / 3;
+  z-index: 2;
+  align-self: end;
+  background: var(--surface, #fff);
+  padding: 1.5rem;
+}
+@container (max-width: 48rem) {
+  .overlap-media,
+  .overlap-caption {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+```
+
+---
+
+## 6. Symmetrical Subgrid Peer Comparison (`4 : 4 : 4`)
+
+### Why It Works
+Symmetry and cards are the right choice when sibling items carry equal priority and users compare them side by side. CSS Subgrid (`kos-subgrid="rows"`) synchronizes internal header, body, and action tracks across cards without fixed heights or JavaScript.
+
+### When It May Be Inappropriate
+Avoid equal card grids when one item should clearly lead, or across consecutive page sections where repeated uniform cards flatten narrative pacing.
 
 ```html
 <section class="kos-composition">
   <div class="kos-grid" kos-cols="12" style="grid-template-rows: auto auto auto;">
-    <!-- Card 1 spanning 4 columns and 3 parent row tracks -->
     <article kos-col-span="4" kos-row-span="3" kos-subgrid="rows" class="subgrid-card">
       <header>
-        <span class="eyebrow">MODULE 01</span>
-        <h3>Fluid Margin Math</h3>
+        <span class="eyebrow">TIER 01</span>
+        <h3>Core</h3>
       </header>
-      <p>Calculates fluid margins via clamp(1rem, 3.5vw, 3.5rem) without layout jitter.</p>
-      <footer><a href="#" class="btn">Learn More →</a></footer>
+      <p>Concise single-line summary.</p>
+      <footer><a href="#" class="btn">Select →</a></footer>
     </article>
 
-    <!-- Card 2 -->
     <article kos-col-span="4" kos-row-span="3" kos-subgrid="rows" class="subgrid-card">
       <header>
-        <span class="eyebrow">MODULE 02</span>
-        <h3>Track Inheritance Across Cards</h3>
+        <span class="eyebrow">TIER 02</span>
+        <h3>Studio Architecture</h3>
       </header>
-      <p>Child cards inherit parent grid rows so tags, titles, descriptions, and CTA links align horizontally.</p>
-      <footer><a href="#" class="btn">Learn More →</a></footer>
+      <p>Longer multi-line description that automatically expands the shared middle row track for all three cards.</p>
+      <footer><a href="#" class="btn">Select →</a></footer>
     </article>
 
-    <!-- Card 3 -->
     <article kos-col-span="4" kos-row-span="3" kos-subgrid="rows" class="subgrid-card">
       <header>
-        <span class="eyebrow">MODULE 03</span>
-        <h3>Container Query Collapse</h3>
+        <span class="eyebrow">TIER 03</span>
+        <h3>Enterprise</h3>
       </header>
-      <p>Gracefully reflows below container widths into a clean single-column stack on mobile devices.</p>
-      <footer><a href="#" class="btn">Learn More →</a></footer>
+      <p>Dedicated support and custom integration review.</p>
+      <footer><a href="#" class="btn">Select →</a></footer>
     </article>
   </div>
 </section>
 ```
 
-- **Primitives Used:** `kos-col-span="4"`, `kos-row-span="3"`, `kos-subgrid="rows"`.
-- **Syntax Rule:** Subgrid sets `grid-template-rows: subgrid` (via `kos-subgrid="rows"`). The item specifies row count via `kos-row-span="3"`. Never write invalid `grid-row: subgrid`.
-- **Responsive Behavior:** In desktop mode, rows align across cards. Upon mobile collapse ($\le 48\text{rem}$), `.kos-subgrid` switches automatically to `display: flex; flex-direction: column;` with natural vertical flow spacing (`var(--kos-subgrid-gap, 0.75rem)`).
+- **Syntax Invariant:** Use `kos-subgrid="rows"` (`grid-template-rows: subgrid`) with an explicit `kos-row-span`. Never write invalid `grid-row: subgrid`.
 
 ---
 
-## 4. Magazine Multi-Row Editorial (7 : 5 Asymmetric Spread)
-*Origin: Recipe `edit-magazine-asymmetric` (`src/lib/compositions.ts`)*
+## 7. Content-Driven Flexbox Flow (`.kos-flex-grid`)
 
-### Intended Use
-Editorial journalism, magazine features, and long-form case studies.
+### Why It Works
+Demonstrates Law II: unspanned items size fluidly (`flex: 1 1 16rem`), explicitly spanned items preserve proportional geometry (`flex-grow: 0`) to leave deliberate negative space, and `kos-grow="1"` opts into edge-to-edge expansion when desired.
 
-### Compositional Reasoning
-Pairs a dominant 7-column 4:3 photograph spanning 2 rows with a headline block on row 1 and a pull-quote block on row 2, evoking print magazine layout craftsmanship.
-
-```html
-<section class="kos-composition">
-  <div class="kos-grid" kos-cols="12">
-    <!-- 7-column photo spanning 2 rows -->
-    <figure kos-col-span="7" kos-row-span="2" kos-ratio="4/3">
-      <img src="/editorial.webp" alt="Editorial Study" />
-    </figure>
-
-    <!-- Row 1: Headline Block (Cols 8-12) -->
-    <div kos-col-span="5" class="editorial-copy">
-      <span class="eyebrow">ESSAY 01</span>
-      <h2>The Space Between</h2>
-      <p>In Japanese architecture, yohaku is not void—it is the active relationship between walls and lattice screens.</p>
-    </div>
-
-    <!-- Row 2: Pull-Quote Block (Cols 8-12, auto-placed beside photo) -->
-    <blockquote kos-col-span="5" class="editorial-quote">
-      <p>“Architecture is the thoughtful making of space.”</p>
-      <cite>— Louis Kahn</cite>
-    </blockquote>
-  </div>
-</section>
-```
-
----
-
-## 5. Tatami Modular Spread (2 : 8 : 2 Centered with Yohaku)
-*Origin: Recipe `lat-tatami-modular` (`src/lib/compositions.ts`)*
-
-### Intended Use
-Minimalist editorial portfolios, artistic monographs, and focused landing announcements.
-
-### Compositional Reasoning
-Implements balanced focal framing: the 2-column margin on the left (via `kos-offset="2"`) and 2-column margin on the right frame the 8-column content block as an intentional sanctuary of focus ($2:8:2$).
-
-```html
-<section class="kos-composition">
-  <div class="kos-grid" kos-cols="12">
-    <!-- Centered 8-column visual with 2-column left offset -->
-    <div kos-offset="2" kos-col-span="8" kos-ratio="golden">
-      <img src="/monograph.webp" alt="Tatami Proportion Study" />
-    </div>
-
-    <!-- Centered 8-column text block with matching offset -->
-    <div kos-offset="2" kos-col-span="8" class="text-block">
-      <span class="eyebrow">YOHAKU DISCIPLINE</span>
-      <h2>Negative Space as Anchor</h2>
-      <p>In Tatami arrangement, the margin defines the sanctuary within.</p>
-    </div>
-  </div>
-</section>
-```
-
-- **Important Contract (F-05):** `kos-offset="2"` sets `grid-column-start: 3`, while `kos-col-span="8"` sets `grid-column-end: span 8`. Both compose cleanly without conflict.
-
----
-
-## 6. Content-Driven Flexbox Flow (Fluid Items & Proportional Card)
-
-### Intended Use
-Interactive filter bars, tag clouds, or mixed content feeds where organic elements flow naturally and wrap alongside a structured card.
-
-### Compositional Reasoning
-Demonstrates the **Flexbox Flow Pillar (Law II)**: unspanned items share available space fluidly (`flex: 1 1 16rem`), while an explicitly spanned card maintains proportional geometry (*Yohaku*) without greedy stretching (`flex-grow: 0`).
+### When It May Be Inappropriate
+Avoid `.kos-flex-grid` when elements must align across both horizontal and vertical axes or share cross-card row tracks; use `.kos-grid` with `kos-subgrid` instead.
 
 ```html
 <div class="kos-flex-grid">
-  <!-- Unspanned items: fluid automatic sizing (flex-grow: 1, basis 16rem) -->
   <div class="filter-item">Architecture</div>
-  <div class="filter-item">Editorial</div>
-
-  <!-- Explicit 4-column card: defaults to flex-grow: 0 (preserves negative space) -->
-  <article kos-col-span="4" class="proportional-card">
-    <h4>Proportional Summary</h4>
-    <p>Maintains exact 4-track basis (384px in 1200px container) without greedy expansion.</p>
+  <div class="filter-item">Typography</div>
+  <article kos-col-span="4" class="proportional-panel">
+    <h4>Proportional Basis</h4>
+    <p>Defaults to flex-grow: 0, preserving unoccupied row space.</p>
   </article>
-
-  <!-- Opt-in growth card: expands across positive free space -->
-  <article kos-col-span="4" kos-grow="1" class="expanded-card">
+  <article kos-col-span="4" kos-grow="1" class="expanded-panel">
     <h4>Opt-In Growth</h4>
-    <p>Declares kos-grow="1" to consume remaining positive free space on the line.</p>
+    <p>Declares kos-grow="1" to absorb remaining free space on the line.</p>
   </article>
 </div>
 ```
-
-- **Container Primitive:** `.kos-flex-grid` (`display: flex; flex-wrap: wrap; gap: var(--kos-gutter);`). Note that `.kos-flow` is strictly an axial vertical spacing utility, not a flexbox grid container.
 
 ---
 
-## 7. Compact Sidebar Options
+## 8. Multi-Row Mosaic & Sidebar Scaffolds
 
-### Option A: Dedicated Utility Primitive (`.kos-sidebar-grid`)
-Used for fixed 16rem sidebar layouts. Stays multi-column on desktop and tablet, and collapses to single-column on mobile viewports via `@media (max-width: 40rem)`:
+### Why They Work
+Multi-row spans (`kos-row-span="2"`) anchor a dominant frame beside vertically stacked supporting items without needing offsets (auto-placement fills the remaining tracks). For documentation or utility shells, `.kos-sidebar-grid` provides a fixed `16rem` rail that collapses at `@media (max-width: 40rem)`, while `.kos-composition[kos-collapse="sm"]` adapts to local container width.
 
-```html
-<div class="kos-sidebar-grid">
-  <aside class="sidebar-nav">
-    <nav>Sidebar (Fixed 16rem)</nav>
-  </aside>
-  <main class="main-content">
-    <h2>Main Content Area</h2>
-  </main>
-</div>
-```
-
-### Option B: Container-Query Responsive Sidebar (`.kos-composition > .kos-grid`)
-When the sidebar should collapse based on its immediate parent container width (e.g. at $\le 32\text{rem}$ / $512\text{px}$), use `.kos-grid` inside `.kos-composition[kos-collapse="sm"]`:
+### When They May Be Inappropriate
+Avoid multi-row bento mosaics when supporting items have unpredictable, lengthy copy that breaks visual balance against the hero frame.
 
 ```html
+<!-- Multi-row mosaic (8:4 is one option; 7:5, 9:3, or inverted 4:8 work identically) -->
+<section class="kos-composition">
+  <div class="kos-grid" kos-cols="12">
+    <figure kos-col-span="8" kos-row-span="2" kos-ratio="16/9" style="margin: 0;">
+      <img src="/showcase.webp" alt="Primary project showcase" />
+    </figure>
+    <article kos-col-span="4">
+      <h3>Primary Specification</h3>
+      <p>Auto-placed in columns 9–12, row 1.</p>
+    </article>
+    <article kos-col-span="4">
+      <h3>Secondary Note</h3>
+      <p>Auto-placed in columns 9–12, row 2—no offset required.</p>
+    </article>
+  </div>
+</section>
+
+<!-- Container-query sidebar (collapses at <= 32rem container width) -->
 <section class="kos-composition" kos-collapse="sm">
   <div class="kos-grid" kos-cols="12">
-    <aside kos-col-span="3" class="sidebar-nav">
-      <nav>Sidebar Navigation</nav>
-    </aside>
-    <main kos-col-span="9" class="main-content">
-      <h2>Documentation Article</h2>
-    </main>
+    <aside kos-col-span="3"><nav>Sidebar Navigation</nav></aside>
+    <main kos-col-span="9"><h2>Main Article</h2></main>
   </div>
 </section>
 ```

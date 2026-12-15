@@ -9,7 +9,7 @@ Optional design literacy for Kōshi Core v0.2.0. This is advisory context, not a
 - Original diagrams and implementation examples: [Visual studies](./visual-studies.md).
 - Page sequencing and visual review: [Composition critique](./critique.md).
 
-Load only the relevant document when the user requests editorial design, visual inspiration, or aesthetic critique. For technical tasks use the existing [Composition Guide](../principles/composition-guide.md) and [API Contracts](../references/api-contracts.md).
+Use [Composition critique](./critique.md) during normal greenfield or multi-section refinement via [Compose and Refine](../workflows/compose-and-refine.md). Load historical foundations, digital references, and visual studies on demand when the brief benefits from editorial inspiration or visual precedents. For technical syntax and invariants, use [API Contracts](../references/api-contracts.md) and [Architectural Laws](../references/architectural-laws.md).
 
 ## Reference protocol
 

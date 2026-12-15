@@ -30,12 +30,12 @@ koshi/
 │   ├── compose-and-refine.md         # Step-by-step layout authoring workflow
 │   └── diagnose-and-fix.md           # Defect diagnosis and repair runbook
 └── examples/
-    └── curated-specimens.md          # 7 verified architectural specimens with zero external dependencies
+    └── curated-specimens.md          # 8 illustrative architectural specimens with zero external dependencies
 ```
 
 ---
 
-Optional editorial context: [Editorial Reference Library](./editorial/index.md). The eight canonical files remain the technical baseline; editorial studies are loaded only for relevant design tasks.
+Design literacy & critique context: [Editorial Reference Library](./editorial/index.md). The eight canonical files remain the technical baseline; [Composition Critique](./editorial/critique.md) is connected directly to the authoring workflow for greenfield and multi-section refinement, while historical and digital studies are loaded on demand.
 
 Optional game interface context: [Game UI Literacy](./game-ui/index.md). This supports DOM/CSS prototypes; game runtime, input and state are application responsibilities.
 

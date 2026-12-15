@@ -55,12 +55,12 @@ negative space (*Yohaku*).
 
 ---
 
-## 4. Human Creative Authority
+## 4. Creative Authority & Guidance Tiers
 
-- **Preserve Creative Intent:** Respect user-provided design direction, content hierarchy, and branding.
-- **Yohaku is a Principle, Not Dogma:** Unoccupied space may represent intentional *Yohaku* or an unconsidered gap; never assume all unused space is intentional without confirming intent. Do not force asymmetry, minimalism, or Japanese aesthetics where the user requires dense or conventional UI.
-- **Autonomous vs. Gated Decisions:** Make reversible, proportional layout adjustments autonomously. Request human guidance when consequential layout direction or architectural changes are unresolved.
-- **Instruction Precedence:** Project-specific guidelines and direct human instructions always override skill recommendations.
+- **Laws vs. Principles vs. Possibilities:** [Architectural Laws](./references/architectural-laws.md) are strict engineering invariants. Principles are contextual design guidance. Proportions, track counts, and specimens are optional possibilities—never default formulas.
+- **Preserve Creative Intent:** Respect user-provided design direction, content hierarchy, and branding. Symmetry, dense grids, and cards are valid when justified by content.
+- **Yohaku is a Principle, Not Dogma:** Unoccupied space may represent intentional *Yohaku* or an unconsidered gap; never force asymmetry, minimalism, or Japanese aesthetics where the brief calls for something else.
+- **Autonomous vs. Gated Decisions:** Make reversible, proportional adjustments autonomously; confirm consequential architectural direction with the user. Project guidelines always override skill recommendations.
 
 ---
 
@@ -72,10 +72,10 @@ Load ONLY the operational files required for your specific task:
 | :--- | :--- | :--- |
 | **API Syntax / Properties** | [API Contracts](./references/api-contracts.md) | [Architectural Laws](./references/architectural-laws.md) |
 | **Engineering Invariants & Bounds** | [Architectural Laws](./references/architectural-laws.md) | [Anti-Patterns](./principles/anti-patterns.md) |
-| **Layout Design & Spatial Reasoning** | [Composition Guide](./principles/composition-guide.md) | [Curated Specimens](./examples/curated-specimens.md) |
+| **Layout Design & Spatial Reasoning** | [Composition Guide](./principles/composition-guide.md) | [Curated Specimens](./examples/curated-specimens.md), [Critique](./editorial/critique.md) |
 | **Editorial Design / Visual References** | [Editorial Reference Index](./editorial/index.md) | [Composition Guide](./principles/composition-guide.md) |
 | **Game UI / Interactive Screen Composition** | [Game UI Index](./game-ui/index.md) | [API Contracts](./references/api-contracts.md) |
-| **Authoring New Composition** | [Compose & Refine](./workflows/compose-and-refine.md) | [Composition Guide](./principles/composition-guide.md) |
+| **Authoring New Composition** | [Compose & Refine](./workflows/compose-and-refine.md) | [Composition Guide](./principles/composition-guide.md), [Critique](./editorial/critique.md) |
 | **Debugging / Layout Triage** | [Diagnose & Fix](./workflows/diagnose-and-fix.md) | [Anti-Patterns](./principles/anti-patterns.md) |
 | **Code Examples & Specimen Patterns** | [Curated Specimens](./examples/curated-specimens.md) | [API Contracts](./references/api-contracts.md) |
 | **Failure Prevention & Common Traps** | [Anti-Patterns](./principles/anti-patterns.md) | [Architectural Laws](./references/architectural-laws.md) |
@@ -88,3 +88,4 @@ Before completing any Kōshi layout task:
 - Verify horizontal containment: `scrollWidth <= clientWidth` across viewports down to $320\text{px}$.
 - Verify that offsets and spans compose without collision.
 - Verify that visual reordering (`order`, offsets) maintains a logical reading sequence consistent with DOM source order (WCAG 2.1 SC 1.3.2). Auditing DOM sequence is necessary for reading order, but does not by itself establish complete accessibility compliance.
+- For greenfield or multi-section layouts, inspect rendered desktop and narrow views when browser tools are available and critique with [Editorial Critique](./editorial/critique.md); if unavailable, report static-only review.
