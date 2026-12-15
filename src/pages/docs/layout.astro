@@ -1,0 +1,167 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+const toc = [{"id":"containers","label":"Containers"},{"id":"columns","label":"Columns & spans"},{"id":"gaps","label":"Gutters"},{"id":"offsets","label":"Offsets"},{"id":"subgrid","label":"Subgrid alignment"},{"id":"flex","label":"Flexbox & intrinsic grids"}];
+---
+<DocsLayout title="Documentation: Layout" description="Containers, columns and spans, gutters, offsets, subgrid alignment and Flexbox layouts in Vaelis." slug="layout" toc={toc}>
+  <Fragment slot="head">
+      <span class="eyebrow">Documentation · 2 of 4</span>
+      <h1 class="display">Layout.</h1>
+      <p class="lead">Containers set the width, columns set the proportions, subgrid keeps neighbours in step.</p>
+      <div class="actions">
+        <a class="action action-primary" href="/downloads/vaelis.css" download="vaelis.css">Download vaelis.css ↓</a>
+        <a class="action action-outline" href="https://github.com/kalebberry/koshi">Source on GitHub ↗</a>
+      </div>
+  </Fragment>
+        <section id="containers">
+          <h2>Containers</h2>
+          <p><code>.vl-container</code> centers content and applies a maximum width. Choose a width with the <code>container-type</code> attribute.</p>
+          <pre><code>{`<div class="vl-container">Default width</div>
+<div class="vl-container" container-type="narrow">Narrow</div>
+<div class="vl-container" container-type="wide">Wide</div>
+<div class="vl-container" container-type="full-bleed">Full bleed</div>`}</code></pre>
+          <p>Default maximum widths are 75rem (default), 48rem (narrow), and 90rem (wide). Edge gutters scale continuously via <code>clamp(1rem, 3.5vw, 3.5rem)</code> without abrupt media-query jumps. Maximum widths and offsets can be customized with CSS custom properties.</p>
+        </section>
+        <section id="columns">
+          <h2>Columns & spans</h2>
+          <p>By default, <code>.vl-grid</code> creates an intrinsic auto-fit layout. Adding <code>vl-col-span</code> to a direct child automatically switches the grid to twelve proportional tracks, without needing <code>vl-cols="12"</code>. Use <code>vl-cols</code> to explicitly choose a fixed track count from 1 to 12 (plus widescreen 16).</p>
+          <pre><code>{`<div class="vl-grid" vl-cols="12">
+  <article vl-col-span="8">Main</article>
+  <aside vl-col-span="4">Aside</aside>
+</div>`}</code></pre>
+          <p>Explicit column counts remain fixed unless you opt into a responsive composition context. Narrow viewports may need an appropriate responsive wrapper.</p>
+
+          <h3>Beyond 12 Columns: Arbitrary Tracks</h3>
+          <p>Need 16 columns for widescreen dashboards, 24 for dense Swiss typography, or an unusual number of tracks? Vaelis provides two ways to break out of the 12-column foundation without SCSS or build steps:</p>
+          
+          <h4>1. Universal CSS Variable Pipeline (All Browsers)</h4>
+          <p>Set <code>--vl-cols</code> on the grid and <code>--vl-col-span</code> on any item. This works in 100% of browsers today with zero dependencies:</p>
+          <pre><code>{`<!-- 16-column widescreen dashboard -->
+<div class="vl-grid" style="--vl-cols: 16">
+  <main style="--vl-col-span: 11">Main content (11 of 16)</main>
+  <aside style="--vl-col-span: 5">Sidebar (5 of 16)</aside>
+</div>`}</code></pre>
+
+          <h4>2. Progressive Enhancement with Typed <code>attr()</code> (Chrome 133+)</h4>
+          <p>In browsers supporting modern <strong>CSS Values and Units Level 5</strong>, Vaelis automatically parses integer attribute values natively without hardcoded classes:</p>
+          <pre><code>{`<!-- Automatically resolves dynamic integer counts in modern browsers -->
+<div class="vl-grid" vl-cols="16">
+  <div vl-col-span="10">10 tracks</div>
+  <div vl-col-span="6">6 tracks</div>
+</div>`}</code></pre>
+          <p class="docs-small-note">For guaranteed cross-browser consistency across legacy Safari and Firefox, use the <code>style="--vl-cols: N"</code> custom property pattern for arbitrary tracks beyond 12.</p>
+        </section>
+        <section id="gaps">
+          <h2>Gutters</h2>
+          <p>Gaps default to 1.5rem. Use the gap utilities or override <code>--vl-gutter</code> for custom spacing.</p>
+          <pre><code>{`<div class="vl-grid vl-gap-4" vl-cols="3">...</div>
+<div class="vl-grid" vl-cols="12" style="--vl-gutter: 2rem">...</div>`}</code></pre>
+          <p>Available utilities are <code>.vl-gap-0</code>, <code>.vl-gap-2</code>, <code>.vl-gap-4</code>, <code>.vl-gap-6</code>, and <code>.vl-gap-8</code>. Native CSS Grid fractional tracks account for gutters automatically.</p>
+        </section>
+        <section id="offsets">
+          <h2>Offsets</h2>
+          <p>Use <code>vl-offset</code> values 1–6 to set a child's starting grid line. Offsets are explicit positions, not additive margins: ensure the offset and span fit within the grid.</p>
+          <pre><code>{`<div class="vl-grid" vl-cols="12">
+  <article vl-col-span="6" vl-offset="3">Shifted content</article>
+</div>`}</code></pre>
+          <p>For example, offset 3 starts on grid line 4; with span 6 it ends at line 10. An offset plus a span that exceeds the grid can create implicit tracks, so choose combinations deliberately.</p>
+        </section>
+        <section id="subgrid">
+          <h2>Subgrid alignment</h2>
+          <p>
+            When building cards side-by-side, differing headline lengths and paragraph copy usually push action buttons down unevenly. Native CSS Subgrid solves this by letting nested card elements participate directly in the parent grid's tracks.
+          </p>
+          <p>
+            Add <code>vl-subgrid</code> (or <code>vl-subgrid="rows"</code>) along with <code>vl-row-span="3"</code> to each card. Notice in the live example below how every headline row, body text block, and bottom action link locks onto the exact same horizontal alignment across all three columns—regardless of how much text is inside:
+          </p>
+
+          <div class="docs-subgrid-demo">
+            <div class="vl-grid" vl-cols="3">
+              <article vl-col-span="1" vl-row-span="3" vl-subgrid class="docs-subgrid-card">
+                <h4>01 / Concise Thought</h4>
+                <p>A compact single-sentence thought.</p>
+                <a href="#subgrid" class="docs-subgrid-action">Explore track ↗</a>
+              </article>
+              <article vl-col-span="1" vl-row-span="3" vl-subgrid class="docs-subgrid-card">
+                <h4>02 / Variable Multi-Line Headline Across Columns</h4>
+                <p>Card descriptions and headings frequently vary in length. Subgrid guarantees that neighboring rows expand to match the tallest sibling automatically.</p>
+                <a href="#subgrid" class="docs-subgrid-action">Explore track ↗</a>
+              </article>
+              <article vl-col-span="1" vl-row-span="3" vl-subgrid class="docs-subgrid-card">
+                <h4>03 / Balanced Baseline</h4>
+                <p>The action links below are perfectly locked to the same horizontal line.</p>
+                <a href="#subgrid" class="docs-subgrid-action">Explore track ↗</a>
+              </article>
+            </div>
+          </div>
+
+          <pre><code>{`<div class="vl-grid" vl-cols="3">
+  <!-- Each card spans 3 rows and participates in parent row tracks -->
+  <article vl-col-span="1" vl-row-span="3" vl-subgrid class="card">
+    <h4>Short Title</h4>
+    <p>Compact copy.</p>
+    <a href="#">Action ↗</a>
+  </article>
+
+  <article vl-col-span="1" vl-row-span="3" vl-subgrid class="card">
+    <h4>Much Longer Headline Across Multiple Lines</h4>
+    <p>Longer body copy that expands row 2 for all cards...</p>
+    <a href="#">Action ↗</a>
+  </article>
+
+  <article vl-col-span="1" vl-row-span="3" vl-subgrid class="card">
+    <h4>Balanced Form</h4>
+    <p>Aligned automatically via native CSS Subgrid tracks.</p>
+    <a href="#">Action ↗</a>
+  </article>
+</div>`}</code></pre>
+          <p class="docs-small-note">Subgrid requires the element to span multiple tracks on the parent grid (e.g. <code>vl-row-span="3"</code>). Use <code>vl-subgrid="cols"</code> to inherit column tracks instead, or <code>vl-subgrid="both"</code> for full 2D track synchronization.</p>
+        </section>
+        <section id="flex">
+          <h2>Flexbox & intentional flow</h2>
+          <p>Use <code>.vl-flex-grid</code> for dynamic, content-driven distribution and wrapping. In Vaelis, automatic sizing is fluid, explicit sizing is deliberate, and growth is intentional.</p>
+
+          <h3>1. Automatic fluid sizing</h3>
+          <p>Unspanned items share available space with automatic fluid sizing (<code>flex: 1 1 16rem</code>). Each item grows equally to fill the row.</p>
+          <pre><code>{`<div class="vl-flex-grid">
+  <div>Automatic item A</div>
+  <div>Automatic item B</div>
+</div>`}</code></pre>
+
+          <h3>2. Intentional proportional sizing</h3>
+          <p>Adding <code>vl-col-span</code> (supported values 1 through 12) establishes an exact gutter-deducted proportional basis (e.g. <code>vl-col-span="4"</code> is 4 of 12 tracks). Supported numeric spans default to <code>flex-grow: 0</code>. Unoccupied space on incomplete rows is intentionally preserved as <em>negative space</em> rather than automatically filled. Unspanned items and invalid, empty, or custom span attributes retain automatic fluid sizing (<code>flex-grow: 1</code>).</p>
+          <pre><code>{`<div class="vl-flex-grid">
+  <div vl-col-span="4">Four-column basis (384px in 1200px)</div>
+  <div vl-col-span="4">Four-column basis (384px in 1200px)</div>
+  <!-- Remaining 408px is preserved as intentional negative space -->
+</div>`}</code></pre>
+
+          <h3>3. Explicit growth (opt-in expansion)</h3>
+          <p>When you want an explicitly spanned item to expand and consume positive free space on an incomplete row, opt into growth using <code>vl-grow="1"</code>. This also serves as the migration path for authors upgrading from v0.1.0 who relied on automatic expansion.</p>
+          <pre><code>{`<div class="vl-flex-grid">
+  <div vl-col-span="4" vl-grow="1">
+    Fluid expansion (consumes available positive free space)
+  </div>
+</div>`}</code></pre>
+
+          <h3>4. Weighted growth</h3>
+          <p>When multiple items opt into growth, <code>vl-grow="1"</code>, <code>vl-grow="2"</code>, and <code>vl-grow="3"</code> distribute positive free space proportionally. A weight of 2 receives double the free space of weight 1.</p>
+          <pre><code>{`<div class="vl-flex-grid">
+  <div vl-col-span="4" vl-grow="1">
+    One share of free space
+  </div>
+  <div vl-col-span="4" vl-grow="2">
+    Two shares of free space
+  </div>
+</div>`}</code></pre>
+          <p class="docs-small-note">Note: Growth factors distribute available positive free space across items, not total item widths.</p>
+
+          <h3>5. Natural wrapping</h3>
+          <p>When the combined spans of items exceed 12 tracks, items wrap naturally to the next line. Each wrapped item preserves its non-growing proportional basis under supported conditions.</p>
+          <pre><code>{`<div class="vl-flex-grid">
+  <div vl-col-span="4">Span 4 (Row 1)</div>
+  <div vl-col-span="10">Span 10 (Wraps to Row 2, stays 10 tracks wide)</div>
+</div>`}</code></pre>
+
+          <p class="docs-small-note">Note: Custom fractional spans via CSS variables apply specifically to CSS Grid. In Flexbox, explicit column spans 1 through 12 establish the gutter-calculated proportional basis and default to non-growing (<code>flex-grow: 0</code>); invalid or custom values fall through to automatic fluid sizing.</p>
+        </section>
+</DocsLayout>

@@ -1,0 +1,111 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+const toc = [{"id":"responsive","label":"Responsive compositions"},{"id":"ratios","label":"Aspect ratios"},{"id":"visualizer","label":"Lattice visualizer"}];
+---
+<DocsLayout title="Documentation: Responsive" description="Responsive compositions, aspect ratios and the lattice visualizer in Vaelis." slug="responsive" toc={toc}>
+  <Fragment slot="head">
+      <span class="eyebrow">Documentation · 3 of 4</span>
+      <h1 class="display">Responsive.</h1>
+      <p class="lead">Layouts that respond to the space they are given, and a debug mode to see exactly how.</p>
+      <div class="actions">
+        <a class="action action-primary" href="/downloads/vaelis.css" download="vaelis.css">Download vaelis.css ↓</a>
+        <a class="action action-outline" href="https://github.com/kalebberry/koshi">Source on GitHub ↗</a>
+      </div>
+  </Fragment>
+        <section id="responsive">
+          <h2>Responsive compositions</h2>
+          <p>Add <code>.vl-composition</code> around one or more fixed grids to opt into container-query responsiveness. Direct child columns stack into a single column according to the container's width, not the global viewport.</p>
+          <pre><code>{`<section class="vl-composition">
+  <div class="vl-grid" vl-cols="12">
+    <div vl-col-span="7">Visual</div>
+    <div vl-col-span="5">Copy</div>
+  </div>
+</section>`}</code></pre>
+          <h3>Tiered Collapse Breakpoints</h3>
+          <p>Control exactly when stacking occurs with <code>vl-collapse</code>:</p>
+          <ul>
+            <li><code>vl-collapse="sm"</code>: Collapses at <strong>32rem</strong> (compact widgets, card containers).</li>
+            <li>Default / <code>vl-collapse="md"</code>: Standard collapse at <strong>48rem</strong>.</li>
+            <li><code>vl-collapse="lg"</code>: Collapses early at <strong>64rem</strong> (dense multi-track layouts).</li>
+            <li><code>vl-collapse="none"</code>: Prevents stacking entirely, preserving fixed columns at all container sizes.</li>
+          </ul>
+          <pre><code>{`<!-- Small container collapse (e.g. sidebar widget) -->
+<section class="vl-composition" vl-collapse="sm">
+  <div class="vl-grid" vl-cols="3">...</div>
+</section>
+
+<!-- Fixed layout that never collapses -->
+<section class="vl-composition" vl-collapse="none">
+  <div class="vl-grid" vl-cols="4">...</div>
+</section>`}</code></pre>
+          <p>This opt-in behavior leaves other fixed grids unchanged and respects container boundaries wherever the composition is embedded.</p>
+        </section>
+        <section id="ratios">
+          <h2>Aspect ratio framing</h2>
+          <p>Prevent Cumulative Layout Shift (CLS) and maintain visual cadence using <code>vl-ratio</code>. Useful on image containers, video embeds, and editorial hero slots.</p>
+          <div class="docs-ratio-demo">
+            <div class="vl-grid" style="--vl-grid-min-item-size: 130px; --vl-gutter: 14px">
+              <div vl-ratio="16/9" class="docs-ratio-card">
+                <strong>16 / 9</strong>
+                <span>Widescreen · 1.77:1</span>
+              </div>
+              <div vl-ratio="4/3" class="docs-ratio-card">
+                <strong>4 / 3</strong>
+                <span>Classic · 1.33:1</span>
+              </div>
+              <div vl-ratio="1/1" class="docs-ratio-card">
+                <strong>1 / 1</strong>
+                <span>Square · 1:1</span>
+              </div>
+              <div vl-ratio="silver" class="docs-ratio-card">
+                <strong>Silver</strong>
+                <span>Compact · 1:1.414</span>
+              </div>
+              <div vl-ratio="golden" class="docs-ratio-card">
+                <strong>Golden</strong>
+                <span>Portrait · 1.618:1</span>
+              </div>
+            </div>
+          </div>
+          <pre><code>{`<!-- Media container with aspect-ratio framing -->
+<div vl-ratio="16/9">
+  <img src="/visual.webp" alt="Editorial scene" />
+</div>
+
+<!-- Silver ratio portrait / column card (1:1.414) -->
+<article vl-col-span="4" vl-ratio="silver">
+  <img src="/portrait.webp" alt="Feature portrait" />
+</article>
+
+<!-- Golden ratio framing (1.618:1) -->
+<article vl-col-span="4" vl-ratio="golden">
+  <img src="/editorial.webp" alt="Editorial feature" />
+</article>`}</code></pre>
+          <p>Available values: <code>16/9</code>, <code>4/3</code>, <code>1/1</code> (or <code>square</code>), <code>3/4</code>, <code>golden</code> (1.618:1), and <code>silver</code> (1:1.414). Inner media automatically expands to fill the container with <code>object-fit: cover</code>.</p>
+        </section>
+        <section id="visualizer">
+          <h2>Lattice visualizer (Debug mode)</h2>
+          <p>Vaelis includes a zero-JavaScript visual debugging mode. Add the <code>vl-debug</code> attribute to any grid or composition to project subtle vermilion lattice guides and automatic track badges across children.</p>
+          <div class="docs-composition-demo">
+            <div class="vl-composition" vl-debug>
+              <div class="vl-grid docs-block-grid" vl-cols="12">
+                <div vl-col-span="8" class="docs-block docs-block--feature"><span>FEATURE / 08</span><strong>Lattice visualizer active.</strong></div>
+                <div vl-col-span="4" class="docs-block docs-block--light docs-block--feature"><span>SIDEBAR / 04</span><strong>Automatic badge tags.</strong></div>
+              </div>
+              <div class="vl-grid docs-block-grid" vl-cols="12">
+                <div vl-col-span="4" class="docs-block">01 / 04</div>
+                <div vl-col-span="4" class="docs-block docs-block--light">02 / 04</div>
+                <div vl-col-span="4" class="docs-block">03 / 04</div>
+              </div>
+            </div>
+          </div>
+          <pre><code>{`<!-- Add vl-debug while designing; remove for production -->
+<section class="vl-composition" vl-debug>
+  <div class="vl-grid">
+    <div vl-col-span="8">Feature</div>
+    <div vl-col-span="4">Sidebar</div>
+  </div>
+</section>`}</code></pre>
+          <p>Every column card automatically displays its track span (e.g. <code>08 / 12</code>) in a non-destructive overlay that doesn't affect page layout or pointer events.</p>
+        </section>
+</DocsLayout>
