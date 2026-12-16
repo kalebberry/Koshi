@@ -3,7 +3,7 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
 import '../../../styles/layout-studies-entry.css';
 
 /**
- * Editorial layout studies showcasing Kōshi grid primitives.
+ * Editorial layout studies showcasing Vaelis grid primitives.
  */
 const studies = [
   {
@@ -68,46 +68,46 @@ const studies = [
  * Structural HTML snippets displayed under each study details disclosure.
  */
 const snippets = {
-  portfolio: `<div class="kos-grid study-portfolio" kos-cols="4">
+  portfolio: `<div class="vl-grid study-portfolio" vl-cols="4">
   <article class="study-project">…</article>
   <article class="study-project">…</article>
   <article class="study-project">…</article>
   <article class="study-project">…</article>
 </div>`,
-  feature: `<div class="kos-grid study-feature" kos-cols="12">
-  <div kos-col-span="8">Visual</div>
-  <article kos-col-span="4">Story</article>
+  feature: `<div class="vl-grid study-feature" vl-cols="12">
+  <div vl-col-span="8">Visual</div>
+  <article vl-col-span="4">Story</article>
 </div>`,
-  schedule: `<div class="kos-grid study-schedule" kos-cols="12">
-  <div kos-col-span="5">Visual</div>
-  <div kos-col-span="7">Schedule</div>
+  schedule: `<div class="vl-grid study-schedule" vl-cols="12">
+  <div vl-col-span="5">Visual</div>
+  <div vl-col-span="7">Schedule</div>
 </div>`,
-  triptych: `<div class="kos-grid study-triptych" kos-cols="3">
+  triptych: `<div class="vl-grid study-triptych" vl-cols="3">
   <figure>Image 01</figure><figure>Image 02</figure><figure>Image 03</figure>
 </div>`,
-  essay: `<div class="kos-grid study-essay" kos-cols="12">
-  <header kos-col-span="12">Headline and metadata</header>
-  <figure kos-col-span="12">Cover artwork</figure>
-  <footer kos-col-span="12">Editorial note</footer>
+  essay: `<div class="vl-grid study-essay" vl-cols="12">
+  <header vl-col-span="12">Headline and metadata</header>
+  <figure vl-col-span="12">Cover artwork</figure>
+  <footer vl-col-span="12">Editorial note</footer>
 </div>`,
-  catalogue: `<div class="kos-grid study-catalogue" kos-cols="12">
-  <article kos-col-span="7">Featured item</article>
-  <article kos-col-span="5">Supporting items</article>
+  catalogue: `<div class="vl-grid study-catalogue" vl-cols="12">
+  <article vl-col-span="7">Featured item</article>
+  <article vl-col-span="5">Supporting items</article>
 </div>`,
-  manifesto: `<div class="kos-grid study-manifesto" kos-cols="12">
-  <div kos-col-span="8">Statement</div>
-  <aside kos-col-span="4">Notes</aside>
+  manifesto: `<div class="vl-grid study-manifesto" vl-cols="12">
+  <div vl-col-span="8">Statement</div>
+  <aside vl-col-span="4">Notes</aside>
 </div>`,
 };
 ---
 
-<SiteLayout title="Layout Studies" description="Explore responsive compositions built with the real Kōshi CSS grid.">
+<SiteLayout title="Layout Studies" description="Explore responsive compositions built with the real Vaelis CSS grid.">
   <div class="studies-shell shell">
     <!-- Header -->
     <header class="studies-intro">
-      <p class="studies-kicker">KŌSHI / COMPOSITION LAB / 001—007</p>
-      <h1>Layouts with <em>intention.</em></h1>
-      <p>Seven responsive compositions built with Kōshi's actual grid primitives. The structure belongs to Kōshi; the art direction belongs to each study.</p>
+      <p class="studies-kicker">VAELIS / COMPOSITION LAB / 001—007</p>
+      <h1>Layouts with <span class="accent">intention.</span></h1>
+      <p>Seven responsive layout examples built with Vaelis. Each study explores a different visual direction.</p>
       <a href="/lab/" class="studies-back">← Back to Composition Lab</a>
     </header>
 
@@ -144,7 +144,7 @@ const snippets = {
           <div class="study-canvas" data-preview-canvas style="--preview-width: 1100px">
             {/* Study 01: Portfolio */}
             {s.id === 'portfolio' && (
-              <div class="kos-grid study-portfolio" kos-cols="4">
+              <div class="vl-grid study-portfolio" vl-cols="4">
                 <article class="study-project">
                   <div class="study-art art-ink">
                     <span>FORM / 01</span>
@@ -182,12 +182,12 @@ const snippets = {
 
             {/* Study 02: Split Feature */}
             {s.id === 'feature' && (
-              <div class="kos-grid study-feature" kos-cols="12">
-                <div kos-col-span="8" class="feature-visual">
+              <div class="vl-grid study-feature" vl-cols="12">
+                <div vl-col-span="8" class="feature-visual">
                   <div class="feature-moon"></div>
                   <span>STUDY / STILLNESS</span>
                 </div>
-                <article kos-col-span="4" class="feature-copy">
+                <article vl-col-span="4" class="feature-copy">
                   <p class="studies-kicker">02 / JOURNAL</p>
                   <h3>Space to<br />observe.</h3>
                   <p>A composition is not only what you place. It is also what you choose to leave open.</p>
@@ -198,14 +198,14 @@ const snippets = {
 
             {/* Study 03: Event Schedule */}
             {s.id === 'schedule' && (
-              <div class="kos-grid study-schedule" kos-cols="12">
-                <div kos-col-span="5" class="schedule-visual">
+              <div class="vl-grid study-schedule" vl-cols="12">
+                <div vl-col-span="5" class="schedule-visual">
                   <span>JAPAN / 2026</span>
                   <div class="schedule-orbit"></div>
                   <strong lang="ja">旅</strong>
                   <small>AN EXERCISE IN STRUCTURE</small>
                 </div>
-                <div kos-col-span="7" class="schedule-content">
+                <div vl-col-span="7" class="schedule-content">
                   <div class="schedule-head">
                     <span>UPCOMING / PROGRAM</span>
                     <span>03 EVENTS</span>
@@ -240,16 +240,16 @@ const snippets = {
                   <span>FIELDWORK / SELECTED PROJECT</span>
                   <span>2026 — VISUAL STUDY</span>
                 </div>
-                <div class="kos-grid triptych-heading" kos-cols="12">
-                  <div kos-col-span="4">
+                <div class="vl-grid triptych-heading" vl-cols="12">
+                  <div vl-col-span="4">
                     <span class="studies-kicker">PROJECT 04</span>
                   </div>
-                  <div kos-col-span="8">
+                  <div vl-col-span="8">
                     <h3>Between the visible.</h3>
                     <p>Three moments of movement, stillness, and the space between.</p>
                   </div>
                 </div>
-                <div class="kos-grid study-triptych" kos-cols="3">
+                <div class="vl-grid study-triptych" vl-cols="3">
                   <figure class="triptych-image triptych-one">
                     <div class="triptych-figure"></div>
                     <figcaption>01 / THE FIGURE</figcaption>
@@ -277,21 +277,21 @@ const snippets = {
                   <span>RESONANCE / ISSUE 01</span>
                   <span>ART, SPACE, AND MEMORY</span>
                 </div>
-                <div class="kos-grid study-essay" kos-cols="12">
-                  <div kos-col-span="8" class="essay-title">
+                <div class="vl-grid study-essay" vl-cols="12">
+                  <div vl-col-span="8" class="essay-title">
                     <span>01 / THE JOURNAL</span>
                     <h3>The shape of silence.</h3>
                   </div>
-                  <div kos-col-span="4" class="essay-meta">
+                  <div vl-col-span="4" class="essay-meta">
                     <span>FIELD NOTES / 2026</span>
                     <span>AN ESSAY IN OBSERVATION</span>
                   </div>
-                  <div kos-col-span="12" class="essay-landscape">
+                  <div vl-col-span="12" class="essay-landscape">
                     <div class="essay-gateway"></div>
                     <span>WHERE LANDSCAPE BECOMES MEMORY</span>
                   </div>
-                  <div kos-col-span="4" class="essay-footnote">ISSUE 01 / STUDIO JOURNAL</div>
-                  <p kos-col-span="8" class="essay-body">
+                  <div vl-col-span="4" class="essay-footnote">ISSUE 01 / STUDIO JOURNAL</div>
+                  <p vl-col-span="8" class="essay-body">
                     Some places ask us to slow down. Here, image and text share a single underlying grid, giving the story room to breathe.
                   </p>
                 </div>
@@ -300,14 +300,14 @@ const snippets = {
 
             {/* Study 06: Design Catalogue */}
             {s.id === 'catalogue' && (
-              <div class="kos-grid study-catalogue" kos-cols="12">
-                <article kos-col-span="7" class="catalogue-feature">
+              <div class="vl-grid study-catalogue" vl-cols="12">
+                <article vl-col-span="7" class="catalogue-feature">
                   <span>OBJECT STUDIES / 01</span>
                   <div class="catalogue-vase"></div>
                   <h3>Everyday forms.</h3>
                   <p>A collection of considered objects.</p>
                 </article>
-                <div kos-col-span="5" class="catalogue-side">
+                <div vl-col-span="5" class="catalogue-side">
                   <article>
                     <span>02 / MATERIAL</span>
                     <div class="catalogue-disc"></div>
@@ -324,15 +324,15 @@ const snippets = {
 
             {/* Study 07: Studio Manifesto */}
             {s.id === 'manifesto' && (
-              <div class="kos-grid study-manifesto" kos-cols="12">
-                <div kos-col-span="8" class="manifesto-main">
+              <div class="vl-grid study-manifesto" vl-cols="12">
+                <div vl-col-span="8" class="manifesto-main">
                   <span>STUDIO / PRINCIPLES</span>
-                  <h3>Make room<br />for <em>meaning.</em></h3>
+                  <h3>Make room<br />for <span class="accent">meaning.</span></h3>
                   <p>Form follows intention. Every line, every pause, every proportion carries a decision.</p>
                 </div>
-                <aside kos-col-span="4" class="manifesto-side">
+                <aside vl-col-span="4" class="manifesto-side">
                   <span>07 / A STATEMENT</span>
-                  <div lang="ja">余白</div>
+                  <div>Space</div>
                   <p>Whitespace is not an absence. It is an active part of the composition.</p>
                   <small>DESIGN NOTES — 2026</small>
                 </aside>
@@ -361,11 +361,11 @@ const snippets = {
 
         {/* Source Markup Code */}
         <details class="study-source">
-          <summary>View Kōshi structure <span>+</span></summary>
+          <summary>View Vaelis structure <span>+</span></summary>
           <pre><code>{snippets[s.id as keyof typeof snippets]}</code></pre>
           <p>
             The markup above shows the structural grid. Composition-specific CSS controls the visual proportions,
-            offsets, and responsive presentation. All examples load the project's actual <code>src/styles/koshi.css</code> through SiteLayout.
+            offsets, and responsive presentation. All examples load the project's actual <code>src/styles/vaelis.css</code> through SiteLayout.
           </p>
         </details>
       </section>
@@ -373,7 +373,7 @@ const snippets = {
 
     <!-- Footer -->
     <footer class="studies-end">
-      <p>Structure by Kōshi. Art direction by you.</p>
+      <p>Structure by Vaelis. Art direction by you.</p>
       <a href="/lab/">Explore Composition Lab ↗</a>
     </footer>
   </div>

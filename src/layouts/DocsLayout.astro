@@ -1,0 +1,109 @@
+---
+import SiteLayout from './SiteLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  slug: 'start' | 'layout' | 'responsive' | 'reference';
+  toc: { id: string; label: string }[];
+}
+
+const { title, description, slug, toc } = Astro.props;
+
+const pages = [
+  { slug: 'start', href: '/docs/', label: 'Start', blurb: 'The ideas and the setup' },
+  { slug: 'layout', href: '/docs/layout/', label: 'Layout', blurb: 'Containers, columns, subgrid, flex' },
+  { slug: 'responsive', href: '/docs/responsive/', label: 'Responsive', blurb: 'Compositions, ratios, debugging' },
+  { slug: 'reference', href: '/docs/reference/', label: 'API reference', blurb: 'Every attribute and utility' },
+];
+const index = pages.findIndex((p) => p.slug === slug);
+const prev = pages[index - 1];
+const next = pages[index + 1];
+---
+<SiteLayout title={title} description={description}>
+  <div class="shell docs">
+    <header class="docs-head">
+      <slot name="head" />
+    </header>
+
+    <div class="vl-sidebar-grid docs-layout">
+      <nav class="docs-nav" aria-label="Documentation">
+        <details class="docs-nav-details" open>
+          <summary>Docs menu</summary>
+          <p class="eyebrow">Documentation</p>
+          <ol class="docs-pages">
+            {pages.map((p) => (
+              <li>
+                <a href={p.href} aria-current={p.slug === slug ? 'page' : undefined}>{p.label}</a>
+              </li>
+            ))}
+            <li><a href="/docs/tutorial/" class="docs-tutorial-link">Editorial tutorial →</a></li>
+          </ol>
+          <p class="eyebrow">On this page</p>
+          <ol class="docs-toc">
+            {toc.map((t) => (
+              <li><a href={`#${t.id}`}>{t.label}</a></li>
+            ))}
+          </ol>
+        </details>
+      </nav>
+
+      <article class="docs-body">
+        <slot />
+
+        <nav class="docs-pager" aria-label="Previous and next page">
+          {prev ? (
+            <a class="docs-pager-link" href={prev.href} rel="prev">
+              <span class="docs-pager-dir">Previous</span>
+              <strong>{prev.label}</strong>
+              <span>{prev.blurb}</span>
+            </a>
+          ) : <span></span>}
+          {next ? (
+            <a class="docs-pager-link docs-pager-next" href={next.href} rel="next">
+              <span class="docs-pager-dir">Next</span>
+              <strong>{next.label}</strong>
+              <span>{next.blurb}</span>
+            </a>
+          ) : (
+            <a class="docs-pager-link docs-pager-next" href="/docs/tutorial/">
+              <span class="docs-pager-dir">Next</span>
+              <strong>Editorial tutorial</strong>
+              <span>Build a whole page, step by step</span>
+            </a>
+          )}
+        </nav>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    // On wide screens the menu is always open; on narrow ones it starts folded away.
+    const details = document.querySelector<HTMLDetailsElement>('.docs-nav-details');
+    if (details) {
+      const wide = window.matchMedia('(min-width: 52rem)');
+      const sync = () => { details.open = wide.matches; };
+      sync();
+      wide.addEventListener('change', sync);
+    }
+
+    // Mark the section being read in the "On this page" list.
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.docs-toc a')];
+    const sections = links
+      .map((a) => document.getElementById(a.hash.slice(1)))
+      .filter((el): el is HTMLElement => !!el);
+    if ('IntersectionObserver' in window && sections.length) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            links.forEach((a) => a.removeAttribute('aria-current'));
+            links.find((a) => a.hash === `#${entry.target.id}`)?.setAttribute('aria-current', 'location');
+          }
+        },
+        { rootMargin: '-15% 0px -70% 0px' },
+      );
+      sections.forEach((s) => observer.observe(s));
+    }
+  </script>
+</SiteLayout>

@@ -1,9 +1,35 @@
 # Changelog
 
-All notable changes to Kōshi (格子) will be documented in this file.
+All notable changes to Vaelis (formerly Kōshi) will be documented in this file.
+Entries below the rename keep the names that were current when they shipped (Kōshi, `kos-`).
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [Unreleased]
+
+### Changed
+- **BREAKING (Naming): Kōshi is now Vaelis, and the `kos-` prefix is now `vl-`.** Behavior and rendering are unchanged; only names moved. See the [migration guide](docs/migration-vaelis-rename.md) for a one-line find-and-replace.
+  - Attributes: `kos-cols`, `kos-col-span`, `kos-row-span`, `kos-offset`, `kos-subgrid`, `kos-collapse`, `kos-ratio`, `kos-order`, `kos-grow` and `kos-debug` are now `vl-*`.
+  - Classes: `.kos-grid`, `.kos-composition`, `.kos-container`, `.kos-flex-grid` and the other `.kos-*` utilities are now `.vl-*`.
+  - Custom properties and the cascade layer: `--kos-*` is now `--vl-*`, and `@layer kos-grid` is now `@layer vl-grid`.
+  - Files: `koshi.css` is now `vaelis.css`, `skills/koshi/` is now `skills/vaelis/`, and the package and download names follow.
+- **Website redesign ("drafting table"):** paper and midnight-ink palette with construction-line detail, one dark band on the landing page, bolder type, more generous spacing and a small set of design tokens. The grid-drawing hero animation is kept. The kanji mark is removed from the wordmark, footer, page titles and docs.
+- **Documentation split into four pages:** Start, Layout, Responsive and API reference, with a sticky page and section menu, previous/next links, a 62-character reading column and a filter on the API reference. Code blocks use a light style, and body text is 17px.
+- **Tutorial:** sticky "Step N of 9" progress rail (a pinned bar on narrow screens), previous/next step links, and the same tokens as the rest of the site. The demo publication keeps its own palette.
+- **Composition Lab and Layout Studies:** restyled with the new tokens and more space; labels are at least 12px.
+
+### Fixed
+- **Dropped CSS rules in the Lab styles:** 19 rules written with Sass-style `&--modifier` nesting are not valid native CSS nesting and were silently discarded by the bundler. They are now written as valid selectors.
+- **Landing page horizontal overflow:** the hero plan drawing could push guide columns into implicit grid tracks on narrow screens; each guide now takes an explicit column.
+- **Comparison table on phones:** criterion cells are no longer squeezed; each row stacks as a card.
+
+### Notes
+- If you pinned `koshi.css` by checksum, re-pin to `vaelis.css`; the stylesheet changed only by the rename.
+- The word-count reduction quoted for the agent skill (63.7%) was measured before the rename and has not been re-measured.
+- The version number has not been bumped yet.
 
 ---
 

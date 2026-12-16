@@ -5,17 +5,17 @@ import { test, expect } from '@playwright/test';
  *
  * Problem Statement:
  * In browsers supporting CSS Values & Units Level 5 typed attr(), the rules:
- *   .kos-grid > [kos-col-span] { grid-column-end: span attr(kos-col-span type(<integer>), 1); }
- *   .kos-grid > [kos-row-span] { grid-row: span attr(kos-row-span type(<integer>), 1); }
+ *   .vl-grid > [vl-col-span] { grid-column-end: span attr(vl-col-span type(<integer>), 1); }
+ *   .vl-grid > [vl-row-span] { grid-row: span attr(vl-row-span type(<integer>), 1); }
  * have specificity (0, 2, 0), overriding:
- *   [kos-col-span='custom'] { grid-column-end: span var(--kos-col-span, 1); } (specificity 0, 1, 0)
- *   [kos-row-span='custom'] { grid-row: span var(--kos-row-span, 1); }       (specificity 0, 1, 0)
+ *   [vl-col-span='custom'] { grid-column-end: span var(--vl-col-span, 1); } (specificity 0, 1, 0)
+ *   [vl-row-span='custom'] { grid-row: span var(--vl-row-span, 1); }       (specificity 0, 1, 0)
  * Because attr("custom" type(<integer>), 1) fails integer parsing, it falls back to 1 track,
  * stomping author-declared custom track spans.
  *
  * Approved Specificity-Preserving Correction:
- *   .kos-grid > [kos-col-span]:where(:not([kos-col-span='custom']))
- *   .kos-grid > [kos-row-span]:where(:not([kos-row-span='custom']))
+ *   .vl-grid > [vl-col-span]:where(:not([vl-col-span='custom']))
+ *   .vl-grid > [vl-row-span]:where(:not([vl-row-span='custom']))
  */
 
 test.describe('Defect F-07 — Custom Column and Row Span Cascade Collision Suite', () => {
@@ -28,8 +28,8 @@ test.describe('Defect F-07 — Custom Column and Row Span Cascade Collision Suit
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" style="gap: 24px;">
-          <div kos-col-span="custom" style="--kos-col-span: 6;" id="target-custom-col">Custom 6</div>
+        <div class="vl-grid" vl-cols="12" style="gap: 24px;">
+          <div vl-col-span="custom" style="--vl-col-span: 6;" id="target-custom-col">Custom 6</div>
         </div>
       `;
     });
@@ -50,12 +50,12 @@ test.describe('Defect F-07 — Custom Column and Row Span Cascade Collision Suit
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" style="grid-template-rows: repeat(4, 80px); gap: 24px;" id="grid-rows">
-          <div kos-col-span="6" kos-row-span="custom" style="--kos-row-span: 3;" id="tall-custom-row">Tall 3 Rows</div>
-          <div kos-col-span="6" id="r1" style="height: 80px;">R1</div>
-          <div kos-col-span="6" id="r2" style="height: 80px;">R2</div>
-          <div kos-col-span="6" id="r3" style="height: 80px;">R3</div>
-          <div kos-col-span="6" id="r4" style="height: 80px;">R4</div>
+        <div class="vl-grid" vl-cols="12" style="grid-template-rows: repeat(4, 80px); gap: 24px;" id="grid-rows">
+          <div vl-col-span="6" vl-row-span="custom" style="--vl-row-span: 3;" id="tall-custom-row">Tall 3 Rows</div>
+          <div vl-col-span="6" id="r1" style="height: 80px;">R1</div>
+          <div vl-col-span="6" id="r2" style="height: 80px;">R2</div>
+          <div vl-col-span="6" id="r3" style="height: 80px;">R3</div>
+          <div vl-col-span="6" id="r4" style="height: 80px;">R4</div>
         </div>
       `;
     });
@@ -88,11 +88,11 @@ test.describe('Defect F-07 — Custom Column and Row Span Cascade Collision Suit
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" style="grid-template-rows: repeat(3, 100px); gap: 24px;">
-          <div kos-col-span="custom" kos-row-span="custom" style="--kos-col-span: 8; --kos-row-span: 2;" id="combo-custom">Combo</div>
-          <div kos-col-span="4" id="combo-r1" style="height: 100px;">R1</div>
-          <div kos-col-span="4" id="combo-r2" style="height: 100px;">R2</div>
-          <div kos-col-span="12" id="combo-r3" style="height: 100px;">R3</div>
+        <div class="vl-grid" vl-cols="12" style="grid-template-rows: repeat(3, 100px); gap: 24px;">
+          <div vl-col-span="custom" vl-row-span="custom" style="--vl-col-span: 8; --vl-row-span: 2;" id="combo-custom">Combo</div>
+          <div vl-col-span="4" id="combo-r1" style="height: 100px;">R1</div>
+          <div vl-col-span="4" id="combo-r2" style="height: 100px;">R2</div>
+          <div vl-col-span="12" id="combo-r3" style="height: 100px;">R3</div>
         </div>
       `;
     });
@@ -119,13 +119,13 @@ test.describe('Defect F-07 — Custom Column and Row Span Cascade Collision Suit
     expect(r3!.y).toBeGreaterThan(r2!.y);
   });
 
-  test('F-07.4: custom column span combined with kos-offset preserves both offset and custom span', async ({ page }) => {
+  test('F-07.4: custom column span combined with vl-offset preserves both offset and custom span', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" style="gap: 24px;">
-          <div kos-offset="2" kos-col-span="custom" style="--kos-col-span: 4;" id="offset-custom">Offset 2 Custom 4</div>
+        <div class="vl-grid" vl-cols="12" style="gap: 24px;">
+          <div vl-offset="2" vl-col-span="custom" style="--vl-col-span: 4;" id="offset-custom">Offset 2 Custom 4</div>
         </div>
       `;
     });
@@ -146,9 +146,9 @@ test.describe('Defect F-07 — Custom Column and Row Span Cascade Collision Suit
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" style="gap: 24px;">
-          <div kos-col-span="6" id="num-span">Numeric 6</div>
-          <div kos-col-span="custom" style="--kos-col-span: 6;" id="custom-span">Custom 6</div>
+        <div class="vl-grid" vl-cols="12" style="gap: 24px;">
+          <div vl-col-span="6" id="num-span">Numeric 6</div>
+          <div vl-col-span="custom" style="--vl-col-span: 6;" id="custom-span">Custom 6</div>
         </div>
       `;
     });
@@ -167,14 +167,14 @@ test.describe('Defect F-07 — Custom Column and Row Span Cascade Collision Suit
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" style="gap: 24px;">
-          <div kos-col-span="custom" id="missing-prop-item">Missing var</div>
+        <div class="vl-grid" vl-cols="12" style="gap: 24px;">
+          <div vl-col-span="custom" id="missing-prop-item">Missing var</div>
         </div>
       `;
     });
 
     const rect = await page.locator('#missing-prop-item').boundingBox();
-    // Fallback var(--kos-col-span, 1) evaluates to 1 track = 78px
+    // Fallback var(--vl-col-span, 1) evaluates to 1 track = 78px
     expect(rect!.width).toBeCloseTo(78, 0);
   });
 
@@ -183,10 +183,10 @@ test.describe('Defect F-07 — Custom Column and Row Span Cascade Collision Suit
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" style="gap: 24px;">
-          <div kos-col-span="8" id="outer-cell">
-            <div class="kos-grid" kos-cols="12" style="gap: 24px;">
-              <div kos-col-span="custom" style="--kos-col-span: 6;" id="inner-custom">Inner 6 of 12</div>
+        <div class="vl-grid" vl-cols="12" style="gap: 24px;">
+          <div vl-col-span="8" id="outer-cell">
+            <div class="vl-grid" vl-cols="12" style="gap: 24px;">
+              <div vl-col-span="custom" style="--vl-col-span: 6;" id="inner-custom">Inner 6 of 12</div>
             </div>
           </div>
         </div>

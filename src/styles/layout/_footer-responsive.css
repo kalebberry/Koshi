@@ -1,11 +1,72 @@
+/* ==========================================================================
+   Footer: a drawing's title block
+   ========================================================================== */
+
 .site-footer {
-	display: flex;
-	justify-content: space-between;
-	gap: 24px;
-	flex-wrap: wrap;
-	border-top: 1px solid #d8d5cc;
-	padding-block: 35px 60px;
-	font-size: 10px;
+	margin-top: var(--space-section);
+	padding-bottom: var(--space-5);
+}
+
+.title-block {
+	border: 1px solid var(--rule-strong);
+	background: var(--paper-lift);
+}
+
+.title-block .vl-grid {
+	--vl-gutter: 0;
+	align-items: stretch;
+}
+
+.title-cell {
+	display: grid;
+	gap: 4px;
+	padding: var(--space-2) var(--space-3);
+	border-left: 1px solid var(--rule-strong);
+	min-width: 0;
+}
+
+.title-cell:first-child {
+	border-left: 0;
+}
+
+.title-label {
+	font-size: var(--step--1);
 	letter-spacing: 0.12em;
-	color: #88847a;
+	text-transform: uppercase;
+	color: var(--ink-muted);
+}
+
+.title-value {
+	font-size: 15px;
+	color: var(--ink);
+}
+
+.title-note {
+	font-size: 14px;
+	color: var(--ink-soft);
+}
+
+.title-value a {
+	text-underline-offset: 4px;
+}
+
+.title-credit {
+	margin: var(--space-2) 0 0;
+	font-size: 14px;
+	color: var(--ink-soft);
+}
+
+.title-credit a {
+	text-underline-offset: 4px;
+}
+
+/* When the block stacks, rule the cells apart instead of side by side */
+@container (max-width: 32rem) {
+	.title-cell {
+		border-left: 0;
+	}
+
+	.title-cell + .title-cell {
+		border-top: 1px solid var(--rule-strong);
+	}
 }

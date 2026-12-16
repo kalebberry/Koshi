@@ -1,7 +1,7 @@
 /**
  * Composition recipes are data structures representing pure architectural layout archetypes.
- * The underlying grid attributes belong to Kōshi; the lab explores spatial proportions,
- * fractional rhythm, aspect ratios, subgrids, multi-row spans, and negative space (yohaku).
+ * The underlying grid attributes belong to Vaelis; the lab explores spatial proportions,
+ * fractional rhythm, aspect ratios, subgrids, multi-row spans, and negative space.
  */
 
 // -----------------------------------------------------------------------------
@@ -102,11 +102,11 @@ export const recipes: Composition[] = [
   // ===========================================================================
   {
     id: 'bento-hero-stack',
-    title: 'Bento Master Tile 8 : 4 Stack',
+    title: 'Featured bento — 8:4',
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '8 (Cinema) : 4 Stack',
-    description: 'Dominant 8-column 2-row focal container with 16:9 cinema ratio, paired with two stacked 4-column satellite panels.',
+    description: 'One large visual spans two rows, with two smaller panels stacked beside it.',
     rows: [
       [
         b(8, 'image', { ratio: '16/9', rowSpan: 2, title: 'BENTO MASTER TILE 16:9' }),
@@ -119,11 +119,11 @@ export const recipes: Composition[] = [
   },
   {
     id: 'bento-quad-mosaic',
-    title: 'Bento Quad 6 : 6 / 4 : 4 : 4',
+    title: 'Two above, three below',
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '6 : 6 / 4 : 4 : 4',
-    description: 'Two-tier hierarchical bento: upper dual 6-column panels resolved into lower three 4-column compartments.',
+    description: 'Two equal panels sit above three smaller panels.',
     rows: [
       [
         b(6, 'card', { cardData: { eyebrow: 'COMPARTMENT A', title: 'Wide Primary Focus', description: 'Broad surface for primary visual or narrative display.' } }),
@@ -138,11 +138,11 @@ export const recipes: Composition[] = [
   },
   {
     id: 'bento-sidebar-anchor',
-    title: 'Bento Sidebar 4 (Tall) : 8 (Grid)',
+    title: 'Tall sidebar with four tiles',
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '4 (Tall) : 8 (Dual 4:4)',
-    description: 'Tall 4-column multi-row anchor on the left, flanked by a 2x2 grid of four 4-column content compartments.',
+    description: 'A tall sidebar sits beside four equal tiles.',
     rows: [
       [
         b(4, 'card', { rowSpan: 2, cardData: { eyebrow: 'PILLAR TILE', title: 'Continuous Sidebar', description: 'Spans both rows to anchor the layout on the left margin.' } }),
@@ -161,7 +161,7 @@ export const recipes: Composition[] = [
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '3 : 6 (Center) : 3',
-    description: 'Central 6-column 2-row dominant showcase flanked by 3-column upper and lower satellite tiles on both margins.',
+    description: 'A large central panel spans two rows, with smaller tiles on both sides.',
     rows: [
       [
         b(3, 'card', { cardData: { eyebrow: 'WEST UPPER', title: 'Satellite A', description: '3-track module.' } }),
@@ -180,7 +180,7 @@ export const recipes: Composition[] = [
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '5 : 7 / 7 : 5 Inverted',
-    description: 'Inverted proportional compartments pairing 1:1 square media with rich multi-line content containers.',
+    description: 'Square images sit beside text, alternating sides between rows.',
     rows: [
       [
         b(5, 'image', { ratio: '1/1', title: 'SQUARE COMPARTMENT A' }),
@@ -198,7 +198,7 @@ export const recipes: Composition[] = [
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '2 × 3 Bento Grid',
-    description: 'Six disciplined 4-column compartments forming a uniform 2-row by 3-column modular bento tray.',
+    description: 'Six equal tiles form two rows of three.',
     rows: [
       [
         b(4, 'card', { cardData: { eyebrow: 'MODULE 01', title: 'Lattice Unit', description: 'Four fractional tracks.' } }),
@@ -253,7 +253,7 @@ export const recipes: Composition[] = [
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '8 : 4 / 12 Foundation',
-    description: 'Asymmetric 8:4 top compartments grounded by a full-width 12-column foundation shelf.',
+    description: 'A wide panel and a smaller panel sit above a full-width section.',
     rows: [
       [
         b(8, 'image', { ratio: '16/9', title: 'PROMINENT SPECIMEN 16:9' }),
@@ -266,7 +266,7 @@ export const recipes: Composition[] = [
   },
   {
     id: 'bento-portrait-flank',
-    title: 'Bento Hakugin Flank 4 (Silver) : 8',
+    title: 'Bento Silver Flank 4 : 8',
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '4 (Silver) : 8 (Dual 4:4)',
@@ -289,7 +289,7 @@ export const recipes: Composition[] = [
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '12 / 6 : 6 / 4 × 3',
-    description: 'Three-tier hierarchical pyramid: full-width header shelf, dual split tier, and quad foundation.',
+    description: 'A full-width panel sits above two equal panels, followed by four smaller tiles.',
     rows: [
       [b(12, 'image', { ratio: '16/9', title: 'WIDE HORIZON SHELF 16:9' })],
       [
@@ -310,7 +310,7 @@ export const recipes: Composition[] = [
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: 'Offset 1 · 6 : 5 / 5 : 6',
-    description: 'Interlocking compartments with a 1-track offset creating staggered diagonal seam lines.',
+    description: 'Offset panels create a staggered arrangement across two rows.',
     rows: [
       [
         b(6, 'card', { offset: 1, cardData: { eyebrow: 'STAGGER A', title: 'Offset Six-Track', description: 'Begins on line 2, spans 6 columns.' } }),
@@ -333,7 +333,7 @@ export const recipes: Composition[] = [
     category: 'hero',
     categoryLabel: 'Hero Masthead',
     signature: '7 : 5 · 16/9',
-    description: 'Asymmetric landing hero pairing a 16:9 cinematic visual with lead narrative, eyebrow, and call to action.',
+    description: 'A wide image sits beside an introduction and call to action.',
     rows: [
       [
         b(7, 'image', { ratio: '16/9', title: 'CINEMA FRAME 16:9' }),
@@ -351,7 +351,7 @@ export const recipes: Composition[] = [
     rows: [
       [
         b(8, 'image', { ratio: 'golden', title: 'GOLDEN VISUAL 1:1.618' }),
-        b(4, 'quote', { quote: 'Space is not emptiness; it is the structure that gives form meaning.', author: 'Kōshi Grid Manifesto' }),
+        b(4, 'quote', { quote: 'Space is not emptiness; it is the structure that gives form meaning.', author: 'Vaelis Grid Manifesto' }),
       ],
     ],
   },
@@ -366,22 +366,22 @@ export const recipes: Composition[] = [
       [b(12, 'image', { ratio: '16/9', title: 'FULL-WIDTH CINEMATIC BANNER' })],
       [
         b(4, 'text', { subtitle: '01 / SYSTEM', title: 'Zero JS Runtime', text: 'Pure CSS Grid Level 2 with responsive container queries.' }),
-        b(4, 'text', { subtitle: '02 / MATH', title: 'Exact Fractions', text: 'Gutter-aware calc expressions with zero fractional rounding jitter.' }),
-        b(4, 'text', { subtitle: '03 / TOKYO', title: 'Hakugin-hi Ratio', text: 'Classic silver and golden ratios engineered for modern web design.' }),
+        b(4, 'text', { subtitle: '02 / MATH', title: 'Exact Fractions', text: 'Widths account for the gaps between items.' }),
+        b(4, 'text', { subtitle: '03 / TOKYO', title: 'Silver Ratio', text: 'Classic silver and golden ratios engineered for modern web design.' }),
       ],
     ],
   },
   {
     id: 'hero-narrative-silver',
-    title: 'Hakugin-hi Hero 5 : 7',
+    title: 'Silver Hero 5 : 7',
     category: 'hero',
     categoryLabel: 'Hero Masthead',
     signature: '5 : 7 · Silver',
     description: 'Traditional Japanese Silver ratio (1:1.414) portrait frame anchored by a high-contrast editorial title.',
     rows: [
       [
-        b(5, 'text', { subtitle: 'Design Standards', title: 'The Discipline of Yohaku', text: 'Intentional negative space that allows dense typographic structure to breathe gracefully.' }),
-        b(7, 'image', { ratio: 'silver', title: 'HAKUGIN-HI SPECIMEN 1:1.414' }),
+        b(5, 'text', { subtitle: 'Design Standards', title: 'The Discipline of Negative Space', text: 'Intentional negative space that allows dense typographic structure to breathe gracefully.' }),
+        b(7, 'image', { ratio: 'silver', title: 'SILVER RATIO SPECIMEN 1:1.414' }),
       ],
     ],
   },
@@ -391,7 +391,7 @@ export const recipes: Composition[] = [
     category: 'hero',
     categoryLabel: 'Hero Masthead',
     signature: 'Offset 2 · 8 col',
-    description: 'Clean centered 8-column hero framed by symmetrical 2-column yohaku margins for calm authority.',
+    description: 'A centered eight-column hero leaves two empty columns on either side.',
     rows: [
       [b(8, 'text', { offset: 2, subtitle: 'Editorial Specimen 01', title: 'Clarity Through Constraint', text: 'When every element aligns to a shared 12-track lattice, visual friction disappears.' })],
       [b(8, 'image', { offset: 2, ratio: '16/9', title: 'CENTERED CINEMA 16:9' })],
@@ -440,14 +440,14 @@ export const recipes: Composition[] = [
     ],
   },
   {
-    id: 'hero-tatami-centered',
-    title: 'Tatami Centered 2 : 8 : 2 Spread',
+    id: 'hero-centered-spread',
+    title: 'Centered 2 : 8 : 2 Spread',
     category: 'hero',
     categoryLabel: 'Hero Masthead',
     signature: 'Offset 2 · 8 (Golden)',
-    description: 'Symmetrical two-column yohaku margins centering an 8-column Golden ratio hero display.',
+    description: 'Symmetrical two-column negative-space margins centering an 8-column Golden ratio hero display.',
     rows: [
-      [b(8, 'image', { offset: 2, ratio: 'golden', title: 'TATAMI CENTERED 8-COL' })],
+      [b(8, 'image', { offset: 2, ratio: 'golden', title: 'CENTERED 8-COL' })],
       [b(8, 'text', { offset: 2, subtitle: 'DISCIPLINE', title: 'Restraint in Proportion', text: 'Intentional margin buffers create space for deep contemplative engagement.' })],
     ],
   },
@@ -467,8 +467,8 @@ export const recipes: Composition[] = [
     ],
   },
   {
-    id: 'hero-hakugin-split',
-    title: 'Hakugin Hero Split 6 : 6 (Silver)',
+    id: 'hero-silver-split',
+    title: 'Silver Hero Split 6 : 6',
     category: 'hero',
     categoryLabel: 'Hero Masthead',
     signature: '6 (Text) : 6 (Silver)',
@@ -539,7 +539,7 @@ export const recipes: Composition[] = [
     description: 'Dominant 8-column primary showcase card paired with 4-column stacked secondary feature cards.',
     rows: [
       [
-        b(8, 'card', { subgrid: 'rows', rowSpan: 2, cardData: { eyebrow: 'FLAGSHIP CAPABILITY', title: 'Full Lattice Visualization', description: 'Interactive kos-debug visualizer projects cinnabar red lattice lines, column span badges, and offset indicators across the active composition.', cta: 'Launch Studio Visualizer →' } }),
+        b(8, 'card', { subgrid: 'rows', rowSpan: 2, cardData: { eyebrow: 'FLAGSHIP CAPABILITY', title: 'Full Lattice Visualization', description: 'Interactive vl-debug visualizer projects cinnabar red lattice lines, column span badges, and offset indicators across the active composition.', cta: 'Launch Studio Visualizer →' } }),
         b(4, 'card', { cardData: { eyebrow: 'INTEGRATION', title: 'Astro & Vue Ready', description: 'First-class components with reactive previews and instant export.', cta: 'View Guide →' } }),
       ],
       [
@@ -574,7 +574,7 @@ export const recipes: Composition[] = [
         b(7, 'card', { cardData: { eyebrow: '01 / PRECISION', title: 'Zero Rounding Jitter', description: 'By maintaining fractional fr tracks, columns absorb sub-pixel rendering discrepancies smoothly across modern monitors.', cta: 'Inspect Math →' } }),
       ],
       [
-        b(7, 'card', { cardData: { eyebrow: '02 / PERFORMANCE', title: 'Zero Runtime JavaScript', description: 'Styles compile into pure native CSS Grid rules inside the @layer kos-grid cascade layer without external dependencies.', cta: 'Benchmark Tests →' } }),
+        b(7, 'card', { cardData: { eyebrow: '02 / PERFORMANCE', title: 'Zero Runtime JavaScript', description: 'Styles compile into pure native CSS Grid rules inside the @layer vl-grid cascade layer without external dependencies.', cta: 'Benchmark Tests →' } }),
         b(5, 'image', { ratio: '1/1', title: 'SQUARE 1:1' }),
       ],
     ],
@@ -590,7 +590,7 @@ export const recipes: Composition[] = [
       [
         b(3, 'stat', { statData: { value: '0.00kb', label: 'Runtime JS', note: 'Pure CSS execution' } }),
         b(3, 'stat', { statData: { value: '12', label: 'Fractional Tracks', note: 'Harmonized lattice' } }),
-        b(3, 'stat', { statData: { value: '1:1.414', label: 'Silver Ratio', note: 'Hakugin-hi proportion' } }),
+        b(3, 'stat', { statData: { value: '1:1.414', label: 'Silver Ratio', note: 'Root-two proportion' } }),
         b(3, 'stat', { statData: { value: '100%', label: 'CLS Protected', note: 'Zero layout shift' } }),
       ],
     ],
@@ -604,7 +604,7 @@ export const recipes: Composition[] = [
     description: 'Product overview sidebar with hero visual, followed by a 3-part benefit row.',
     rows: [
       [
-        b(4, 'text', { subtitle: 'PRODUCT OVERVIEW', title: 'Kōshi Grid Engine', text: 'A proportional layout system engineered for modern web design.' }),
+        b(4, 'text', { subtitle: 'PRODUCT OVERVIEW', title: 'Vaelis Grid Engine', text: 'A proportional layout system engineered for modern web design.' }),
         b(8, 'image', { ratio: '16/9', title: 'ENGINE SCHEMATIC 16:9' }),
       ],
       [
@@ -714,7 +714,7 @@ export const recipes: Composition[] = [
     rows: [
       [
         b(7, 'image', { ratio: '4/3', rowSpan: 2, title: 'FEATURE PHOTO 4:3' }),
-        b(5, 'text', { subtitle: 'ESSAY 01', title: 'The Space Between', text: 'In Japanese architecture, yohaku is not void—it is the active relationship between walls and lattice screens.' }),
+        b(5, 'text', { subtitle: 'ESSAY 01', title: 'The Space Between', text: 'Negative space is not void—it is the active relationship between walls and lattice screens.' }),
       ],
       [
         b(5, 'quote', { offset: 7, quote: 'Proportion governs space before ornament arrives.', author: 'Kenzo Tange' }),
@@ -763,7 +763,7 @@ export const recipes: Composition[] = [
         b(7, 'image', { ratio: '16/9', title: 'IDENTITY SPECIMEN 16:9' }),
       ],
       [
-        b(12, 'quote', { quote: 'Kōshi allowed our design and engineering teams to speak the exact same language of fractional tracks.', author: 'Lead Architect, Studio Eien' }),
+        b(12, 'quote', { quote: 'Vaelis allowed our design and engineering teams to speak the exact same language of fractional tracks.', author: 'Lead Architect, Studio Eien' }),
       ],
     ],
   },
@@ -792,7 +792,7 @@ export const recipes: Composition[] = [
       [
         b(4, 'quote', { quote: 'Order is not pressure; order is liberation.', author: 'Josef Müller-Brockmann' }),
         b(5, 'text', { subtitle: 'THEORY', title: 'The Grid as Attitude', text: 'A grid system creates clarity, concentration, and objectivity in visual communication.' }),
-        b(3, 'image', { ratio: 'silver', title: 'PORTRAIT HAKUGIN-HI' }),
+        b(3, 'image', { ratio: 'silver', title: 'PORTRAIT SILVER RATIO' }),
       ],
     ],
   },
@@ -897,7 +897,7 @@ export const recipes: Composition[] = [
 
   // ===========================================================================
   // 05. PORTFOLIO & MEDIA RATIOS (12 Compositions)
-  // Geometric ratio relationships: Hakugin-hi, Golden, 16:9 Cinema, and 1:1 Squares
+  // Geometric ratio relationships: Silver, Golden, 16:9 Cinema, and 1:1 Squares
   // ===========================================================================
   {
     id: 'gal-asymmetric-mosaic',
@@ -918,16 +918,16 @@ export const recipes: Composition[] = [
     ],
   },
   {
-    id: 'gal-hakugin-dual',
-    title: 'Hakugin-hi Dual Portraits 6 : 6',
+    id: 'gal-silver-dual',
+    title: 'Silver Dual Portraits 6 : 6',
     category: 'gallery',
     categoryLabel: 'Media & Ratios',
     signature: '6 : 6 · Silver (1:1.414)',
     description: 'Two side-by-side Japanese Silver ratio (1:1.414) portrait frames designed for architectural photography.',
     rows: [
       [
-        b(6, 'image', { ratio: 'silver', title: 'HAKUGIN-HI NORTH 1:1.414' }),
-        b(6, 'image', { ratio: 'silver', title: 'HAKUGIN-HI SOUTH 1:1.414' }),
+        b(6, 'image', { ratio: 'silver', title: 'SILVER RATIO NORTH 1:1.414' }),
+        b(6, 'image', { ratio: 'silver', title: 'SILVER RATIO SOUTH 1:1.414' }),
       ],
     ],
   },
@@ -1057,7 +1057,7 @@ export const recipes: Composition[] = [
     ],
   },
   {
-    id: 'gal-golden-hakugin-duet',
+    id: 'gal-golden-silver-duet',
     title: 'Golden & Silver Duet 7 (Golden) : 5 (Silver)',
     category: 'gallery',
     categoryLabel: 'Media & Ratios',
@@ -1087,26 +1087,26 @@ export const recipes: Composition[] = [
   },
 
   // ===========================================================================
-  // 06. JAPANESE LATTICE & YOHAKU (12 Compositions)
-  // Traditional Tatami proportions, intentional negative space channels, and offset tracks
+  // 06. LATTICE & NEGATIVE SPACE (12 Compositions)
+  // Modular proportions, intentional negative space channels, and offset tracks
   // ===========================================================================
   {
-    id: 'lat-tatami-modular',
-    title: 'Tatami Modular Spread 2 : 8 : 2',
+    id: 'lat-modular-spread',
+    title: 'Modular Spread 2 : 8 : 2',
     category: 'lattice',
-    categoryLabel: 'Lattice & Yohaku',
+    categoryLabel: 'Lattice & Negative Space',
     signature: 'Offset 2 · 8 col · 1:2',
-    description: 'Traditional Japanese Tatami layout with symmetrical 2-column yohaku gutters centering an 8-column visual.',
+    description: 'Classic modular layout with symmetrical 2-column negative-space gutters centering an 8-column visual.',
     rows: [
-      [b(8, 'image', { offset: 2, ratio: 'golden', title: 'TATAMI PROPORTION 1:2' })],
-      [b(8, 'text', { offset: 2, subtitle: 'YOHAKU DISCIPLINE', title: 'Negative Space as Anchor', text: 'In Tatami mat arrangement, the margin defines the sanctuary within.' })],
+      [b(8, 'image', { offset: 2, ratio: 'golden', title: 'MODULAR PROPORTION 1:2' })],
+      [b(8, 'text', { offset: 2, subtitle: 'NEGATIVE SPACE DISCIPLINE', title: 'Negative Space as Anchor', text: 'The margin defines the sanctuary within.' })],
     ],
   },
   {
-    id: 'lat-asymmetric-yohaku',
-    title: 'Asymmetric Yohaku 1 : 6 / 1 : 4',
+    id: 'lat-asymmetric-space',
+    title: 'Asymmetric Space 1 : 6 / 1 : 4',
     category: 'lattice',
-    categoryLabel: 'Lattice & Yohaku',
+    categoryLabel: 'Lattice & Negative Space',
     signature: 'Offset 1 · 6 / Offset 8 · 4',
     description: 'Offset margins creating rhythmic breathing space between narrative text and visual specimen.',
     rows: [
@@ -1120,7 +1120,7 @@ export const recipes: Composition[] = [
     id: 'lat-negative-anchor',
     title: 'Negative Space Channel 5 : [2] : 5',
     category: 'lattice',
-    categoryLabel: 'Lattice & Yohaku',
+    categoryLabel: 'Lattice & Negative Space',
     signature: '5 : [Void] : 5',
     description: 'Deliberate two-column empty void dividing two high-contrast content anchors.',
     rows: [
@@ -1134,7 +1134,7 @@ export const recipes: Composition[] = [
     id: 'lat-blueprint-coord',
     title: 'Blueprint & Coordinate 3 : [1] : 8',
     category: 'lattice',
-    categoryLabel: 'Lattice & Yohaku',
+    categoryLabel: 'Lattice & Negative Space',
     signature: '3 : [1] : 8 Coord',
     description: 'Technical coordinate index separated by a single-column gutter from an 8-column schematic.',
     rows: [
@@ -1148,7 +1148,7 @@ export const recipes: Composition[] = [
     id: 'lat-floating-island',
     title: 'Floating Island 3 : 6 : 3 / 12',
     category: 'lattice',
-    categoryLabel: 'Lattice & Yohaku',
+    categoryLabel: 'Lattice & Negative Space',
     signature: 'Offset 3 · 6 col / 12',
     description: 'Centered 6-column floating island framed by 3-column margins on both sides, anchored by a bottom footer.',
     rows: [
@@ -1160,21 +1160,21 @@ export const recipes: Composition[] = [
     id: 'lat-kanji-specimen',
     title: 'Lattice Mark & Specimen 4 : 8',
     category: 'lattice',
-    categoryLabel: 'Lattice & Yohaku',
+    categoryLabel: 'Lattice & Negative Space',
     signature: '4 : 8 Mark Specimen',
-    description: 'Japanese kanji mark card paired with 8-column architectural typography specimen.',
+    description: 'Wordmark card paired with 8-column architectural typography specimen.',
     rows: [
       [
-        b(4, 'card', { cardData: { eyebrow: 'KANJI MARK', title: '格子 · Kōshi', description: 'Traditional Japanese lattice geometry translated into modern CSS Grid fractional tracks.' } }),
+        b(4, 'card', { cardData: { eyebrow: 'WORDMARK', title: 'Vaelis', description: 'Lattice geometry translated into modern CSS Grid fractional tracks.' } }),
         b(8, 'text', { subtitle: 'TYPOGRAPHIC SPECIMEN', title: 'Proportional Grid Standards', text: 'A system where line-heights, column spans, and margins synchronize across viewports.' }),
       ],
     ],
   },
   {
     id: 'lat-staggered-duet',
-    title: 'Staggered Tatami Duet 1:5 / 6:5',
+    title: 'Staggered Duet 1:5 / 6:5',
     category: 'lattice',
-    categoryLabel: 'Lattice & Yohaku',
+    categoryLabel: 'Lattice & Negative Space',
     signature: 'Offset 1 (5) / Offset 6 (5)',
     description: 'Diagonally staggered cards creating a dynamic visual zigzag across the 12-track lattice.',
     rows: [
@@ -1186,28 +1186,28 @@ export const recipes: Composition[] = [
     id: 'lat-minimal-single-track',
     title: 'Single Track Horizon Offset 3 (6) : 3',
     category: 'lattice',
-    categoryLabel: 'Lattice & Yohaku',
+    categoryLabel: 'Lattice & Negative Space',
     signature: 'Offset 3 · 6 Tracks',
-    description: 'Minimalist 6-column central panel framed by 3-column symmetrical yohaku voids.',
+    description: 'Minimalist 6-column central panel framed by 3-column symmetrical negative-space voids.',
     rows: [
-      [b(6, 'text', { offset: 3, subtitle: 'YOHAKU', title: 'The Solitary Panel', text: 'Six centered tracks command full optical attention when framed by disciplined void.' })],
+      [b(6, 'text', { offset: 3, subtitle: 'NEGATIVE SPACE', title: 'The Solitary Panel', text: 'Six centered tracks command full optical attention when framed by disciplined void.' })],
     ],
   },
   {
-    id: 'lat-tatami-quadrant',
-    title: 'Tatami 4-Mat Rhythm 6 (1:2) : 6 / 6 : 6',
+    id: 'lat-quad-rhythm',
+    title: 'Four-Panel Rhythm 6 (1:2) : 6 / 6 : 6',
     category: 'lattice',
-    categoryLabel: 'Lattice & Yohaku',
-    signature: '4 × 6 col Tatami',
-    description: 'Four 6-column modules proportioned to classical 1:2 Tatami mat modularity.',
+    categoryLabel: 'Lattice & Negative Space',
+    signature: '4 × 6 col modules',
+    description: 'Four 6-column modules proportioned to a classical 1:2 modular ratio.',
     rows: [
       [
-        b(6, 'card', { cardData: { eyebrow: 'MAT 01', title: 'Tatami North', description: 'Six tracks, 1:2 modular ratio.' } }),
-        b(6, 'card', { cardData: { eyebrow: 'MAT 02', title: 'Tatami South', description: 'Six tracks, 1:2 modular ratio.' } }),
+        b(6, 'card', { cardData: { eyebrow: 'PANEL 01', title: 'Panel North', description: 'Six tracks, 1:2 modular ratio.' } }),
+        b(6, 'card', { cardData: { eyebrow: 'PANEL 02', title: 'Panel South', description: 'Six tracks, 1:2 modular ratio.' } }),
       ],
       [
-        b(6, 'card', { cardData: { eyebrow: 'MAT 03', title: 'Tatami East', description: 'Six tracks, 1:2 modular ratio.' } }),
-        b(6, 'card', { cardData: { eyebrow: 'MAT 04', title: 'Tatami West', description: 'Six tracks, 1:2 modular ratio.' } }),
+        b(6, 'card', { cardData: { eyebrow: 'PANEL 03', title: 'Panel East', description: 'Six tracks, 1:2 modular ratio.' } }),
+        b(6, 'card', { cardData: { eyebrow: 'PANEL 04', title: 'Panel West', description: 'Six tracks, 1:2 modular ratio.' } }),
       ],
     ],
   },
@@ -1215,7 +1215,7 @@ export const recipes: Composition[] = [
     id: 'lat-staggered-diagonal',
     title: 'Staggered Diagonal Offset 2 (4) / Offset 6 (4)',
     category: 'lattice',
-    categoryLabel: 'Lattice & Yohaku',
+    categoryLabel: 'Lattice & Negative Space',
     signature: 'Offset 2 (4) / Offset 6 (4)',
     description: 'Diagonally drifting 4-column containers exploring Japanese asymmetrical balance.',
     rows: [
@@ -1227,7 +1227,7 @@ export const recipes: Composition[] = [
     id: 'lat-asymmetric-margins',
     title: 'Asymmetrical Margins Offset 1 (5) : Offset 1 (5)',
     category: 'lattice',
-    categoryLabel: 'Lattice & Yohaku',
+    categoryLabel: 'Lattice & Negative Space',
     signature: 'Offset 1 (5) : Offset 7 (5)',
     description: 'Two 5-column content blocks separated by 1-track lateral voids on left and right borders.',
     rows: [
@@ -1241,9 +1241,9 @@ export const recipes: Composition[] = [
     id: 'lat-trinity-lattice',
     title: 'Trinity Lattice 2 : 4 : 4 : 2',
     category: 'lattice',
-    categoryLabel: 'Lattice & Yohaku',
+    categoryLabel: 'Lattice & Negative Space',
     signature: 'Offset 2 · 4 : 4 · Offset 2',
-    description: 'Two central 4-column content anchors buffered by symmetrical 2-column lateral yohaku channels.',
+    description: 'Two central 4-column content anchors buffered by symmetrical 2-column lateral negative-space channels.',
     rows: [
       [
         b(4, 'card', { offset: 2, cardData: { eyebrow: 'CORE 01', title: 'Inner Lattice A', description: 'Four fractional tracks.' } }),
@@ -1264,7 +1264,7 @@ export const CATEGORIES: { id: CompositionCategory; label: string }[] = [
   { id: 'features', label: 'Structural Subgrids' },
   { id: 'editorial', label: 'Editorial Spreads' },
   { id: 'gallery', label: 'Media & Ratios' },
-  { id: 'lattice', label: 'Lattice & Yohaku' },
+  { id: 'lattice', label: 'Lattice & Negative Space' },
 ];
 
 export function getCategoryCounts(): CategoryInfo[] {

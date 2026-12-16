@@ -1,5 +1,33 @@
+html {
+	background: var(--paper);
+	scroll-padding-top: 2rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+.visually-hidden:where(:not(:focus-within, :active)) {
+	position: absolute !important;
+	clip-path: inset(50%) !important;
+	overflow: hidden !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	white-space: nowrap !important;
+}
 body {
+	overflow-x: clip;
 	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--font-body);
+	font-size: var(--step-0);
+	font-size-adjust: from-font;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
 }
 h1,
 h2,
@@ -8,6 +36,7 @@ h4,
 h5,
 h6 {
 	font-family: var(--font-heading);
+	font-size-adjust: from-font;
 }
 a {
 	color: inherit;
@@ -17,6 +46,10 @@ input {
 	font: inherit;
 }
 :focus-visible {
-	outline: 2px solid #252521;
+	outline: var(--focus);
 	outline-offset: 4px;
+}
+::selection {
+	background: var(--brass);
+	color: var(--ink);
 }

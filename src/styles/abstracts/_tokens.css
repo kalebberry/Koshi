@@ -1,4 +1,63 @@
+/* ==========================================================================
+   Design tokens: paper and ink
+   The site reads like a drafted sheet: vellum paper, midnight ink, thin
+   construction lines, and a little brass where lines meet.
+   ========================================================================== */
+
 :root {
+	/* Type families (unchanged) */
 	--font-heading: 'Familjen Grotesk', sans-serif;
 	--font-body: 'Space Grotesk', sans-serif;
+
+	/* Paper (surfaces) */
+	--paper: #f7f5ee; /* vellum: the page */
+	--paper-deep: #ede9de; /* parchment: quiet panels */
+	--paper-lift: #fcfbf7; /* a sheet laid over the page */
+
+	/* Ink (text and main lines). Contrast on --paper: ink 13.3:1, ink-soft 8.4:1, ink-muted 5.4:1 */
+	--ink: #19284c; /* midnight */
+	--ink-soft: #3b4768; /* secondary text */
+	--ink-muted: #586385; /* captions and labels; 13px or larger only */
+	--ultramarine: #2a4480; /* links and actions, 8.6:1 on paper */
+
+	/* Accents (decorative: never used as text on paper) */
+	--cerulean: #4e7ab5; /* construction lines */
+	--wisteria: #7b73a8; /* soft washes */
+	--brass: #d9a84e; /* joints and highlights; readable as text only on --night */
+
+	/* The one dark band: text 13.3:1, soft text 9:1, brass 6.7:1 */
+	--night: #19284c;
+	--night-text: #f7f5ee;
+	--night-soft: #c4cbe0;
+	--night-stars:
+		radial-gradient(1.5px 1.5px at 40px 60px, rgb(247 245 238 / 0.55), transparent) 0 0 / 220px 180px,
+		radial-gradient(2px 2px at 190px 140px, rgb(217 168 78 / 0.7), transparent) 0 0 / 300px 240px,
+		radial-gradient(1px 1px at 120px 20px, rgb(247 245 238 / 0.4), transparent) 0 0 / 260px 190px,
+		radial-gradient(1px 1px at 70px 210px, rgb(196 203 224 / 0.5), transparent) 0 0 / 340px 280px;
+	--night-rule: rgb(247 245 238 / 0.2);
+
+	/* Lines */
+	--rule: rgb(25 40 76 / 0.16);
+	--rule-strong: rgb(25 40 76 / 0.5);
+
+	/* Type scale (body 17px; nothing below 12px) */
+	--step--1: 0.8125rem;
+	--step-0: 1.0625rem;
+	--step-1: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+	--step-2: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+	--step-3: clamp(2rem, 1.55rem + 2vw, 3.25rem);
+	--step-4: clamp(2.75rem, 1.9rem + 4.4vw, 6.25rem);
+
+	/* Space */
+	--space-1: 0.5rem;
+	--space-2: 1rem;
+	--space-3: 1.75rem;
+	--space-4: 3rem;
+	--space-5: clamp(3.5rem, 7vw, 6rem);
+	--space-section: clamp(5.5rem, 11vw, 11rem);
+
+	/* Reading and layout */
+	--measure: 62ch;
+	--shell-max: 1360px;
+	--focus: 2px solid var(--ultramarine);
 }

@@ -1,55 +1,74 @@
-/* Layout Studies: Kōshi owns grid tracks; these rules own art direction. */
+/* Layout Studies: Vaelis owns grid tracks; these rules own art direction.
+   The page chrome below uses the drafting-table tokens; the study canvases
+   keep their own palettes on purpose. */
 .studies-shell {
-	padding-bottom: 8rem;
+	padding-bottom: var(--space-section);
 }
 .studies-kicker {
-	font-size: 0.68rem;
-	letter-spacing: 0.17em;
+	margin: 0;
+	font-size: var(--step--1);
+	font-weight: 600;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
-	color: #77736c;
+	color: var(--ink-muted);
+}
+.studies-kicker::before {
+	content: '\25C6';
+	margin-right: 0.7em;
+	color: var(--brass);
+	font-size: 0.75em;
+	vertical-align: 0.1em;
 }
 .studies-intro {
-	padding: clamp(4rem, 10vw, 9rem) 0 4rem;
+	padding: clamp(3.5rem, 8vw, 7.5rem) 0 var(--space-5);
 }
 .studies-intro h1 {
-	font: 400 clamp(3.5rem, 9vw, 8.5rem)/0.98 var(--font-heading);
-	letter-spacing: -0.065em;
-	margin: 1.5rem 0;
+	font: 700 clamp(2.75rem, 1.2rem + 6.4vw, 7rem) / 1 var(--font-heading);
+	letter-spacing: -0.05em;
+	margin: 1.5rem 0 2rem;
+	overflow-wrap: anywhere;
 }
-.studies-intro h1 em {
-	font-weight: 400;
-	color: #9d998f;
+.studies-intro h1 .accent {
+	font-style: normal;
+	font-weight: 500;
+	color: var(--ultramarine);
 }
 .studies-intro > p:not(.studies-kicker) {
-	max-width: 37rem;
-	line-height: 1.8;
-	color: #66635b;
+	max-width: 36rem;
+	margin: 0;
+	font-size: var(--step-1);
+	line-height: 1.6;
+	color: var(--ink-soft);
 }
 .studies-back {
 	display: inline-block;
-	margin-top: 1.5rem;
-	font-size: 0.8rem;
+	margin-top: var(--space-4);
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--ultramarine);
 	text-underline-offset: 0.35rem;
 }
 .studies-index {
-	border-top: 1px solid #c9c6bd;
-	margin: 1rem 0 6rem;
+	border-top: 1px solid var(--rule-strong);
+	margin: var(--space-3) 0 var(--space-section);
 }
 .studies-index a {
 	display: grid;
-	grid-template-columns: 3rem 1fr 2rem;
+	grid-template-columns: 3.5rem 1fr 2rem;
 	gap: 1rem;
-	padding: 1.2rem 0;
-	border-bottom: 1px solid #d9d6cd;
+	padding: 1.5rem 0;
+	border-bottom: 1px solid var(--rule);
 	text-decoration: none;
 	align-items: center;
+	color: var(--ink);
 }
 .studies-index a span {
-	font-size: 0.75rem;
-	color: #77736c;
+	font-size: 14px;
+	color: var(--ink-muted);
 }
 .studies-index a strong {
-	font-weight: 500;
+	font: 500 var(--step-1) / 1.2 var(--font-heading);
+	letter-spacing: -0.01em;
 }
 .studies-index a:hover strong {
 	text-decoration: underline;
@@ -57,25 +76,28 @@
 }
 .study-section {
 	scroll-margin-top: 2rem;
-	margin: 0 0 clamp(5rem, 10vw, 10rem);
+	margin: 0 0 var(--space-section);
 }
 .study-heading {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: end;
 	justify-content: space-between;
-	gap: 2rem;
-	margin-bottom: 2rem;
+	gap: var(--space-3);
+	margin-bottom: var(--space-4);
 }
 .study-heading h2 {
-	font: 400 clamp(2rem, 4vw, 4rem)/1.1 var(--font-heading);
+	font: 700 var(--step-3) / 1.05 var(--font-heading);
 	letter-spacing: -0.045em;
 	margin: 0.75rem 0 0;
+	overflow-wrap: anywhere;
 }
 .study-heading > p {
-	max-width: 23rem;
-	font-size: 0.85rem;
-	line-height: 1.75;
-	color: #77736c;
+	max-width: 24rem;
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.7;
+	color: var(--ink-soft);
 }
 .study-canvas {
 	padding: clamp(1rem, 4vw, 4rem);
@@ -83,7 +105,7 @@
 	min-width: 0;
 }
 .study-portfolio {
-	--kos-gutter: clamp(0.75rem, 2vw, 2rem);
+	--vl-gutter: clamp(0.75rem, 2vw, 2rem);
 	align-items: start;
 }
 .study-project {
@@ -177,7 +199,7 @@
 	color: #969287;
 }
 .study-feature {
-	--kos-gutter: 0;
+	--vl-gutter: 0;
 	background: #eeeae2;
 }
 .feature-visual {
@@ -227,7 +249,7 @@
 	letter-spacing: 0.12em;
 }
 .study-schedule {
-	--kos-gutter: 0;
+	--vl-gutter: 0;
 	border: 1px solid #aaa7a3;
 	background: #eceaf0;
 }

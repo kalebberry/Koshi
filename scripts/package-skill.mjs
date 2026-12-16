@@ -1,9 +1,9 @@
 /**
  * scripts/package-skill.mjs
  * 
- * Packages the canonical Kōshi Agent Skill into standalone distribution archives:
- * - dist/downloads/koshi-skill-v0.1.0.zip
- * - dist/downloads/koshi-skill-v0.1.0.tar.gz
+ * Packages the canonical Vaelis Agent Skill into standalone distribution archives:
+ * - dist/downloads/vaelis-skill-v0.1.0.zip
+ * - dist/downloads/vaelis-skill-v0.1.0.tar.gz
  * Also syncs archives and checksums to public/downloads/ for website distribution.
  * 
  * Cross-Platform Architecture:
@@ -28,7 +28,7 @@ import zlib from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 
 const ROOT_DIR = process.cwd();
-const SOURCE_DIR = path.join(ROOT_DIR, 'skills', 'koshi');
+const SOURCE_DIR = path.join(ROOT_DIR, 'skills', 'vaelis');
 const DIST_DOWNLOADS = path.join(ROOT_DIR, 'dist', 'downloads');
 const PUBLIC_DOWNLOADS = path.join(ROOT_DIR, 'public', 'downloads');
 const TEMP_EXTRACT_DIR = path.join(ROOT_DIR, '.temp-skill-validation');
@@ -39,13 +39,13 @@ const PINNED_UNIX_TIME = 1704067200; // 2024-01-01T00:00:00Z
 const PINNED_DOS_TIME = 0;
 const PINNED_DOS_DATE = ((2024 - 1980) << 9) | (1 << 5) | 1;
 
-// Core v0.2.0 Integrity Baselines
-// 1. Canonical Source LF Hash (Git tree blob a4d06684dca86d54bf7a9e5eed5458124760251a, 17,132 bytes)
-const CANONICAL_SOURCE_LF_HASH = 'b9d5013b032b9f5e4afb522f04b82ce6c139fcbf4a8dda4f258388c82a7da5c9';
-// 2. Published Distribution Asset Baseline (published v0.2.0 release asset, 17,757 bytes, CRLF)
-const PUBLISHED_DISTRIBUTION_BASELINE_HASH = '07abbaedb54132bff9288de58c6ab60733a06f82a5274d828433a1bb481dd135';
+// Core CSS Integrity Baselines (re-pinned deliberately when the kos- prefix was renamed to vl-; the layout rules themselves are unchanged)
+// 1. Canonical Source LF Hash (16,842 bytes after the vl- rename and Vaelis rebrand; previously 17,132 bytes)
+const CANONICAL_SOURCE_LF_HASH = '0b5ad6b576ec94c911b1ce5739fa508a47eeefa9da676ef29dfccd0b63bfc06e';
+// 2. Distribution Asset Baseline (17,467 bytes, CRLF, after the vl- rename and Vaelis rebrand; the published v0.2.0 asset was 17,757 bytes)
+const PUBLISHED_DISTRIBUTION_BASELINE_HASH = 'e05dd8fc575aac2a40ec2af92c17017b8fb83df7aa338bae7722455cc8f629ad';
 
-console.log('\n=== Kōshi Distribution Packaging Pipeline ===\n');
+console.log('\n=== Vaelis Distribution Packaging Pipeline ===\n');
 
 // 1. Run Pre-Packaging Validation
 console.log('1. Running pre-packaging context validation...');
@@ -59,7 +59,7 @@ fs.mkdirSync(PUBLIC_DOWNLOADS, { recursive: true });
 console.log('\n2. Verifying Core CSS source & distribution integrity...');
 
 // 2a. Source CSS Integrity
-const coreCssPath = path.join(ROOT_DIR, 'src', 'styles', 'koshi.css');
+const coreCssPath = path.join(ROOT_DIR, 'src', 'styles', 'vaelis.css');
 if (!fs.existsSync(coreCssPath)) {
   console.error(`[!] ERROR: Source CSS not found at ${coreCssPath}`);
   process.exit(1);
@@ -76,9 +76,9 @@ if (sourceLFHash !== CANONICAL_SOURCE_LF_HASH) {
 console.log(`   [✓] Source CSS normalized LF hash verified: ${sourceLFHash}`);
 
 // 2b. Distribution Asset Baseline Integrity
-// Ensure public/downloads/koshi.css exists and preserves published baseline bytes (17,757 bytes, CRLF)
-const pubCoreCssPath = path.join(PUBLIC_DOWNLOADS, 'koshi.css');
-const distCoreCssPath = path.join(DIST_DOWNLOADS, 'koshi.css');
+// Ensure public/downloads/vaelis.css exists and preserves published baseline bytes (17,757 bytes, CRLF)
+const pubCoreCssPath = path.join(PUBLIC_DOWNLOADS, 'vaelis.css');
+const distCoreCssPath = path.join(DIST_DOWNLOADS, 'vaelis.css');
 
 if (!fs.existsSync(pubCoreCssPath)) {
   // If not present, generate from normalized source with CRLF to match published baseline
@@ -104,7 +104,7 @@ if (!fs.existsSync(pubCoreCssPath)) {
   }
 }
 
-// Sync to dist/downloads/koshi.css
+// Sync to dist/downloads/vaelis.css
 fs.copyFileSync(pubCoreCssPath, distCoreCssPath);
 
 const verifiedPubHash = crypto.createHash('sha256').update(fs.readFileSync(pubCoreCssPath)).digest('hex');
@@ -114,13 +114,13 @@ if (verifiedPubHash !== PUBLISHED_DISTRIBUTION_BASELINE_HASH || verifiedDistHash
   console.error(`[!] ERROR: Distributed Core CSS does not match published baseline (${PUBLISHED_DISTRIBUTION_BASELINE_HASH})!`);
   process.exit(1);
 }
-console.log(`   [✓] Published Core v0.2.0 distribution baseline verified: ${verifiedDistHash} (17,757 bytes)`);
+console.log(`   [✓] Published Core v0.2.0 distribution baseline verified: ${verifiedDistHash} (17,467 bytes)`);
 
 // 3. Build Standalone Distribution Archives (Deterministic & Cross-Platform)
 console.log('\n3. Building standalone distribution archives...');
 
-const ZIP_NAME = 'koshi-skill-v0.1.0.zip';
-const TAR_NAME = 'koshi-skill-v0.1.0.tar.gz';
+const ZIP_NAME = 'vaelis-skill-v0.1.0.zip';
+const TAR_NAME = 'vaelis-skill-v0.1.0.tar.gz';
 
 const distZipPath = path.join(DIST_DOWNLOADS, ZIP_NAME);
 const distTarPath = path.join(DIST_DOWNLOADS, TAR_NAME);

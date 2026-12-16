@@ -104,31 +104,31 @@ test('generateCompositions returns filtered results and deterministic batches', 
   assert.deepEqual(batch1.map((s) => s.id), batch1Again.map((s) => s.id));
 });
 
-test('exportHTML generates valid Kōshi CSS Grid markup with subgrids, ratios and spans', () => {
+test('exportHTML generates valid Vaelis CSS Grid markup with subgrids, ratios and spans', () => {
   const bentoStudy = recipes.find((r) => r.id === 'bento-hero-stack');
   assert.ok(bentoStudy);
   const html = exportHTML(bentoStudy);
 
-  assert.ok(html.includes('class="kos-composition"'));
-  assert.ok(html.includes('class="kos-grid" kos-cols="12"'));
-  assert.ok(html.includes('kos-col-span="8"'));
-  assert.ok(html.includes('kos-row-span="2"'));
-  assert.ok(html.includes('kos-ratio="16/9"'));
+  assert.ok(html.includes('class="vl-composition"'));
+  assert.ok(html.includes('class="vl-grid" vl-cols="12"'));
+  assert.ok(html.includes('vl-col-span="8"'));
+  assert.ok(html.includes('vl-row-span="2"'));
+  assert.ok(html.includes('vl-ratio="16/9"'));
 
   const subgridStudy = recipes.find((r) => r.id === 'feat-subgrid-triad');
   assert.ok(subgridStudy);
   const subgridHtml = exportHTML(subgridStudy);
-  assert.ok(subgridHtml.includes('kos-subgrid="rows"'));
-  assert.ok(subgridHtml.includes('class="kos-card"'));
+  assert.ok(subgridHtml.includes('vl-subgrid="rows"'));
+  assert.ok(subgridHtml.includes('class="vl-card"'));
 });
 
 test('exportBoth packages companion CSS containing container query and subgrid classes', () => {
   const sample = recipes[0];
   const combined = exportBoth(sample);
 
-  assert.ok(combined.includes('<!-- Include Kōshi\'s core stylesheet (koshi.css)'));
+  assert.ok(combined.includes('<!-- Include Vaelis\'s core stylesheet (vaelis.css)'));
   assert.ok(combined.includes('<style>'));
-  assert.ok(combined.includes('.kos-card'));
-  assert.ok(combined.includes('.kos-media-wrapper'));
+  assert.ok(combined.includes('.vl-card'));
+  assert.ok(combined.includes('.vl-media-wrapper'));
   assert.ok(combined.includes('container-type: inline-size;'));
 });

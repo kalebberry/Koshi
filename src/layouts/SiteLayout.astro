@@ -1,5 +1,5 @@
 ---
-import '../styles/koshi.css';
+import '../styles/vaelis.css';
 import '../styles/index.css';
 
 interface Props {
@@ -9,25 +9,49 @@ interface Props {
 
 const {
   title,
-  description = 'Kōshi is a lightweight CSS grid system for intentional, responsive layouts.',
+  description = 'Vaelis is a lightweight CSS grid system for intentional, responsive layouts.',
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
+
+// Each page is a numbered "sheet" in the footer's title block
+const sheet = pathname === '/'
+  ? '01 · Landing'
+  : pathname.startsWith('/docs/tutorial')
+    ? '03 · Tutorial'
+    : pathname.startsWith('/docs')
+      ? '02 · Documentation'
+      : pathname.startsWith('/lab')
+        ? '04 · Composition Lab'
+        : '—';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f5f0" />
+    <meta name="theme-color" content="#f7f5ee" />
     <meta name="description" content={description} />
-    <title>{title} — Kōshi 格子</title>
+    <title>{title} — Vaelis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+    <script is:inline>
+      try {
+        if (sessionStorage.getItem('vaelis-show-lattice') === '1') {
+          document.documentElement.classList.add('show-lattice');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- Global 12-Track Lattice Visualizer Overlay -->
-    <div class="kos-global-lattice" id="global-lattice" aria-hidden="true">
+    <div class="vl-global-lattice" id="global-lattice" aria-hidden="true">
       <div class="shell">
         <div class="lattice-track-grid">
           <div class="lattice-col"><span>01</span></div>
@@ -48,11 +72,10 @@ const pathname = Astro.url.pathname;
 
     <!-- Site Header / Navigation -->
     <header class="site-nav shell">
-      <a class="site-brand" href="/" aria-label="Kōshi home">
-        <span lang="ja">格子</span>
-        <strong>KŌSHI</strong>
+      <a class="site-brand" href="/" aria-label="Vaelis home">
+        <strong>VAELIS</strong>
       </a>
-      <nav aria-label="Main navigation">
+      <nav aria-label="Primary">
         <a href="/" aria-current={pathname === '/' ? 'page' : undefined}>Home</a>
         <a href="/docs/" aria-current={pathname.startsWith('/docs') ? 'page' : undefined}>Documentation</a>
         <a href="/lab/" aria-current={pathname.startsWith('/lab') ? 'page' : undefined}>Composition Lab</a>
@@ -61,15 +84,36 @@ const pathname = Astro.url.pathname;
     </header>
 
     <!-- Main Content Area -->
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
 
     <!-- Site Footer -->
     <footer class="site-footer shell">
-      <span><span lang="ja">格子</span> — KŌSHI</span>
-      <span>AN OPEN-SOURCE PROJECT BY <a href="https://eien.studio" target="_blank" rel="noopener noreferrer">STUDIO EIEN</a></span>
-      <span>OPEN SOURCE / <a href="https://github.com/kalebberry/koshi/blob/main/LICENSE">MIT</a></span>
+      <div class="title-block">
+        <div class="vl-composition" vl-collapse="sm">
+          <div class="vl-grid" vl-cols="12">
+            <div class="title-cell" vl-col-span="4">
+              <span class="title-label">Project</span>
+              <span class="title-value">Vaelis</span>
+              <span class="title-note">A CSS composition system</span>
+            </div>
+            <div class="title-cell" vl-col-span="3">
+              <span class="title-label">Sheet</span>
+              <span class="title-value">{sheet}</span>
+            </div>
+            <div class="title-cell" vl-col-span="3">
+              <span class="title-label">Scale</span>
+              <span class="title-value">12 tracks · 24 px gutter</span>
+            </div>
+            <div class="title-cell" vl-col-span="2">
+              <span class="title-label">Licence</span>
+              <span class="title-value"><a href="https://github.com/kalebberry/koshi/blob/main/LICENSE">MIT</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="title-credit">An open-source project by <a href="https://eien.studio" target="_blank" rel="noopener noreferrer">Studio Eien</a>.</p>
     </footer>
 
     <script>

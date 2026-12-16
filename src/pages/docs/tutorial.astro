@@ -3,41 +3,47 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 ---
 
 <SiteLayout
-  title="Building an Editorial Website with Kōshi"
-  description="A complete step-by-step masterclass on constructing a high-density, responsive editorial publication using Kōshi CSS Grid Level 2, aspect ratios, subgrids, and container queries."
+  title="Building an Editorial Website with Vaelis"
+  description="Build a responsive online publication step by step using Vaelis and modern CSS."
 >
   <div class="shell">
     <!-- Tutorial Masthead Header -->
     <header class="tutorial-head">
-      <span class="eyebrow">STEP-BY-STEP MASTERCLASS · KŌSHI 2.0</span>
-      <h1 class="display">Building an Editorial Website with Kōshi.</h1>
+      <span class="eyebrow">Step-by-step · Vaelis</span>
+      <h1 class="display">Build an editorial website with Vaelis.</h1>
       <p class="lead">
-        Learn how to craft a publication from scratch—combining Swiss typographic discipline, Japanese lattice geometry, fluid containers, multi-row magazine spreads, and subgrid card baselines.
+        Build a responsive online publication from scratch. Along the way, you'll explore grid layouts, typography, spacing and alignment using modern CSS.
       </p>
-      <div class="tutorial-meta-bar">
-        <span class="meta-item">ARCHETYPE: <strong>KYOTO GARDEN MONOGRAPH</strong></span>
-        <span class="meta-item">PREREQUISITE: <strong>BASIC HTML/CSS</strong></span>
-        <span class="meta-item">RUNTIME JS: <strong>ZERO (0.00 KB)</strong></span>
-        <span class="meta-item">READ TIME: <strong>~12 MIN</strong></span>
-      </div>
+      <dl class="tutorial-meta-bar">
+        <div class="meta-item"><dt>Project</dt><dd>Kyoto garden monograph</dd></div>
+        <div class="meta-item"><dt>You need</dt><dd>Basic HTML and CSS</dd></div>
+        <div class="meta-item"><dt>Runtime JS</dt><dd>None (0 KB)</dd></div>
+        <div class="meta-item"><dt>Reading time</dt><dd>About 12 minutes</dd></div>
+      </dl>
     </header>
 
     <div class="tutorial-layout">
       <!-- Sticky Sidebar Navigation -->
-      <aside class="tutorial-sidebar" aria-label="Tutorial table of contents">
-        <a href="/docs/" class="sidebar-back">← Back to Docs</a>
-        <span class="eyebrow">ON THIS TUTORIAL</span>
-        <nav>
-          <a href="#philosophy">01 / The Editorial Philosophy</a>
-          <a href="#step-1">02 / Step 1: The Publication Shell</a>
-          <a href="#step-2">03 / Step 2: The Asymmetric Hero (7:5)</a>
-          <a href="#step-3">04 / Step 3: Multi-Row Magazine Spread</a>
-          <a href="#step-4">05 / Step 4: Subgrid Article Triad</a>
-          <a href="#step-5">06 / Step 5: Hakugin-hi & Yohaku</a>
-          <a href="#responsive-reflow">07 / Responsive Reflow</a>
-          <a href="#lattice-debugging">08 / Live Debugging (kos-debug)</a>
-          <a href="#full-template">09 / Full Production Template</a>
-        </nav>
+      <aside class="tutorial-sidebar" aria-label="Tutorial progress">
+        <a href="/docs/" class="sidebar-back">← Back to docs</a>
+        <div class="tutorial-progress">
+          <p class="tutorial-progress-label"><span>Step <b data-step-now>1</b> of 9</span> <span data-step-title>The editorial philosophy</span></p>
+          <div class="tutorial-progress-bar" role="progressbar" aria-label="Tutorial progress" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><i data-progress-fill></i></div>
+        </div>
+        <details class="tutorial-nav-details" open>
+          <summary>All steps</summary>
+          <ol class="tutorial-steps">
+            <li><a href="#philosophy"><span class="step-no">01</span><span>The editorial philosophy</span></a></li>
+            <li><a href="#step-1"><span class="step-no">02</span><span>Set up the page</span></a></li>
+            <li><a href="#step-2"><span class="step-no">03</span><span>Build the opening section</span></a></li>
+            <li><a href="#step-3"><span class="step-no">04</span><span>Create a multi-row layout</span></a></li>
+            <li><a href="#step-4"><span class="step-no">05</span><span>Align cards with Subgrid</span></a></li>
+            <li><a href="#step-5"><span class="step-no">06</span><span>Explore proportion and empty space</span></a></li>
+            <li><a href="#responsive-reflow"><span class="step-no">07</span><span>Make the layout responsive</span></a></li>
+            <li><a href="#lattice-debugging"><span class="step-no">08</span><span>Live grid debugging</span></a></li>
+            <li><a href="#full-template"><span class="step-no">09</span><span>Put it all together</span></a></li>
+          </ol>
+        </details>
       </aside>
 
       <!-- Main Tutorial Body -->
@@ -48,28 +54,35 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           <span class="step-badge">STAGE 01</span>
           <h2>The Editorial Philosophy</h2>
           <p>
-            Most modern websites resemble generic marketing templates: identical 3-column card grids, centered 50/50 splits, and arbitrary whitespace. Editorial design—the discipline seen in classic publications, architectural monographs, and Swiss exhibition posters—operates on very different principles:
+            Different layouts serve different purposes. Equal columns can create balance, while differences in size and placement can draw attention to important content. This tutorial explores how editorial design uses those relationships:
           </p>
           <ul>
             <li><strong>Intentional Proportion:</strong> Symmetry works well for equal peers, while asymmetric splits (such as 7:5, 8:4, or 9:3) establish clear focal momentum when one element should lead.</li>
-            <li><strong>Proportional Harmony:</strong> Layout dimensions can draw from classical geometric ratios (such as the Golden Ratio <code>1:1.618</code> and the Japanese Silver Ratio <em>Hakugin-hi</em> <code>1:1.414</code>) or non-12-column tracks rather than arbitrary pixel numbers.</li>
+            <li><strong>Proportional Harmony:</strong> Layout dimensions can draw from classical geometric ratios (such as the Golden Ratio <code>1:1.618</code> and the Silver Ratio <code>1:1.414</code>) or non-12-column tracks rather than arbitrary pixel numbers.</li>
             <li><strong>Shared Vertical Baselines:</strong> Multi-column cards and adjacent text blocks align to horizontal grid lines across the page, maintaining typographic calm even when content lengths vary.</li>
-            <li><strong>Negative Space as an Element (余白 Yohaku):</strong> Empty space is not "unused space"—it is the structural boundary that gives the written word its authority and clarity.</li>
+            <li><strong>Negative Space as an Element:</strong> Empty space is not "unused space"—it is the structural boundary that gives the written word its authority and clarity.</li>
           </ul>
           <p>
             In this walkthrough, we will build <strong>The Lattice Review</strong>, a cultural monograph exploring the historic zen gardens and pavilion architectures of Kyoto, Japan. You can test each stage across Desktop, Tablet, and Mobile viewports using the controls on each preview.
           </p>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <span></span>
+            <a class="docs-pager-link docs-pager-next" href="#step-1" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>Set up the page</strong>
+            </a>
+          </nav>
         </section>
 
         <!-- Section 02: Step 1 - The Publication Shell -->
         <section id="step-1">
           <span class="step-badge">STAGE 02 · STEP 1</span>
-          <h2>The Publication Shell & Fluid Container</h2>
+          <h2>Set up the page</h2>
           <p>
-            Every Kōshi project begins by importing the core stylesheet. Kōshi is enclosed in <code>@layer kos-grid</code>, which ensures you can write custom typography and brand styles without fighting specificity wars.
+            Every Vaelis project begins by importing the core stylesheet. Vaelis is enclosed in <code>@layer vl-grid</code>, which ensures you can write custom typography and brand styles without complex selector overrides.
           </p>
           <p>
-            Next, we establish our document boundaries using <code>.kos-container</code> and add a publication masthead. Unlike fixed-margin wrappers, Kōshi calculates its edge offsets using a fluid clamp formula: <code>clamp(1rem, 3.5vw, 3.5rem)</code>.
+            Next, we establish our document boundaries using <code>.vl-container</code> and add a publication masthead. Unlike fixed-margin wrappers, Vaelis calculates its edge offsets using a fluid clamp formula: <code>clamp(1rem, 3.5vw, 3.5rem)</code>.
           </p>
 
           <!-- Step 1 Website Preview with Responsive Iframe -->
@@ -86,12 +99,12 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             <div class="browser-preview__stage">
               <iframe class="browser-preview__iframe" data-preview-iframe title="Step 1 Preview" loading="lazy"></iframe>
               <div class="browser-preview__canvas" data-preview-canvas>
-                <div class="kos-container">
-                  <header class="kos-grid pub-masthead" kos-cols="12">
-                    <div kos-col-span="6">
-                      <span class="pub-brand"><span class="kanji" lang="ja">格子</span> THE LATTICE REVIEW</span>
+                <div class="vl-container">
+                  <header class="vl-grid pub-masthead" vl-cols="12">
+                    <div vl-col-span="6">
+                      <span class="pub-brand">THE LATTICE REVIEW</span>
                     </div>
-                    <div kos-col-span="6" class="pub-meta">
+                    <div vl-col-span="6" class="pub-meta">
                       <span>SPECIAL ISSUE · THE GARDENS & PAVILIONS OF KYOTO</span>
                     </div>
                   </header>
@@ -107,17 +120,17 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Lattice Review — Kyoto Gardens Special Issue</title>
-  <link rel="stylesheet" href="/styles/koshi.css" />
+  <link rel="stylesheet" href="/styles/vaelis.css" />
 </head>
 <body>
-  <div class="kos-container">
+  <div class="vl-container">
     
     <!-- Publication Masthead -->
-    <header class="kos-grid pub-masthead" kos-cols="12">
-      <div kos-col-span="6">
+    <header class="vl-grid pub-masthead" vl-cols="12">
+      <div vl-col-span="6">
         <span class="pub-brand">THE LATTICE REVIEW</span>
       </div>
-      <div kos-col-span="6" class="pub-meta">
+      <div vl-col-span="6" class="pub-meta">
         <span>SPECIAL ISSUE · THE GARDENS & PAVILIONS OF KYOTO</span>
       </div>
     </header>
@@ -125,17 +138,27 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   </div>
 </body>
 </html>`}</code></pre>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#philosophy" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>The editorial philosophy</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#step-2" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>Build the opening section</strong>
+            </a>
+          </nav>
         </section>
 
         <!-- Section 03: Step 2 - The Asymmetric Hero -->
         <section id="step-2">
           <span class="step-badge">STAGE 03 · STEP 2</span>
-          <h2>The Asymmetric Hero (7:5 Cinema Split)</h2>
+          <h2>Build the opening section</h2>
           <p>
-            For this monograph, a <strong>7:5 split</strong> is one effective way to give the primary photograph dominant optical weight (spanning 7 of 12 fractional tracks) while leaving 5 tracks for crisp editorial typography. Depending on your brief, a 9:3 split, a full-bleed band, or a balanced 6:6 layout can be equally valid.
+            For this monograph, a <strong>7:5 split</strong> is one effective way to give the primary photograph more visual emphasis (spanning 7 of 12 fractional tracks) while leaving 5 tracks for readable text. Depending on your brief, a 9:3 split, a full-bleed band, or a balanced 6:6 layout can be equally valid.
           </p>
           <p>
-            We also attach <code>kos-ratio="16/9"</code> to the media container. This locks the cinematic proportions before photographs finish loading, completely preventing Cumulative Layout Shift (CLS).
+            We also attach <code>vl-ratio="16/9"</code> to the media container. This locks the cinematic proportions before photographs finish loading, helping reduce layout shift (CLS) as images load.
           </p>
 
           <!-- Step 2 Website Preview with Responsive Iframe -->
@@ -152,30 +175,30 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             <div class="browser-preview__stage">
               <iframe class="browser-preview__iframe" data-preview-iframe title="Step 2 Preview" loading="lazy"></iframe>
               <div class="browser-preview__canvas" data-preview-canvas>
-                <div class="kos-container">
+                <div class="vl-container">
                   <!-- Masthead -->
-                  <header class="kos-grid pub-masthead" kos-cols="12">
-                    <div kos-col-span="6">
-                      <span class="pub-brand"><span class="kanji" lang="ja">格子</span> THE LATTICE REVIEW</span>
+                  <header class="vl-grid pub-masthead" vl-cols="12">
+                    <div vl-col-span="6">
+                      <span class="pub-brand">THE LATTICE REVIEW</span>
                     </div>
-                    <div kos-col-span="6" class="pub-meta">
+                    <div vl-col-span="6" class="pub-meta">
                       <span>SPECIAL ISSUE · THE GARDENS & PAVILIONS OF KYOTO</span>
                     </div>
                   </header>
 
                   <!-- Hero Section (7:5) -->
-                  <section class="kos-composition">
-                    <div class="kos-grid pub-hero" kos-cols="12">
-                      <div kos-col-span="7" kos-ratio="16/9" class="pub-hero-image">
+                  <section class="vl-composition">
+                    <div class="vl-grid pub-hero" vl-cols="12">
+                      <div vl-col-span="7" vl-ratio="16/9" class="pub-hero-image">
                         <div class="img-fallback">
                           <span>KATSURA IMPERIAL VILLA · 桂離宮 · KYOTO</span>
                           <strong>The Moon-Viewing Pavilion & Cedar Lattice</strong>
                         </div>
                       </div>
-                      <div kos-col-span="5" class="pub-hero-copy">
+                      <div vl-col-span="5" class="pub-hero-copy">
                         <span class="category">IMPERIAL ARCHITECTURE · ISSUE 04</span>
                         <h2>The Living Screens of Katsura Imperial Villa.</h2>
-                        <p>Constructed along Kyoto's Katsura River in the 17th century, the villa’s pavilions use sliding kōshi lattice screens to transform seasonal stroll garden paths into architectural living space.</p>
+                        <p>Constructed along Kyoto's Katsura River in the 17th century, the villa’s pavilions use sliding lattice screens to transform seasonal stroll garden paths into architectural living space.</p>
                         <span class="byline">STUDY BY STUDIO EIEN · 8 MIN READ</span>
                       </div>
                     </div>
@@ -187,33 +210,43 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 
           <p>Here is the markup added for the hero section:</p>
           <pre><code>{`<!-- Hero Section: 7 Columns Visual, 5 Columns Narrative -->
-<section class="kos-composition">
-  <div class="kos-grid pub-hero" kos-cols="12">
+<section class="vl-composition">
+  <div class="vl-grid pub-hero" vl-cols="12">
     <!-- 7 Tracks: 16:9 Aspect Ratio Media Frame -->
-    <div kos-col-span="7" kos-ratio="16/9" class="pub-hero-image">
+    <div vl-col-span="7" vl-ratio="16/9" class="pub-hero-image">
       <img src="/images/katsura-imperial-villa.jpg" alt="Katsura Imperial Villa cedar lattice" />
     </div>
 
     <!-- 5 Tracks: Typographic Feature Lead -->
-    <div kos-col-span="5" class="pub-hero-copy">
+    <div vl-col-span="5" class="pub-hero-copy">
       <span class="category">IMPERIAL ARCHITECTURE · ISSUE 04</span>
       <h2>The Living Screens of Katsura Imperial Villa.</h2>
-      <p>Constructed along Kyoto's Katsura River in the 17th century, the villa’s pavilions use sliding kōshi lattice screens to transform seasonal stroll garden paths into architectural living space.</p>
+      <p>Constructed along Kyoto's Katsura River in the 17th century, the villa’s pavilions use sliding lattice screens to transform seasonal stroll garden paths into architectural living space.</p>
       <span class="byline">STUDY BY STUDIO EIEN · 8 MIN READ</span>
     </div>
   </div>
 </section>`}</code></pre>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#step-1" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>Set up the page</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#step-3" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>Create a multi-row layout</strong>
+            </a>
+          </nav>
         </section>
 
         <!-- Section 04: Step 3 - Multi-Row Magazine Spread -->
         <section id="step-3">
           <span class="step-badge">STAGE 04 · STEP 3</span>
-          <h2>Multi-Row Magazine Spread with Row-Spans</h2>
+          <h2>Create a multi-row layout</h2>
           <p>
-            In high-end print monographs, prominent photographs often extend vertically across multiple text blocks. In raw CSS, developers usually resort to nested flexbox wrappers or complex negative margins.
+            In high-end print monographs, prominent photographs often extend vertically across multiple text blocks. CSS Grid lets a photograph span multiple rows without extra wrappers or negative margins.
           </p>
           <p>
-            With Kōshi, you simply declare <code>kos-row-span="2"</code> on the media element. CSS Grid automatically routes the adjacent headline card into row 1 and the pull quote into row 2 beside the photo!
+            With Vaelis, you simply declare <code>vl-row-span="2"</code> on the media element. CSS Grid automatically routes the adjacent headline card into row 1 and the pull quote into row 2 beside the photo!
           </p>
 
           <!-- Step 3 Website Preview with Responsive Iframe -->
@@ -230,49 +263,49 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             <div class="browser-preview__stage">
               <iframe class="browser-preview__iframe" data-preview-iframe title="Step 3 Preview" loading="lazy"></iframe>
               <div class="browser-preview__canvas" data-preview-canvas>
-                <div class="kos-container">
+                <div class="vl-container">
                   <!-- Masthead -->
-                  <header class="kos-grid pub-masthead" kos-cols="12">
-                    <div kos-col-span="6">
-                      <span class="pub-brand"><span class="kanji" lang="ja">格子</span> THE LATTICE REVIEW</span>
+                  <header class="vl-grid pub-masthead" vl-cols="12">
+                    <div vl-col-span="6">
+                      <span class="pub-brand">THE LATTICE REVIEW</span>
                     </div>
-                    <div kos-col-span="6" class="pub-meta">
+                    <div vl-col-span="6" class="pub-meta">
                       <span>SPECIAL ISSUE · THE GARDENS & PAVILIONS OF KYOTO</span>
                     </div>
                   </header>
 
                   <!-- Hero Section (7:5) -->
-                  <section class="kos-composition">
-                    <div class="kos-grid pub-hero" kos-cols="12">
-                      <div kos-col-span="7" kos-ratio="16/9" class="pub-hero-image">
+                  <section class="vl-composition">
+                    <div class="vl-grid pub-hero" vl-cols="12">
+                      <div vl-col-span="7" vl-ratio="16/9" class="pub-hero-image">
                         <div class="img-fallback">
                           <span>KATSURA IMPERIAL VILLA · 桂離宮 · KYOTO</span>
                           <strong>The Moon-Viewing Pavilion & Cedar Lattice</strong>
                         </div>
                       </div>
-                      <div kos-col-span="5" class="pub-hero-copy">
+                      <div vl-col-span="5" class="pub-hero-copy">
                         <span class="category">IMPERIAL ARCHITECTURE · ISSUE 04</span>
                         <h2>The Living Screens of Katsura Imperial Villa.</h2>
-                        <p>Constructed along Kyoto's Katsura River in the 17th century, the villa’s pavilions use sliding kōshi lattice screens to transform seasonal stroll garden paths into architectural living space.</p>
+                        <p>Constructed along Kyoto's Katsura River in the 17th century, the villa’s pavilions use sliding lattice screens to transform seasonal stroll garden paths into architectural living space.</p>
                         <span class="byline">STUDY BY STUDIO EIEN · 8 MIN READ</span>
                       </div>
                     </div>
                   </section>
 
                   <!-- Magazine Spread (7:5 Multi-Row) -->
-                  <section class="kos-composition pub-spread">
-                    <div class="kos-grid" kos-cols="12">
-                      <div kos-col-span="7" kos-row-span="2" kos-ratio="4/3" class="spread-image">
+                  <section class="vl-composition pub-spread">
+                    <div class="vl-grid" vl-cols="12">
+                      <div vl-col-span="7" vl-row-span="2" vl-ratio="4/3" class="spread-image">
                         <div class="img-fallback">
                           <span>RYŌAN-JI ROCK GARDEN · 枯山水 · KYOTO</span>
                           <strong>Fifteen Basalt Stones on Raked White Granite</strong>
                         </div>
                       </div>
-                      <div kos-col-span="5" class="spread-lead-card">
+                      <div vl-col-span="5" class="spread-lead-card">
                         <h3>The Concealed Fifteenth Stone</h3>
                         <p>Fifteen moss-rimmed stones are arranged across rectangular raked white gravel so that from any vantage point on the wooden veranda, at least one stone remains hidden from view—an eternal meditation on human perception.</p>
                       </div>
-                      <div kos-col-span="5" class="spread-quote-card">
+                      <div vl-col-span="5" class="spread-quote-card">
                         “The rock garden does not imitate mountains; it awakens the stillness within the observer.”
                         <cite>— Musō Soseki, Zen Abbot</cite>
                       </div>
@@ -285,37 +318,47 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 
           <p>Here is the markup for the multi-row magazine spread:</p>
           <pre><code>{`<!-- Magazine Spread: 7 Columns Spanning 2 Rows, Beside Lead & Quote -->
-<section class="kos-composition pub-spread">
-  <div class="kos-grid" kos-cols="12">
+<section class="vl-composition pub-spread">
+  <div class="vl-grid" vl-cols="12">
     <!-- Spans 7 columns AND 2 vertical rows -->
-    <div kos-col-span="7" kos-row-span="2" kos-ratio="4/3" class="spread-image">
+    <div vl-col-span="7" vl-row-span="2" vl-ratio="4/3" class="spread-image">
       <img src="/images/ryoan-ji-garden.jpg" alt="Ryoan-ji rock garden" />
     </div>
 
     <!-- Row 1: Section Lead -->
-    <div kos-col-span="5" class="spread-lead-card">
+    <div vl-col-span="5" class="spread-lead-card">
       <h3>The Concealed Fifteenth Stone</h3>
       <p>Fifteen moss-rimmed stones are arranged across rectangular raked white gravel so that from any vantage point on the wooden veranda, at least one stone remains hidden from view—an eternal meditation on human perception.</p>
     </div>
 
     <!-- Row 2: Editorial Quote -->
-    <blockquote kos-col-span="5" class="spread-quote-card">
+    <blockquote vl-col-span="5" class="spread-quote-card">
       “The rock garden does not imitate mountains; it awakens the stillness within the observer.”
       <cite>— Musō Soseki, Zen Abbot</cite>
     </blockquote>
   </div>
 </section>`}</code></pre>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#step-2" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>Build the opening section</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#step-4" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>Align cards with Subgrid</strong>
+            </a>
+          </nav>
         </section>
 
         <!-- Section 05: Step 4 - Subgrid Article Triad -->
         <section id="step-4">
           <span class="step-badge">STAGE 05 · STEP 4</span>
-          <h2>Subgrid-Aligned Article Cards</h2>
+          <h2>Align cards with Subgrid</h2>
           <p>
-            Uneven card baselines are the most common visual defect on editorial websites. When article titles vary in length, cards become uneven and bottom links misalign across columns.
+            Cards with different amounts of content can be difficult to align. When article titles vary in length, cards become uneven and bottom links misalign across columns.
           </p>
           <p>
-            With Kōshi, each card adopts <code>kos-subgrid="rows"</code> and <code>kos-row-span="4"</code>. On desktop, child cards participate directly in the parent grid's shared row tracks so buttons align horizontally. Below <code>48rem</code>, Kōshi gracefully reflows into a single column with safe vertical item spacing:
+            With Vaelis, each card adopts <code>vl-subgrid="rows"</code> and <code>vl-row-span="4"</code>. On desktop, child cards participate directly in the parent grid's shared row tracks so buttons align horizontally. Below <code>48rem</code>, Vaelis gracefully reflows into a single column with safe vertical item spacing:
           </p>
 
           <!-- Step 4 Website Preview with Responsive Iframe -->
@@ -332,49 +375,49 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             <div class="browser-preview__stage">
               <iframe class="browser-preview__iframe" data-preview-iframe title="Step 4 Preview" loading="lazy"></iframe>
               <div class="browser-preview__canvas" data-preview-canvas>
-                <div class="kos-container">
+                <div class="vl-container">
                   <!-- Masthead -->
-                  <header class="kos-grid pub-masthead" kos-cols="12">
-                    <div kos-col-span="6">
-                      <span class="pub-brand"><span class="kanji" lang="ja">格子</span> THE LATTICE REVIEW</span>
+                  <header class="vl-grid pub-masthead" vl-cols="12">
+                    <div vl-col-span="6">
+                      <span class="pub-brand">THE LATTICE REVIEW</span>
                     </div>
-                    <div kos-col-span="6" class="pub-meta">
+                    <div vl-col-span="6" class="pub-meta">
                       <span>SPECIAL ISSUE · THE GARDENS & PAVILIONS OF KYOTO</span>
                     </div>
                   </header>
 
                   <!-- Hero Section (7:5) -->
-                  <section class="kos-composition">
-                    <div class="kos-grid pub-hero" kos-cols="12">
-                      <div kos-col-span="7" kos-ratio="16/9" class="pub-hero-image">
+                  <section class="vl-composition">
+                    <div class="vl-grid pub-hero" vl-cols="12">
+                      <div vl-col-span="7" vl-ratio="16/9" class="pub-hero-image">
                         <div class="img-fallback">
                           <span>KATSURA IMPERIAL VILLA · 桂離宮 · KYOTO</span>
                           <strong>The Moon-Viewing Pavilion & Cedar Lattice</strong>
                         </div>
                       </div>
-                      <div kos-col-span="5" class="pub-hero-copy">
+                      <div vl-col-span="5" class="pub-hero-copy">
                         <span class="category">IMPERIAL ARCHITECTURE · ISSUE 04</span>
                         <h2>The Living Screens of Katsura Imperial Villa.</h2>
-                        <p>Constructed along Kyoto's Katsura River in the 17th century, the villa’s pavilions use sliding kōshi lattice screens to transform seasonal stroll garden paths into architectural living space.</p>
+                        <p>Constructed along Kyoto's Katsura River in the 17th century, the villa’s pavilions use sliding lattice screens to transform seasonal stroll garden paths into architectural living space.</p>
                         <span class="byline">STUDY BY STUDIO EIEN · 8 MIN READ</span>
                       </div>
                     </div>
                   </section>
 
                   <!-- Magazine Spread (7:5 Multi-Row) -->
-                  <section class="kos-composition pub-spread">
-                    <div class="kos-grid" kos-cols="12">
-                      <div kos-col-span="7" kos-row-span="2" kos-ratio="4/3" class="spread-image">
+                  <section class="vl-composition pub-spread">
+                    <div class="vl-grid" vl-cols="12">
+                      <div vl-col-span="7" vl-row-span="2" vl-ratio="4/3" class="spread-image">
                         <div class="img-fallback">
                           <span>RYŌAN-JI ROCK GARDEN · 枯山水 · KYOTO</span>
                           <strong>Fifteen Basalt Stones on Raked White Granite</strong>
                         </div>
                       </div>
-                      <div kos-col-span="5" class="spread-lead-card">
+                      <div vl-col-span="5" class="spread-lead-card">
                         <h3>The Concealed Fifteenth Stone</h3>
                         <p>Fifteen moss-rimmed stones are arranged across rectangular raked white gravel so that from any vantage point on the wooden veranda, at least one stone remains hidden from view—an eternal meditation on human perception.</p>
                       </div>
-                      <div kos-col-span="5" class="spread-quote-card">
+                      <div vl-col-span="5" class="spread-quote-card">
                         “The rock garden does not imitate mountains; it awakens the stillness within the observer.”
                         <cite>— Musō Soseki, Zen Abbot</cite>
                       </div>
@@ -382,10 +425,10 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
                   </section>
 
                   <!-- Subgrid Cards Triad (4:4:4) -->
-                  <section class="kos-composition pub-subgrid-section">
-                    <div class="kos-grid" kos-cols="12">
+                  <section class="vl-composition pub-subgrid-section">
+                    <div class="vl-grid" vl-cols="12">
                       <!-- Card 1: Murin-an -->
-                      <article kos-col-span="4" kos-row-span="4" kos-subgrid="rows" class="pub-card">
+                      <article vl-col-span="4" vl-row-span="4" vl-subgrid="rows" class="pub-card">
                         <span class="card-topic">SHAKKEI · BORROWED SCENERY</span>
                         <h4 class="card-title">Murin-an & The Higashiyama Ridge</h4>
                         <p class="card-excerpt">How Ogawa Jihei VII framed distant mountain peaks through sliding verandas, dissolving the threshold between garden and horizon.</p>
@@ -393,7 +436,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
                       </article>
 
                       <!-- Card 2: Saihō-ji -->
-                      <article kos-col-span="4" kos-row-span="4" kos-subgrid="rows" class="pub-card">
+                      <article vl-col-span="4" vl-row-span="4" vl-subgrid="rows" class="pub-card">
                         <span class="card-topic">KOKEDERA · MOSS SANCTUARY</span>
                         <h4 class="card-title">The Living Tapestry of Saihō-ji’s 120 Mosses</h4>
                         <p class="card-excerpt">Beneath ancient Japanese maples and stone weir bridges, a velvet carpet absorbs morning mist and acoustic reflection.</p>
@@ -401,7 +444,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
                       </article>
 
                       <!-- Card 3: Daitoku-ji -->
-                      <article kos-col-span="4" kos-row-span="4" kos-subgrid="rows" class="pub-card">
+                      <article vl-col-span="4" vl-row-span="4" vl-subgrid="rows" class="pub-card">
                         <span class="card-topic">KARESANSUI · DRY STREAMS</span>
                         <h4 class="card-title">Daitoku-ji & The Rhythms of Raked Sand</h4>
                         <p class="card-excerpt">Granite monoliths set against surging wave patterns translate churning ocean currents into silent geometric stone.</p>
@@ -416,10 +459,10 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 
           <p>Here is the markup for the subgrid-aligned article cards:</p>
           <pre><code>{`<!-- Three-Card Subgrid Triad: Shared Baselines Across Columns -->
-<section class="kos-composition pub-subgrid-section">
-  <div class="kos-grid" kos-cols="12">
+<section class="vl-composition pub-subgrid-section">
+  <div class="vl-grid" vl-cols="12">
     <!-- Card 1: Murin-an -->
-    <article kos-col-span="4" kos-row-span="4" kos-subgrid="rows" class="pub-card">
+    <article vl-col-span="4" vl-row-span="4" vl-subgrid="rows" class="pub-card">
       <span class="card-topic">SHAKKEI · BORROWED SCENERY</span>
       <h4 class="card-title">Murin-an & The Higashiyama Ridge</h4>
       <p class="card-excerpt">How Ogawa Jihei VII framed distant mountain peaks through sliding verandas, dissolving the threshold between garden and horizon.</p>
@@ -427,7 +470,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     </article>
 
     <!-- Card 2: Saihō-ji (Longer Title Synchronizes Across Cards) -->
-    <article kos-col-span="4" kos-row-span="4" kos-subgrid="rows" class="pub-card">
+    <article vl-col-span="4" vl-row-span="4" vl-subgrid="rows" class="pub-card">
       <span class="card-topic">KOKEDERA · MOSS SANCTUARY</span>
       <h4 class="card-title">The Living Tapestry of Saihō-ji’s 120 Mosses</h4>
       <p class="card-excerpt">Beneath ancient Japanese maples and stone weir bridges, a velvet carpet absorbs morning mist and acoustic reflection.</p>
@@ -435,7 +478,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     </article>
 
     <!-- Card 3: Daitoku-ji -->
-    <article kos-col-span="4" kos-row-span="4" kos-subgrid="rows" class="pub-card">
+    <article vl-col-span="4" vl-row-span="4" vl-subgrid="rows" class="pub-card">
       <span class="card-topic">KARESANSUI · DRY STREAMS</span>
       <h4 class="card-title">Daitoku-ji & The Rhythms of Raked Sand</h4>
       <p class="card-excerpt">Granite monoliths set against surging wave patterns translate churning ocean currents into silent geometric stone.</p>
@@ -443,17 +486,27 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     </article>
   </div>
 </section>`}</code></pre>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#step-3" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>Create a multi-row layout</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#step-5" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>Explore proportion and empty space</strong>
+            </a>
+          </nav>
         </section>
 
-        <!-- Section 06: Step 5 - Hakugin-hi & Yohaku -->
+        <!-- Section 06: Step 5 - Explore proportion and empty space -->
         <section id="step-5">
           <span class="step-badge">STAGE 06 · STEP 5</span>
-          <h2>Hakugin-hi (Silver Ratio) & Yohaku (Negative Space)</h2>
+          <h2>Explore proportion and empty space</h2>
           <p>
-            In Japanese architecture, space is measured by <em>Tatami</em> modularity and the Silver Ratio (<em>Hakugin-hi</em>, <code>1:1.414</code>). Root-two proportion represents the exact ratio found in international A-series paper formats (A4, A5, A3).
+            The Silver Ratio (<code>1:1.414</code>) is the root-two proportion, the exact ratio found in international A-series paper formats (A4, A5, A3).
           </p>
           <p>
-            By pairing <code>kos-ratio="silver"</code> with <code>kos-offset="1"</code>, we introduce an intentional negative space channel (*yohaku*) that separates portrait photography from longform prose.
+            By pairing <code>vl-ratio="silver"</code> with <code>vl-offset="1"</code>, we introduce a deliberate gap that separates portrait photography from longform prose.
           </p>
 
           <!-- Step 5: Full Finished Website Preview with Responsive Iframe -->
@@ -470,49 +523,49 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             <div class="browser-preview__stage">
               <iframe class="browser-preview__iframe" data-preview-iframe title="Complete Website Preview" loading="lazy"></iframe>
               <div class="browser-preview__canvas" data-preview-canvas>
-                <div class="kos-container">
+                <div class="vl-container">
                   <!-- 01. Masthead -->
-                  <header class="kos-grid pub-masthead" kos-cols="12">
-                    <div kos-col-span="6">
-                      <span class="pub-brand"><span class="kanji" lang="ja">格子</span> THE LATTICE REVIEW</span>
+                  <header class="vl-grid pub-masthead" vl-cols="12">
+                    <div vl-col-span="6">
+                      <span class="pub-brand">THE LATTICE REVIEW</span>
                     </div>
-                    <div kos-col-span="6" class="pub-meta">
+                    <div vl-col-span="6" class="pub-meta">
                       <span>SPECIAL ISSUE · THE GARDENS & PAVILIONS OF KYOTO</span>
                     </div>
                   </header>
 
                   <!-- 02. Hero Section (7:5) -->
-                  <section class="kos-composition">
-                    <div class="kos-grid pub-hero" kos-cols="12">
-                      <div kos-col-span="7" kos-ratio="16/9" class="pub-hero-image">
+                  <section class="vl-composition">
+                    <div class="vl-grid pub-hero" vl-cols="12">
+                      <div vl-col-span="7" vl-ratio="16/9" class="pub-hero-image">
                         <div class="img-fallback">
                           <span>KATSURA IMPERIAL VILLA · 桂離宮 · KYOTO</span>
                           <strong>The Moon-Viewing Pavilion & Cedar Lattice</strong>
                         </div>
                       </div>
-                      <div kos-col-span="5" class="pub-hero-copy">
+                      <div vl-col-span="5" class="pub-hero-copy">
                         <span class="category">IMPERIAL ARCHITECTURE · ISSUE 04</span>
                         <h2>The Living Screens of Katsura Imperial Villa.</h2>
-                        <p>Constructed along Kyoto's Katsura River in the 17th century, the villa’s pavilions use sliding kōshi lattice screens to transform seasonal stroll garden paths into architectural living space.</p>
+                        <p>Constructed along Kyoto's Katsura River in the 17th century, the villa’s pavilions use sliding lattice screens to transform seasonal stroll garden paths into architectural living space.</p>
                         <span class="byline">STUDY BY STUDIO EIEN · 8 MIN READ</span>
                       </div>
                     </div>
                   </section>
 
                   <!-- 03. Magazine Spread (7:5 Multi-Row) -->
-                  <section class="kos-composition pub-spread">
-                    <div class="kos-grid" kos-cols="12">
-                      <div kos-col-span="7" kos-row-span="2" kos-ratio="4/3" class="spread-image">
+                  <section class="vl-composition pub-spread">
+                    <div class="vl-grid" vl-cols="12">
+                      <div vl-col-span="7" vl-row-span="2" vl-ratio="4/3" class="spread-image">
                         <div class="img-fallback">
                           <span>RYŌAN-JI ROCK GARDEN · 枯山水 · KYOTO</span>
                           <strong>Fifteen Basalt Stones on Raked White Granite</strong>
                         </div>
                       </div>
-                      <div kos-col-span="5" class="spread-lead-card">
+                      <div vl-col-span="5" class="spread-lead-card">
                         <h3>The Concealed Fifteenth Stone</h3>
                         <p>Fifteen moss-rimmed stones are arranged across rectangular raked white gravel so that from any vantage point on the wooden veranda, at least one stone remains hidden from view—an eternal meditation on human perception.</p>
                       </div>
-                      <div kos-col-span="5" class="spread-quote-card">
+                      <div vl-col-span="5" class="spread-quote-card">
                         “The rock garden does not imitate mountains; it awakens the stillness within the observer.”
                         <cite>— Musō Soseki, Zen Abbot</cite>
                       </div>
@@ -520,10 +573,10 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
                   </section>
 
                   <!-- 04. Subgrid Cards Triad (4:4:4) -->
-                  <section class="kos-composition pub-subgrid-section">
-                    <div class="kos-grid" kos-cols="12">
+                  <section class="vl-composition pub-subgrid-section">
+                    <div class="vl-grid" vl-cols="12">
                       <!-- Card 1: Murin-an -->
-                      <article kos-col-span="4" kos-row-span="4" kos-subgrid="rows" class="pub-card">
+                      <article vl-col-span="4" vl-row-span="4" vl-subgrid="rows" class="pub-card">
                         <span class="card-topic">SHAKKEI · BORROWED SCENERY</span>
                         <h4 class="card-title">Murin-an & The Higashiyama Ridge</h4>
                         <p class="card-excerpt">How Ogawa Jihei VII framed distant mountain peaks through sliding verandas, dissolving the threshold between garden and horizon.</p>
@@ -531,7 +584,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
                       </article>
 
                       <!-- Card 2: Saihō-ji -->
-                      <article kos-col-span="4" kos-row-span="4" kos-subgrid="rows" class="pub-card">
+                      <article vl-col-span="4" vl-row-span="4" vl-subgrid="rows" class="pub-card">
                         <span class="card-topic">KOKEDERA · MOSS SANCTUARY</span>
                         <h4 class="card-title">The Living Tapestry of Saihō-ji’s 120 Mosses</h4>
                         <p class="card-excerpt">Beneath ancient Japanese maples and stone weir bridges, a velvet carpet absorbs morning mist and acoustic reflection.</p>
@@ -539,7 +592,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
                       </article>
 
                       <!-- Card 3: Daitoku-ji -->
-                      <article kos-col-span="4" kos-row-span="4" kos-subgrid="rows" class="pub-card">
+                      <article vl-col-span="4" vl-row-span="4" vl-subgrid="rows" class="pub-card">
                         <span class="card-topic">KARESANSUI · DRY STREAMS</span>
                         <h4 class="card-title">Daitoku-ji & The Rhythms of Raked Sand</h4>
                         <p class="card-excerpt">Granite monoliths set against surging wave patterns translate churning ocean currents into silent geometric stone.</p>
@@ -548,20 +601,20 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
                     </div>
                   </section>
 
-                  <!-- 05. Silver Ratio Portrait & Yohaku Offset -->
-                  <section class="kos-composition pub-essay-section">
-                    <div class="kos-grid" kos-cols="12">
-                      <div kos-col-span="4" kos-ratio="silver" class="portrait-frame">
+                  <!-- 05. Silver Ratio Portrait & negative space Offset -->
+                  <section class="vl-composition pub-essay-section">
+                    <div class="vl-grid" vl-cols="12">
+                      <div vl-col-span="4" vl-ratio="silver" class="portrait-frame">
                         <div class="img-fallback">
                           <span>GINKAKU-JI · 慈照寺 · KYOTO</span>
                           <strong>Kogetsudai & The Sea of Silver Sand</strong>
                         </div>
                       </div>
-                      <div kos-col-span="7" kos-offset="1" class="essay-content">
-                        <span class="topic">SPATIAL ESSAY · 余白 YOHAKU</span>
+                      <div vl-col-span="7" vl-offset="1" class="essay-content">
+                        <span class="topic">SPATIAL ESSAY · NEGATIVE SPACE</span>
                         <h3>The Moon-Viewing Cone of Ginkaku-ji</h3>
                         <p>Rising two meters beside the Silver Pavilion, the sculpted cone of white sand (Kogetsudai) was engineered to reflect moonlight onto the lacquered timber screens during mid-autumn moon viewings.</p>
-                        <p>By leaving an intentional empty track between portrait frame and essay (<code>kos-offset="1"</code>), the layout honors Yohaku (余白)—the quiet interval that allows the eye to rest and absorb the composition without visual fatigue.</p>
+                        <p>By leaving an intentional empty track between portrait frame and essay (<code>vl-offset="1"</code>), the layout leaves a quiet interval that allows the eye to rest and absorb the composition without visual fatigue.</p>
                       </div>
                     </div>
                   </section>
@@ -569,7 +622,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
                   <!-- 06. Colophon Footer -->
                   <footer class="pub-footer">
                     <span>THE LATTICE REVIEW · SPECIAL ISSUE · KYOTO GARDENS & PAVILIONS</span>
-                    <span>FIELD NOTES FROM JAPAN · POWERED BY <a href="/docs/">KŌSHI CSS GRID</a></span>
+                    <span>FIELD NOTES FROM JAPAN · POWERED BY <a href="/docs/">VAELIS CSS GRID</a></span>
                   </footer>
                 </div>
               </div>
@@ -577,65 +630,95 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           </div>
 
           <p>
-            Look at the complete website preview above: from the fluid masthead to the 7:5 cinema hero, multi-row magazine spread, subgrid triad, and Silver ratio portrait essay, every element participates in one shared 12-track lattice—just one of many compositional directions Kōshi supports.
+            Look at the complete website preview above: from the fluid masthead to the 7:5 cinema hero, multi-row magazine spread, subgrid triad, and Silver ratio portrait essay, every element participates in one shared 12-track lattice—just one of many compositional directions Vaelis supports.
           </p>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#step-4" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>Align cards with Subgrid</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#responsive-reflow" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>Make the layout responsive</strong>
+            </a>
+          </nav>
         </section>
 
-        <!-- Section 07: Responsive Reflow via Container Queries -->
+        <!-- Section 07: Make the layout responsive -->
         <section id="responsive-reflow">
           <span class="step-badge">STAGE 07</span>
-          <h2>Responsive Reflow via Container Queries</h2>
+          <h2>Make the layout responsive</h2>
           <p>
             Traditional websites rely on global viewport media queries (e.g., <code>@media (max-width: 768px)</code>). If a layout is embedded in a sidebar, a modal, or an iframe, viewport media queries fail because they measure the whole screen instead of the component's actual space.
           </p>
           <p>
-            Kōshi uses <strong>native CSS Container Queries</strong>. Every <code>.kos-composition</code> creates its own containment context:
+            Vaelis uses <strong>native CSS Container Queries</strong>. Every <code>.vl-composition</code> creates its own containment context:
           </p>
           <ul>
-            <li>Above <code>48rem</code> container width: all 12 fractional tracks, multi-row spans, and offsets operate in full editorial richness.</li>
-            <li>Below <code>48rem</code> container width: Kōshi automatically reflows multi-column grids into a clean, comfortable single-column reading stack.</li>
+            <li>Above <code>48rem</code> container width: the example retains its multi-column layout, row spans and offsets.</li>
+            <li>Below <code>48rem</code> container width: Vaelis stacks the direct child grid items in a single column.</li>
           </ul>
           <p>
-            You can customize collapse thresholds per section using the <code>kos-collapse</code> attribute:
+            You can customize collapse thresholds per section using the <code>vl-collapse</code> attribute:
           </p>
           <ul>
-            <li><code>kos-collapse="sm"</code>: Collapses at <code>32rem</code> (mobile phones only).</li>
-            <li><code>kos-collapse="md"</code>: Default collapse at <code>48rem</code> (tablets & phones).</li>
-            <li><code>kos-collapse="lg"</code>: Collapses early at <code>64rem</code> (compact laptops).</li>
-            <li><code>kos-collapse="none"</code>: Retains strict 12-column layout at all widths.</li>
+            <li><code>vl-collapse="sm"</code>: Collapses at <code>32rem</code> (compact containers).</li>
+            <li><code>vl-collapse="md"</code>: Default collapse at <code>48rem</code> (medium-width containers).</li>
+            <li><code>vl-collapse="lg"</code>: Collapses early at <code>64rem</code> (wider containers).</li>
+            <li><code>vl-collapse="none"</code>: Disables automatic stacking; check that content still fits.</li>
           </ul>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#step-5" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>Explore proportion and empty space</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#lattice-debugging" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>Live grid debugging</strong>
+            </a>
+          </nav>
         </section>
 
-        <!-- Section 08: Live Debugging with kos-debug -->
+        <!-- Section 08: Live Debugging with vl-debug -->
         <section id="lattice-debugging">
           <span class="step-badge">STAGE 08</span>
-          <h2>Live Grid Debugging (kos-debug)</h2>
+          <h2>Live Grid Debugging (vl-debug)</h2>
           <p>
-            When fine-tuning an editorial spread, seeing the underlying geometry is invaluable. Kōshi includes a built-in lattice visualizer.
+            When fine-tuning an editorial spread, seeing the underlying geometry is invaluable. Vaelis includes a built-in lattice visualizer.
           </p>
           <p>
-            Simply add <code>kos-debug</code> to any <code>.kos-grid</code> or <code>.kos-composition</code>:
+            Simply add <code>vl-debug</code> to any <code>.vl-grid</code> or <code>.vl-composition</code>:
           </p>
-          <pre><code>{`<!-- Add kos-debug to project lattice guidelines in real-time -->
-<section class="kos-composition" kos-debug>
-  <div class="kos-grid" kos-cols="12">
+          <pre><code>{`<!-- Add vl-debug to project lattice guidelines in real-time -->
+<section class="vl-composition" vl-debug>
+  <div class="vl-grid" vl-cols="12">
     ...
   </div>
 </section>`}</code></pre>
-          <div class="tutorial-callout tutorial-callout--shuiro">
-            <strong>What kos-debug reveals:</strong>
+          <div class="tutorial-callout tutorial-callout--vermilion">
+            <strong>What vl-debug reveals:</strong>
             <p>
-              1. Projects <em>Shu-iro</em> (traditional Japanese cinnabar red) dashed bounding boxes around your grid containers.<br />
+              1. Projects vermilion dashed bounding boxes around your grid containers.<br />
               2. Generates automatic column badge counters (e.g., <code>7 / 12</code> or <code>4 / 12 · subgrid</code>) pinned to the top-right corner of each element.<br />
               3. Highlights offset lines (e.g., <code>offset 1</code>) on the bottom-left boundary.
             </p>
           </div>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#responsive-reflow" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>Make the layout responsive</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#full-template" rel="next">
+              <span class="docs-pager-dir">Next step</span>
+              <strong>Put it all together</strong>
+            </a>
+          </nav>
         </section>
 
         <!-- Section 09: Full Production Template -->
         <section id="full-template">
           <span class="step-badge">STAGE 09</span>
-          <h2>The Complete Production Template</h2>
+          <h2>Put it all together</h2>
           <p>
             Here is the complete, self-contained editorial publication template. Copy this code and drop it directly into your client project:
           </p>
@@ -645,8 +728,8 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Lattice Review — Issue 04</title>
-  <!-- Kōshi Core Stylesheet -->
-  <link rel="stylesheet" href="/styles/koshi.css" />
+  <!-- Vaelis Core Stylesheet -->
+  <link rel="stylesheet" href="/styles/vaelis.css" />
   <style>
     :root {
       --font-heading: "Playfair Display", Georgia, serif;
@@ -674,43 +757,43 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
   </style>
 </head>
 <body>
-  <div class="kos-container">
+  <div class="vl-container">
     
     <!-- Site Masthead -->
-    <header class="kos-grid pub-masthead" kos-cols="12">
-      <div kos-col-span="6">
+    <header class="vl-grid pub-masthead" vl-cols="12">
+      <div vl-col-span="6">
         <strong style="font-family: var(--font-heading); font-size: 1.4rem;">THE LATTICE REVIEW</strong>
       </div>
-      <div kos-col-span="6" style="text-align: right; font-size: 0.8rem; color: #7d7970;">
+      <div vl-col-span="6" style="text-align: right; font-size: 0.8rem; color: #7d7970;">
         <span>SPECIAL ISSUE · THE GARDENS & PAVILIONS OF KYOTO</span>
       </div>
     </header>
 
     <!-- 01. Hero Masthead (7:5 Asymmetric Split) -->
-    <section class="kos-composition">
-      <div class="kos-grid" kos-cols="12">
-        <div kos-col-span="7" kos-ratio="16/9">
+    <section class="vl-composition">
+      <div class="vl-grid" vl-cols="12">
+        <div vl-col-span="7" vl-ratio="16/9">
           <img src="/images/katsura-imperial-villa.jpg" alt="Katsura Imperial Villa" />
         </div>
-        <div kos-col-span="5" style="padding-left: 1rem;">
+        <div vl-col-span="5" style="padding-left: 1rem;">
           <span style="font-size: 0.7rem; letter-spacing: 0.15em; color: #c33b3b; font-weight: 600;">IMPERIAL ARCHITECTURE · ISSUE 04</span>
           <h1 style="font: 400 2.4rem/1.1 var(--font-heading); margin: 0.75rem 0;">The Living Screens of Katsura Imperial Villa.</h1>
-          <p style="font-size: 0.95rem; line-height: 1.7; color: #5c5952;">Constructed along Kyoto's Katsura River in the 17th century, the villa’s pavilions use sliding kōshi lattice screens to transform seasonal stroll garden paths into architectural living space.</p>
+          <p style="font-size: 0.95rem; line-height: 1.7; color: #5c5952;">Constructed along Kyoto's Katsura River in the 17th century, the villa’s pavilions use sliding lattice screens to transform seasonal stroll garden paths into architectural living space.</p>
         </div>
       </div>
     </section>
 
     <!-- 02. Multi-Row Magazine Spread (7:5) -->
-    <section class="kos-composition" style="margin-top: 3rem;">
-      <div class="kos-grid" kos-cols="12">
-        <div kos-col-span="7" kos-row-span="2" kos-ratio="4/3">
+    <section class="vl-composition" style="margin-top: 3rem;">
+      <div class="vl-grid" vl-cols="12">
+        <div vl-col-span="7" vl-row-span="2" vl-ratio="4/3">
           <img src="/images/ryoan-ji-garden.jpg" alt="Ryoan-ji rock garden" />
         </div>
-        <div kos-col-span="5" class="card">
+        <div vl-col-span="5" class="card">
           <h2 style="font: 400 1.4rem/1.2 var(--font-heading); margin-top: 0;">The Concealed Fifteenth Stone</h2>
           <p>Fifteen moss-rimmed stones are arranged across rectangular raked white gravel so that from any vantage point on the wooden veranda, at least one stone remains hidden from view—an eternal meditation on human perception.</p>
         </div>
-        <blockquote kos-col-span="5" class="card" style="background: #f0ece3;">
+        <blockquote vl-col-span="5" class="card" style="background: #f0ece3;">
           “The rock garden does not imitate mountains; it awakens the stillness within the observer.”
           <cite style="display: block; font-style: normal; font-size: 0.75rem; margin-top: 0.5rem; color: #7d7970;">— Musō Soseki, Zen Abbot</cite>
         </blockquote>
@@ -718,21 +801,21 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     </section>
 
     <!-- 03. Subgrid Card Triad (4:4:4) -->
-    <section class="kos-composition" style="margin-top: 3rem;">
-      <div class="kos-grid" kos-cols="12">
-        <article kos-col-span="4" kos-row-span="4" kos-subgrid="rows" class="card">
+    <section class="vl-composition" style="margin-top: 3rem;">
+      <div class="vl-grid" vl-cols="12">
+        <article vl-col-span="4" vl-row-span="4" vl-subgrid="rows" class="card">
           <span style="font-size: 0.7rem; color: #8a867e;">SHAKKEI · BORROWED SCENERY</span>
           <h3>Murin-an & The Higashiyama Ridge</h3>
           <p>How Ogawa Jihei VII framed distant mountain peaks through sliding verandas, dissolving the threshold between garden and horizon.</p>
           <a href="#">Read Garden Study →</a>
         </article>
-        <article kos-col-span="4" kos-row-span="4" kos-subgrid="rows" class="card">
+        <article vl-col-span="4" vl-row-span="4" vl-subgrid="rows" class="card">
           <span style="font-size: 0.7rem; color: #8a867e;">KOKEDERA · MOSS SANCTUARY</span>
           <h3>The Living Tapestry of Saihō-ji’s 120 Mosses</h3>
           <p>Beneath ancient Japanese maples and stone weir bridges, a velvet carpet absorbs morning mist and acoustic reflection.</p>
           <a href="#">Read Garden Study →</a>
         </article>
-        <article kos-col-span="4" kos-row-span="4" kos-subgrid="rows" class="card">
+        <article vl-col-span="4" vl-row-span="4" vl-subgrid="rows" class="card">
           <span style="font-size: 0.7rem; color: #8a867e;">KARESANSUI · DRY STREAMS</span>
           <h3>Daitoku-ji & The Rhythms of Raked Sand</h3>
           <p>Granite monoliths set against surging wave patterns translate churning ocean currents into silent geometric stone.</p>
@@ -741,16 +824,16 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
       </div>
     </section>
 
-    <!-- 04. Silver Ratio Portrait & Yohaku Offset -->
-    <section class="kos-composition" style="margin-top: 3rem; border-top: 1px solid #dcd7ce; padding-top: 2.5rem;">
-      <div class="kos-grid" kos-cols="12">
-        <div kos-col-span="4" kos-ratio="silver">
+    <!-- 04. Silver Ratio Portrait & negative space Offset -->
+    <section class="vl-composition" style="margin-top: 3rem; border-top: 1px solid #dcd7ce; padding-top: 2.5rem;">
+      <div class="vl-grid" vl-cols="12">
+        <div vl-col-span="4" vl-ratio="silver">
           <img src="/images/ginkaku-ji.jpg" alt="Ginkaku-ji Kogetsudai" />
         </div>
-        <div kos-col-span="7" kos-offset="1">
-          <span style="font-size: 0.7rem; color: #8a867e;">SPATIAL ESSAY · 余白 YOHAKU</span>
+        <div vl-col-span="7" vl-offset="1">
+          <span style="font-size: 0.7rem; color: #8a867e;">SPATIAL ESSAY · NEGATIVE SPACE</span>
           <h2 style="font: 400 1.8rem/1.2 var(--font-heading); margin: 0.5rem 0;">The Moon-Viewing Cone of Ginkaku-ji</h2>
-          <p style="font-size: 0.95rem; line-height: 1.7; color: #5c5952;">Rising two meters beside the Silver Pavilion, the sculpted cone of white sand (Kogetsudai) reflects moonlight onto lacquered timber screens. The intentional empty track honors Yohaku—the quiet interval that allows the eye to rest and absorb the composition without visual fatigue.</p>
+          <p style="font-size: 0.95rem; line-height: 1.7; color: #5c5952;">Rising two meters beside the Silver Pavilion, the sculpted cone of white sand (Kogetsudai) reflects moonlight onto lacquered timber screens. The intentional empty track leaves a quiet interval that allows the eye to rest and absorb the composition without visual fatigue.</p>
         </div>
       </div>
     </section>
@@ -758,28 +841,77 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
     <!-- 05. Colophon Footer -->
     <footer style="border-top: 1px solid #dcd7ce; margin-top: 3rem; padding-block: 1.5rem; display: flex; justify-content: space-between; font-size: 0.75rem; color: #8c887e;">
       <span>THE LATTICE REVIEW · SPECIAL ISSUE · KYOTO GARDENS & PAVILIONS</span>
-      <span>FIELD NOTES FROM JAPAN · POWERED BY KŌSHI CSS GRID</span>
+      <span>FIELD NOTES FROM JAPAN · POWERED BY VAELIS CSS GRID</span>
     </footer>
 
   </div>
 </body>
 </html>`}</code></pre>
+          <nav class="docs-pager step-pager" aria-label="Step navigation">
+            <a class="docs-pager-link" href="#lattice-debugging" rel="prev">
+              <span class="docs-pager-dir">Previous step</span>
+              <strong>Live grid debugging</strong>
+            </a>
+            <a class="docs-pager-link docs-pager-next" href="#further" rel="next">
+              <span class="docs-pager-dir">Finished</span>
+              <strong>Take it further</strong>
+            </a>
+          </nav>
         </section>
 
         <!-- Next Steps -->
-        <section>
-          <h2>Take It Further</h2>
-          <p>Now that you understand the principles of Kōshi's editorial grid:</p>
+        <section id="further">
+          <h2>Take it further</h2>
+          <p>Now that you understand the principles of Vaelis's editorial grid:</p>
           <ul>
-            <li>Explore all 72 pre-calculated spatial compositions in the <strong><a href="/lab/">Composition Lab</a></strong>.</li>
-            <li>Consult the full API specification in the <strong><a href="/docs/">Kōshi Documentation</a></strong>.</li>
-            <li>Inspect the raw CSS source code on <strong><a href="https://github.com/kalebberry/koshi" target="_blank" rel="noopener noreferrer">GitHub</a></strong>.</li>
+            <li>Explore 72 layout examples in the <strong><a href="/lab/">Composition Lab</a></strong>.</li>
+            <li>Look up attributes and CSS properties in the <strong><a href="/docs/">Vaelis Documentation</a></strong>.</li>
+            <li>Read the CSS source code on <strong><a href="https://github.com/kalebberry/koshi" target="_blank" rel="noopener noreferrer">GitHub</a></strong>.</li>
           </ul>
         </section>
 
       </article>
     </div>
   </div>
+
+  <script>
+    // Progress rail: mark the step being read, fill the bar, fold the list on narrow screens.
+    const rail = document.querySelector('.tutorial-sidebar');
+    if (rail) {
+      const links = [...rail.querySelectorAll<HTMLAnchorElement>('.tutorial-steps a')];
+      const sections = links.map((a) => document.getElementById(a.hash.slice(1))).filter((el): el is HTMLElement => !!el);
+      const now = rail.querySelector('[data-step-now]');
+      const title = rail.querySelector('[data-step-title]');
+      const fill = rail.querySelector<HTMLElement>('[data-progress-fill]');
+      const bar = rail.querySelector('[role="progressbar"]');
+      const show = (i: number) => {
+        links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
+        if (now) now.textContent = String(i + 1);
+        if (title) title.textContent = links[i].querySelector('span:last-child')?.textContent ?? '';
+        if (fill) fill.style.width = ((i + 1) / links.length) * 100 + '%';
+        bar?.setAttribute('aria-valuenow', String(i + 1));
+      };
+      show(0);
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) show(sections.indexOf(entry.target as HTMLElement));
+            }
+          },
+          { rootMargin: '-20% 0px -70% 0px' },
+        );
+        sections.forEach((el) => observer.observe(el));
+      }
+      const details = rail.querySelector<HTMLDetailsElement>('.tutorial-nav-details');
+      if (details) {
+        const wide = window.matchMedia('(min-width: 52rem)');
+        const sync = () => { details.open = wide.matches; };
+        sync();
+        wide.addEventListener('change', sync);
+      }
+    }
+  </script>
 
   <!-- Interactive Responsive Preview Script -->
   <script>

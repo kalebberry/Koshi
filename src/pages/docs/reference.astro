@@ -1,0 +1,169 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+const toc = [{"id":"utilities","label":"Attributes & utilities"}];
+---
+<DocsLayout title="Documentation: API reference" description="Every Vaelis attribute, class and utility in one place." slug="reference" toc={toc}>
+  <Fragment slot="head">
+      <span class="eyebrow">Documentation · 4 of 4</span>
+      <h1 class="display">API reference.</h1>
+      <p class="lead">Every attribute, class and utility, in one place.</p>
+      <div class="actions">
+        <a class="action action-primary" href="/downloads/vaelis.css" download="vaelis.css">Download vaelis.css ↓</a>
+        <a class="action action-outline" href="https://github.com/kalebberry/koshi">Source on GitHub ↗</a>
+      </div>
+  </Fragment>
+        <section id="utilities">
+          <h2>Attributes &amp; utilities</h2>
+          <p>Filter by name, value or primitive, for example <code>subgrid</code>, <code>Flex</code> or <code>offset</code>.</p>
+          <div class="docs-filter">
+            <label for="ref-filter">Filter the reference</label>
+            <input id="ref-filter" type="search" placeholder="Type to filter…" autocomplete="off" data-ref-filter />
+            <p class="docs-filter-count" role="status" aria-live="polite" data-ref-count></p>
+          </div>
+          <table data-ref-table>
+            <caption class="visually-hidden">Vaelis attributes, custom properties, and utility classes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Attribute / Utility</th>
+                <th scope="col">Supported Values</th>
+                <th scope="col">Default</th>
+                <th scope="col">Primitive</th>
+                <th scope="col">Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>vl-cols</code></td>
+                <td><code>"1"</code>–<code>"12"</code> | <code>"16"</code> | <code>"custom"</code></td>
+                <td><code>auto-fit</code> (or <code>12</code> if spans exist)</td>
+                <td>Grid</td>
+                <td>Sets the number of grid columns</td>
+              </tr>
+              <tr>
+                <td><code>--vl-cols</code></td>
+                <td>Integer (e.g. <code>5</code>, <code>16</code>, <code>24</code>)</td>
+                <td><code>12</code></td>
+                <td>Grid</td>
+                <td>Custom column count when <code>vl-cols="custom"</code></td>
+              </tr>
+              <tr>
+                <td><code>vl-col-span</code></td>
+                <td><code>"1"</code>–<code>"12"</code> | <code>"custom"</code></td>
+                <td><code>1</code> (or auto)</td>
+                <td>Grid & Flex</td>
+                <td>Sets the grid column span or proportional Flexbox width</td>
+              </tr>
+              <tr>
+                <td><code>--vl-col-span</code></td>
+                <td>Integer (e.g. <code>6</code>, <code>8</code>)</td>
+                <td><code>1</code></td>
+                <td>Grid</td>
+                <td>Custom column track span when <code>vl-col-span="custom"</code></td>
+              </tr>
+              <tr>
+                <td><code>vl-row-span</code></td>
+                <td><code>"1"</code>–<code>"6"</code> | <code>"custom"</code></td>
+                <td><code>1</code></td>
+                <td>Grid</td>
+                <td>Span CSS Grid row tracks</td>
+              </tr>
+              <tr>
+                <td><code>--vl-row-span</code></td>
+                <td>Integer (e.g. <code>2</code>, <code>3</code>)</td>
+                <td><code>1</code></td>
+                <td>Grid</td>
+                <td>Custom row track span when <code>vl-row-span="custom"</code></td>
+              </tr>
+              <tr>
+                <td><code>vl-offset</code></td>
+                <td><code>"1"</code>–<code>"6"</code></td>
+                <td>None</td>
+                <td>Grid</td>
+                <td>Shift starting column track line (e.g. 2 starts at line 3)</td>
+              </tr>
+              <tr>
+                <td><code>vl-grow</code></td>
+                <td><code>"0"</code> | <code>"1"</code> | <code>"2"</code> | <code>"3"</code></td>
+                <td><code>1</code> (unspanned / invalid), <code>0</code> (spanned 1–12)</td>
+                <td>Flex</td>
+                <td>Controls how Flexbox items share remaining space</td>
+              </tr>
+              <tr>
+                <td><code>vl-subgrid</code></td>
+                <td><code>"rows"</code> | <code>"cols"</code> | <code>"both"</code></td>
+                <td>None</td>
+                <td>Grid</td>
+                <td>Inherit parent grid tracks (CSS Subgrid)</td>
+              </tr>
+              <tr>
+                <td><code>vl-collapse</code></td>
+                <td><code>"sm"</code> | <code>"md"</code> | <code>"lg"</code> | <code>"none"</code></td>
+                <td><code>md</code> (48rem / 768px)</td>
+                <td>Composition</td>
+                <td>Container query collapse threshold for .vl-composition</td>
+              </tr>
+              <tr>
+                <td><code>vl-ratio</code></td>
+                <td><code>"16/9"</code> | <code>"4/3"</code> | <code>"1/1"</code> | <code>"3/4"</code> | <code>"golden"</code> | <code>"silver"</code></td>
+                <td>None</td>
+                <td>All</td>
+                <td>Sets an element’s aspect ratio</td>
+              </tr>
+              <tr>
+                <td><code>vl-order</code></td>
+                <td><code>"-4"</code>–<code>"4"</code></td>
+                <td><code>0</code></td>
+                <td>Grid & Flex</td>
+                <td>Visual display order (DOM source order preserved for focus)</td>
+              </tr>
+              <tr>
+                <td><code>vl-debug</code></td>
+                <td>Boolean attribute</td>
+                <td>None</td>
+                <td>All</td>
+                <td>Shows grid guides and column spans</td>
+              </tr>
+              <tr>
+                <td><code>.vl-container</code></td>
+                <td><code>container-type="narrow|wide|full-bleed"</code></td>
+                <td>Default (75rem)</td>
+                <td>Container</td>
+                <td>Centers content with responsive outer margins; full-bleed uses padding</td>
+              </tr>
+              <tr>
+                <td><code>.vl-flow</code></td>
+                <td>CSS Class</td>
+                <td>None</td>
+                <td>Content</td>
+                <td>Adds vertical spacing between sibling elements</td>
+              </tr>
+              <tr>
+                <td><code>--vl-section-space</code></td>
+                <td>CSS Length / <code>clamp()</code></td>
+                <td><code>clamp(2.5rem, 6vw, 6rem)</code></td>
+                <td>Composition</td>
+                <td>Sets spacing between consecutive <code>.vl-composition</code> sections</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>See the source stylesheet for the complete available selectors.</p>
+        </section>
+  <script>
+    const input = document.querySelector<HTMLInputElement>('[data-ref-filter]');
+    const rows = [...document.querySelectorAll<HTMLTableRowElement>('[data-ref-table] tbody tr')];
+    const count = document.querySelector('[data-ref-count]');
+    if (input && count) {
+      const update = () => {
+        const q = input.value.trim().toLowerCase();
+        let shown = 0;
+        for (const row of rows) {
+          const match = !q || (row.textContent ?? '').toLowerCase().includes(q);
+          row.hidden = !match;
+          if (match) shown++;
+        }
+        count.textContent = q ? `${shown} of ${rows.length} entries` : '';
+      };
+      input.addEventListener('input', update);
+    }
+  </script>
+</DocsLayout>

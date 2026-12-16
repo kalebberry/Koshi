@@ -34,9 +34,13 @@ export function initEditorialMotion(): void {
       for (const { selector, rise, stagger } of groups) {
         const elements = gsap.utils.toArray<HTMLElement>(selector);
         if (!elements.length) continue;
-        // Animate individually as elements enter the viewport; never conceal
-        // content until its own animation begins.
+        // Animate below-the-fold elements as they enter the viewport.
+        // Skip elements already visible on initial load so above-the-fold
+        // content never flashes from visible -> hidden -> visible after
+        // page load or cross-document view transitions.
+        const foldThreshold = window.innerHeight * 0.92;
         for (const element of elements) {
+          if (element.getBoundingClientRect().top < foldThreshold) continue;
           ScrollTrigger.create({
             trigger: element,
             start: 'top 92%',
@@ -54,6 +58,24 @@ export function initEditorialMotion(): void {
                   overwrite: 'auto',
                 }
               );
+            },
+          });
+        }
+      }
+
+      // Trigger the Folio I 12-track plan drawing when scrolled into view
+      const plan = document.querySelector<HTMLElement>('.plan');
+      if (plan) {
+        if (plan.getBoundingClientRect().top < window.innerHeight * 0.82) {
+          plan.dataset.planState = 'in';
+        } else {
+          plan.dataset.planState = 'waiting';
+          ScrollTrigger.create({
+            trigger: plan,
+            start: 'top 82%',
+            once: true,
+            onEnter: () => {
+              plan.dataset.planState = 'in';
             },
           });
         }

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Kōshi Harness & Core Stylesheet Smoke Suite', () => {
+test.describe('Vaelis Harness & Core Stylesheet Smoke Suite', () => {
   test.beforeEach(async ({ page }) => {
     // Navigate to the test harness served by the local HTTP server
     const response = await page.goto('/harness.html');
@@ -8,30 +8,30 @@ test.describe('Kōshi Harness & Core Stylesheet Smoke Suite', () => {
   });
 
   test('test harness loads and document title is correct', async ({ page }) => {
-    await expect(page).toHaveTitle('Kōshi Layout Test Harness');
+    await expect(page).toHaveTitle('Vaelis Layout Test Harness');
     const stage = page.locator('#stage');
     await expect(stage).toBeAttached();
   });
 
-  test('production koshi.css stylesheet is loaded and active in the cascade', async ({ page }) => {
-    // Verify that /src/styles/koshi.css was requested and parsed into document.styleSheets
+  test('production vaelis.css stylesheet is loaded and active in the cascade', async ({ page }) => {
+    // Verify that /src/styles/vaelis.css was requested and parsed into document.styleSheets
     const stylesheetLoaded = await page.evaluate(() => {
       const links = Array.from(document.querySelectorAll('link[rel="stylesheet"]')) as HTMLLinkElement[];
-      const koshiLink = links.find((l) => l.href.includes('koshi.css'));
-      if (!koshiLink) return false;
+      const vaelisLink = links.find((l) => l.href.includes('vaelis.css'));
+      if (!vaelisLink) return false;
 
-      // Check whether CSS rules are accessible and @layer kos-grid is present
+      // Check whether CSS rules are accessible and @layer vl-grid is present
       for (const sheet of Array.from(document.styleSheets)) {
         try {
-          if (sheet.href && sheet.href.includes('koshi.css')) {
+          if (sheet.href && sheet.href.includes('vaelis.css')) {
             const rules = Array.from(sheet.cssRules);
-            const hasKosGridLayer = rules.some((rule) => {
+            const hasVlGridLayer = rules.some((rule) => {
               return (
                 rule.type === CSSRule.LAYER_BLOCK_RULE ||
-                rule.cssText.includes('@layer kos-grid')
+                rule.cssText.includes('@layer vl-grid')
               );
             });
-            return hasKosGridLayer;
+            return hasVlGridLayer;
           }
         } catch {
           // Cross-origin access restriction (should not happen on local server)
@@ -44,11 +44,11 @@ test.describe('Kōshi Harness & Core Stylesheet Smoke Suite', () => {
     expect(stylesheetLoaded).toBe(true);
   });
 
-  test('CSS Grid primitive (.kos-grid) instantiates display: grid', async ({ page }) => {
+  test('CSS Grid primitive (.vl-grid) instantiates display: grid', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.innerHTML = `
-        <div class="kos-grid" id="test-grid">
+        <div class="vl-grid" id="test-grid">
           <div class="grid-item">Track 1</div>
           <div class="grid-item">Track 2</div>
         </div>
@@ -62,11 +62,11 @@ test.describe('Kōshi Harness & Core Stylesheet Smoke Suite', () => {
     expect(display).toBe('grid');
   });
 
-  test('Flexbox primitive (.kos-flex-grid) instantiates display: flex', async ({ page }) => {
+  test('Flexbox primitive (.vl-flex-grid) instantiates display: flex', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.innerHTML = `
-        <div class="kos-flex-grid" id="test-flex">
+        <div class="vl-flex-grid" id="test-flex">
           <div class="flex-item">Item 1</div>
           <div class="flex-item">Item 2</div>
         </div>

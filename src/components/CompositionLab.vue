@@ -84,7 +84,7 @@ function ratioLabel(ratio: AspectRatio): string {
 		case 'golden':
 			return '1 : 1.618 Golden';
 		case 'silver':
-			return '1 : 1.414 Hakugin-hi';
+			return '1 : 1.414 Silver';
 		case '3/4':
 			return '3 : 4 Portrait';
 		default:
@@ -118,7 +118,7 @@ async function copy(type: 'html' | 'css' | 'both') {
 			<h1>
 				Explore the space
 				<br />
-				<em>between elements.</em>
+				<span class="accent">between elements.</span>
 			</h1>
 			<p>
 				Production-ready editorial, hero, subgrid, and ratio compositions. Built on twelve harmonized
@@ -133,21 +133,20 @@ async function copy(type: 'html' | 'css' | 'both') {
 				<h2>Compositions</h2>
 			</div>
 			<button class="button button--primary" type="button" @click="regenerate">
-				↻
+				<span aria-hidden="true">↻</span>
 				<span>Shuffle set</span>
 			</button>
 		</div>
 
-		<!-- Category Filter Tabs -->
-		<div class="category-filter-bar" role="tablist" aria-label="Composition archetypes">
+		<!-- Category Filter Controls -->
+		<div class="category-filter-bar" role="group" aria-label="Filter by composition archetype">
 			<button
 				v-for="cat in categories"
 				:key="cat.id"
 				type="button"
 				class="category-pill"
 				:class="{ 'category-pill--active': activeCategory === cat.id }"
-				role="tab"
-				:aria-selected="activeCategory === cat.id"
+				:aria-pressed="activeCategory === cat.id"
 				@click="setCategory(cat.id)"
 			>
 				{{ cat.label }}
@@ -169,22 +168,22 @@ async function copy(type: 'html' | 'css' | 'both') {
 				<div class="card-meta">
 					<span>STUDY {{ String(index + 1).padStart(2, '0') }}</span>
 					<span class="card-category-tag">{{ study.categoryLabel }}</span>
-					<span class="card-indicator">{{ selected === index ? '●' : '↗' }}</span>
+					<span class="card-indicator" aria-hidden="true">{{ selected === index ? '●' : '↗' }}</span>
 				</div>
 				<div class="study-sketch" aria-hidden="true">
 					<div
 						v-for="(row, rowIndex) in study.rows"
 						:key="rowIndex"
-						class="kos-grid"
-						kos-cols="12"
+						class="vl-grid"
+						vl-cols="12"
 					>
 						<div
 							v-for="(block, blockIndex) in row"
 							:key="blockIndex"
 							class="sketch-block"
 							:class="'sketch-block--' + block.kind"
-							:kos-col-span="block.span"
-							:kos-offset="block.offset || undefined"
+							:vl-col-span="block.span"
+							:vl-offset="block.offset || undefined"
 						>
 							<template v-if="block.kind === 'text'">
 								<i></i>
@@ -253,7 +252,7 @@ async function copy(type: 'html' | 'css' | 'both') {
 				</label>
 				<label class="switch-label">
 					<input v-model="showDebug" type="checkbox" />
-					Lattice guides (kos-debug)
+					Lattice guides (vl-debug)
 				</label>
 				<label class="gap-label">
 					Gap
@@ -270,38 +269,38 @@ async function copy(type: 'html' | 'css' | 'both') {
 				>
 					<div class="preview-paper">
 						<div class="preview-mast">
-							<span>格子 / KŌSHI 2.0 · {{ active.categoryLabel.toUpperCase() }}</span>
+							<span>VAELIS 2.0 · {{ active.categoryLabel.toUpperCase() }}</span>
 							<span>STUDY {{ String(selected + 1).padStart(2, '0') }} · {{ active.signature }}</span>
 						</div>
 						<div
-							class="kos-composition"
-							:kos-debug="showDebug ? '' : undefined"
-							:style="{ '--kos-gutter': gap + 'px' }"
+							class="vl-composition"
+							:vl-debug="showDebug ? '' : undefined"
+							:style="{ '--vl-gutter': gap + 'px' }"
 						>
 							<div
 								v-for="(row, rowIndex) in active.rows"
 								:key="rowIndex"
-								class="kos-grid"
-								kos-cols="12"
+								class="vl-grid"
+								vl-cols="12"
 							>
 								<div
 									v-for="(block, blockIndex) in row"
 									:key="blockIndex"
 									class="preview-block"
 									:class="kindClass(block)"
-									:kos-col-span="block.span"
-									:kos-row-span="block.rowSpan || undefined"
-									:kos-ratio="block.ratio || undefined"
-									:kos-subgrid="block.subgrid || undefined"
-									:kos-offset="block.offset || undefined"
+									:vl-col-span="block.span"
+									:vl-row-span="block.rowSpan || undefined"
+									:vl-ratio="block.ratio || undefined"
+									:vl-subgrid="block.subgrid || undefined"
+									:vl-offset="block.offset || undefined"
 								>
 									<template v-if="showContent">
 										<!-- Subgrid Card -->
 										<template v-if="block.kind === 'card'">
-											<div class="sample-card" :kos-subgrid="block.subgrid || undefined">
+											<div class="sample-card" :vl-subgrid="block.subgrid || undefined">
 												<span class="card-eyebrow">{{ block.cardData?.eyebrow || 'Feature ' + (blockIndex + 1) }}</span>
-												<h4 class="card-title">{{ block.cardData?.title || block.title || 'Harmonized Track' }}</h4>
-												<p class="card-desc">{{ block.cardData?.description || block.text || 'Card body copy snaps to shared row tracks across columns.' }}</p>
+												<h4 class="card-title">{{ block.cardData?.title || block.title || 'Aligned content' }}</h4>
+												<p class="card-desc">{{ block.cardData?.description || block.text || 'Shared rows keep card content aligned.' }}</p>
 												<div class="card-action">
 													<span class="card-link">{{ block.cardData?.cta || 'Explore Specimen →' }}</span>
 												</div>
@@ -338,7 +337,7 @@ async function copy(type: 'html' | 'css' | 'both') {
 											<div class="sample-copy">
 												<span class="overline">{{ block.subtitle || 'Editorial study' }}</span>
 												<h3>{{ block.title || 'Space shapes the story.' }}</h3>
-												<p>{{ block.text || 'Every composition begins with proportion, rhythm, and a considered relationship between elements.' }}</p>
+												<p>{{ block.text || 'Explore how size, spacing and placement shape a layout.' }}</p>
 											</div>
 										</template>
 									</template>
@@ -363,7 +362,7 @@ async function copy(type: 'html' | 'css' | 'both') {
 			<div class="export-bar">
 				<div>
 					<span class="overline">03 / TAKE IT TO PRODUCTION</span>
-					<p>Copy the Kōshi structure and drop it straight into your client project or template.</p>
+					<p>Copy the HTML and CSS to use this layout in your project.</p>
 				</div>
 				<div class="export-buttons">
 					<button type="button" class="button" @click="showCode = !showCode">

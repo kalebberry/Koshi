@@ -1,15 +1,15 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Kōshi Milestone 3: Nested Layout Characterization
+ * Vaelis Milestone 3: Nested Layout Characterization
  *
  * Measures and records empirical behavior of nested compositions:
  * - Grid nested inside Grid
  * - Flexbox nested inside Flexbox
  * - Grid nested inside Flexbox
  * - Flexbox nested inside Grid
- * - Nested custom properties (--kos-gutter, --kos-cols) inheritance and override
- * - Nested .kos-container offset compounding at representative widths (1200px, 800px, 360px)
+ * - Nested custom properties (--vl-gutter, --vl-cols) inheritance and override
+ * - Nested .vl-container offset compounding at representative widths (1200px, 800px, 360px)
  */
 
 test.describe('Nested Layout Characterization Suite', () => {
@@ -22,14 +22,14 @@ test.describe('Nested Layout Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" id="outer-grid">
-          <div kos-col-span="6" id="outer-cell">
-            <div class="kos-grid" kos-cols="12" id="inner-grid">
-              <div kos-col-span="6" id="inner-half-1">Inner 1</div>
-              <div kos-col-span="6" id="inner-half-2">Inner 2</div>
+        <div class="vl-grid" vl-cols="12" id="outer-grid">
+          <div vl-col-span="6" id="outer-cell">
+            <div class="vl-grid" vl-cols="12" id="inner-grid">
+              <div vl-col-span="6" id="inner-half-1">Inner 1</div>
+              <div vl-col-span="6" id="inner-half-2">Inner 2</div>
             </div>
           </div>
-          <div kos-col-span="6" id="outer-sibling">Sibling</div>
+          <div vl-col-span="6" id="outer-sibling">Sibling</div>
         </div>
       `;
     });
@@ -52,14 +52,14 @@ test.describe('Nested Layout Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12">
-          <div kos-col-span="8" id="grid-cell">
-            <div class="kos-flex-grid" id="inner-flex">
-              <div kos-col-span="6" id="flex-half-1">Flex 1</div>
-              <div kos-col-span="6" id="flex-half-2">Flex 2</div>
+        <div class="vl-grid" vl-cols="12">
+          <div vl-col-span="8" id="grid-cell">
+            <div class="vl-flex-grid" id="inner-flex">
+              <div vl-col-span="6" id="flex-half-1">Flex 1</div>
+              <div vl-col-span="6" id="flex-half-2">Flex 2</div>
             </div>
           </div>
-          <div kos-col-span="4" id="grid-side">Side</div>
+          <div vl-col-span="4" id="grid-side">Side</div>
         </div>
       `;
     });
@@ -81,9 +81,9 @@ test.describe('Nested Layout Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-flex-grid">
-          <div kos-col-span="12" id="flex-row">
-            <div class="kos-grid" kos-cols="4" id="nested-grid-in-flex">
+        <div class="vl-flex-grid">
+          <div vl-col-span="12" id="flex-row">
+            <div class="vl-grid" vl-cols="4" id="nested-grid-in-flex">
               <div class="col" id="col-1">1</div>
               <div class="col" id="col-2">2</div>
               <div class="col" id="col-3">3</div>
@@ -104,10 +104,10 @@ test.describe('Nested Layout Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" style="--kos-gutter: 24px;" id="root-grid">
-          <div kos-col-span="6" id="default-gutter-cell">G24</div>
-          <div kos-col-span="6" style="--kos-gutter: 8px;" id="override-gutter-cell">
-            <div class="kos-grid" kos-cols="2" id="nested-dense-grid">
+        <div class="vl-grid" vl-cols="12" style="--vl-gutter: 24px;" id="root-grid">
+          <div vl-col-span="6" id="default-gutter-cell">G24</div>
+          <div vl-col-span="6" style="--vl-gutter: 8px;" id="override-gutter-cell">
+            <div class="vl-grid" vl-cols="2" id="nested-dense-grid">
               <div class="dense-item" id="dense-1">D1</div>
               <div class="dense-item" id="dense-2">D2</div>
             </div>
@@ -120,7 +120,7 @@ test.describe('Nested Layout Characterization Suite', () => {
     const overrideCell = await page.locator('#override-gutter-cell').boundingBox();
     expect(overrideCell!.width).toBeCloseTo(588, 0);
 
-    // Inner grid inherits local --kos-gutter: 8px
+    // Inner grid inherits local --vl-gutter: 8px
     // (588 - 8) / 2 = 290px per item
     const d1 = await page.locator('#dense-1').boundingBox();
     const d2 = await page.locator('#dense-2').boundingBox();
@@ -130,8 +130,8 @@ test.describe('Nested Layout Characterization Suite', () => {
     expect(d2!.x - (d1!.x + d1!.width)).toBeCloseTo(8, 0);
   });
 
-  test('nested .kos-container offset behavior at 1200px, 800px, and 360px', async ({ page }) => {
-    // Characterize empirical width when .kos-container is placed inside another .kos-container
+  test('nested .vl-container offset behavior at 1200px, 800px, and 360px', async ({ page }) => {
+    // Characterize empirical width when .vl-container is placed inside another .vl-container
     // Formula: width: min(var(--max-width), calc(100% - clamp(1rem, 3.5vw, 3.5rem)))
     // In viewport 1280px, 3.5vw = 44.8125px
 
@@ -139,8 +139,8 @@ test.describe('Nested Layout Characterization Suite', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-container" id="outer-c">
-          <div class="kos-container" id="inner-c">
+        <div class="vl-container" id="outer-c">
+          <div class="vl-container" id="inner-c">
             <div id="content">Inner Content</div>
           </div>
         </div>

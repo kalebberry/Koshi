@@ -1,7 +1,7 @@
 /**
  * scripts/validate-skill.mjs
  * 
- * Lightweight automated verification for Kōshi Agent Context Architecture.
+ * Lightweight automated verification for Vaelis Agent Context Architecture.
  * Verifies:
  * - Presence of 8 canonical context files + README + LICENSE
  * - YAML frontmatter validity in SKILL.md
@@ -14,9 +14,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const TARGET_DIR = process.argv[2] || path.resolve('skills/koshi');
+const TARGET_DIR = process.argv[2] || path.resolve('skills/vaelis');
 
-console.log(`\n=== Validating Kōshi Skill Context in: ${TARGET_DIR} ===\n`);
+console.log(`\n=== Validating Vaelis Skill Context in: ${TARGET_DIR} ===\n`);
 
 const REQUIRED_FILES = [
   'SKILL.md',
@@ -92,14 +92,14 @@ if (fs.existsSync(skillMdPath)) {
   const lines = content.split('\n');
   assert(lines.length <= 100, `SKILL.md must be <= 100 lines (actual: ${lines.length} lines)`);
 
-  const hasName = /name:\s*koshi/.test(content);
-  assert(hasName, 'SKILL.md frontmatter must declare "name: koshi"');
+  const hasName = /name:\s*vaelis/.test(content);
+  assert(hasName, 'SKILL.md frontmatter must declare "name: vaelis"');
 
   const hasDescription = /description:\s*/.test(content);
   assert(hasDescription, 'SKILL.md frontmatter must contain a description');
 
   const hasCoreCompat = /v0\.2\.0/.test(content);
-  assert(hasCoreCompat, 'SKILL.md must declare compatibility with Kōshi Core v0.2.0');
+  assert(hasCoreCompat, 'SKILL.md must declare compatibility with Vaelis Core v0.2.0');
 }
 
 // 3. Validate Markdown Relative Links
@@ -135,11 +135,11 @@ for (const relPath of REQUIRED_FILES.filter(f => f.endsWith('.md'))) {
 console.log('4. Verifying code blocks for API syntax contracts and hallucination absence...');
 
 const FORBIDDEN_CODE_PATTERNS = [
-  { regex: /<[^>]*\bkos-span\s*=/i, desc: 'Hallucinated HTML attribute kos-span (must use kos-col-span)' },
+  { regex: /<[^>]*\bvl-span\s*=/i, desc: 'Hallucinated HTML attribute vl-span (must use vl-col-span)' },
   { regex: /grid-row:\s*subgrid/i, desc: 'Invalid CSS property declaration grid-row: subgrid (must use grid-template-rows: subgrid)' },
-  { regex: /<[^>]*\bkos-offset=["']([7-9]|1[0-2])["']/i, desc: 'Out-of-bounds kos-offset in HTML markup (Core supports 1..6 only)' },
-  { regex: /<[^>]*\bkos-row-span=["']([7-9]|\d{2,})["']/i, desc: 'Out-of-bounds kos-row-span in HTML markup (Core supports 1..6 only)' },
-  { regex: /<[^>]*\bkos-grow=["']([4-9]|\d{2,})["']/i, desc: 'Out-of-bounds kos-grow in HTML markup (Core supports 0..3 only)' },
+  { regex: /<[^>]*\bvl-offset=["']([7-9]|\d{2,})["']/i, desc: 'Out-of-bounds vl-offset in HTML markup (Core supports 1..6 only)' },
+  { regex: /<[^>]*\bvl-row-span=["']([7-9]|\d{2,})["']/i, desc: 'Out-of-bounds vl-row-span in HTML markup (Core supports 1..6 only)' },
+  { regex: /<[^>]*\bvl-grow=["']([4-9]|\d{2,})["']/i, desc: 'Out-of-bounds vl-grow in HTML markup (Core supports 0..3 only)' },
 ];
 
 function extractCodeBlocks(markdown) {

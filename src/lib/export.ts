@@ -9,19 +9,19 @@ function blockContent(block: Block): string {
     const title = block.cardData?.title || block.title || 'Harmonized Track';
     const desc = block.cardData?.description || block.text || 'Card body copy snaps to shared row tracks across columns.';
     const cta = block.cardData?.cta || 'Learn More →';
-    return `\n      <span class="kos-card__eyebrow">${eyebrow}</span>\n      <h3 class="kos-card__title">${title}</h3>\n      <p class="kos-card__desc">${desc}</p>\n      <a href="#" class="kos-card__cta">${cta}</a>\n    `;
+    return `\n      <span class="vl-card__eyebrow">${eyebrow}</span>\n      <h3 class="vl-card__title">${title}</h3>\n      <p class="vl-card__desc">${desc}</p>\n      <a href="#" class="vl-card__cta">${cta}</a>\n    `;
   }
 
   if (block.kind === 'image') {
     const label = block.title || 'Visual Specimen';
-    return `<figure class="kos-media">\n      <div class="kos-media__placeholder"><span>${label}</span></div>\n    </figure>`;
+    return `<figure class="vl-media">\n      <div class="vl-media__placeholder"><span>${label}</span></div>\n    </figure>`;
   }
 
   if (block.kind === 'stat') {
     const val = block.statData?.value || '99.4%';
     const label = block.statData?.label || 'Proportional Metric';
-    const note = block.statData?.note ? `\n      <small class="kos-stat__note">${block.statData.note}</small>` : '';
-    return `\n      <strong class="kos-stat__value">${val}</strong>\n      <span class="kos-stat__label">${label}</span>${note}\n    `;
+    const note = block.statData?.note ? `\n      <small class="vl-stat__note">${block.statData.note}</small>` : '';
+    return `\n      <strong class="vl-stat__value">${val}</strong>\n      <span class="vl-stat__label">${label}</span>${note}\n    `;
   }
 
   if (block.kind === 'quote') {
@@ -37,26 +37,26 @@ function blockContent(block: Block): string {
     return `\n      ${subtitle}<h2>${title}</h2>\n      <p>${text}</p>\n    `;
   }
 
-  return '<!-- intentional yohaku negative space -->';
+  return '<!-- intentional negative space -->';
 }
 
 /**
- * Build Kōshi attributes string for a block element.
+ * Build Vaelis attributes string for a block element.
  */
 function buildBlockAttrs(block: Block): string {
-  const parts: string[] = [`kos-col-span="${block.span}"`];
+  const parts: string[] = [`vl-col-span="${block.span}"`];
 
   if (block.rowSpan) {
-    parts.push(`kos-row-span="${block.rowSpan}"`);
+    parts.push(`vl-row-span="${block.rowSpan}"`);
   }
   if (block.ratio) {
-    parts.push(`kos-ratio="${block.ratio}"`);
+    parts.push(`vl-ratio="${block.ratio}"`);
   }
   if (block.subgrid) {
-    parts.push(`kos-subgrid="${block.subgrid}"`);
+    parts.push(`vl-subgrid="${block.subgrid}"`);
   }
   if (block.offset) {
-    parts.push(`kos-offset="${block.offset}"`);
+    parts.push(`vl-offset="${block.offset}"`);
   }
 
   return parts.join(' ');
@@ -68,24 +68,24 @@ function buildBlockAttrs(block: Block): string {
 function blockClass(block: Block): string {
   switch (block.kind) {
     case 'card':
-      return 'kos-card';
+      return 'vl-card';
     case 'stat':
-      return 'kos-stat';
+      return 'vl-stat';
     case 'quote':
-      return 'kos-quote';
+      return 'vl-quote';
     case 'image':
-      return 'kos-media-wrapper';
+      return 'vl-media-wrapper';
     case 'text':
-      return 'kos-text-block';
+      return 'vl-text-block';
     case 'space':
-      return 'kos-space';
+      return 'vl-space';
     default:
-      return 'kos-block';
+      return 'vl-block';
   }
 }
 
 /**
- * Export a composition's markup as standalone Kōshi HTML.
+ * Export a composition's markup as standalone Vaelis HTML.
  */
 export function exportHTML(study: Composition): string {
   const rows = study.rows
@@ -97,29 +97,29 @@ export function exportHTML(study: Composition): string {
           return `    <div ${attrs} class="${cls}">${blockContent(block)}</div>`;
         })
         .join('\n');
-      return `  <div class="kos-grid" kos-cols="12">\n${blocks}\n  </div>`;
+      return `  <div class="vl-grid" vl-cols="12">\n${blocks}\n  </div>`;
     })
     .join('\n');
 
-  return `<!-- ${study.title} · ${study.categoryLabel} -->\n<section class="kos-composition">\n${rows}\n</section>`;
+  return `<!-- ${study.title} · ${study.categoryLabel} -->\n<section class="vl-composition">\n${rows}\n</section>`;
 }
 
-/** Companion styles. Include src/styles/koshi.css from the repository first. */
-export const exportCSS = `/* Requires Kōshi CSS: src/styles/koshi.css */
-.kos-composition {
+/** Companion styles. Include src/styles/vaelis.css from the repository first. */
+export const exportCSS = `/* Requires Vaelis CSS: src/styles/vaelis.css */
+.vl-composition {
   container-type: inline-size;
 }
-.kos-composition > .kos-grid + .kos-grid {
+.vl-composition > .vl-grid + .vl-grid {
   margin-top: 1.5rem;
 }
 
 /* Subgrid Card Pattern */
-.kos-card {
+.vl-card {
   padding: 1.5rem;
   background: #fdfdfc;
   border: 1px solid #e2ded5;
 }
-.kos-card__eyebrow {
+.vl-card__eyebrow {
   font-size: 0.65rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -127,17 +127,17 @@ export const exportCSS = `/* Requires Kōshi CSS: src/styles/koshi.css */
   display: block;
   margin-bottom: 0.5rem;
 }
-.kos-card__title {
+.vl-card__title {
   font: 500 1.25rem/1.2 var(--font-heading, Georgia, serif);
   margin: 0 0 0.75rem;
 }
-.kos-card__desc {
+.vl-card__desc {
   font-size: 0.875rem;
   line-height: 1.6;
   color: #636058;
   margin: 0 0 1.25rem;
 }
-.kos-card__cta {
+.vl-card__cta {
   font-size: 0.8rem;
   font-weight: 600;
   color: #23221e;
@@ -146,16 +146,16 @@ export const exportCSS = `/* Requires Kōshi CSS: src/styles/koshi.css */
 }
 
 /* Media Containers */
-.kos-media-wrapper {
+.vl-media-wrapper {
   overflow: hidden;
   background: #e8e5dc;
 }
-.kos-media {
+.vl-media {
   margin: 0;
   width: 100%;
   height: 100%;
 }
-.kos-media__placeholder {
+.vl-media__placeholder {
   width: 100%;
   height: 100%;
   min-height: 12rem;
@@ -169,13 +169,13 @@ export const exportCSS = `/* Requires Kōshi CSS: src/styles/koshi.css */
 }
 
 /* Editorial Quotes */
-.kos-quote {
+.vl-quote {
   margin: 0;
   padding: 1.5rem;
   font: italic 1.5rem/1.3 var(--font-heading, Georgia, serif);
   color: #2a2925;
 }
-.kos-quote cite {
+.vl-quote cite {
   display: block;
   font-style: normal;
   font-size: 0.75rem;
@@ -186,21 +186,21 @@ export const exportCSS = `/* Requires Kōshi CSS: src/styles/koshi.css */
 }
 
 /* Quantitative Stats */
-.kos-stat {
+.vl-stat {
   padding: 1.25rem;
   border-top: 2px solid #23221e;
 }
-.kos-stat__value {
+.vl-stat__value {
   font: 700 2.25rem/1 var(--font-heading, sans-serif);
   display: block;
   margin-bottom: 0.25rem;
 }
-.kos-stat__label {
+.vl-stat__label {
   font-size: 0.8rem;
   color: #6a675e;
   display: block;
 }
-.kos-stat__note {
+.vl-stat__note {
   font-size: 0.7rem;
   color: #8c897f;
   display: block;
@@ -208,7 +208,7 @@ export const exportCSS = `/* Requires Kōshi CSS: src/styles/koshi.css */
 }
 
 /* Text Blocks */
-.kos-text-block .eyebrow {
+.vl-text-block .eyebrow {
   font-size: 0.65rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -216,11 +216,11 @@ export const exportCSS = `/* Requires Kōshi CSS: src/styles/koshi.css */
   display: block;
   margin-bottom: 0.5rem;
 }
-.kos-text-block h2 {
+.vl-text-block h2 {
   font: 400 2rem/1.15 var(--font-heading, Georgia, serif);
   margin: 0 0 1rem;
 }
-.kos-text-block p {
+.vl-text-block p {
   font-size: 0.95rem;
   line-height: 1.7;
   color: #55534c;
@@ -230,5 +230,5 @@ export const exportCSS = `/* Requires Kōshi CSS: src/styles/koshi.css */
  * Export both the HTML structure and its companion CSS in a single copyable snippet.
  */
 export function exportBoth(study: Composition): string {
-  return `<!-- Include Kōshi's core stylesheet (koshi.css) before this HTML -->\n${exportHTML(study)}\n\n<style>\n${exportCSS}\n</style>`;
+  return `<!-- Include Vaelis's core stylesheet (vaelis.css) before this HTML -->\n${exportHTML(study)}\n\n<style>\n${exportCSS}\n</style>`;
 }

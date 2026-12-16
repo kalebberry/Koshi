@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Kōshi Architectural Law I — Containment Acceptance Suite
+ * Vaelis Architectural Law I — Containment Acceptance Suite
  *
- * "Kōshi compositions should respect their available layout space
+ * "Vaelis compositions should respect their available layout space
  * under explicitly defined and supported content and sizing conditions."
  */
 
@@ -17,10 +17,10 @@ test.describe('Law I — Containment', () => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.innerHTML = `
-        <div class="kos-container">
-          <div class="kos-grid" kos-cols="12">
-            <div kos-col-span="12">Card 1</div>
-            <div kos-col-span="12">Card 2</div>
+        <div class="vl-container">
+          <div class="vl-grid" vl-cols="12">
+            <div vl-col-span="12">Card 1</div>
+            <div vl-col-span="12">Card 2</div>
           </div>
         </div>
       `;
@@ -33,13 +33,13 @@ test.describe('Law I — Containment', () => {
     expect(hasOverflow).toBe(false);
   });
 
-  test('long unbroken text strings wrap within .kos-container via overflow-wrap', async ({ page }) => {
+  test('long unbroken text strings wrap within .vl-container via overflow-wrap', async ({ page }) => {
     await page.setViewportSize({ width: 400, height: 600 });
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.innerHTML = `
-        <div class="kos-container" id="container">
-          <div class="kos-grid">
+        <div class="vl-container" id="container">
+          <div class="vl-grid">
             <div id="text-cell">
               https://example.com/a/very/long/unbroken/url/path/that/would/normally/overflow/without/wrapping/rules/established/in/foundation
             </div>
@@ -61,8 +61,8 @@ test.describe('Law I — Containment', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '500px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" id="img-grid">
-          <div kos-col-span="6" id="img-cell">
+        <div class="vl-grid" vl-cols="12" id="img-grid">
+          <div vl-col-span="6" id="img-cell">
             <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'></svg>" id="large-img" alt="test">
           </div>
         </div>
@@ -83,8 +83,8 @@ test.describe('Law I — Containment', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '600px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" id="box-grid">
-          <div kos-col-span="6" id="padded-item" style="padding: 20px; border: 4px solid #000;">
+        <div class="vl-grid" vl-cols="12" id="box-grid">
+          <div vl-col-span="6" id="padded-item" style="padding: 20px; border: 4px solid #000;">
             Content
           </div>
         </div>
@@ -102,13 +102,13 @@ test.describe('Law I — Containment', () => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '800px';
       stage.innerHTML = `
-        <div class="kos-grid kos-gap-0" kos-cols="12" id="grid-gap-0">
-          <div kos-col-span="6" id="g0-a">A</div>
-          <div kos-col-span="6" id="g0-b">B</div>
+        <div class="vl-grid vl-gap-0" vl-cols="12" id="grid-gap-0">
+          <div vl-col-span="6" id="g0-a">A</div>
+          <div vl-col-span="6" id="g0-b">B</div>
         </div>
-        <div class="kos-grid kos-gap-8" kos-cols="12" id="grid-gap-8" style="margin-top: 20px;">
-          <div kos-col-span="6" id="g8-a">A</div>
-          <div kos-col-span="6" id="g8-b">B</div>
+        <div class="vl-grid vl-gap-8" vl-cols="12" id="grid-gap-8" style="margin-top: 20px;">
+          <div vl-col-span="6" id="g8-a">A</div>
+          <div vl-col-span="6" id="g8-b">B</div>
         </div>
       `;
     });

@@ -70,7 +70,7 @@ server.listen(4332, '127.0.0.1', async () => {
     { id: 'features', label: 'Structural Subgrids' },
     { id: 'editorial', label: 'Editorial Spreads' },
     { id: 'gallery', label: 'Media & Ratios' },
-    { id: 'lattice', label: 'Lattice & Yohaku' },
+    { id: 'lattice', label: 'Lattice & Negative Space' },
   ];
 
   for (const cat of categoryLabels) {
@@ -120,7 +120,7 @@ server.listen(4332, '127.0.0.1', async () => {
   await page.click('.width-reset');
   await page.waitForTimeout(200);
 
-  // Test Lattice guides toggle (kos-debug)
+  // Test Lattice guides toggle (vl-debug)
   const debugCheckbox = page.locator('label:has-text("Lattice guides") input');
   await debugCheckbox.check();
   await page.waitForTimeout(200);
@@ -175,22 +175,22 @@ server.listen(4332, '127.0.0.1', async () => {
 
   // A. Corrected Offset + Span
   const artifactPage = await browser.newPage({ viewport: { width: 1200, height: 400 } });
-  const koshiCss = readFileSync(resolve('src/styles/koshi.css'), 'utf8');
+  const vaelisCss = readFileSync(resolve('src/styles/vaelis.css'), 'utf8');
 
   await artifactPage.setContent(`
     <!DOCTYPE html>
     <html><head><meta charset="utf-8"><style>
-      ${koshiCss}
+      ${vaelisCss}
       body { background: #faf9f6; font-family: sans-serif; padding: 40px; }
-      .kos-grid > div { background: #e8e3d8; border: 1px solid #c8c2b5; padding: 16px; border-radius: 4px; }
+      .vl-grid > div { background: #e8e3d8; border: 1px solid #c8c2b5; padding: 16px; border-radius: 4px; }
       .active { background: #2b3a4a !important; color: white !important; font-weight: bold; }
     </style></head>
     <body>
       <h3 style="margin-bottom: 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: #666;">
-        F-05 Corrected: kos-offset="2" + kos-col-span="4" (Starts track 3, spans 4 tracks)
+        F-05 Corrected: vl-offset="2" + vl-col-span="4" (Starts track 3, spans 4 tracks)
       </h3>
-      <div class="kos-grid" kos-cols="12" style="background: white; border: 1px dashed #bbb; padding: 12px;">
-        <div kos-offset="2" kos-col-span="4" class="active">Offset 2 + Span 4</div>
+      <div class="vl-grid" vl-cols="12" style="background: white; border: 1px dashed #bbb; padding: 12px;">
+        <div vl-offset="2" vl-col-span="4" class="active">Offset 2 + Span 4</div>
       </div>
     </body></html>
   `);
@@ -201,15 +201,15 @@ server.listen(4332, '127.0.0.1', async () => {
   await artifactPage.setContent(`
     <!DOCTYPE html>
     <html><head><meta charset="utf-8"><style>
-      ${koshiCss}
+      ${vaelisCss}
       body { background: #faf9f6; font-family: sans-serif; padding: 40px; }
-      .kos-grid > div { background: #4a5d4e; color: white; padding: 16px; border-radius: 4px; text-align: center; }
+      .vl-grid > div { background: #4a5d4e; color: white; padding: 16px; border-radius: 4px; text-align: center; }
     </style></head>
     <body>
       <h3 style="margin-bottom: 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: #666;">
-        F-06 Corrected: kos-cols="custom" + style="--kos-cols: 5" (Renders exactly 5 columns)
+        F-06 Corrected: vl-cols="custom" + style="--vl-cols: 5" (Renders exactly 5 columns)
       </h3>
-      <div class="kos-grid" kos-cols="custom" style="--kos-cols: 5; background: white; border: 1px dashed #bbb; padding: 12px;">
+      <div class="vl-grid" vl-cols="custom" style="--vl-cols: 5; background: white; border: 1px dashed #bbb; padding: 12px;">
         <div>Col 1</div><div>Col 2</div><div>Col 3</div><div>Col 4</div><div>Col 5</div>
       </div>
     </body></html>
@@ -217,33 +217,33 @@ server.listen(4332, '127.0.0.1', async () => {
   await artifactPage.screenshot({ path: resolve('tests/e2e/screenshots/custom-cols-5.png') });
   console.log('Captured custom-cols-5.png');
 
-  // C. D-1 Flexbox Yohaku (Non-growing span 4 leaving negative space)
+  // C. D-1 Flexbox negative space (Non-growing span 4 leaving negative space)
   await artifactPage.setContent(`
     <!DOCTYPE html>
     <html><head><meta charset="utf-8"><style>
-      ${koshiCss}
+      ${vaelisCss}
       body { background: #faf9f6; font-family: sans-serif; padding: 40px; }
-      .kos-flex-grid > div { background: #8b3a2b; color: white; padding: 16px; border-radius: 4px; text-align: center; }
+      .vl-flex-grid > div { background: #8b3a2b; color: white; padding: 16px; border-radius: 4px; text-align: center; }
     </style></head>
     <body>
       <h3 style="margin-bottom: 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: #666;">
-        D-1 Approved: Single span-4 in Flexbox (Strict 384px basis, preserving 816px Yohaku)
+        D-1 Approved: Single span-4 in Flexbox (Strict 384px basis, preserving 816px negative space)
       </h3>
-      <div class="kos-flex-grid" style="background: white; border: 1px dashed #bbb; padding: 12px; min-height: 80px;">
-        <div kos-col-span="4">Span 4 (Strict Non-Growing)</div>
+      <div class="vl-flex-grid" style="background: white; border: 1px dashed #bbb; padding: 12px; min-height: 80px;">
+        <div vl-col-span="4">Span 4 (Strict Non-Growing)</div>
       </div>
     </body></html>
   `);
-  await artifactPage.screenshot({ path: resolve('tests/e2e/screenshots/flex-yohaku.png') });
-  console.log('Captured flex-yohaku.png');
+  await artifactPage.screenshot({ path: resolve('tests/e2e/screenshots/flex-negative-space.png') });
+  console.log('Captured flex-negative-space.png');
 
   // D. Subgrid card alignment
   await artifactPage.setContent(`
     <!DOCTYPE html>
     <html><head><meta charset="utf-8"><style>
-      ${koshiCss}
+      ${vaelisCss}
       body { background: #faf9f6; font-family: sans-serif; padding: 40px; }
-      .kos-card { background: white; border: 1px solid #dcd7ce; padding: 1.5rem; display: grid; grid-template-rows: subgrid; }
+      .vl-card { background: white; border: 1px solid #dcd7ce; padding: 1.5rem; display: grid; grid-template-rows: subgrid; }
       .eyebrow { font-size: 0.75rem; text-transform: uppercase; color: #888; }
       .title { font-size: 1.25rem; font-weight: bold; margin: 0.5rem 0; }
       .desc { color: #555; line-height: 1.5; }
@@ -253,14 +253,14 @@ server.listen(4332, '127.0.0.1', async () => {
       <h3 style="margin-bottom: 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: #666;">
         Law III: Subgrid Card Alignment across Unequal Content Lengths
       </h3>
-      <div class="kos-grid" kos-cols="12" style="grid-template-rows: auto auto auto auto;">
-        <div kos-col-span="6" kos-row-span="4" class="kos-card" kos-subgrid="rows">
+      <div class="vl-grid" vl-cols="12" style="grid-template-rows: auto auto auto auto;">
+        <div vl-col-span="6" vl-row-span="4" class="vl-card" vl-subgrid="rows">
           <span class="eyebrow">Card 1</span>
           <h4 class="title">Short Header</h4>
           <p class="desc">Brief description paragraph.</p>
           <div class="action">Read More →</div>
         </div>
-        <div kos-col-span="6" kos-row-span="4" class="kos-card" kos-subgrid="rows">
+        <div vl-col-span="6" vl-row-span="4" class="vl-card" vl-subgrid="rows">
           <span class="eyebrow">Card 2</span>
           <h4 class="title">Extensive Multi-Line Editorial Header Spanning Multiple Lines of Typography</h4>
           <p class="desc">A much longer description paragraph illustrating how subgrid aligns the call-to-action footers to identical baseline tracks regardless of unequal content volume.</p>

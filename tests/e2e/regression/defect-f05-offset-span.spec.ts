@@ -6,13 +6,13 @@ import { test, expect } from '@playwright/test';
  * Problem Statement:
  * In browsers supporting CSS Values & Units Level 5 typed attr() (Chromium 133+, modern WebKit, modern Gecko),
  * the progressive enhancement rule:
- *   .kos-grid > [kos-col-span] { grid-column: span attr(...); }  (specificity 0, 2, 0)
+ *   .vl-grid > [vl-col-span] { grid-column: span attr(...); }  (specificity 0, 2, 0)
  * overrides:
- *   [kos-offset='2'] { grid-column-start: 3; }                  (specificity 0, 1, 0)
+ *   [vl-offset='2'] { grid-column-start: 3; }                  (specificity 0, 1, 0)
  * resetting grid-column-start to auto/span.
  *
  * Intended Corrected Behavior:
- * - When kos-offset="2" and kos-col-span="4" are combined on an element in a 1200px grid (24px gap):
+ * - When vl-offset="2" and vl-col-span="4" are combined on an element in a 1200px grid (24px gap):
  *   - grid-column-start must be 3 (line 3, x = 204px).
  *   - grid-column-end must be span 4 (width = 384px).
  */
@@ -22,13 +22,13 @@ test.describe('Defect F-05 — Grid Offset and Span Specificity Collision', () =
     await page.goto('/harness.html');
   });
 
-  test('F-05.1: kos-offset alone correctly sets grid-column-start', async ({ page }) => {
+  test('F-05.1: vl-offset alone correctly sets grid-column-start', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12">
-          <div kos-offset="2" id="offset-only">Offset 2 Only</div>
+        <div class="vl-grid" vl-cols="12">
+          <div vl-offset="2" id="offset-only">Offset 2 Only</div>
         </div>
       `;
     });
@@ -41,13 +41,13 @@ test.describe('Defect F-05 — Grid Offset and Span Specificity Collision', () =
     expect(item!.x).toBeCloseTo(204, 0);
   });
 
-  test('F-05.2: combined kos-offset="2" and kos-col-span="4" preserves both offset and span', async ({ page }) => {
+  test('F-05.2: combined vl-offset="2" and vl-col-span="4" preserves both offset and span', async ({ page }) => {
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12">
-          <div kos-col-span="4" kos-offset="2" id="combined-target">Offset 2 Span 4</div>
+        <div class="vl-grid" vl-cols="12">
+          <div vl-col-span="4" vl-offset="2" id="combined-target">Offset 2 Span 4</div>
         </div>
       `;
     });
@@ -68,11 +68,11 @@ test.describe('Defect F-05 — Grid Offset and Span Specificity Collision', () =
       const stage = document.getElementById('stage')!;
       stage.style.width = '1200px';
       stage.innerHTML = `
-        <div class="kos-grid" kos-cols="12" style="gap: 24px;">
+        <div class="vl-grid" vl-cols="12" style="gap: 24px;">
           <!-- Numeric span 4 + offset 2 -->
-          <div kos-offset="2" kos-col-span="4" id="numeric-combo">Numeric 4 Offset 2</div>
+          <div vl-offset="2" vl-col-span="4" id="numeric-combo">Numeric 4 Offset 2</div>
           <!-- Custom span 4 + offset 2 -->
-          <div kos-offset="2" kos-col-span="custom" style="--kos-col-span: 4;" id="custom-combo">Custom 4 Offset 2</div>
+          <div vl-offset="2" vl-col-span="custom" style="--vl-col-span: 4;" id="custom-combo">Custom 4 Offset 2</div>
         </div>
       `;
     });

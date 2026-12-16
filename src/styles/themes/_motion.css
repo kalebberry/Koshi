@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Motion: small, quiet, and always optional
+   Everything here sits behind prefers-reduced-motion: no-preference.
+   Scroll-driven effects also need animation-timeline support; where it is
+   missing the page simply stays still and fully visible.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+	/* Hover and press: controls lift on a hard ink offset, like a pinned drawing
+	   -------------------------------------------------------------------------- */
+
+	.action,
+	.button,
+	.lattice-toggle-btn,
+	.ratio-pill,
+	.category-pill,
+	.width-reset,
+	.view-btn {
+		transition:
+			transform 0.18s ease,
+			box-shadow 0.18s ease,
+			background-color 0.18s ease,
+			color 0.18s ease,
+			border-color 0.18s ease;
+	}
+
+	.action:hover,
+	.button:hover,
+	.lattice-toggle-btn:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 3px 3px 0 var(--ink);
+	}
+
+	.action:active,
+	.button:active,
+	.lattice-toggle-btn:active {
+		transform: translate(0, 0);
+		box-shadow: 0 0 0 var(--ink);
+		transition-duration: 0.06s;
+	}
+
+	.docs-tutorial-banner .action:hover {
+		box-shadow: 3px 3px 0 var(--brass);
+	}
+
+	.ratio-pill:hover,
+	.category-pill:hover {
+		transform: translateX(3px);
+	}
+
+	.category-pill:hover {
+		transform: translateY(-2px);
+	}
+
+	/* Cards and rows: a gentle lift, a shadow that reads as a second sheet underneath
+	   -------------------------------------------------------------------------- */
+
+	.study-card,
+	.docs-pager-link,
+	.docs-subgrid-card,
+	.docs-block,
+	.docs-ratio-card {
+		transition:
+			transform 0.22s ease,
+			box-shadow 0.22s ease,
+			border-color 0.22s ease,
+			background-color 0.22s ease;
+	}
+
+	.study-card:hover,
+	.docs-pager-link:hover {
+		transform: translateY(-3px);
+		box-shadow: 5px 5px 0 rgb(25 40 76 / 0.12);
+	}
+
+	.docs-subgrid-card:hover,
+	.docs-block:hover,
+	.docs-ratio-card:hover {
+		transform: translateY(-2px);
+	}
+
+	.studies-index a strong,
+	.tutorial-steps a,
+	.docs-nav a {
+		transition:
+			transform 0.22s ease,
+			color 0.2s ease,
+			border-color 0.2s ease,
+			background-color 0.2s ease;
+	}
+
+	.studies-index a:hover strong {
+		transform: translateX(8px);
+	}
+
+	.tutorial-steps a:hover,
+	.docs-nav a:hover {
+		transform: translateX(3px);
+	}
+
+	.docs-body tbody tr:hover td {
+		background: var(--paper-deep);
+	}
+
+	.comparison-matrix tbody tr {
+		transition: background-color 0.2s ease;
+	}
+
+	@media (min-width: 48.01rem) {
+		.comparison-matrix tbody tr:hover {
+			background: rgb(247 245 238 / 0.05);
+		}
+	}
+
+	/* Links: the colour eases rather than snaps */
+	a {
+		transition: color 0.2s ease, text-decoration-color 0.2s ease;
+	}
+
+	/* The 12-track lattice overlay and its guides fade in more slowly than they leave */
+	.vl-global-lattice {
+		transition-duration: 0.35s;
+	}
+
+	/* Scroll: rise into place, and a thin reading line across the top
+	   -------------------------------------------------------------------------- */
+
+	@supports (animation-timeline: view()) {
+		@keyframes rise-in {
+			from {
+				opacity: 0;
+				translate: 0 28px;
+			}
+
+			to {
+				opacity: 1;
+				translate: 0 0;
+			}
+		}
+
+		.docs-body > section > h2,
+		.docs-example,
+		.docs-subgrid-demo,
+		.docs-composition-demo,
+		.docs-pager,
+		.tutorial-body > section > h2,
+		.browser-preview,
+		.study-card,
+		.preview-stage {
+			animation: rise-in linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 30%;
+		}
+
+		@keyframes reading-line {
+			to {
+				scale: 1 1;
+			}
+		}
+
+		body::before {
+			content: '';
+			position: fixed;
+			z-index: 50;
+			inset: 0 0 auto;
+			height: 3px;
+			background: var(--ultramarine);
+			scale: 0 1;
+			transform-origin: 0 50%;
+			pointer-events: none;
+			animation: reading-line linear both;
+			animation-timeline: scroll(root);
+		}
+	}
+}
+
+/* Printed pages and saved PDFs show everything at once */
+@media print {
+	* {
+		animation: none !important;
+		transition: none !important;
+	}
+
+	body::before {
+		display: none;
+	}
+}

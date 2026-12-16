@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * Kōshi Playwright Configuration
+ * Vaelis Playwright Configuration
  * Milestone 2: Test Infrastructure & Fixture Setup
  *
  * Verifies layout geometry across Chromium, Firefox, and WebKit

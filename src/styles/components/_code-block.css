@@ -63,7 +63,7 @@ pre {
 		border-color: rgba(255, 255, 255, 0.32);
 	}
 
-	&--copied {
+	&.code-copy-btn--copied {
 		background: #c33b3b !important;
 		color: #ffffff !important;
 		border-color: #c33b3b !important;

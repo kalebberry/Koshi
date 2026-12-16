@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Global 12-Track Lattice Overlay (Cinnabar Shu-iro)
+   Global 12-Track Lattice Overlay (construction lines in cerulean)
    ========================================================================== */
 
-.kos-global-lattice {
+.vl-global-lattice {
 	position: fixed;
 	inset: 0;
 	pointer-events: none;
@@ -10,13 +10,13 @@
 	opacity: 0;
 	visibility: hidden;
 	transition: opacity 0.25s ease, visibility 0.25s ease;
-
-	& .shell {
-		height: 100%;
-	}
 }
 
-body.show-lattice .kos-global-lattice {
+.vl-global-lattice .shell {
+	height: 100%;
+}
+
+:is(html, body).show-lattice .vl-global-lattice {
 	opacity: 1;
 	visibility: visible;
 }
@@ -24,72 +24,72 @@ body.show-lattice .kos-global-lattice {
 .lattice-track-grid {
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
-	gap: var(--kos-gutter, 1rem);
+	gap: var(--vl-gutter, 1rem);
 	height: 100vh;
 	width: 100%;
 }
 
 .lattice-col {
-	background: rgba(195, 59, 59, 0.032);
-	border-inline: 1px dashed rgba(195, 59, 59, 0.28);
 	position: relative;
 	display: flex;
 	justify-content: center;
+	background: rgb(78 122 181 / 0.06);
+	border-inline: 1px dashed rgb(78 122 181 / 0.55);
+}
 
-	& span {
-		position: sticky;
-		top: 12px;
-		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-		font-size: 9px;
-		font-weight: 600;
-		letter-spacing: 0.1em;
-		color: #c33b3b;
-		background: #f7f5f0;
-		padding: 2px 5px;
-		border: 1px solid rgba(195, 59, 59, 0.4);
-		border-radius: 2px;
-		height: fit-content;
-		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-	}
+.lattice-col span {
+	position: sticky;
+	top: 12px;
+	height: fit-content;
+	padding: 2px 6px;
+	background: var(--paper);
+	border: 1px solid rgb(78 122 181 / 0.6);
+	border-radius: 2px;
+	color: var(--ink);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
 }
 
 .lattice-toggle-btn {
 	display: inline-flex;
 	align-items: center;
-	gap: 7px;
-	background: #ede9e0;
-	border: 1px solid #d5d0c5;
-	color: #4a473f;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0.5rem 1rem;
+	border: 1px solid var(--rule-strong);
+	border-radius: 0;
+	background: var(--paper-lift);
+	color: var(--ink);
 	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-	font-size: 11px;
-	letter-spacing: 0.06em;
-	padding: 8px 14px;
-	border-radius: 4px;
-	cursor: pointer;
-	transition: all 0.15s ease;
-	user-select: none;
+	font-size: 13px;
+	letter-spacing: 0.04em;
 	line-height: 1;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
 
-	&:hover {
-		background: #e2ded4;
-		color: #23221e;
-		border-color: #beb9ad;
-	}
+.lattice-toggle-btn:hover {
+	background: var(--paper-deep);
+	border-color: var(--ink);
+}
 
-	&[aria-pressed='true'] {
-		background: #c33b3b !important;
-		color: #ffffff !important;
-		border-color: #c33b3b !important;
-		box-shadow: 0 2px 8px rgba(195, 59, 59, 0.25);
+.lattice-toggle-btn[aria-pressed='true'] {
+	background: var(--ink);
+	border-color: var(--ink);
+	color: var(--paper);
+}
 
-		& .toggle-icon {
-			color: #ffffff;
-		}
-	}
+.lattice-toggle-btn .toggle-icon {
+	font-size: 15px;
+	line-height: 1;
+}
 
-	& .toggle-icon {
-		font-size: 13px;
-		color: #c33b3b;
-		line-height: 1;
+@media (prefers-reduced-motion: reduce) {
+	.vl-global-lattice,
+	.lattice-toggle-btn {
+		transition: none;
 	}
 }

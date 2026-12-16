@@ -1,133 +1,439 @@
 /* ==========================================================================
-   Documentation Page Styles
+   Documentation: a reading room on the drafting table
+   A narrow measure for prose, a sticky margin note on the left, and live
+   examples that break out wider than the text around them.
    ========================================================================== */
 
-/* Header Area
+/* Header
    ========================================================================== */
 
 .docs-head {
-	padding-block: 85px 50px;
-
-	& .display {
-		font-size: clamp(46px, 6vw, 78px);
-	}
+	padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem);
 }
 
-/* Two-Column Documentation Grid
+.docs-head .display {
+	font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);
+}
+
+/* Tutorial banner: a full-width strip of tracing paper */
+.docs-tutorial-banner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	margin-top: var(--space-4);
+	padding: clamp(1.25rem, 3vw, 2rem);
+	background: var(--paper-deep);
+	border: 1px solid var(--rule-strong);
+	border-left: 4px solid var(--brass);
+}
+
+.tutorial-banner-content {
+	flex: 1 1 24rem;
+	max-width: 42rem;
+}
+
+.tutorial-banner-content h2 {
+	margin: 0.4rem 0 0.5rem;
+	font: 400 var(--step-2) / 1.15 var(--font-heading);
+	letter-spacing: -0.025em;
+}
+
+.tutorial-banner-content p {
+	margin: 0;
+	color: var(--ink-soft);
+	font-size: 16px;
+}
+
+.docs-tutorial-banner .action {
+	flex-shrink: 0;
+}
+
+/* Layout: sidebar + article
    ========================================================================== */
 
 .docs-layout {
-	display: grid;
-	grid-template-columns: minmax(170px, 220px) minmax(0, 920px);
-	gap: clamp(30px, 7vw, 100px);
+	--vl-sidebar-width: 15rem;
+	--vl-gutter: clamp(2rem, 5vw, 5rem);
 	align-items: start;
-	padding-bottom: 110px;
+	padding-bottom: var(--space-section);
 	min-width: 0;
-
-	@media (max-width: 760px) {
-		grid-template-columns: minmax(0, 1fr);
-	}
 }
 
-/* Sticky Table of Contents
-   ========================================================================== */
-
-.docs-toc {
+.docs-nav {
 	position: sticky;
-	top: 24px;
+	top: var(--space-3);
+	align-self: start;
+	max-height: calc(100vh - 3rem);
+	overflow-y: auto;
+	padding-right: 4px;
+}
+
+.docs-nav-details summary {
+	display: none;
+}
+
+.docs-nav .eyebrow {
+	margin: var(--space-3) 0 0.5rem;
+}
+
+.docs-nav .eyebrow:first-of-type {
+	margin-top: 0;
+}
+
+.docs-nav ol {
 	display: grid;
-	gap: 14px;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
 
-	& a {
-		color: #716d65;
-		font-size: 12px;
-		text-decoration: none;
+.docs-nav a {
+	display: block;
+	padding: 0.4rem 0.75rem;
+	border-left: 2px solid var(--rule);
+	color: var(--ink-soft);
+	font-size: 15px;
+	line-height: 1.35;
+	text-decoration: none;
+}
 
-		&:hover {
-			color: #25231f;
-			text-decoration: underline;
-		}
+.docs-nav a:hover {
+	color: var(--ink);
+	border-left-color: var(--ink);
+}
+
+.docs-nav a[aria-current] {
+	border-left-color: var(--brass);
+	color: var(--ink);
+	font-weight: 600;
+}
+
+.docs-nav .docs-tutorial-link {
+	margin-top: 0.5rem;
+	color: var(--ultramarine);
+	font-weight: 600;
+}
+
+/* Narrow screens: the menu folds into a single bar above the article */
+@media (max-width: 51.99rem) {
+	.docs-nav {
+		position: static;
+		max-height: none;
+		overflow: visible;
 	}
 
-	@media (max-width: 760px) {
-		position: static;
-		display: flex;
-		flex-wrap: wrap;
-		min-width: 0;
+	.docs-nav-details {
+		border: 1px solid var(--rule-strong);
+		background: var(--paper-lift);
+	}
+
+	.docs-nav-details summary {
+		display: block;
+		padding: 0.85rem 1rem;
+		cursor: pointer;
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	.docs-nav-details[open] {
+		padding-bottom: 1rem;
+	}
+
+	.docs-nav-details > :not(summary) {
+		margin-inline: 1rem;
+	}
+
+	.docs-nav-details .eyebrow:first-of-type {
+		margin-top: var(--space-2);
 	}
 }
 
-/* Main Documentation Article
+/* Article: prose at a comfortable measure
    ========================================================================== */
 
 .docs-body {
 	min-width: 0;
+}
 
-	& section {
-		min-width: 0;
-		padding: 0 0 45px;
-		margin-bottom: 45px;
-		border-bottom: 1px solid #d8d5cc;
-		scroll-margin-top: 25px;
+.docs-body > section {
+	min-width: 0;
+	margin-bottom: var(--space-5);
+	padding-bottom: var(--space-5);
+	border-bottom: 1px solid var(--rule);
+	scroll-margin-top: var(--space-3);
+}
+
+.docs-body > section:last-of-type {
+	border-bottom: 0;
+}
+
+.docs-body h2 {
+	margin: 0.6rem 0 1.25rem;
+	font: 400 var(--step-3) / 1.08 var(--font-heading);
+	letter-spacing: -0.035em;
+	overflow-wrap: anywhere;
+}
+
+.docs-body h3 {
+	margin: var(--space-4) 0 0.5rem;
+	font: 500 var(--step-1) / 1.25 var(--font-heading);
+	letter-spacing: -0.015em;
+}
+
+.docs-body h4 {
+	margin: var(--space-3) 0 0.4rem;
+	font: 500 17px / 1.3 var(--font-heading);
+}
+
+.docs-body p,
+.docs-body li {
+	max-width: var(--measure);
+	color: var(--ink-soft);
+	font-size: 17px;
+	line-height: 1.75;
+	overflow-wrap: break-word;
+}
+
+.docs-body p {
+	margin: 0 0 1.1rem;
+}
+
+.docs-body ul,
+.docs-body ol {
+	padding-left: 1.25rem;
+}
+
+.docs-body li + li {
+	margin-top: 0.4rem;
+}
+
+.docs-body a {
+	color: var(--ultramarine);
+	text-underline-offset: 4px;
+}
+
+.docs-body code:not(pre code) {
+	padding: 0.1em 0.35em;
+	background: var(--paper-deep);
+	color: var(--ink);
+	font-size: 0.88em;
+}
+
+/* Code: parchment with an ultramarine margin rule, like the landing page */
+.docs-body pre {
+	margin: 1.25rem 0 0;
+	padding: 1.25rem 1.5rem;
+	max-width: 100%;
+	overflow-x: auto;
+	background: var(--paper-deep);
+	border: 1px solid var(--rule);
+	border-left: 3px solid var(--ultramarine);
+	color: var(--ink);
+	font: 14px / 1.75 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	scrollbar-color: rgb(25 40 76 / 0.35) transparent;
+}
+
+.docs-body pre code {
+	white-space: pre;
+}
+
+.docs-body .code-block-wrapper .code-copy-btn {
+	background: var(--paper-lift);
+	border: 1px solid var(--rule-strong);
+	color: var(--ink);
+	font-size: 12px;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+.docs-body .code-block-wrapper .code-copy-btn:hover {
+	background: var(--paper-deep);
+	border-color: var(--ink);
+}
+
+/* Tables: ruled like a schedule on a drawing */
+.docs-body table {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	margin-top: 1.25rem;
+	overflow-x: auto;
+	border-collapse: collapse;
+	font-size: 15px;
+	-webkit-overflow-scrolling: touch;
+}
+
+.docs-body thead th {
+	border-bottom: 1px solid var(--ink);
+	color: var(--ink-muted);
+	font-size: var(--step--1);
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.docs-body td,
+.docs-body th {
+	padding: 0.85rem 1rem 0.85rem 0;
+	border-bottom: 1px solid var(--rule);
+	text-align: left;
+	vertical-align: top;
+}
+
+.docs-body td {
+	min-width: 8rem;
+	color: var(--ink-soft);
+	line-height: 1.5;
+}
+
+.docs-body tr[hidden] {
+	display: none;
+}
+
+/* Reference filter */
+.docs-filter {
+	display: grid;
+	gap: 0.4rem;
+	max-width: 28rem;
+	margin-top: var(--space-3);
+}
+
+.docs-filter label {
+	color: var(--ink-muted);
+	font-size: var(--step--1);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.docs-filter input {
+	min-height: 48px;
+	padding: 0.6rem 0.9rem;
+	border: 1px solid var(--rule-strong);
+	background: var(--paper-lift);
+	color: var(--ink);
+	font: inherit;
+	font-size: 16px;
+}
+
+.docs-body .docs-filter-count {
+	min-height: 1.5em;
+	margin: 0;
+	color: var(--ink-muted);
+	font-size: 14px;
+}
+
+/* Previous / next
+   ========================================================================== */
+
+.docs-pager {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-3);
+	margin-top: var(--space-5);
+}
+
+.docs-pager-link {
+	display: grid;
+	gap: 0.25rem;
+	padding: var(--space-3);
+	border: 1px solid var(--rule-strong);
+	background: var(--paper-lift);
+	color: var(--ink);
+	text-decoration: none;
+	transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.docs-body .docs-pager-link {
+	color: var(--ink);
+}
+
+.docs-pager-link:hover {
+	border-color: var(--ink);
+	background: var(--paper-deep);
+}
+
+.docs-pager-next {
+	grid-column: 2;
+	text-align: right;
+}
+
+.docs-pager-dir {
+	color: var(--ink-muted);
+	font-size: var(--step--1);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.docs-pager-link strong {
+	font: 400 var(--step-2) / 1.1 var(--font-heading);
+	letter-spacing: -0.02em;
+}
+
+.docs-pager-link span:last-child {
+	color: var(--ink-soft);
+	font-size: 15px;
+}
+
+@media (max-width: 36rem) {
+	.docs-pager {
+		grid-template-columns: minmax(0, 1fr);
 	}
 
-	& h2 {
-		font: 400 34px var(--font-heading);
-		margin: 0 0 20px;
+	.docs-pager-next {
+		grid-column: auto;
+		text-align: left;
 	}
+}
 
-	& h3 {
-		font-size: 16px;
-		margin-top: 28px;
+@media (prefers-reduced-motion: reduce) {
+	.docs-pager-link {
+		transition: none;
 	}
+}
 
-	& p,
-	& li {
-		color: #67645d;
-		line-height: 1.85;
-		font-size: 14px;
-		overflow-wrap: break-word;
+/* On phones the copy button sits above the code instead of covering it */
+@media (max-width: 40rem) {
+	.docs-body pre {
+		padding-top: 2.75rem;
 	}
+}
 
-	& code:not(pre code) {
-		font-size: 12px;
-		background: #e9e6df;
-		padding: 2px 5px;
-	}
+/* The tutorial banner is the docs' one dark moment, echoing the landing page's night band */
+.docs-tutorial-banner {
+	background: var(--night-stars), var(--night);
+	border-color: var(--night);
+	border-left-color: var(--brass);
+	color: var(--night-text);
+}
 
-	& pre {
-		background: #292823;
-		color: #eeeae1;
-		padding: 24px;
-		max-width: 100%;
-		overflow-x: auto;
-		font:
-			12px/1.75 ui-monospace,
-			monospace;
+.docs-tutorial-banner .eyebrow {
+	color: var(--night-soft);
+}
 
-		& code {
-			white-space: pre;
-		}
-	}
+.docs-tutorial-banner .tutorial-banner-content p {
+	color: var(--night-soft);
+}
 
-	& table {
-		border-collapse: collapse;
-		display: block;
-		max-width: 100%;
-		width: 100%;
-		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
-		font-size: 13px;
+.docs-tutorial-banner .action.action-primary {
+	background: var(--paper);
+	border-color: var(--paper);
+	color: var(--ink);
+}
 
-		& td,
-		& th {
-			padding: 12px 8px;
-			border-bottom: 1px solid #d6d2ca;
-			text-align: left;
-		}
+.docs-tutorial-banner .action.action-primary:hover {
+	background: var(--brass);
+	border-color: var(--brass);
+	color: var(--ink);
+}
 
-		& td {
-			color: #66635c;
-		}
-	}
+.docs-tutorial-banner :focus-visible {
+	outline-color: var(--brass);
+}
+
+.docs-tutorial-banner .tutorial-banner-content h2 {
+	color: var(--night-text);
 }

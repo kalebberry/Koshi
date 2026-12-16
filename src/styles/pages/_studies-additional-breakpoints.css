@@ -8,18 +8,18 @@
 	.study-essay > .essay-meta {
 		grid-column: span 4;
 	}
-	.study-catalogue > [kos-col-span='7'],
-	.study-catalogue > [kos-col-span='5'] {
+	.study-catalogue > [vl-col-span='7'],
+	.study-catalogue > [vl-col-span='5'] {
 		grid-column: span 6;
 	}
-	.study-manifesto > [kos-col-span='8'],
-	.study-manifesto > [kos-col-span='4'] {
+	.study-manifesto > [vl-col-span='8'],
+	.study-manifesto > [vl-col-span='4'] {
 		grid-column: span 6;
 	}
 }
 @container study (max-width:42rem) {
-	.triptych-heading > [kos-col-span='4'],
-	.triptych-heading > [kos-col-span='8'] {
+	.triptych-heading > [vl-col-span='4'],
+	.triptych-heading > [vl-col-span='8'] {
 		grid-column: 1/-1;
 	}
 	.triptych-heading {
@@ -43,10 +43,10 @@
 		flex-direction: row;
 		justify-content: space-between;
 	}
-	.study-catalogue > [kos-col-span='7'],
-	.study-catalogue > [kos-col-span='5'],
-	.study-manifesto > [kos-col-span='8'],
-	.study-manifesto > [kos-col-span='4'] {
+	.study-catalogue > [vl-col-span='7'],
+	.study-catalogue > [vl-col-span='5'],
+	.study-manifesto > [vl-col-span='8'],
+	.study-manifesto > [vl-col-span='4'] {
 		grid-column: 1/-1;
 	}
 	.catalogue-feature {
