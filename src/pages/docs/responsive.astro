@@ -106,6 +106,7 @@ const toc = [{"id":"responsive","label":"Responsive compositions"},{"id":"ratios
     <div vl-col-span="4">Sidebar</div>
   </div>
 </section>`}</code></pre>
-          <p>Every column card automatically displays its track span (e.g. <code>08 / 12</code>) in an overlay that does not change the layout or intercept pointer events.</p>
+          <p>Every column item automatically displays its declared span (for example, <code>8 / 12</code> on 12-column grids, <code>span 2</code> on non-12-column grids, or <code>1 / 1 (declared 8)</code> when collapsed by <code>.vl-composition</code>) in an overlay that does not change the layout or intercept pointer events.</p>
+          <p><strong>Declared vs. computed placement:</strong> Because <code>vl-debug</code> is pure CSS inside <code>@layer vl-grid</code> with zero JavaScript, badges reflect <em>declared HTML attributes</em> and <em>expected Vaelis collapse rules</em>—not actual computed browser placement when unlayered native CSS overrides grid tracks, spans, or collapse behavior. Use your browser's DevTools Grid Inspector to verify actual computed geometry whenever unlayered CSS overrides Vaelis.</p>
         </section>
 </DocsLayout>

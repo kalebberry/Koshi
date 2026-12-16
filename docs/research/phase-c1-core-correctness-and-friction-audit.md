@@ -48,15 +48,17 @@ Phase C1 addresses **confirmed Core correctness defects only** (no new layout AP
   2. Custom spans (`vl-col-span="custom"`), displaying `custom / 12`.
   3. `[vl-subgrid]` items without `[vl-col-span]`, displaying ` / 12 · subgrid`.
   4. Collapsed `.vl-composition` items (`@container (max-width: 32rem / 48rem / 64rem)`), still displaying multi-column spans and active offsets after collapsing to `1 / 1` single-column stacks.
-- **Before → After (pure CSS, zero JS):**
-  - Generic / non-12-col / custom spans: `'span ' attr(vl-col-span)` (e.g., `span 2`, `span custom`).
-  - Explicit `vl-cols="12"` or implicit 12-track grids with numeric spans (`:where([vl-cols='12'], :not([vl-cols]))` + `:where(:not([vl-col-span='custom']))`): `attr(vl-col-span) ' / 12'`.
-  - `[vl-subgrid]` without `[vl-col-span]`: `'subgrid'`; with `[vl-col-span]` on non-12/custom: `'span ' attr(vl-col-span) ' · subgrid'`; on 12-col numeric: `attr(vl-col-span) ' / 12 · subgrid'`.
-  - Inside all three `@container` collapse blocks (`sm`, default/`md`, `lg`): `'1 / 1 (declared ' attr(vl-col-span) ')'`, `'1 / 1 (declared ' attr(vl-col-span) ') · subgrid'`, and `'offset ' attr(vl-offset) ' (collapsed)'`.
-- **Regression Coverage:** Added `tests/e2e/regression/defect-debug-visualizer.spec.ts` (3 scenarios × 3 engines = 9 tests) + updated `tests/grid-math.test.mjs`.
+- **Before → After (pure CSS, zero JS, consolidated via custom properties `--vl-dbg-pre`, `--vl-dbg-suf`, `--vl-dbg-off`):**
+  - Generic / non-12-col / custom spans: `'span ' attr(vl-col-span)` (e.g., `span 2`, `span custom`), with `--vl-dbg-pre/suf/off: initial` reset on `.vl-grid > *` so collapsed tokens never leak into nested grids.
+  - Explicit `vl-cols="12"` or implicit 12-track grids with numeric spans (`:where([vl-cols='12'], :not([vl-cols]))` + `:where(:not([vl-col-span='custom']))`): sets `--vl-dbg-pre: ''; --vl-dbg-suf: ' / 12';` → `attr(vl-col-span) ' / 12'`.
+  - `[vl-subgrid]` without `[vl-col-span]`: `'subgrid'`; with `[vl-col-span]`: appends `' · subgrid'` to the active span label.
+  - Inside the existing three `@container` collapse blocks (`sm`, default/`md`, `lg`) with **zero duplicate selectors**: sets `--vl-dbg-pre: '1 / 1 (declared '; --vl-dbg-suf: ')';` on `[vl-col-span]` and `--vl-dbg-off: ' (collapsed)';` on `[vl-offset]`.
+  - **Pure-CSS limitation documented:** Because `[vl-debug]` runs in `@layer vl-grid` without JavaScript, badges reflect *declared Vaelis attributes* and *expected Vaelis collapse state*, not actual computed browser placement when unlayered native CSS overrides tracks, spans, or collapse rules.
+- **Regression Coverage:** Added `tests/e2e/regression/defect-debug-visualizer.spec.ts` (5 scenarios × 3 engines = 15 tests: 12-col grids, non-12/custom/subgrid, all collapse tiers `sm`/`md`/`lg` + `vl-collapse="none"`, direct-on-grid + ancestor-inherited + nested-grid non-leak, and unlayered native CSS override boundary) + updated `tests/grid-math.test.mjs`.
 
-### Packaging Integrity Sync
-- Synced `public/downloads/vaelis.css` (CRLF, `21,089 B`) from `src/styles/vaelis.css` (LF, `20,410 B`) and updated the pinned SHA-256 constants in `scripts/package-skill.mjs` so `npm run package:skill` validates cleanly.
+### Packaging Integrity & Core Size Summary
+- **Core CSS size (`src/styles/vaelis.css`, LF):** `16,842 B` (v0.2.0 baseline) → `20,410 B` (initial C1) → **`17,725 B`** (consolidated C1; `+883 B` net over v0.2.0, saving `2,685 B` vs. repeated selectors).
+- Synced `public/downloads/vaelis.css` (CRLF, `18,375 B`) and updated the pinned SHA-256 constants in `scripts/package-skill.mjs` (`cdb61574...` LF / `9b0b6ffa...` CRLF).
 
 ---
 
@@ -134,8 +136,8 @@ Currently, several deterministic architectural constraints live only in Markdown
 
 ### Post-Fix Validation (Branch `fix/core-correctness`)
 - **Unit Tests (`npm run test:unit`):** **`24 / 24` passed** (`17` grid-math including new full-bleed & updated debug assertions + `7` compositions).
-- **Playwright E2E (`npm run test:e2e`):** **`273 / 273` passed** (`91` tests × 3 engines: **Chromium 91/91, Firefox 91/91, WebKit 91/91**), including all 24 new Phase C1 regression tests (`15` full-bleed container tests + `9` debug visualizer accuracy tests).
-- **Skill Packaging & Context Validation (`node scripts/package-skill.mjs`):** **`264 / 264` checks passed**, `0` warnings, `0` errors; source LF SHA-256 (`44618053...`) and distribution CRLF SHA-256 (`5004284d...`) verified.
+- **Playwright E2E (`npm run test:e2e`):** **`279 / 279` passed** (`93` tests × 3 engines: **Chromium 93/93, Firefox 93/93, WebKit 93/93**), including all 30 new Phase C1 regression tests (`15` full-bleed container tests + `15` debug visualizer accuracy tests).
+- **Skill Packaging & Context Validation (`node scripts/package-skill.mjs`):** **`264 / 264` checks passed**, `0` warnings, `0` errors; source LF SHA-256 (`cdb61574...`, `17,725 B`) and distribution CRLF SHA-256 (`9b0b6ffa...`, `18,375 B`) verified.
 - **Astro Type & Template Check (`astro check`):** **`0` errors, `0` warnings** (1 pre-existing deprecation hint in `src/scripts/code-copy.ts:43`).
 - **Astro Production Build (`astro build`):** Verified cleanly (see final build verification note in PR/commit log).
 - **Unexecuted Checks:** Live manual screen-reader testing (NVDA/VoiceOver) and physical mobile device testing were not executed in this automated headless environment.

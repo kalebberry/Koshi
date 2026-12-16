@@ -8,7 +8,13 @@ import { test, expect } from '@playwright/test';
  * 2. Never fabricate "/ 12" on non-12-column grids (e.g., vl-cols="5", "16", "custom").
  * 3. Distinguish custom spans (vl-col-span="custom") from numeric spans.
  * 4. Handle [vl-subgrid] both with and without [vl-col-span].
- * 5. Reflect collapsed single-column placement vs. declared span when .vl-composition collapses.
+ * 5. Reflect collapsed single-column placement across all supported collapse tiers
+ *    (sm <= 32rem, default <= 48rem, lg <= 64rem) and preserve multi-column labels under vl-collapse="none".
+ * 6. Work identically whether vl-debug is placed directly on .vl-grid, on .vl-composition,
+ *    or inherited from an ancestor, without leaking collapsed custom properties into nested grids.
+ * 7. Characterize the pure-CSS boundary under unlayered native CSS overrides: unlayered CSS
+ *    governs actual computed placement, while [vl-debug] reflects declared Vaelis attributes
+ *    and expected Vaelis collapse state.
  */
 
 function normalizeContent(raw: string): string {
@@ -83,26 +89,138 @@ test.describe('Core Correctness — Debug Visualizer Accuracy', () => {
     }
   });
 
-  test('collapsed compositions distinguish computed 1 / 1 placement from declared spans and mark collapsed offsets', async ({ page }) => {
-    await page.setViewportSize({ width: 600, height: 800 });
+  test('all supported collapse breakpoints (sm, default/md, lg) and vl-collapse="none" render accurate badges', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
       stage.innerHTML = `
-        <div class="vl-composition" vl-debug style="width: 500px;">
+        <!-- sm collapses at <= 32rem (512px) -->
+        <div class="vl-composition" vl-collapse="sm" vl-debug style="width: 480px;">
           <div class="vl-grid" vl-cols="12">
-            <div vl-col-span="6" vl-offset="2" id="collapsed-item">Collapsed</div>
-            <div vl-col-span="4" vl-subgrid="rows" id="collapsed-sub">Collapsed Subgrid</div>
+            <div vl-col-span="6" vl-offset="2" id="sm-collapsed">SM Collapsed</div>
+          </div>
+        </div>
+        <div class="vl-composition" vl-collapse="sm" vl-debug style="width: 600px;">
+          <div class="vl-grid" vl-cols="12">
+            <div vl-col-span="6" vl-offset="2" id="sm-wide">SM Uncollapsed</div>
+          </div>
+        </div>
+
+        <!-- default/md collapses at <= 48rem (768px) -->
+        <div class="vl-composition" vl-debug style="width: 700px;">
+          <div class="vl-grid" vl-cols="12">
+            <div vl-col-span="6" vl-offset="2" id="md-collapsed">MD Collapsed</div>
+            <div vl-col-span="4" vl-subgrid="rows" id="md-sub-collapsed">MD Subgrid</div>
+          </div>
+        </div>
+
+        <!-- lg collapses at <= 64rem (1024px) -->
+        <div class="vl-composition" vl-collapse="lg" vl-debug style="width: 960px;">
+          <div class="vl-grid" vl-cols="12">
+            <div vl-col-span="8" vl-offset="1" id="lg-collapsed">LG Collapsed</div>
+          </div>
+        </div>
+        <div class="vl-composition" vl-collapse="lg" vl-debug style="width: 1100px;">
+          <div class="vl-grid" vl-cols="12">
+            <div vl-col-span="8" vl-offset="1" id="lg-wide">LG Uncollapsed</div>
+          </div>
+        </div>
+
+        <!-- none never collapses -->
+        <div class="vl-composition" vl-collapse="none" vl-debug style="width: 400px;">
+          <div class="vl-grid" vl-cols="12">
+            <div vl-col-span="6" vl-offset="2" id="none-narrow">None Narrow</div>
           </div>
         </div>
       `;
     });
 
-    const itemSpanLabel = await page.locator('#collapsed-item').evaluate((el) => getComputedStyle(el, '::after').content);
-    const itemOffsetLabel = await page.locator('#collapsed-item').evaluate((el) => getComputedStyle(el, '::before').content);
-    const subLabel = await page.locator('#collapsed-sub').evaluate((el) => getComputedStyle(el, '::after').content);
+    const getAfter = (sel: string) => page.locator(sel).evaluate((el) => getComputedStyle(el, '::after').content).then(normalizeContent);
+    const getBefore = (sel: string) => page.locator(sel).evaluate((el) => getComputedStyle(el, '::before').content).then(normalizeContent);
 
-    expect(normalizeContent(itemSpanLabel)).toBe('1 / 1 (declared 6)');
-    expect(normalizeContent(itemOffsetLabel)).toBe('offset 2 (collapsed)');
-    expect(normalizeContent(subLabel)).toBe('1 / 1 (declared 4) · subgrid');
+    expect(await getAfter('#sm-collapsed')).toBe('1 / 1 (declared 6)');
+    expect(await getBefore('#sm-collapsed')).toBe('offset 2 (collapsed)');
+    expect(await getAfter('#sm-wide')).toBe('6 / 12');
+    expect(await getBefore('#sm-wide')).toBe('offset 2');
+
+    expect(await getAfter('#md-collapsed')).toBe('1 / 1 (declared 6)');
+    expect(await getBefore('#md-collapsed')).toBe('offset 2 (collapsed)');
+    expect(await getAfter('#md-sub-collapsed')).toBe('1 / 1 (declared 4) · subgrid');
+
+    expect(await getAfter('#lg-collapsed')).toBe('1 / 1 (declared 8)');
+    expect(await getBefore('#lg-collapsed')).toBe('offset 1 (collapsed)');
+    expect(await getAfter('#lg-wide')).toBe('8 / 12');
+    expect(await getBefore('#lg-wide')).toBe('offset 1');
+
+    expect(await getAfter('#none-narrow')).toBe('6 / 12');
+    expect(await getBefore('#none-narrow')).toBe('offset 2');
+  });
+
+  test('vl-debug works when placed directly on .vl-grid or inherited from an ancestor, without leaking collapse tokens into nested grids', async ({ page }) => {
+    await page.setViewportSize({ width: 600, height: 800 });
+    await page.evaluate(() => {
+      const stage = document.getElementById('stage')!;
+      stage.innerHTML = `
+        <!-- Debug directly on .vl-grid inside collapsed .vl-composition -->
+        <div class="vl-composition" style="width: 500px;">
+          <div class="vl-grid" vl-cols="12" vl-debug>
+            <div vl-col-span="5" id="direct-grid-debug">Direct Grid Debug</div>
+          </div>
+        </div>
+
+        <!-- Debug inherited from outer ancestor + nested non-12 grid inside collapsed item -->
+        <div vl-debug id="ancestor-wrapper">
+          <div class="vl-composition" style="width: 500px;">
+            <div class="vl-grid" vl-cols="12">
+              <div vl-col-span="6" id="ancestor-outer-item">
+                Outer Collapsed
+                <div class="vl-grid" vl-cols="5">
+                  <div vl-col-span="2" id="nested-inner-item">Inner 5-col</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    const getAfter = (sel: string) => page.locator(sel).evaluate((el) => getComputedStyle(el, '::after').content).then(normalizeContent);
+
+    expect(await getAfter('#direct-grid-debug')).toBe('1 / 1 (declared 5)');
+    expect(await getAfter('#ancestor-outer-item')).toBe('1 / 1 (declared 6)');
+    // Nested non-12 grid is not collapsed by outer .vl-composition and must not inherit collapsed debug tokens
+    expect(await getAfter('#nested-inner-item')).toBe('span 2');
+  });
+
+  test('unlayered native CSS placement overrides take precedence over @layer vl-grid while debug badges reflect declared Vaelis attributes', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.evaluate(() => {
+      const style = document.createElement('style');
+      style.textContent = `
+        #override-item {
+          grid-column: 1 / span 8;
+        }
+      `;
+      document.head.appendChild(style);
+
+      const stage = document.getElementById('stage')!;
+      stage.style.width = '1200px';
+      stage.innerHTML = `
+        <div class="vl-grid" vl-cols="12" vl-debug style="gap: 24px;">
+          <div vl-col-span="4" id="override-item">Overridden to span 8</div>
+        </div>
+      `;
+    });
+
+    const item = page.locator('#override-item');
+    const computedEnd = await item.evaluate((el) => getComputedStyle(el).gridColumnEnd);
+    const rect = await item.boundingBox();
+    const badge = normalizeContent(await item.evaluate((el) => getComputedStyle(el, '::after').content));
+
+    // Unlayered native CSS governs actual computed browser placement (span 8 = 8*78 + 7*24 = 792px)
+    expect(computedEnd).toBe('span 8');
+    expect(rect!.width).toBeCloseTo(792, 0);
+    // Pure-CSS debug badge reflects declared Vaelis attribute (4 / 12), not unlayered CSS overrides
+    expect(badge).toBe('4 / 12');
   });
 });

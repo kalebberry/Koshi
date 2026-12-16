@@ -78,10 +78,10 @@ test('aspect ratio primitives map standard ratios', () => {
 
 test('lattice visualizer projects accurate debug outlines and badges under vl-debug', () => {
   assert.match(normalizedCss, /\[vl-debug\]\.vl-grid,\s*\[vl-debug\]\s+\.vl-grid,\s*\.vl-composition\[vl-debug\]\s*\{\s*outline:\s*1px\s+dashed/);
-  assert.match(normalizedCss, /content:\s*'span '\s*attr\(vl-col-span\);/);
-  assert.match(normalizedCss, /content:\s*attr\(vl-col-span\)\s*' \/ 12';/);
-  assert.match(normalizedCss, /content:\s*'1 \/ 1 \(declared '\s*attr\(vl-col-span\)\s*'\)'/);
-  assert.match(normalizedCss, /content:\s*'offset '\s*attr\(vl-offset\)\s*' \(collapsed\)'/);
+  assert.match(normalizedCss, /content:\s*var\(--vl-dbg-pre,\s*'span '\)\s*attr\(vl-col-span\)\s*var\(--vl-dbg-suf,\s*''\);/);
+  assert.match(normalizedCss, /--vl-dbg-suf:\s*' \/ 12';/);
+  assert.match(normalizedCss, /--vl-dbg-pre:\s*'1 \/ 1 \(declared ';/);
+  assert.match(normalizedCss, /--vl-dbg-off:\s*' \(collapsed\)';/);
 });
 
 test('full-bleed container explicitly overrides base width to 100% of parent', () => {
