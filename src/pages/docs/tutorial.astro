@@ -4,18 +4,18 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 
 <SiteLayout
   title="Building an Editorial Website with Vaelis"
-  description="A complete step-by-step masterclass on constructing a high-density, responsive editorial publication using Vaelis CSS Grid Level 2, aspect ratios, subgrids, and container queries."
+  description="Build a responsive online publication step by step using Vaelis and modern CSS."
 >
   <div class="shell">
     <!-- Tutorial Masthead Header -->
     <header class="tutorial-head">
-      <span class="eyebrow">Step-by-step · Vaelis 2.0</span>
-      <h1 class="display">Building an Editorial Website with Vaelis.</h1>
+      <span class="eyebrow">Step-by-step · Vaelis</span>
+      <h1 class="display">Build an editorial website with Vaelis.</h1>
       <p class="lead">
-        Learn how to craft a publication from scratch—combining Swiss typographic discipline, lattice geometry, fluid containers, multi-row magazine spreads, and subgrid card baselines.
+        Build a responsive online publication from scratch. Along the way, you'll explore grid layouts, typography, spacing and alignment using modern CSS.
       </p>
       <dl class="tutorial-meta-bar">
-        <div class="meta-item"><dt>Archetype</dt><dd>Kyoto garden monograph</dd></div>
+        <div class="meta-item"><dt>Project</dt><dd>Kyoto garden monograph</dd></div>
         <div class="meta-item"><dt>You need</dt><dd>Basic HTML and CSS</dd></div>
         <div class="meta-item"><dt>Runtime JS</dt><dd>None (0 KB)</dd></div>
         <div class="meta-item"><dt>Reading time</dt><dd>About 12 minutes</dd></div>
@@ -54,7 +54,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           <span class="step-badge">STAGE 01</span>
           <h2>The Editorial Philosophy</h2>
           <p>
-            Most modern websites resemble generic marketing templates: identical 3-column card grids, centered 50/50 splits, and arbitrary whitespace. Editorial design—the discipline seen in classic publications, architectural monographs, and Swiss exhibition posters—operates on very different principles:
+            Different layouts serve different purposes. Equal columns can create balance, while differences in size and placement can draw attention to important content. This tutorial explores how editorial design uses those relationships:
           </p>
           <ul>
             <li><strong>Intentional Proportion:</strong> Symmetry works well for equal peers, while asymmetric splits (such as 7:5, 8:4, or 9:3) establish clear focal momentum when one element should lead.</li>
@@ -77,9 +77,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
         <!-- Section 02: Step 1 - The Publication Shell -->
         <section id="step-1">
           <span class="step-badge">STAGE 02 · STEP 1</span>
-          <h2>The Publication Shell & Fluid Container</h2>
+          <h2>Set up the page</h2>
           <p>
-            Every Vaelis project begins by importing the core stylesheet. Vaelis is enclosed in <code>@layer vl-grid</code>, which ensures you can write custom typography and brand styles without fighting specificity wars.
+            Every Vaelis project begins by importing the core stylesheet. Vaelis is enclosed in <code>@layer vl-grid</code>, which ensures you can write custom typography and brand styles without complex selector overrides.
           </p>
           <p>
             Next, we establish our document boundaries using <code>.vl-container</code> and add a publication masthead. Unlike fixed-margin wrappers, Vaelis calculates its edge offsets using a fluid clamp formula: <code>clamp(1rem, 3.5vw, 3.5rem)</code>.
@@ -153,12 +153,12 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
         <!-- Section 03: Step 2 - The Asymmetric Hero -->
         <section id="step-2">
           <span class="step-badge">STAGE 03 · STEP 2</span>
-          <h2>The Asymmetric Hero (7:5 Cinema Split)</h2>
+          <h2>Build the opening section</h2>
           <p>
-            For this monograph, a <strong>7:5 split</strong> is one effective way to give the primary photograph dominant optical weight (spanning 7 of 12 fractional tracks) while leaving 5 tracks for crisp editorial typography. Depending on your brief, a 9:3 split, a full-bleed band, or a balanced 6:6 layout can be equally valid.
+            For this monograph, a <strong>7:5 split</strong> is one effective way to give the primary photograph more visual emphasis (spanning 7 of 12 fractional tracks) while leaving 5 tracks for readable text. Depending on your brief, a 9:3 split, a full-bleed band, or a balanced 6:6 layout can be equally valid.
           </p>
           <p>
-            We also attach <code>vl-ratio="16/9"</code> to the media container. This locks the cinematic proportions before photographs finish loading, completely preventing Cumulative Layout Shift (CLS).
+            We also attach <code>vl-ratio="16/9"</code> to the media container. This locks the cinematic proportions before photographs finish loading, helping reduce layout shift (CLS) as images load.
           </p>
 
           <!-- Step 2 Website Preview with Responsive Iframe -->
@@ -241,9 +241,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
         <!-- Section 04: Step 3 - Multi-Row Magazine Spread -->
         <section id="step-3">
           <span class="step-badge">STAGE 04 · STEP 3</span>
-          <h2>Multi-Row Magazine Spread with Row-Spans</h2>
+          <h2>Create a multi-row layout</h2>
           <p>
-            In high-end print monographs, prominent photographs often extend vertically across multiple text blocks. In raw CSS, developers usually resort to nested flexbox wrappers or complex negative margins.
+            In high-end print monographs, prominent photographs often extend vertically across multiple text blocks. CSS Grid lets a photograph span multiple rows without extra wrappers or negative margins.
           </p>
           <p>
             With Vaelis, you simply declare <code>vl-row-span="2"</code> on the media element. CSS Grid automatically routes the adjacent headline card into row 1 and the pull quote into row 2 beside the photo!
@@ -353,9 +353,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
         <!-- Section 05: Step 4 - Subgrid Article Triad -->
         <section id="step-4">
           <span class="step-badge">STAGE 05 · STEP 4</span>
-          <h2>Subgrid-Aligned Article Cards</h2>
+          <h2>Align cards with Subgrid</h2>
           <p>
-            Uneven card baselines are the most common visual defect on editorial websites. When article titles vary in length, cards become uneven and bottom links misalign across columns.
+            Cards with different amounts of content can be difficult to align. When article titles vary in length, cards become uneven and bottom links misalign across columns.
           </p>
           <p>
             With Vaelis, each card adopts <code>vl-subgrid="rows"</code> and <code>vl-row-span="4"</code>. On desktop, child cards participate directly in the parent grid's shared row tracks so buttons align horizontally. Below <code>48rem</code>, Vaelis gracefully reflows into a single column with safe vertical item spacing:
@@ -498,15 +498,15 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           </nav>
         </section>
 
-        <!-- Section 06: Step 5 - Silver Ratio & Negative Space -->
+        <!-- Section 06: Step 5 - Explore proportion and empty space -->
         <section id="step-5">
           <span class="step-badge">STAGE 06 · STEP 5</span>
-          <h2>Silver Ratio & Negative Space</h2>
+          <h2>Explore proportion and empty space</h2>
           <p>
             The Silver Ratio (<code>1:1.414</code>) is the root-two proportion, the exact ratio found in international A-series paper formats (A4, A5, A3).
           </p>
           <p>
-            By pairing <code>vl-ratio="silver"</code> with <code>vl-offset="1"</code>, we introduce an intentional negative space channel that separates portrait photography from longform prose.
+            By pairing <code>vl-ratio="silver"</code> with <code>vl-offset="1"</code>, we introduce an deliberate gap that separates portrait photography from longform prose.
           </p>
 
           <!-- Step 5: Full Finished Website Preview with Responsive Iframe -->
@@ -644,10 +644,10 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           </nav>
         </section>
 
-        <!-- Section 07: Responsive Reflow via Container Queries -->
+        <!-- Section 07: Make the layout responsive -->
         <section id="responsive-reflow">
           <span class="step-badge">STAGE 07</span>
-          <h2>Responsive Reflow via Container Queries</h2>
+          <h2>Make the layout responsive</h2>
           <p>
             Traditional websites rely on global viewport media queries (e.g., <code>@media (max-width: 768px)</code>). If a layout is embedded in a sidebar, a modal, or an iframe, viewport media queries fail because they measure the whole screen instead of the component's actual space.
           </p>
@@ -655,17 +655,17 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
             Vaelis uses <strong>native CSS Container Queries</strong>. Every <code>.vl-composition</code> creates its own containment context:
           </p>
           <ul>
-            <li>Above <code>48rem</code> container width: all 12 fractional tracks, multi-row spans, and offsets operate in full editorial richness.</li>
-            <li>Below <code>48rem</code> container width: Vaelis automatically reflows multi-column grids into a clean, comfortable single-column reading stack.</li>
+            <li>Above <code>48rem</code> container width: the example retains its multi-column layout, row spans and offsets.</li>
+            <li>Below <code>48rem</code> container width: Vaelis stacks the direct child grid items in a single column.</li>
           </ul>
           <p>
             You can customize collapse thresholds per section using the <code>vl-collapse</code> attribute:
           </p>
           <ul>
-            <li><code>vl-collapse="sm"</code>: Collapses at <code>32rem</code> (mobile phones only).</li>
-            <li><code>vl-collapse="md"</code>: Default collapse at <code>48rem</code> (tablets & phones).</li>
-            <li><code>vl-collapse="lg"</code>: Collapses early at <code>64rem</code> (compact laptops).</li>
-            <li><code>vl-collapse="none"</code>: Retains strict 12-column layout at all widths.</li>
+            <li><code>vl-collapse="sm"</code>: Collapses at <code>32rem</code> (compact containers).</li>
+            <li><code>vl-collapse="md"</code>: Default collapse at <code>48rem</code> (medium-width containers).</li>
+            <li><code>vl-collapse="lg"</code>: Collapses early at <code>64rem</code> (wider containers).</li>
+            <li><code>vl-collapse="none"</code>: Disables automatic stacking; check that content still fits.</li>
           </ul>
           <nav class="docs-pager step-pager" aria-label="Step navigation">
             <a class="docs-pager-link" href="#step-5" rel="prev">
@@ -718,7 +718,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
         <!-- Section 09: Full Production Template -->
         <section id="full-template">
           <span class="step-badge">STAGE 09</span>
-          <h2>The Complete Production Template</h2>
+          <h2>Put it all together</h2>
           <p>
             Here is the complete, self-contained editorial publication template. Copy this code and drop it directly into your client project:
           </p>
@@ -864,9 +864,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
           <h2>Take it further</h2>
           <p>Now that you understand the principles of Vaelis's editorial grid:</p>
           <ul>
-            <li>Explore all 72 pre-calculated spatial compositions in the <strong><a href="/lab/">Composition Lab</a></strong>.</li>
-            <li>Consult the full API specification in the <strong><a href="/docs/">Vaelis Documentation</a></strong>.</li>
-            <li>Inspect the raw CSS source code on <strong><a href="https://github.com/kalebberry/koshi" target="_blank" rel="noopener noreferrer">GitHub</a></strong>.</li>
+            <li>Explore 72 layout examples in the <strong><a href="/lab/">Composition Lab</a></strong>.</li>
+            <li>Look up attributes and CSS properties in the <strong><a href="/docs/">Vaelis Documentation</a></strong>.</li>
+            <li>Read the CSS source code on <strong><a href="https://github.com/kalebberry/koshi" target="_blank" rel="noopener noreferrer">GitHub</a></strong>.</li>
           </ul>
         </section>
 

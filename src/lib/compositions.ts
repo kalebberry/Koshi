@@ -102,11 +102,11 @@ export const recipes: Composition[] = [
   // ===========================================================================
   {
     id: 'bento-hero-stack',
-    title: 'Bento Master Tile 8 : 4 Stack',
+    title: 'Featured bento — 8:4',
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '8 (Cinema) : 4 Stack',
-    description: 'Dominant 8-column 2-row focal container with 16:9 cinema ratio, paired with two stacked 4-column satellite panels.',
+    description: 'One large visual spans two rows, with two smaller panels stacked beside it.',
     rows: [
       [
         b(8, 'image', { ratio: '16/9', rowSpan: 2, title: 'BENTO MASTER TILE 16:9' }),
@@ -119,11 +119,11 @@ export const recipes: Composition[] = [
   },
   {
     id: 'bento-quad-mosaic',
-    title: 'Bento Quad 6 : 6 / 4 : 4 : 4',
+    title: 'Two above, three below',
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '6 : 6 / 4 : 4 : 4',
-    description: 'Two-tier hierarchical bento: upper dual 6-column panels resolved into lower three 4-column compartments.',
+    description: 'Two equal panels sit above three smaller panels.',
     rows: [
       [
         b(6, 'card', { cardData: { eyebrow: 'COMPARTMENT A', title: 'Wide Primary Focus', description: 'Broad surface for primary visual or narrative display.' } }),
@@ -138,11 +138,11 @@ export const recipes: Composition[] = [
   },
   {
     id: 'bento-sidebar-anchor',
-    title: 'Bento Sidebar 4 (Tall) : 8 (Grid)',
+    title: 'Tall sidebar with four tiles',
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '4 (Tall) : 8 (Dual 4:4)',
-    description: 'Tall 4-column multi-row anchor on the left, flanked by a 2x2 grid of four 4-column content compartments.',
+    description: 'A tall sidebar sits beside four equal tiles.',
     rows: [
       [
         b(4, 'card', { rowSpan: 2, cardData: { eyebrow: 'PILLAR TILE', title: 'Continuous Sidebar', description: 'Spans both rows to anchor the layout on the left margin.' } }),
@@ -161,7 +161,7 @@ export const recipes: Composition[] = [
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '3 : 6 (Center) : 3',
-    description: 'Central 6-column 2-row dominant showcase flanked by 3-column upper and lower satellite tiles on both margins.',
+    description: 'A large central panel spans two rows, with smaller tiles on both sides.',
     rows: [
       [
         b(3, 'card', { cardData: { eyebrow: 'WEST UPPER', title: 'Satellite A', description: '3-track module.' } }),
@@ -180,7 +180,7 @@ export const recipes: Composition[] = [
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '5 : 7 / 7 : 5 Inverted',
-    description: 'Inverted proportional compartments pairing 1:1 square media with rich multi-line content containers.',
+    description: 'Square images sit beside text, alternating sides between rows.',
     rows: [
       [
         b(5, 'image', { ratio: '1/1', title: 'SQUARE COMPARTMENT A' }),
@@ -198,7 +198,7 @@ export const recipes: Composition[] = [
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '2 × 3 Bento Grid',
-    description: 'Six disciplined 4-column compartments forming a uniform 2-row by 3-column modular bento tray.',
+    description: 'Six equal tiles form two rows of three.',
     rows: [
       [
         b(4, 'card', { cardData: { eyebrow: 'MODULE 01', title: 'Lattice Unit', description: 'Four fractional tracks.' } }),
@@ -253,7 +253,7 @@ export const recipes: Composition[] = [
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '8 : 4 / 12 Foundation',
-    description: 'Asymmetric 8:4 top compartments grounded by a full-width 12-column foundation shelf.',
+    description: 'A wide panel and a smaller panel sit above a full-width section.',
     rows: [
       [
         b(8, 'image', { ratio: '16/9', title: 'PROMINENT SPECIMEN 16:9' }),
@@ -289,7 +289,7 @@ export const recipes: Composition[] = [
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: '12 / 6 : 6 / 4 × 3',
-    description: 'Three-tier hierarchical pyramid: full-width header shelf, dual split tier, and quad foundation.',
+    description: 'A full-width panel sits above two equal panels, followed by four smaller tiles.',
     rows: [
       [b(12, 'image', { ratio: '16/9', title: 'WIDE HORIZON SHELF 16:9' })],
       [
@@ -310,7 +310,7 @@ export const recipes: Composition[] = [
     category: 'bento',
     categoryLabel: 'Bento Mosaic',
     signature: 'Offset 1 · 6 : 5 / 5 : 6',
-    description: 'Interlocking compartments with a 1-track offset creating staggered diagonal seam lines.',
+    description: 'Offset panels create a staggered arrangement across two rows.',
     rows: [
       [
         b(6, 'card', { offset: 1, cardData: { eyebrow: 'STAGGER A', title: 'Offset Six-Track', description: 'Begins on line 2, spans 6 columns.' } }),
@@ -333,7 +333,7 @@ export const recipes: Composition[] = [
     category: 'hero',
     categoryLabel: 'Hero Masthead',
     signature: '7 : 5 · 16/9',
-    description: 'Asymmetric landing hero pairing a 16:9 cinematic visual with lead narrative, eyebrow, and call to action.',
+    description: 'A wide image sits beside an introduction and call to action.',
     rows: [
       [
         b(7, 'image', { ratio: '16/9', title: 'CINEMA FRAME 16:9' }),
@@ -366,7 +366,7 @@ export const recipes: Composition[] = [
       [b(12, 'image', { ratio: '16/9', title: 'FULL-WIDTH CINEMATIC BANNER' })],
       [
         b(4, 'text', { subtitle: '01 / SYSTEM', title: 'Zero JS Runtime', text: 'Pure CSS Grid Level 2 with responsive container queries.' }),
-        b(4, 'text', { subtitle: '02 / MATH', title: 'Exact Fractions', text: 'Gutter-aware calc expressions with zero fractional rounding jitter.' }),
+        b(4, 'text', { subtitle: '02 / MATH', title: 'Exact Fractions', text: 'Widths account for the gaps between items.' }),
         b(4, 'text', { subtitle: '03 / TOKYO', title: 'Silver Ratio', text: 'Classic silver and golden ratios engineered for modern web design.' }),
       ],
     ],
@@ -391,7 +391,7 @@ export const recipes: Composition[] = [
     category: 'hero',
     categoryLabel: 'Hero Masthead',
     signature: 'Offset 2 · 8 col',
-    description: 'Clean centered 8-column hero framed by symmetrical 2-column negative-space margins for calm authority.',
+    description: 'A centered eight-column hero leaves two empty columns on either side.',
     rows: [
       [b(8, 'text', { offset: 2, subtitle: 'Editorial Specimen 01', title: 'Clarity Through Constraint', text: 'When every element aligns to a shared 12-track lattice, visual friction disappears.' })],
       [b(8, 'image', { offset: 2, ratio: '16/9', title: 'CENTERED CINEMA 16:9' })],

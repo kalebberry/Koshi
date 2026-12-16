@@ -37,7 +37,7 @@ const toc = [{"id":"utilities","label":"Attributes & utilities"}];
                 <td><code>"1"</code>–<code>"12"</code> | <code>"16"</code> | <code>"custom"</code></td>
                 <td><code>auto-fit</code> (or <code>12</code> if spans exist)</td>
                 <td>Grid</td>
-                <td>Fixed or custom column track counts</td>
+                <td>Sets the number of grid columns</td>
               </tr>
               <tr>
                 <td><code>--vl-cols</code></td>
@@ -51,7 +51,7 @@ const toc = [{"id":"utilities","label":"Attributes & utilities"}];
                 <td><code>"1"</code>–<code>"12"</code> | <code>"custom"</code></td>
                 <td><code>1</code> (or auto)</td>
                 <td>Grid & Flex</td>
-                <td>Column track span (Grid) or proportional basis (Flex)</td>
+                <td>Sets the grid column span or proportional Flexbox width</td>
               </tr>
               <tr>
                 <td><code>--vl-col-span</code></td>
@@ -86,7 +86,7 @@ const toc = [{"id":"utilities","label":"Attributes & utilities"}];
                 <td><code>"0"</code> | <code>"1"</code> | <code>"2"</code> | <code>"3"</code></td>
                 <td><code>1</code> (unspanned / invalid), <code>0</code> (spanned 1–12)</td>
                 <td>Flex</td>
-                <td>Opt-in and weighted positive free space distribution</td>
+                <td>Controls how Flexbox items share remaining space</td>
               </tr>
               <tr>
                 <td><code>vl-subgrid</code></td>
@@ -107,7 +107,7 @@ const toc = [{"id":"utilities","label":"Attributes & utilities"}];
                 <td><code>"16/9"</code> | <code>"4/3"</code> | <code>"1/1"</code> | <code>"3/4"</code> | <code>"golden"</code> | <code>"silver"</code></td>
                 <td>None</td>
                 <td>All</td>
-                <td>Aspect ratio framing and anti-CLS media containment</td>
+                <td>Sets an element’s aspect ratio</td>
               </tr>
               <tr>
                 <td><code>vl-order</code></td>
@@ -121,28 +121,28 @@ const toc = [{"id":"utilities","label":"Attributes & utilities"}];
                 <td>Boolean attribute</td>
                 <td>None</td>
                 <td>All</td>
-                <td>Project pure-CSS lattice guides and column span badges</td>
+                <td>Shows grid guides and column spans</td>
               </tr>
               <tr>
                 <td><code>.vl-container</code></td>
                 <td><code>container-type="narrow|wide|full-bleed"</code></td>
                 <td>Default (75rem)</td>
                 <td>Container</td>
-                <td>Fluid centered container with clamp-scaled padding</td>
+                <td>Centers content with responsive side padding</td>
               </tr>
               <tr>
                 <td><code>.vl-flow</code></td>
                 <td>CSS Class</td>
                 <td>None</td>
                 <td>Content</td>
-                <td>Vertical flow rhythm between sibling elements</td>
+                <td>Adds vertical spacing between sibling elements</td>
               </tr>
               <tr>
                 <td><code>--vl-section-space</code></td>
                 <td>CSS Length / <code>clamp()</code></td>
                 <td><code>clamp(2.5rem, 6vw, 6rem)</code></td>
                 <td>Composition</td>
-                <td>Vertical pacing between consecutive <code>.vl-composition</code> sections</td>
+                <td>Sets spacing between consecutive <code>.vl-composition</code> sections</td>
               </tr>
             </tbody>
           </table>
