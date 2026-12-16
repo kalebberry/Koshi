@@ -802,6 +802,22 @@
 	color: var(--brass);
 }
 
+.intel-link {
+	margin: 1.25rem 0 0;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.intel-link a {
+	color: var(--ultramarine);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.intel-link a:hover {
+	color: var(--ink);
+}
+
 .intel-ledger {
 	margin: 0;
 	padding: 0;
