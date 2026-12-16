@@ -16,7 +16,7 @@ export function initLatticeOverlay(): void {
         const icon = btn.querySelector('.toggle-icon');
         const text = btn.querySelector('.toggle-text');
         if (icon) icon.textContent = active ? '✕' : '⊞';
-        if (text) text.textContent = active ? 'Hide 12-Track Lattice' : 'Toggle 12-Track Lattice';
+        if (text) text.textContent = active ? 'Hide grid guides' : 'Toggle grid guides';
       });
       try {
         sessionStorage.setItem('vaelis-show-lattice', active ? '1' : '0');

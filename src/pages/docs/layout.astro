@@ -19,7 +19,7 @@ const toc = [{"id":"containers","label":"Containers"},{"id":"columns","label":"C
 <div class="vl-container" container-type="narrow">Narrow</div>
 <div class="vl-container" container-type="wide">Wide</div>
 <div class="vl-container" container-type="full-bleed">Full bleed</div>`}</code></pre>
-          <p>Default maximum widths are 75rem (default), 48rem (narrow), and 90rem (wide). Side padding adjusts with <code>clamp(1rem, 3.5vw, 3.5rem)</code> without abrupt media-query jumps. Maximum widths and offsets can be customized with CSS custom properties.</p>
+          <p>Default maximum widths are 75rem (default), 48rem (narrow), and 90rem (wide). The default, narrow and wide containers use responsive outer margins based on <code>clamp(1rem, 3.5vw, 3.5rem)</code>. Full-bleed containers use horizontal padding instead. Maximum widths and offsets can be customized with CSS custom properties.</p>
         </section>
         <section id="columns">
           <h2>Columns & spans</h2>
@@ -127,8 +127,8 @@ const toc = [{"id":"containers","label":"Containers"},{"id":"columns","label":"C
   <div>Automatic item B</div>
 </div>`}</code></pre>
 
-          <h3>2. Fixed proportions</h3>
-          <p>Use <code>vl-col-span</code> with a number from 1 to 12 to give an item a share of the row. For example, <code>vl-col-span="4"</code> takes four of twelve tracks, accounting for gaps. Items with a supported numeric span do not grow by default (<code>flex-grow: 0</code>), so remaining space stays empty. Items with no span or an invalid, empty or custom span use automatic sizing (<code>flex-grow: 1</code>).</p>
+          <h3>2. Proportional sizing</h3>
+          <p>Use <code>vl-col-span</code> with a number from 1 to 12 to give an item a share of the row. For example, <code>vl-col-span="4"</code> takes four of twelve tracks, accounting for gaps. Items with a supported numeric span do not grow by default (<code>flex-grow: 0</code>), so remaining space stays empty. They can still shrink when needed. Items with no span or an invalid, empty or custom span use automatic sizing (<code>flex-grow: 1</code>).</p>
           <pre><code>{`<div class="vl-flex-grid">
   <div vl-col-span="4">Four-column basis (384px in 1200px)</div>
   <div vl-col-span="4">Four-column basis (384px in 1200px)</div>
