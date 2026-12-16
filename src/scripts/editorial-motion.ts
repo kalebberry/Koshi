@@ -62,6 +62,24 @@ export function initEditorialMotion(): void {
           });
         }
       }
+
+      // Trigger the Folio I 12-track plan drawing when scrolled into view
+      const plan = document.querySelector<HTMLElement>('.plan');
+      if (plan) {
+        if (plan.getBoundingClientRect().top < window.innerHeight * 0.82) {
+          plan.dataset.planState = 'in';
+        } else {
+          plan.dataset.planState = 'waiting';
+          ScrollTrigger.create({
+            trigger: plan,
+            start: 'top 82%',
+            once: true,
+            onEnter: () => {
+              plan.dataset.planState = 'in';
+            },
+          });
+        }
+      }
     });
     return () => context.revert();
   });

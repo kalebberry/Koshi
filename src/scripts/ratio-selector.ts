@@ -122,7 +122,6 @@ export function initRatioSelector(): void {
       option.columns.forEach((col) => {
         const div = document.createElement('div');
         div.className = col.cls;
-        div.style.gridColumn = `span ${col.span}`;
         div.setAttribute('vl-col-span', String(col.span));
         div.innerHTML = `
           <div class="col-spec">
@@ -140,6 +139,19 @@ export function initRatioSelector(): void {
         if (key) selectRatio(key);
       });
     });
+
+    const widthControls = document.querySelector<HTMLElement>('[data-width-controls]');
+    const demoStage = document.querySelector<HTMLElement>('[data-demo-stage]');
+    if (widthControls && demoStage) {
+      const widthBtns = widthControls.querySelectorAll<HTMLButtonElement>('[data-demo-width]');
+      widthBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const width = btn.getAttribute('data-demo-width') || '100%';
+          demoStage.style.width = width;
+          widthBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        });
+      });
+    }
   }
 
   if (document.readyState === 'loading') {

@@ -4,20 +4,19 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
 <SiteLayout
   title="Structure with intention"
-  description="Vaelis is a small, dependency-free CSS layout system for thoughtful responsive layouts. Explore the documentation, tutorial, and interactive Composition Lab."
+  description="Vaelis is an open-source CSS composition system that helps humans and AI create expressive, responsive layouts without limiting creativity."
 >
   <div class="shell home">
-    <!-- SHEET 01 · Hero: copy beside a plan drawing (all CSS, no images) -->
+    <!-- SHEET 01 · Hero: copy beside the animated plan drawing (all CSS, no images) -->
     <section class="hero-section" aria-labelledby="hero-title">
       <div class="vl-composition">
         <div class="vl-grid hero-grid" vl-cols="12">
           <div class="hero-main" vl-col-span="7">
-            <p class="eyebrow">Folio I · A CSS composition system</p>
-            <h1 class="display" id="hero-title">Structure, <span class="accent">drawn in starlight.</span></h1>
+            <p class="eyebrow">An open-source composition system</p>
+            <h1 class="display" id="hero-title">Structure, drawn in starlight.</h1>
             <p class="lead">
-              Vaelis is a small, dependency-free stylesheet for layouts that stay calm at every width.
-              Describe the grid in plain HTML attributes and let native CSS Grid, Subgrid, Flexbox and
-              container queries do the work.
+              Vaelis is an open-source CSS composition system that helps humans and AI create
+              expressive, responsive layouts without limiting creativity.
             </p>
             <div class="actions">
               <a class="action action-primary" href="/docs/">Get started ↗</a>
@@ -82,8 +81,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             <p class="eyebrow">Folio II · The system</p>
             <h2 id="system-title" class="section-title">Twelve tracks beneath everything.</h2>
             <p class="lead">
-              Start with twelve tracks and divide the space into deliberate proportions. Choose one to
-              see the lattice rebalance, and the markup that produces it.
+              Divide twelve tracks into deliberate proportions, then narrow the preview to watch
+              native container queries reflow the layout.
             </p>
             <div class="ratio-selector-container" data-ratio-selector>
               <span class="ratio-selector-label" id="ratio-label">Proportion</span>
@@ -99,20 +98,27 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
           <div class="board" vl-col-span="8">
             <div class="demo-meta">
-              <span>Fig. 2 — 12 columns</span>
-              <span class="demo-formula" data-ratio-formula>8 + 4 = 12</span>
-            </div>
-            <div class="demo-grid" role="group" data-demo-grid aria-label="Interactive proportion demonstration, 12 columns">
-              <div class="feature" vl-col-span="8" style="grid-column: span 8;">
-                <div class="col-spec">
-                  <span class="col-num">08 / 12</span>
-                  <span class="col-desc">Primary Content</span>
-                </div>
+              <span>Fig. 2 — 12 columns · <strong class="demo-formula" data-ratio-formula>8 + 4 = 12</strong></span>
+              <div class="demo-width-controls" role="group" aria-label="Preview container width" data-width-controls>
+                <span class="demo-width-label">Width</span>
+                <button type="button" class="demo-width-btn" data-demo-width="100%" aria-pressed="true">Full</button>
+                <button type="button" class="demo-width-btn" data-demo-width="580px" aria-pressed="false">580px</button>
+                <button type="button" class="demo-width-btn" data-demo-width="380px" aria-pressed="false">380px</button>
               </div>
-              <div class="aside" vl-col-span="4" style="grid-column: span 4;">
-                <div class="col-spec">
-                  <span class="col-num">04 / 12</span>
-                  <span class="col-desc">Supporting Space</span>
+            </div>
+            <div class="vl-composition demo-stage" vl-collapse="sm" data-demo-stage>
+              <div class="vl-grid demo-grid" vl-cols="12" role="group" data-demo-grid aria-label="Interactive proportion demonstration, 12 columns">
+                <div class="feature" vl-col-span="8">
+                  <div class="col-spec">
+                    <span class="col-num">08 / 12</span>
+                    <span class="col-desc">Primary Content</span>
+                  </div>
+                </div>
+                <div class="aside" vl-col-span="4">
+                  <div class="col-spec">
+                    <span class="col-num">04 / 12</span>
+                    <span class="col-desc">Supporting Space</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -137,7 +143,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       <div class="vl-composition">
         <div class="vl-grid" vl-cols="12">
           <header vl-col-span="7">
-            <p class="eyebrow">Folio III · The four arts</p>
+            <p class="eyebrow">Folio III · Primitives</p>
             <h2 id="ideas-title" class="section-title">Four arts, one lattice.</h2>
             <p class="lead">Each is a native CSS feature with one job. Vaelis gives them a shared vocabulary so they compose instead of compete.</p>
           </header>
@@ -219,12 +225,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                 <p>Rows combine with column spans without negative-margin gymnastics.</p>
               </div>
               <div class="bento-card" vl-col-span="4">
-                <span class="metric-num">0 KB</span>
-                <span class="metric-desc">JavaScript at runtime</span>
+                <span class="metric-num">2 rows</span>
+                <span class="metric-desc">Auto-placed beside anchor</span>
               </div>
               <div class="bento-card" vl-col-span="4">
-                <span class="metric-num">12</span>
-                <span class="metric-desc">Fractional tracks</span>
+                <span class="metric-num">4 / 12</span>
+                <span class="metric-desc">Companion track</span>
               </div>
             </div>
           </div>
@@ -249,37 +255,98 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <div class="plate-stage vl-composition" vl-col-span="12">
             <div class="vl-grid specimen-subgrid" vl-cols="12">
               <div class="subgrid-card" vl-col-span="4" vl-row-span="4" vl-subgrid="rows">
-                <span class="card-kicker">01 · Discipline</span>
-                <h4 class="card-head">Direct column math</h4>
-                <p class="card-desc">No percentage rounding drift or broken fractional margins across screen sizes.</p>
-                <span class="card-action">Learn more</span>
+                <span class="card-kicker">01 · Short</span>
+                <h4 class="card-head">Brief note</h4>
+                <p class="card-desc">One concise line.</p>
+                <span class="card-action">Inspect track</span>
               </div>
               <div class="subgrid-card" vl-col-span="4" vl-row-span="4" vl-subgrid="rows">
-                <span class="card-kicker">02 · Extension</span>
-                <h4 class="card-head">Subgrid alignment</h4>
-                <p class="card-desc">Headings, text blocks and actions align row by row across columns with true CSS subgrid.</p>
-                <span class="card-action">Learn more</span>
+                <span class="card-kicker">02 · Extended</span>
+                <h4 class="card-head">Longer passage with uneven copy</h4>
+                <p class="card-desc">Even when one sibling grows to multiple lines, shared parent rows keep every heading and footer aligned.</p>
+                <span class="card-action">Inspect track</span>
               </div>
               <div class="subgrid-card" vl-col-span="4" vl-row-span="4" vl-subgrid="rows">
-                <span class="card-kicker">03 · Harmony</span>
-                <h4 class="card-head">Open space</h4>
-                <p class="card-desc">Offsets and empty tracks take part in the layout natively, with no spacer nodes.</p>
-                <span class="card-action">Learn more</span>
+                <span class="card-kicker">03 · Balanced</span>
+                <h4 class="card-head">Measured pace</h4>
+                <p class="card-desc">Zero fixed heights and zero JavaScript line-clamping.</p>
+                <span class="card-action">Inspect track</span>
               </div>
             </div>
           </div>
         </div>
       </article>
     </section>
+
+    <!-- SHEET 05 · Creative Intelligence: structure for humans and AI -->
+    <div class="divider" aria-hidden="true"></div>
+    <section data-folio="V" class="home-section intel-section" aria-labelledby="intel-title">
+      <div class="vl-composition">
+        <div class="vl-grid" vl-cols="12">
+          <header class="intel-lead" vl-col-span="5">
+            <p class="eyebrow">Folio V · Creative Intelligence</p>
+            <h2 id="intel-title" class="section-title">Structure provides the foundation. Imagination determines the form.</h2>
+            <p class="lead">
+              Fully usable without AI—and paired with an optional modular skill that helps coding
+              agents reason about proportion, rhythm, and rendered results instead of repeating
+              fixed templates.
+            </p>
+            <p class="intel-cadence" aria-label="Authoring cadence">
+              <span>Explore</span>
+              <span class="intel-arrow" aria-hidden="true">→</span>
+              <span>Compose</span>
+              <span class="intel-arrow" aria-hidden="true">→</span>
+              <span>Inspect</span>
+              <span class="intel-arrow" aria-hidden="true">→</span>
+              <span>Refine</span>
+            </p>
+          </header>
+
+          <ol class="intel-ledger" vl-col-span="7">
+            <li class="intel-row">
+              <span class="intel-num" aria-hidden="true">I</span>
+              <div class="intel-body">
+                <h3>Laws establish structural reliability</h3>
+                <p>
+                  Strict engineering invariants govern horizontal containment down to 320&nbsp;px,
+                  predictable flexbox growth, Subgrid track inheritance, and logical DOM reading order.
+                </p>
+              </div>
+            </li>
+            <li class="intel-row">
+              <span class="intel-num" aria-hidden="true">II</span>
+              <div class="intel-body">
+                <h3>Principles guide contextual decisions</h3>
+                <p>
+                  Hierarchy, negative space, visual tension, and whole-page pacing are derived from
+                  the content and brief—never imposed as rigid aesthetic dogma.
+                </p>
+              </div>
+            </li>
+            <li class="intel-row">
+              <span class="intel-num" aria-hidden="true">III</span>
+              <div class="intel-body">
+                <h3>Examples are possibilities, not templates</h3>
+                <p>
+                  Non-12-column tracks, unboxed typography, container-width shifts, and symmetrical
+                  peer grids sit side by side so authors and agents can explore, critique rendered views,
+                  and refine with intent.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <!-- SHEET 05 · The one dark band: why Vaelis -->
-  <section data-folio="V" class="night" aria-labelledby="paradigm-title">
+  <!-- SHEET 06 · The one dark band: why Vaelis -->
+  <section data-folio="VI" class="night" aria-labelledby="paradigm-title">
     <div class="shell">
       <div class="vl-composition">
         <div class="vl-grid" vl-cols="12">
           <header vl-col-span="7">
-            <p class="eyebrow">Folio V · Why Vaelis</p>
+            <p class="eyebrow">Folio VI · Why Vaelis</p>
             <h2 id="paradigm-title" class="section-title">Put the old spellbook down.</h2>
             <p class="lead">
               For over a decade, frontend teams wrestled with negative margins, percentage rounding bugs and
@@ -375,14 +442,14 @@ import SiteLayout from '../layouts/SiteLayout.astro';
     </div>
   </section>
 
-  <!-- SHEET 06 · Get started -->
+  <!-- SHEET 07 · Get started -->
   <div class="shell home">
     <div class="divider" aria-hidden="true"></div>
-    <section data-folio="VI" class="home-section start-section" aria-labelledby="start-title">
+    <section data-folio="VII" class="home-section start-section" aria-labelledby="start-title">
       <div class="vl-composition">
         <div class="vl-grid" vl-cols="12">
           <header vl-col-span="5">
-            <p class="eyebrow">Folio VI · Begin</p>
+            <p class="eyebrow">Folio VII · Begin</p>
             <h2 id="start-title" class="section-title">Begin with the grid.</h2>
             <p class="lead">One stylesheet, two attributes. No framework and no build step.</p>
             <div class="actions">
