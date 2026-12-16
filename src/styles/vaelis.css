@@ -85,6 +85,7 @@
 }
 .vl-container[container-type='full-bleed'] {
 	--max-width: 100%;
+	width: 100%;
 	margin-inline: 0;
 	padding-inline: calc(var(--grid-container-offset) / 2);
 }
@@ -490,8 +491,10 @@
 }
 
 [vl-debug].vl-grid > [vl-col-span]::after,
-[vl-debug] .vl-grid > [vl-col-span]::after {
-	content: attr(vl-col-span) ' / 12';
+[vl-debug] .vl-grid > [vl-col-span]::after,
+[vl-debug].vl-grid > [vl-subgrid]::after,
+[vl-debug] .vl-grid > [vl-subgrid]::after {
+	content: 'span ' attr(vl-col-span);
 	position: absolute;
 	top: 4px;
 	right: 4px;
@@ -508,8 +511,23 @@
 	letter-spacing: 0.02em;
 }
 
-[vl-debug].vl-grid > [vl-subgrid]::after,
-[vl-debug] .vl-grid > [vl-subgrid]::after {
+[vl-debug].vl-grid:where([vl-cols='12'], :not([vl-cols])) > [vl-col-span]:where(:not([vl-col-span='custom']))::after,
+[vl-debug] .vl-grid:where([vl-cols='12'], :not([vl-cols])) > [vl-col-span]:where(:not([vl-col-span='custom']))::after {
+	content: attr(vl-col-span) ' / 12';
+}
+
+[vl-debug].vl-grid > [vl-subgrid]:where(:not([vl-col-span]))::after,
+[vl-debug] .vl-grid > [vl-subgrid]:where(:not([vl-col-span]))::after {
+	content: 'subgrid';
+}
+
+[vl-debug].vl-grid > [vl-subgrid][vl-col-span]::after,
+[vl-debug] .vl-grid > [vl-subgrid][vl-col-span]::after {
+	content: 'span ' attr(vl-col-span) ' · subgrid';
+}
+
+[vl-debug].vl-grid:where([vl-cols='12'], :not([vl-cols])) > [vl-subgrid][vl-col-span]:where(:not([vl-col-span='custom']))::after,
+[vl-debug] .vl-grid:where([vl-cols='12'], :not([vl-cols])) > [vl-subgrid][vl-col-span]:where(:not([vl-col-span='custom']))::after {
 	content: attr(vl-col-span) ' / 12 · subgrid';
 }
 
@@ -562,6 +580,18 @@
 	.vl-composition[vl-collapse='sm'] > .vl-grid > [vl-offset] {
 		grid-column-start: auto;
 	}
+	:is([vl-debug].vl-composition, [vl-debug] .vl-composition)[vl-collapse='sm'] > .vl-grid > [vl-col-span]::after,
+	.vl-composition[vl-collapse='sm'] > [vl-debug].vl-grid > [vl-col-span]::after {
+		content: '1 / 1 (declared ' attr(vl-col-span) ')';
+	}
+	:is([vl-debug].vl-composition, [vl-debug] .vl-composition)[vl-collapse='sm'] > .vl-grid > [vl-subgrid][vl-col-span]::after,
+	.vl-composition[vl-collapse='sm'] > [vl-debug].vl-grid > [vl-subgrid][vl-col-span]::after {
+		content: '1 / 1 (declared ' attr(vl-col-span) ') · subgrid';
+	}
+	:is([vl-debug].vl-composition, [vl-debug] .vl-composition)[vl-collapse='sm'] > .vl-grid > [vl-offset]::before,
+	.vl-composition[vl-collapse='sm'] > [vl-debug].vl-grid > [vl-offset]::before {
+		content: 'offset ' attr(vl-offset) ' (collapsed)';
+	}
 }
 
 /* default & md (48rem) collapse */
@@ -582,6 +612,18 @@
 	.vl-composition:not([vl-collapse='sm']):not([vl-collapse='lg']):not([vl-collapse='none']) > .vl-grid > [vl-offset] {
 		grid-column-start: auto;
 	}
+	:is([vl-debug].vl-composition, [vl-debug] .vl-composition):not([vl-collapse='sm']):not([vl-collapse='lg']):not([vl-collapse='none']) > .vl-grid > [vl-col-span]::after,
+	.vl-composition:not([vl-collapse='sm']):not([vl-collapse='lg']):not([vl-collapse='none']) > [vl-debug].vl-grid > [vl-col-span]::after {
+		content: '1 / 1 (declared ' attr(vl-col-span) ')';
+	}
+	:is([vl-debug].vl-composition, [vl-debug] .vl-composition):not([vl-collapse='sm']):not([vl-collapse='lg']):not([vl-collapse='none']) > .vl-grid > [vl-subgrid][vl-col-span]::after,
+	.vl-composition:not([vl-collapse='sm']):not([vl-collapse='lg']):not([vl-collapse='none']) > [vl-debug].vl-grid > [vl-subgrid][vl-col-span]::after {
+		content: '1 / 1 (declared ' attr(vl-col-span) ') · subgrid';
+	}
+	:is([vl-debug].vl-composition, [vl-debug] .vl-composition):not([vl-collapse='sm']):not([vl-collapse='lg']):not([vl-collapse='none']) > .vl-grid > [vl-offset]::before,
+	.vl-composition:not([vl-collapse='sm']):not([vl-collapse='lg']):not([vl-collapse='none']) > [vl-debug].vl-grid > [vl-offset]::before {
+		content: 'offset ' attr(vl-offset) ' (collapsed)';
+	}
 }
 
 /* lg (64rem) collapse */
@@ -601,6 +643,18 @@
 	}
 	.vl-composition[vl-collapse='lg'] > .vl-grid > [vl-offset] {
 		grid-column-start: auto;
+	}
+	:is([vl-debug].vl-composition, [vl-debug] .vl-composition)[vl-collapse='lg'] > .vl-grid > [vl-col-span]::after,
+	.vl-composition[vl-collapse='lg'] > [vl-debug].vl-grid > [vl-col-span]::after {
+		content: '1 / 1 (declared ' attr(vl-col-span) ')';
+	}
+	:is([vl-debug].vl-composition, [vl-debug] .vl-composition)[vl-collapse='lg'] > .vl-grid > [vl-subgrid][vl-col-span]::after,
+	.vl-composition[vl-collapse='lg'] > [vl-debug].vl-grid > [vl-subgrid][vl-col-span]::after {
+		content: '1 / 1 (declared ' attr(vl-col-span) ') · subgrid';
+	}
+	:is([vl-debug].vl-composition, [vl-debug] .vl-composition)[vl-collapse='lg'] > .vl-grid > [vl-offset]::before,
+	.vl-composition[vl-collapse='lg'] > [vl-debug].vl-grid > [vl-offset]::before {
+		content: 'offset ' attr(vl-offset) ' (collapsed)';
 	}
 }
 

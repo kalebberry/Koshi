@@ -39,11 +39,11 @@ const PINNED_UNIX_TIME = 1704067200; // 2024-01-01T00:00:00Z
 const PINNED_DOS_TIME = 0;
 const PINNED_DOS_DATE = ((2024 - 1980) << 9) | (1 << 5) | 1;
 
-// Core CSS Integrity Baselines (re-pinned deliberately when the kos- prefix was renamed to vl-; the layout rules themselves are unchanged)
-// 1. Canonical Source LF Hash (16,842 bytes after the vl- rename and Vaelis rebrand; previously 17,132 bytes)
-const CANONICAL_SOURCE_LF_HASH = '0b5ad6b576ec94c911b1ce5739fa508a47eeefa9da676ef29dfccd0b63bfc06e';
-// 2. Distribution Asset Baseline (17,467 bytes, CRLF, after the vl- rename and Vaelis rebrand; the published v0.2.0 asset was 17,757 bytes)
-const PUBLISHED_DISTRIBUTION_BASELINE_HASH = 'e05dd8fc575aac2a40ec2af92c17017b8fb83df7aa338bae7722455cc8f629ad';
+// Core CSS Integrity Baselines (re-pinned for Phase C1 Core correctness fixes: full-bleed width + debug visualizer accuracy)
+// 1. Canonical Source LF Hash (20,410 bytes)
+const CANONICAL_SOURCE_LF_HASH = '4461805379169bd4a773dfbd2fc3aae52f61e10e82e7878f218bc8908c6862eb';
+// 2. Distribution Asset Baseline (21,089 bytes, CRLF)
+const PUBLISHED_DISTRIBUTION_BASELINE_HASH = '5004284d989e0a82d94e1a63e20d2f9dc124508f7a780ba2b8cb0d755d28aa7b';
 
 console.log('\n=== Vaelis Distribution Packaging Pipeline ===\n');
 
@@ -114,7 +114,7 @@ if (verifiedPubHash !== PUBLISHED_DISTRIBUTION_BASELINE_HASH || verifiedDistHash
   console.error(`[!] ERROR: Distributed Core CSS does not match published baseline (${PUBLISHED_DISTRIBUTION_BASELINE_HASH})!`);
   process.exit(1);
 }
-console.log(`   [✓] Published Core v0.2.0 distribution baseline verified: ${verifiedDistHash} (17,467 bytes)`);
+console.log(`   [✓] Published Core v0.2.0 distribution baseline verified: ${verifiedDistHash} (21,089 bytes)`);
 
 // 3. Build Standalone Distribution Archives (Deterministic & Cross-Platform)
 console.log('\n3. Building standalone distribution archives...');
