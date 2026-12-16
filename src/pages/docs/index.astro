@@ -199,28 +199,41 @@ const toc = [{"id":"thinking","label":"Thinking in Vaelis"},{"id":"system","labe
         <section id="ai-skill">
           <span class="eyebrow">OPTIONAL · AGENT SKILL</span>
           <h2>Using Vaelis with AI</h2>
-          <p>Vaelis works on its own with plain HTML and CSS. If you also build with an AI coding assistant, you can install the optional Vaelis agent skill—a small set of plain-text guides that teach agents Vaelis’s attributes, layout rules and design principles.</p>
+          <p><strong>Vaelis Core and the Vaelis Agent Skill are separate.</strong> Vaelis Core is a standalone, dependency-free CSS composition system—you do not need AI or JavaScript to use it. The Agent Skill is optional development-time guidance that helps AI coding tools write valid <code>vl-*</code> markup and reason about layout choices. Installing the skill does not install <code>vaelis.css</code> in your project.</p>
 
-          <h3>What the skill helps agents do</h3>
+          <h3>How the skill works with Vaelis</h3>
+          <p>Structure enables creativity; it should never dictate it. The skill separates three kinds of guidance:</p>
           <ul>
-            <li><strong>Follow the rules:</strong> Use valid <code>vl-*</code> attributes and keep layouts contained, aligned and in a logical reading order.</li>
-            <li><strong>Reason from content:</strong> Choose column counts, spacing and grouping based on your brief instead of repeating the same card grid.</li>
-            <li><strong>Explore and refine:</strong> For new pages, consider a few layout directions, inspect rendered desktop and mobile views when browser tools are available, and refine the result.</li>
+            <li><strong>Technical laws (strict):</strong> Engineering constraints for horizontal containment, Flexbox growth, Subgrid syntax and logical DOM reading order.</li>
+            <li><strong>Design principles (contextual):</strong> Guidance on hierarchy, spacing, rhythm and negative space—applied according to your content and brief.</li>
+            <li><strong>Examples (possibilities):</strong> Starting points rather than prescribed formulas. Native CSS remains available whenever Vaelis primitives are not the right fit.</li>
           </ul>
+          <p>Your own design direction and project guidelines always take priority over skill recommendations. Using Vaelis or its skill does not automatically guarantee creative, accessible or production-ready results—always inspect and test the rendered output.</p>
 
-          <h3>Install the skill</h3>
-          <p>Download the skill package and unzip the <code>vaelis/</code> folder into the skills directory for your tool (or copy <code>skills/vaelis/</code> directly from the repository):</p>
+          <h3>Getting started</h3>
+          <ol>
+            <li><strong>Add Vaelis Core CSS:</strong> Link or import <code>vaelis.css</code> in your project as shown in <a href="#installation">Installation &amp; cascade layers</a>.</li>
+            <li><strong>Install the skill (optional):</strong> Download the archive below and place the extracted <code>vaelis/</code> folder in your tool’s skills directory (or copy <code>skills/vaelis/</code> from the repository).</li>
+            <li><strong>Activate the skill:</strong> Explicitly ask your agent to use the Vaelis skill when starting a layout task.</li>
+            <li><strong>Start with content and intent:</strong> Describe what the page needs to communicate, then review the rendered desktop and mobile views together.</li>
+          </ol>
+
           <div class="actions">
             <a class="action action-primary" href="/downloads/vaelis-skill-v0.1.0.zip" download="vaelis-skill-v0.1.0.zip">Download skill (.zip) ↓</a>
             <a class="action action-outline" href="/downloads/vaelis-skill-v0.1.0.tar.gz" download="vaelis-skill-v0.1.0.tar.gz">Download (.tar.gz) ↓</a>
           </div>
+
+          <h3>Installation directories by tool</h3>
+          <p>Each AI coding tool discovers skills from its own directories. Where multiple paths are supported, recommended paths are listed first alongside compatibility paths. Check your tool’s official documentation for the latest conventions.</p>
           <table>
-            <caption class="visually-hidden">Skill installation paths by AI coding tool</caption>
+            <caption class="visually-hidden">Vaelis Agent Skill installation directories, activation methods and official documentation by tool</caption>
             <thead>
               <tr>
                 <th scope="col">Tool</th>
                 <th scope="col">Project path</th>
-                <th scope="col">Global path</th>
+                <th scope="col">User-level path</th>
+                <th scope="col">Explicit activation</th>
+                <th scope="col">Official docs</th>
               </tr>
             </thead>
             <tbody>
@@ -228,32 +241,47 @@ const toc = [{"id":"thinking","label":"Thinking in Vaelis"},{"id":"system","labe
                 <td><strong>Claude Code</strong></td>
                 <td><code>.claude/skills/vaelis/</code></td>
                 <td><code>~/.claude/skills/vaelis/</code></td>
+                <td>Run <code>/vaelis</code> or request it in your prompt</td>
+                <td><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Claude Code&nbsp;↗</a></td>
               </tr>
               <tr>
                 <td><strong>Cursor</strong></td>
-                <td><code>.cursor/skills/vaelis/</code> or <code>.agents/skills/vaelis/</code></td>
-                <td>Reference <code>@SKILL.md</code> in Composer</td>
+                <td><code>.cursor/skills/vaelis/</code><br /><span class="docs-small-note">Compat: <code>.agents/skills/vaelis/</code></span></td>
+                <td><code>~/.cursor/skills/vaelis/</code><br /><span class="docs-small-note">Compat: <code>~/.agents/skills/vaelis/</code></span></td>
+                <td>Type <code>/vaelis</code> in Agent chat</td>
+                <td><a href="https://cursor.com/docs/context/skills" target="_blank" rel="noopener noreferrer">Cursor&nbsp;↗</a></td>
               </tr>
               <tr>
                 <td><strong>OpenAI Codex</strong></td>
                 <td><code>.agents/skills/vaelis/</code></td>
-                <td><code>~/.codex/skills/vaelis/</code></td>
+                <td><code>~/.agents/skills/vaelis/</code><br /><span class="docs-small-note">Or <code>$CODEX_HOME/skills/vaelis/</code></span></td>
+                <td>Mention the skill or select it in Codex</td>
+                <td><a href="https://developers.openai.com/codex/skills" target="_blank" rel="noopener noreferrer">Codex&nbsp;↗</a></td>
               </tr>
               <tr>
                 <td><strong>Google Antigravity</strong></td>
-                <td><code>skills/vaelis/</code> or <code>.agents/skills/vaelis/</code></td>
+                <td><code>.agents/skills/vaelis/</code><br /><span class="docs-small-note">Compat: <code>skills/vaelis/</code></span></td>
                 <td><code>~/.gemini/config/skills/vaelis/</code></td>
+                <td>Request the Vaelis skill in your prompt</td>
+                <td><a href="https://antigravity.google/docs/skills" target="_blank" rel="noopener noreferrer">Antigravity&nbsp;↗</a></td>
               </tr>
             </tbody>
           </table>
-          <p class="docs-small-note">Once installed, the tool reads <code>SKILL.md</code> as an index and loads only the guides needed for your task. Your own project instructions always take priority.</p>
 
-          <h3>Prompting with intent</h3>
-          <p>Describe your content, audience and priorities instead of prescribing fixed column splits. For example:</p>
-          <pre><code>{`Build a responsive exhibition page using Vaelis:
-- Open with a wide architectural photograph and a short title block.
-- Follow with a narrow reading column for the curatorial note.
-- Add a five-column unboxed schedule below with clear spacing between sections.
-- Check that everything stacks cleanly down to 320px without horizontal overflow.`}</code></pre>
+          <h3>Activating the skill</h3>
+          <p>Automatic skill discovery and activation depend on each tool’s capabilities and configuration, so do not assume the skill will activate on its own. Request it explicitly when you want the agent to follow Vaelis’s rules and composition workflow:</p>
+          <pre style="white-space: pre-wrap; padding-top: 2.5rem;"><code style="white-space: pre-wrap;">{`Use the Vaelis skill to design the layout for this page, using the vaelis.css stylesheet already linked in the project.`}</code></pre>
+
+          <h3>Example prompt (illustrative, not a template)</h3>
+          <p>Focus on content, audience and spatial intent rather than prescribing fixed column counts. This example is one possibility—adapt your prompt to your own project:</p>
+          <pre style="white-space: pre-wrap; padding-top: 2.5rem;"><code style="white-space: pre-wrap;">{`Design a responsive exhibition website using Vaelis.
+
+Create an immersive opening that emphasizes architectural photography, followed by an intimate reading experience for the curatorial introduction.
+
+Give the exhibition schedule a distinct visual rhythm without making every section feel like a collection of cards.
+
+Explore different spatial arrangements before settling on a composition. Let the content determine the proportions, hierarchy and spacing.
+
+Inspect the rendered composition at desktop and mobile sizes, and refine it where necessary. Explain any validation you could not perform.`}</code></pre>
         </section>
 </DocsLayout>
