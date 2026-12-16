@@ -299,8 +299,8 @@ async function copy(type: 'html' | 'css' | 'both') {
 										<template v-if="block.kind === 'card'">
 											<div class="sample-card" :vl-subgrid="block.subgrid || undefined">
 												<span class="card-eyebrow">{{ block.cardData?.eyebrow || 'Feature ' + (blockIndex + 1) }}</span>
-												<h4 class="card-title">{{ block.cardData?.title || block.title || 'Harmonized Track' }}</h4>
-												<p class="card-desc">{{ block.cardData?.description || block.text || 'Card body copy snaps to shared row tracks across columns.' }}</p>
+												<h4 class="card-title">{{ block.cardData?.title || block.title || 'Aligned content' }}</h4>
+												<p class="card-desc">{{ block.cardData?.description || block.text || 'Shared rows keep card content aligned.' }}</p>
 												<div class="card-action">
 													<span class="card-link">{{ block.cardData?.cta || 'Explore Specimen →' }}</span>
 												</div>
@@ -337,7 +337,7 @@ async function copy(type: 'html' | 'css' | 'both') {
 											<div class="sample-copy">
 												<span class="overline">{{ block.subtitle || 'Editorial study' }}</span>
 												<h3>{{ block.title || 'Space shapes the story.' }}</h3>
-												<p>{{ block.text || 'Every composition begins with proportion, rhythm, and a considered relationship between elements.' }}</p>
+												<p>{{ block.text || 'Explore how size, spacing and placement shape a layout.' }}</p>
 											</div>
 										</template>
 									</template>
@@ -362,7 +362,7 @@ async function copy(type: 'html' | 'css' | 'both') {
 			<div class="export-bar">
 				<div>
 					<span class="overline">03 / TAKE IT TO PRODUCTION</span>
-					<p>Copy the Vaelis structure and drop it straight into your client project or template.</p>
+					<p>Copy the HTML and CSS to use this layout in your project.</p>
 				</div>
 				<div class="export-buttons">
 					<button type="button" class="button" @click="showCode = !showCode">

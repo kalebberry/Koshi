@@ -2,11 +2,11 @@
 import DocsLayout from '../../layouts/DocsLayout.astro';
 const toc = [{"id":"thinking","label":"Thinking in Vaelis"},{"id":"system","label":"Understanding the system"},{"id":"installation","label":"Installation & cascade layers"}];
 ---
-<DocsLayout title="Documentation" description="Start with Vaelis: the spatial thinking behind it, how the twelve-track system works, and how to install it with cascade layers." slug="start" toc={toc}>
+<DocsLayout title="Documentation" description="Learn how to choose a layout, use Vaelis and install the stylesheet." slug="start" toc={toc}>
   <Fragment slot="head">
       <span class="eyebrow">Documentation · 1 of 4</span>
       <h1 class="display">Start here.</h1>
-      <p class="lead">The essentials of Vaelis's framework-independent CSS grid. Designed to be understood, copied, and adapted.</p>
+      <p class="lead">Learn the basics of Vaelis and build your first layout with plain HTML and CSS.</p>
       <div class="actions">
         <a class="action action-primary" href="/downloads/vaelis.css" download="vaelis.css">Download vaelis.css ↓</a>
         <a class="action action-outline" href="https://github.com/kalebberry/koshi">Source on GitHub ↗</a>
@@ -15,7 +15,7 @@ const toc = [{"id":"thinking","label":"Thinking in Vaelis"},{"id":"system","labe
         <div class="tutorial-banner-content">
           <span class="eyebrow">Step-by-step tutorial</span>
           <h2>Building an Editorial Website with Vaelis</h2>
-          <p>Follow a hands-on walkthrough that constructs an editorial journal from scratch, from fluid mastheads and multi-row magazine spreads to subgrid card baselines.</p>
+          <p>Build a responsive online publication step by step, from its opening section to aligned article cards.</p>
         </div>
         <a class="action action-primary" href="/docs/tutorial/">Start tutorial →</a>
       </div>
@@ -23,46 +23,46 @@ const toc = [{"id":"thinking","label":"Thinking in Vaelis"},{"id":"system","labe
         <section id="thinking">
           <span class="eyebrow">SPATIAL INTENT / START HERE</span>
           <h2>Thinking in Vaelis</h2>
-          <p>Start with spatial intent, not class names. Ask five questions to choose the right primitive. The container is the spatial foundation of the four architectural pillars, not a fifth pillar.</p>
+          <p>Start with the layout you need, then choose the CSS feature that fits. These five questions will help.</p>
           <div class="docs-examples">
             <div class="docs-example">
               <div class="docs-example-top"><span>01 / BOUNDARIES</span><strong>Container</strong></div>
               <h3>How much space do I have?</h3>
-              <p>Use <code>.vl-container</code>. Set centered, fluid content boundaries and a maximum width.</p>
+              <p>Use <code>.vl-container</code>. Center your content and control how wide it can grow.</p>
               <div style="border:1px dashed currentColor;padding-block:.75rem"><div class="vl-container" style="--container-max-width-default:75%"><div class="docs-block">CONTENT</div></div></div>
               <p><a href="/docs/layout/#containers">Explore Container →</a></p>
             </div>
             <div class="docs-example">
               <div class="docs-example-top"><span>02 / CONTEXT</span><strong>Composition</strong></div>
               <h3>How should I adapt to that space?</h3>
-              <p>Use <code>.vl-composition</code>. Stack direct child grids based on local width, not the viewport.</p>
+              <p>Use <code>.vl-composition</code>. Let grids inside a composition stack based on the composition’s width, not the browser window.</p>
               <div class="vl-grid" style="--vl-grid-min-item-size:8rem;--vl-gutter:.5rem"><div><div class="vl-grid docs-block-grid" vl-cols="3" style="--vl-gutter:.25rem"><div vl-col-span="2" class="docs-block">A</div><div vl-col-span="1" class="docs-block docs-block--light">B</div></div><p class="docs-small-note">Wide arrangement (schematic)</p></div><div class="vl-composition" vl-collapse="sm" style="max-width:12rem"><div class="vl-grid docs-block-grid" vl-cols="3"><div vl-col-span="2" class="docs-block">A</div><div vl-col-span="1" class="docs-block docs-block--light">B</div></div><p class="docs-small-note">Narrow context (live)</p></div></div>
               <p><a href="/docs/responsive/#responsive">Explore Composition →</a></p>
             </div>
             <div class="docs-example">
               <div class="docs-example-top"><span>03 / STRUCTURE</span><strong>Grid</strong></div>
               <h3>How should I organize that space?</h3>
-              <p>Use <code>.vl-grid</code>. Define deliberate track relationships and asymmetric layouts.</p>
+              <p>Use <code>.vl-grid</code>. Arrange content into rows and columns, and control its placement.</p>
               <div class="vl-grid docs-block-grid" vl-cols="3" style="--vl-gutter:.25rem"><div vl-col-span="2" class="docs-block">2</div><div vl-col-span="1" class="docs-block docs-block--light">1</div></div>
               <p><a href="/docs/layout/#columns">Explore Grid →</a></p>
             </div>
             <div class="docs-example">
               <div class="docs-example-top"><span>04 / FLOW</span><strong>Flexbox</strong></div>
               <h3>How should content flow through that space?</h3>
-              <p>Use <code>.vl-flex-grid</code>. Distribute and wrap items naturally. Explicit numeric spans preserve empty space unless growth is opted into.</p>
+              <p>Use <code>.vl-flex-grid</code>. Let items wrap naturally. Give items a specific share of the row to preserve empty space unless you enable growth.</p>
               <div class="vl-flex-grid" style="--vl-grid-min-item-size:5rem;--vl-gutter:.25rem"><div class="docs-block">A</div><div class="docs-block docs-block--light">B</div><div class="docs-block">C</div></div>
               <p><a href="/docs/layout/#flex">Explore Flexbox →</a></p>
             </div>
             <div class="docs-example">
               <div class="docs-example-top"><span>05 / ALIGNMENT</span><strong>Subgrid</strong></div>
               <h3>How should nested content align within that space?</h3>
-              <p>Use <code>vl-subgrid</code>. Inherit parent tracks when nested components need shared alignment.</p>
+              <p>Use <code>vl-subgrid</code>. Align nested content with the parent grid’s rows or columns.</p>
               <div class="vl-grid" vl-cols="2" style="--vl-gutter:.5rem"><div vl-col-span="1" vl-row-span="3" vl-subgrid="rows"><div class="docs-block">Title</div><p>Short copy.</p><div class="docs-block docs-block--light">Action</div></div><div vl-col-span="1" vl-row-span="3" vl-subgrid="rows"><div class="docs-block">Title</div><p>Longer copy that wraps onto additional lines.</p><div class="docs-block docs-block--light">Action</div></div></div>
               <p><a href="/docs/layout/#subgrid">Explore Subgrid →</a></p>
             </div>
           </div>
           <h3>Container or composition?</h3>
-          <p><strong>Container sets boundaries; composition establishes responsive context.</strong> A container does not activate container queries. A composition does not impose a page maximum width. Use both when you need both responsibilities, or use <code>.vl-cq</code> for custom query context without automatic composition stacking.</p>
+          <p><strong>A container controls content width. A composition controls how a layout adapts to its available space.</strong> Use them together or independently. A container alone does not enable container queries, and a composition does not set a maximum width. Use <code>.vl-cq</code> for your own container queries without automatic stacking.</p>
           <ul>
             <li>Centered reading column: container only.</li>
             <li>Full-bleed responsive editorial grid: composition + grid.</li>
@@ -95,7 +95,7 @@ const toc = [{"id":"thinking","label":"Thinking in Vaelis"},{"id":"system","labe
         <section id="system" class="docs-system">
           <span class="eyebrow">01 / THE FOUNDATION</span>
           <h2>Understanding the system</h2>
-          <p>Think of a row as twelve equal parts. A block takes a share of that row: <strong>6 + 6</strong> makes two halves, <strong>8 + 4</strong> makes a main area and sidebar, and <strong>4 + 4 + 4</strong> makes three equal columns. Vaelis accounts for the space between blocks using CSS Grid's native gaps.</p>
+          <p>For a twelve-column grid, think of the available width as twelve equal tracks. A block takes a share of that row: <strong>6 + 6</strong> makes two halves, <strong>8 + 4</strong> makes a main area and sidebar, and <strong>4 + 4 + 4</strong> makes three equal columns. Vaelis accounts for the space between blocks using CSS Grid's native gaps.</p>
           <div class="docs-twelve" aria-label="Twelve equal columns">
             {Array.from({ length: 12 }, (_, i) => <span>{String(i + 1).padStart(2, '0')}</span>)}
           </div>
@@ -181,7 +181,7 @@ const toc = [{"id":"thinking","label":"Thinking in Vaelis"},{"id":"system","labe
   <article>Card two</article>
   <article>Card three</article>
 </div>`}</code></pre>
-          <p class="docs-small-note">Use automatic grids for flexible collections; use spans for deliberate 12-part compositions. Both are plain CSS.</p>
+          <p class="docs-small-note">Use automatic grids for flexible collections; use spans to control how much of a grid each item occupies. Both are plain CSS.</p>
         </section>
         <section id="installation">
           <h2>Installation & cascade layers</h2>
@@ -189,7 +189,7 @@ const toc = [{"id":"thinking","label":"Thinking in Vaelis"},{"id":"system","labe
           <pre><code>{`<link rel="stylesheet" href="/downloads/vaelis.css" />`}</code></pre>
           <p>For an Astro project, you can instead import the source stylesheet directly from <code>src/styles/vaelis.css</code>. The Composition Lab itself uses Vue, but the grid system does not.</p>
           <h3>Cascade Layer Integration</h3>
-          <p>Vaelis's rules are enclosed in <code>@layer vl-grid</code>. This allows modern web applications using CSS cascade layers to integrate Vaelis into their layer priority hierarchy with zero specificity conflicts:</p>
+          <p>Vaelis's rules are enclosed in <code>@layer vl-grid</code>. This lets you control where Vaelis sits in your CSS cascade. For example:</p>
           <pre><code>{`/* Define your application's cascade layer order */
 @layer reset, vl-grid, components, utilities;
 

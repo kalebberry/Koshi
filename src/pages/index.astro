@@ -4,7 +4,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
 <SiteLayout
   title="Structure with intention"
-  description="Vaelis is an open-source CSS composition system that helps humans and AI create expressive, responsive layouts without limiting creativity."
+  description="Vaelis is an open-source CSS layout system with optional guidance for AI coding agents."
 >
   <div class="shell home">
     <!-- SHEET 01 · Hero: copy beside the animated plan drawing (all CSS, no images) -->
@@ -15,15 +15,14 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             <p class="eyebrow">An open-source composition system</p>
             <h1 class="display" id="hero-title">Structure, drawn in starlight.</h1>
             <p class="lead">
-              Vaelis is an open-source CSS composition system that helps humans and AI create
-              expressive, responsive layouts without limiting creativity.
+              Build responsive layouts with modern CSS. Explore new ideas with optional guidance for AI coding agents.
             </p>
             <div class="actions">
               <a class="action action-primary" href="/docs/">Get started ↗</a>
               <a class="action action-outline" href="/downloads/vaelis.css" download="vaelis.css">Download CSS ↓</a>
             </div>
             <ul class="hero-facts" aria-label="Vaelis in numbers">
-              <li><b>0 KB</b><span>JavaScript at runtime</span></li>
+              <li><b>0 KB</b><span>JavaScript in the CSS core</span></li>
               <li><b>3.5 KB</b><span>gzipped, one file</span></li>
               <li><b>72</b><span>compositions in the Lab</span></li>
             </ul>
@@ -34,7 +33,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
               aria-pressed="false"
             >
               <span class="toggle-icon" aria-hidden="true">⊞</span>
-              <span class="toggle-text">Toggle 12-Track Lattice</span>
+              <span class="toggle-text">Toggle grid guides</span>
             </button>
           </div>
 
@@ -79,18 +78,17 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <div class="vl-grid" vl-cols="12">
           <header class="system-side" vl-col-span="4">
             <p class="eyebrow">Folio II · The system</p>
-            <h2 id="system-title" class="section-title">Twelve tracks beneath everything.</h2>
+            <h2 id="system-title" class="section-title">Make space for your ideas.</h2>
             <p class="lead">
-              Divide twelve tracks into deliberate proportions, then narrow the preview to watch
-              native container queries reflow the layout.
+              Choose how to divide the grid. Change the preview width to see how the layout adapts.
             </p>
             <div class="ratio-selector-container" data-ratio-selector>
               <span class="ratio-selector-label" id="ratio-label">Proportion</span>
               <div class="ratio-pills" role="group" aria-labelledby="ratio-label">
                 <button type="button" class="ratio-pill" data-ratio="8-4" aria-pressed="true">8 + 4 · Editorial</button>
                 <button type="button" class="ratio-pill" data-ratio="7-5" aria-pressed="false">7 + 5 · Asymmetric</button>
-                <button type="button" class="ratio-pill" data-ratio="4-4-4" aria-pressed="false">4 + 4 + 4 · Triptych</button>
-                <button type="button" class="ratio-pill" data-ratio="6-6" aria-pressed="false">6 + 6 · Diptych</button>
+                <button type="button" class="ratio-pill" data-ratio="4-4-4" aria-pressed="false">4 + 4 + 4 · Three columns</button>
+                <button type="button" class="ratio-pill" data-ratio="6-6" aria-pressed="false">6 + 6 · Equal split</button>
                 <button type="button" class="ratio-pill" data-ratio="3-6-3" aria-pressed="false">3 + 6 + 3 · Centered</button>
               </div>
             </div>
@@ -145,23 +143,23 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <header vl-col-span="7">
             <p class="eyebrow">Folio III · Primitives</p>
             <h2 id="ideas-title" class="section-title">Four arts, one lattice.</h2>
-            <p class="lead">Each is a native CSS feature with one job. Vaelis gives them a shared vocabulary so they compose instead of compete.</p>
+            <p class="lead">Four native CSS features work together to make responsive layouts easier to build.</p>
           </header>
         </div>
         <div class="vl-grid pillars" vl-cols="12">
           <article class="pillar" vl-col-span="3" vl-row-span="3" vl-subgrid="rows">
             <div><span class="pillar-no">01 · Architecture</span><h3>Grid</h3></div>
-            <p>Deliberate, two-dimensional structure: twelve tracks, asymmetric spans and offsets that never collide.</p>
+            <p>Arrange content in rows and columns. Control how much space each item occupies and where it starts.</p>
             <code>.vl-grid · vl-col-span</code>
           </article>
           <article class="pillar" vl-col-span="3" vl-row-span="3" vl-subgrid="rows">
             <div><span class="pillar-no">02 · Flow</span><h3>Flexbox</h3></div>
-            <p>Content-driven distribution. Explicit spans keep their proportion, so empty space stays intentional.</p>
+            <p>Let items wrap naturally, or give them a specific share of the row and preserve unused space.</p>
             <code>.vl-flex-grid · vl-grow</code>
           </article>
           <article class="pillar" vl-col-span="3" vl-row-span="3" vl-subgrid="rows">
             <div><span class="pillar-no">03 · Alignment</span><h3>Subgrid</h3></div>
-            <p>Nested cards share their parent's rows, so headings, copy and actions line up across a whole row.</p>
+            <p>Align headings, text and buttons across cards, even when their content lengths differ.</p>
             <code>vl-subgrid="rows"</code>
           </article>
           <article class="pillar" vl-col-span="3" vl-row-span="3" vl-subgrid="rows">
@@ -181,7 +179,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <header vl-col-span="8">
             <p class="eyebrow">Folio IV · Plates</p>
             <h2 id="plates-title" class="section-title">Proportions that breathe.</h2>
-            <p class="lead">Three archetypes, built live with the library, responding to the space around them.</p>
+            <p class="lead">Three working examples that adapt to the space around them.</p>
           </header>
           <div class="plates-link" vl-col-span="4">
             <a class="action action-outline" href="/lab/">Browse all 72 compositions ↗</a>
@@ -195,7 +193,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <div class="plate-caption" vl-col-span="3">
             <span class="plate-no">Plate 01 · Cinema</span>
             <h3 id="plate-1">An asymmetric hero</h3>
-            <p>Seven tracks of story beside five of image. Read it as a lead, not a layout.</p>
+            <p>A wider text column gives the story more space, while a smaller column holds the image.</p>
             <code class="plate-code">vl-col-span="7" + "5"</code>
           </div>
           <div class="plate-stage vl-composition" vl-col-span="9">
@@ -221,23 +219,23 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             <div class="vl-grid specimen-bento" vl-cols="12">
               <div class="bento-hero" vl-col-span="8" vl-row-span="2">
                 <span class="mini-tag">Primary anchor · span 8 × 2</span>
-                <h4>Modular harmony through 2D grid cells</h4>
-                <p>Rows combine with column spans without negative-margin gymnastics.</p>
+                <h4>One grid, multiple rows</h4>
+                <p>Let elements span rows and columns without extra positioning.</p>
               </div>
               <div class="bento-card" vl-col-span="4">
                 <span class="metric-num">2 rows</span>
-                <span class="metric-desc">Auto-placed beside anchor</span>
+                <span class="metric-desc">Placed beside the large tile</span>
               </div>
               <div class="bento-card" vl-col-span="4">
                 <span class="metric-num">4 / 12</span>
-                <span class="metric-desc">Companion track</span>
+                <span class="metric-desc">Supporting tile</span>
               </div>
             </div>
           </div>
           <div class="plate-caption plate-caption-end" vl-col-span="4">
             <span class="plate-no">Plate 02 · Bento</span>
             <h3 id="plate-2">A multi-row mosaic</h3>
-            <p>One tile spans two rows; the others tuck beside it. No spacer elements.</p>
+            <p>One tile spans two rows, with two smaller tiles beside it. No spacer elements needed.</p>
             <code class="plate-code">vl-col-span="8" vl-row-span="2"</code>
           </div>
         </div>
@@ -249,7 +247,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <div class="plate-caption plate-caption-wide" vl-col-span="8">
             <span class="plate-no">Plate 03 · Subgrid</span>
             <h3 id="plate-3">Three cards, one baseline</h3>
-            <p>Titles, copy and actions share rows across all three, so nothing drifts when the text does.</p>
+            <p>Keep headings, text and actions aligned across all three cards, even when content lengths differ.</p>
             <code class="plate-code">vl-col-span="4" vl-row-span="4" vl-subgrid="rows"</code>
           </div>
           <div class="plate-stage vl-composition" vl-col-span="12">
@@ -287,9 +285,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             <p class="eyebrow">Folio V · Creative Intelligence</p>
             <h2 id="intel-title" class="section-title">Structure provides the foundation. Imagination determines the form.</h2>
             <p class="lead">
-              Fully usable without AI—and paired with an optional modular skill that helps coding
-              agents reason about proportion, rhythm, and rendered results instead of repeating
-              fixed templates.
+              Use Vaelis on your own or with an AI coding agent. Its optional skill helps agents explore layout ideas, review their work and refine the results.
             </p>
             <p class="intel-cadence" aria-label="Authoring cadence">
               <span>Explore</span>
@@ -306,31 +302,27 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             <li class="intel-row">
               <span class="intel-num" aria-hidden="true">I</span>
               <div class="intel-body">
-                <h3>Laws establish structural reliability</h3>
+                <h3>Laws keep layouts reliable</h3>
                 <p>
-                  Strict engineering invariants govern horizontal containment down to 320&nbsp;px,
-                  predictable flexbox growth, Subgrid track inheritance, and logical DOM reading order.
+                  Clear rules help layouts stay within their containers, keep items aligned and preserve a logical reading order.
                 </p>
               </div>
             </li>
             <li class="intel-row">
               <span class="intel-num" aria-hidden="true">II</span>
               <div class="intel-body">
-                <h3>Principles guide contextual decisions</h3>
+                <h3>Principles guide design</h3>
                 <p>
-                  Hierarchy, negative space, visual tension, and whole-page pacing are derived from
-                  the content and brief—never imposed as rigid aesthetic dogma.
+                  Use hierarchy, spacing and rhythm to make design decisions that suit your content.
                 </p>
               </div>
             </li>
             <li class="intel-row">
               <span class="intel-num" aria-hidden="true">III</span>
               <div class="intel-body">
-                <h3>Examples are possibilities, not templates</h3>
+                <h3>Examples open possibilities</h3>
                 <p>
-                  Non-12-column tracks, unboxed typography, container-width shifts, and symmetrical
-                  peer grids sit side by side so authors and agents can explore, critique rendered views,
-                  and refine with intent.
+                  Explore different grids, widths and ways to group content. Use the examples as a starting point, not a fixed template.
                 </p>
               </div>
             </li>
@@ -349,8 +341,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             <p class="eyebrow">Folio VI · Why Vaelis</p>
             <h2 id="paradigm-title" class="section-title">Put the old spellbook down.</h2>
             <p class="lead">
-              For over a decade, frontend teams wrestled with negative margins, percentage rounding bugs and
-              bloated utility classes. Vaelis is built for CSS Grid Level 2.
+              Modern CSS makes many older layout techniques unnecessary. Vaelis brings Grid, Flexbox, Subgrid and container queries together in one stylesheet.
             </p>
           </header>
         </div>
@@ -361,8 +352,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
           <thead>
             <tr>
               <th scope="col" class="th-aspect">Criterion</th>
-              <th scope="col" class="th-legacy">Legacy 12-column (2011–2020)</th>
-              <th scope="col" class="th-vaelis">Vaelis (CSS Grid Level 2)</th>
+              <th scope="col" class="th-legacy">Older layout techniques</th>
+              <th scope="col" class="th-vaelis">Vaelis (modern CSS)</th>
             </tr>
           </thead>
           <tbody>
@@ -371,13 +362,13 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                 <strong>Gutter management</strong>
                 <span>Spacing between column tracks</span>
               </th>
-              <td class="legacy-cell" data-label="Legacy">
+              <td class="legacy-cell" data-label="Older techniques">
                 <span class="status-cross" aria-hidden="true">✕</span>
-                Negative row margins (<code>margin: 0 -15px</code>) and column padding. Prone to horizontal scrollbar overflows.
+                Negative row margins (<code>margin: 0 -15px</code>) and column padding. Can require extra care to prevent horizontal overflow.
               </td>
               <td class="vaelis-cell" data-label="Vaelis">
                 <span class="status-check" aria-hidden="true">✓</span>
-                Native <code>gap: var(--vl-gutter)</code>. No negative margins and no outer overflow bugs.
+                Native <code>gap: var(--vl-gutter)</code>. No negative margins needed for grid gaps.
               </td>
             </tr>
             <tr>
@@ -385,9 +376,9 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                 <strong>Track precision</strong>
                 <span>Sub-pixel rendering on high-density displays</span>
               </th>
-              <td class="legacy-cell" data-label="Legacy">
+              <td class="legacy-cell" data-label="Older techniques">
                 <span class="status-cross" aria-hidden="true">✕</span>
-                Percentage widths (<code>33.333333%</code>, <code>8.333333%</code>) can drop a pixel and wrap on high-DPI viewports.
+                Percentage widths (<code>33.333333%</code>, <code>8.333333%</code>) can require careful sizing when combined with gaps.
               </td>
               <td class="vaelis-cell" data-label="Vaelis">
                 <span class="status-check" aria-hidden="true">✓</span>
@@ -399,9 +390,9 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                 <strong>Multi-row baseline sync</strong>
                 <span>Aligning buttons and headings across sibling cards</span>
               </th>
-              <td class="legacy-cell" data-label="Legacy">
+              <td class="legacy-cell" data-label="Older techniques">
                 <span class="status-cross" aria-hidden="true">✕</span>
-                Needs JavaScript plugins (for example <code>matchHeight.js</code>) or awkward fixed heights.
+                Often used fixed heights or JavaScript helpers such as <code>matchHeight.js</code>.
               </td>
               <td class="vaelis-cell" data-label="Vaelis">
                 <span class="status-check" aria-hidden="true">✓</span>
@@ -413,9 +404,9 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                 <strong>Negative space</strong>
                 <span>Offsets and empty tracks</span>
               </th>
-              <td class="legacy-cell" data-label="Legacy">
+              <td class="legacy-cell" data-label="Older techniques">
                 <span class="status-cross" aria-hidden="true">✕</span>
-                Fragile <code>offset-md-4</code> classes built on <code>margin-left: %</code> that break when items wrap.
+                Percentage-based margins such as <code>offset-md-4</code> require care when items wrap.
               </td>
               <td class="vaelis-cell" data-label="Vaelis">
                 <span class="status-check" aria-hidden="true">✓</span>
@@ -427,13 +418,13 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                 <strong>Weight and runtime</strong>
                 <span>What ships to the client</span>
               </th>
-              <td class="legacy-cell" data-label="Legacy">
+              <td class="legacy-cell" data-label="Older techniques">
                 <span class="status-cross" aria-hidden="true">✕</span>
-                50 KB to 150 KB of SCSS and JavaScript with thousands of utility classes and a pre-processor.
+                Some frameworks bundle utilities or JavaScript beyond layout. The size depends on the framework and build.
               </td>
               <td class="vaelis-cell" data-label="Vaelis">
                 <span class="status-check" aria-hidden="true">✓</span>
-                <strong>0 KB of JavaScript.</strong> About 3.5 KB of standard CSS that works in any framework.
+                <strong>No JavaScript required by the CSS core.</strong> Use the stylesheet independently of your application framework.
               </td>
             </tr>
           </tbody>
