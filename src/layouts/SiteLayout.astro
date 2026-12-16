@@ -71,16 +71,17 @@ const sheet = pathname === '/'
     </div>
 
     <!-- Site Header / Navigation -->
-    <header class="site-nav shell">
-      <a class="site-brand" href="/" aria-label="Vaelis home">
-        <strong>VAELIS</strong>
-      </a>
-      <nav aria-label="Primary">
-        <a href="/" aria-current={pathname === '/' ? 'page' : undefined}>Home</a>
-        <a href="/docs/" aria-current={pathname.startsWith('/docs') ? 'page' : undefined}>Documentation</a>
-        <a href="/lab/" aria-current={pathname.startsWith('/lab') ? 'page' : undefined}>Composition Lab</a>
-        <a href="https://github.com/kalebberry/koshi" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </nav>
+    <header class="site-header">
+      <div class="site-nav shell">
+        <a class="site-brand" href="/" aria-label="Vaelis home">
+          <strong>VAELIS</strong>
+        </a>
+        <nav aria-label="Primary">
+          <a href="/docs/" aria-current={pathname.startsWith('/docs') ? 'page' : undefined}>Documentation</a>
+          <a href="/lab/" aria-current={pathname.startsWith('/lab') ? 'page' : undefined}>Composition Lab</a>
+          <a href="https://github.com/kalebberry/Vaelis" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </nav>
+      </div>
     </header>
 
     <!-- Main Content Area -->
