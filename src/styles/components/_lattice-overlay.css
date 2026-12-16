@@ -16,7 +16,7 @@
 	height: 100%;
 }
 
-body.show-lattice .vl-global-lattice {
+:is(html, body).show-lattice .vl-global-lattice {
 	opacity: 1;
 	visibility: visible;
 }

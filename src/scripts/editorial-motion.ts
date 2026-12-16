@@ -34,9 +34,13 @@ export function initEditorialMotion(): void {
       for (const { selector, rise, stagger } of groups) {
         const elements = gsap.utils.toArray<HTMLElement>(selector);
         if (!elements.length) continue;
-        // Animate individually as elements enter the viewport; never conceal
-        // content until its own animation begins.
+        // Animate below-the-fold elements as they enter the viewport.
+        // Skip elements already visible on initial load so above-the-fold
+        // content never flashes from visible -> hidden -> visible after
+        // page load or cross-document view transitions.
+        const foldThreshold = window.innerHeight * 0.92;
         for (const element of elements) {
+          if (element.getBoundingClientRect().top < foldThreshold) continue;
           ScrollTrigger.create({
             trigger: element,
             start: 'top 92%',

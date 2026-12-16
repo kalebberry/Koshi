@@ -133,21 +133,20 @@ async function copy(type: 'html' | 'css' | 'both') {
 				<h2>Compositions</h2>
 			</div>
 			<button class="button button--primary" type="button" @click="regenerate">
-				↻
+				<span aria-hidden="true">↻</span>
 				<span>Shuffle set</span>
 			</button>
 		</div>
 
-		<!-- Category Filter Tabs -->
-		<div class="category-filter-bar" role="tablist" aria-label="Composition archetypes">
+		<!-- Category Filter Controls -->
+		<div class="category-filter-bar" role="group" aria-label="Filter by composition archetype">
 			<button
 				v-for="cat in categories"
 				:key="cat.id"
 				type="button"
 				class="category-pill"
 				:class="{ 'category-pill--active': activeCategory === cat.id }"
-				role="tab"
-				:aria-selected="activeCategory === cat.id"
+				:aria-pressed="activeCategory === cat.id"
 				@click="setCategory(cat.id)"
 			>
 				{{ cat.label }}
@@ -169,7 +168,7 @@ async function copy(type: 'html' | 'css' | 'both') {
 				<div class="card-meta">
 					<span>STUDY {{ String(index + 1).padStart(2, '0') }}</span>
 					<span class="card-category-tag">{{ study.categoryLabel }}</span>
-					<span class="card-indicator">{{ selected === index ? '●' : '↗' }}</span>
+					<span class="card-indicator" aria-hidden="true">{{ selected === index ? '●' : '↗' }}</span>
 				</div>
 				<div class="study-sketch" aria-hidden="true">
 					<div

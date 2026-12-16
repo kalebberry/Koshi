@@ -10,7 +10,7 @@ export function initLatticeOverlay(): void {
     if (!toggleBtns.length) return;
 
     const updateState = (active: boolean) => {
-      document.body.classList.toggle('show-lattice', active);
+      document.documentElement.classList.toggle('show-lattice', active);
       toggleBtns.forEach((btn) => {
         btn.setAttribute('aria-pressed', String(active));
         const icon = btn.querySelector('.toggle-icon');
@@ -25,7 +25,7 @@ export function initLatticeOverlay(): void {
 
     toggleBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const currentlyActive = document.body.classList.contains('show-lattice');
+        const currentlyActive = document.documentElement.classList.contains('show-lattice');
         updateState(!currentlyActive);
       });
     });
