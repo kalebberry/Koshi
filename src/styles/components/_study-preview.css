@@ -123,64 +123,17 @@
 .triptych-image {
 	margin: 0;
 	min-height: 20rem;
-	position: relative;
-	overflow: hidden;
-	background: #aebbc0;
 	aspect-ratio: 3/4;
 
 	& figcaption {
 		position: absolute;
 		bottom: 0.8rem;
 		left: 0.8rem;
-		color: white;
+		color: var(--ink-soft);
 		font-size: 0.62rem;
 		letter-spacing: 0.1em;
 		z-index: 2;
 	}
-}
-
-.triptych-one {
-	background: linear-gradient(#aabec7, #596d75);
-}
-
-.triptych-two {
-	background: linear-gradient(145deg, #bbc5c7, #7b99a8);
-}
-
-.triptych-three {
-	background: linear-gradient(#c5d1d0, #8d9b9c);
-}
-
-.triptych-figure {
-	position: absolute;
-	left: 26%;
-	top: 15%;
-	width: 48%;
-	height: 90%;
-	border-radius: 40% 40% 0 0;
-	background: linear-gradient(90deg, #293b42, #607781, #2d4249);
-	transform: rotate(-7deg);
-}
-
-.triptych-gesture {
-	position: absolute;
-	left: 28%;
-	top: 17%;
-	width: 42%;
-	height: 90%;
-	border-radius: 45% 45% 10% 10%;
-	background: linear-gradient(90deg, #4b6673, #d2d3c8, #6d8b94);
-	transform: rotate(24deg);
-}
-
-.triptych-portrait {
-	position: absolute;
-	left: 20%;
-	top: 20%;
-	width: 60%;
-	height: 65%;
-	border-radius: 48% 48% 40% 40%;
-	background: radial-gradient(circle at 50% 55%, #bcae9e 0 30%, #27383c 31% 66%, transparent 67%);
 }
 
 /* -----------------------------------------------------------------------------
@@ -226,30 +179,15 @@
 
 .essay-landscape {
 	height: clamp(18rem, 36vw, 32rem);
-	background: linear-gradient(#6e95aa 0 52%, #a9b1ac 53%, #354d4b);
-	position: relative;
-	overflow: hidden;
 
 	& > span {
 		position: absolute;
 		bottom: 1rem;
 		left: 1rem;
-		color: #fff;
+		color: var(--night-soft);
 		font-size: 0.6rem;
 		letter-spacing: 0.1em;
 	}
-}
-
-.essay-gateway {
-	position: absolute;
-	width: 35%;
-	height: 85%;
-	left: 33%;
-	bottom: -8%;
-	border: clamp(2rem, 5vw, 5rem) solid #34483d;
-	border-bottom: 0;
-	border-radius: 48% 48% 0 0;
-	box-shadow: 0 0 0 1rem #53665b;
 }
 
 .essay-footnote,
@@ -274,10 +212,7 @@
 
 .catalogue-feature,
 .catalogue-side article {
-	background: #d0c9bd;
-	position: relative;
 	padding: 1.5rem;
-	overflow: hidden;
 
 	& > span {
 		font-size: 0.65rem;
@@ -304,28 +239,12 @@
 	}
 }
 
-.catalogue-vase {
-	position: absolute;
-	left: 35%;
-	top: 15%;
-	width: 32%;
-	height: 48%;
-	border-radius: 15% 15% 40% 40%;
-	background: linear-gradient(90deg, #74685b, #c7b9a5, #8b7b69);
-	box-shadow: inset 0 2rem #7c7164;
-}
-
 .catalogue-side {
 	display: grid;
 	gap: 0.75rem;
 
 	& article {
 		min-height: 17.6rem;
-		background: #babbb2;
-
-		&:nth-child(2) {
-			background: #d5cbbd;
-		}
 
 		& h4 {
 			position: absolute;
@@ -333,22 +252,6 @@
 			font: 400 1.2rem var(--font-heading);
 		}
 	}
-}
-
-.catalogue-disc {
-	width: 7rem;
-	aspect-ratio: 1;
-	border-radius: 50%;
-	background: #817e73;
-	margin: 2rem auto;
-}
-
-.catalogue-stone {
-	width: 8rem;
-	height: 5rem;
-	border-radius: 45%;
-	background: #938b7e;
-	margin: 3rem auto;
 }
 
 /* -----------------------------------------------------------------------------

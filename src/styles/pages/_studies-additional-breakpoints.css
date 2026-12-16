@@ -116,8 +116,6 @@
 .study-canvas .schedule-row span {
 	font-size: var(--study-title);
 }
-.study-canvas .art-line-mark,
-.study-canvas .schedule-visual > strong,
 .study-canvas .manifesto-side > div {
 	font-size: clamp(3rem, 12cqi, 10rem);
 }

@@ -15,24 +15,6 @@ button {
 /* Page frame
    ========================================================================== */
 
-.lab-nav-strip {
-	padding-block: var(--space-3);
-	border-bottom: 1px solid var(--rule);
-}
-
-.lab-nav-strip a {
-	display: inline-flex;
-	gap: 1rem;
-	align-items: center;
-	color: var(--ink-soft);
-	font-size: 15px;
-	text-underline-offset: 0.35rem;
-}
-
-.lab-nav-strip a:hover {
-	color: var(--ink);
-}
-
 .lab-shell {
 	width: min(100% - clamp(2rem, 8vw, 8rem), var(--shell-max));
 	min-width: 0;
@@ -66,6 +48,26 @@ button {
 	color: var(--ink-soft);
 	font-size: var(--step-1);
 	line-height: 1.6;
+}
+
+.hero .hero-studies-link {
+	margin-top: var(--space-3);
+	font-size: 15px;
+}
+
+.hero .hero-studies-link a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	color: var(--ultramarine);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.35rem;
+	transition: color 0.2s ease;
+}
+
+.hero .hero-studies-link a:hover {
+	color: var(--ink);
 }
 
 /* Headings and buttons

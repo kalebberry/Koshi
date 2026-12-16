@@ -124,6 +124,9 @@ async function copy(type: 'html' | 'css' | 'both') {
 				Production-ready editorial, hero, subgrid, and ratio compositions. Built on twelve harmonized
 				fractional tracks to scaffold client websites and landing pages in seconds.
 			</p>
+			<p class="hero-studies-link">
+				<a href="/lab/layouts/">Explore seven responsive layout studies <span aria-hidden="true">→</span></a>
+			</p>
 		</section>
 
 		<!-- Section 01: The Studies -->
