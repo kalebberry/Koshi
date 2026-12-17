@@ -1,108 +1,34 @@
 # Vaelis Workflow: Diagnose and Fix
 
 **Specification Version:** 0.1.0 (Aligned with Vaelis Core v0.2.0)  
-**Purpose:** Actionable operational runbook for diagnosing, isolating, and repairing layout defects in Vaelis compositions.
+**Purpose:** Concise runbook for isolating and repairing layout defects in Vaelis and hybrid native CSS compositions.
 
 ---
 
-## 1. The 6-Stage Diagnostic Sequence
+## 1. Diagnostic Sequence
 
-$$\text{Observe} \longrightarrow \text{Reproduce} \longrightarrow \text{Inspect} \longrightarrow \text{Identify} \longrightarrow \text{Correct} \longrightarrow \text{Verify}$$
+`Observe -> Reproduce -> Inspect -> Identify -> Correct -> Verify`
 
----
-
-### Step 1: Observe (Capture the Symptom)
-Identify the observable defect:
-- Unintended horizontal scrollbar / overflow.
-- Grid item starting at column 1 instead of its declared offset.
-- Flexbox item unexpectedly stretching across the full row.
-- Subgrid card titles misaligning vertically across columns.
-- Layout refusing to stack into a single column on mobile.
-- Items wrapping prematurely or failing to wrap when expected.
+1. **Observe & Reproduce:** Capture the exact symptom (overflow, broken offset, unexpected stretch, misaligned subgrid, missing collapse) and the viewport/container width where it reproduces.
+2. **Static Pre-Check (Optional):** Run `vaelis-validate.mjs` (or `npm run validate:markup -- <path>`) to immediately flag unknown `vl-*` attributes, invalid ranges, Grid-in-Flexbox mismatches, or `grid-row: subgrid`.
+3. **Inspect Computed Browser Geometry:** Check `getComputedStyle(el)` and browser DevTools Grid Inspector (`grid-template-columns`, `grid-column-start`, `grid-column-end`, `flex-basis`, `flex-grow`, `scrollWidth > clientWidth`).
+   - **Note on `vl-debug`:** Pure-CSS `vl-debug` badges reflect *declared attributes* and *expected Vaelis collapse state*. Whenever unlayered native CSS overrides tracks, spans, or collapse rules, trust browser DevTools Grid Inspector for actual computed placement.
 
 ---
 
-### Step 2: Reproduce
-Isolate the minimal markup conditions that trigger the defect:
-- Does the defect occur at all viewport widths, or only below a specific breakpoint?
-- Does it reproduce with empty placeholder text, or only with dynamic live content?
-- Is it isolated to a specific browser engine (Chromium, Firefox, or WebKit)?
+## 2. Common Defect Triage
+
+| Symptom | Likely Root Cause | Minimal Fix |
+| :--- | :--- | :--- |
+| **Offset ignored or starts at track 1** | Unlayered CSS uses shorthand `grid-column: span N` (resets `grid-column-start`), or `--vl-offset` set without explicit `vl-offset="custom"`, or numeric `vl-offset` > `6`. | Use longhand `grid-column-end: span N`; for `0` or offsets `>= 7`, use `vl-offset="custom" style="--vl-offset: N;"` (nonnegative integer) or native `grid-column-start`. |
+| **Flexbox item stretches 100% on partial row** | `vl-grow="1"` applied, or unspanned / invalid / `vl-col-span="custom"` item fell through to `flex-grow: 1` (Decision D-1). | Use numeric `vl-col-span="1..12"` without `vl-grow="1"`, or use native Flexbox for intrinsic pills/tags. |
+| **Subgrid cards misalign or show unwanted mobile gap** | Missing explicit `vl-row-span="N"`, invalid `grid-row: subgrid`, or default `--vl-subgrid-gap: 0.75rem` on flush-bordered cards during mobile collapse. | Use `vl-subgrid="rows"` + `vl-row-span="N"` (`grid-template-rows: subgrid`); set `--vl-subgrid-gap: 0;` on flush-bordered cards. |
+| **Grid does not collapse on narrow container** | Grid is not a **direct child** of `.vl-composition` (`.vl-composition > .vl-grid`), has `vl-collapse="none"`, or is `.vl-sidebar-grid` (which collapses via `@media (max-width: 40rem)`). | Make `.vl-grid` a direct child of `.vl-composition`, or add a targeted `@container` / `@media` rule for nested grids or intermediate tablet layouts. |
+| **Horizontal overflow (`320px`–`480px`)** | Fixed inline pixel width (`width: 600px`), unbroken text outside `.vl-container`, browser default `margin-inline: 40px` on `<figure>`/`<blockquote>`, or `aspect-ratio` + rigid `min-height` transfer conflict. | Use `width: 100%; max-width: ...`, wrap in `.vl-container`, reset `margin: 0` on `<figure>`/`<blockquote>`, and omit or `@container`-gate `min-height` on `[vl-ratio]` items (see [Anti-Patterns](../principles/anti-patterns.md)). |
+| **Full-bleed container leaves right gap** | Running an outdated pre-C1 copy of `vaelis.css` where `container-type="full-bleed"` lacked `width: 100%`. | Update to current `vaelis.css` / `vaelis.min.css` (or set `width: 100%` on the full-bleed container). |
 
 ---
 
-### Step 3: Inspect (Inspect Computed Styles & DOM)
-Use browser developer tools or computed style evaluations:
-1. **Computed Track Geometry:** Check `getComputedStyle(element)` for `grid-column-start`, `grid-column-end`, `flex-basis`, and `flex-grow`.
-2. **Container Queries:** Check if `@container` is active. Is the parent container establishing `container-type: inline-size`?
-3. **Box Sizing:** Verify `box-sizing: border-box` is active on children and pseudo-elements.
-4. **Dimensions & Content Sizing:** Check `scrollWidth` vs `clientWidth`. Is an inner child specifying an inline fixed width (`width: 600px`) that breaks `min-width: 0`?
-5. **DOM Source Order:** Compare visual order against DOM order to check reading sequence.
-
----
-
-### Step 4: Identify (Root-Cause Triage Decision Trees)
-
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                        DEFECT TRIAGE DECISION TREE                     │
-└───────────────────────────────────┬────────────────────────────────────┘
-                                    │
-    ┌───────────────────────────────┼───────────────────────────────┐
-    ▼                               ▼                               ▼
-[ UNEXPECTED STRETCH ]      [ OFFSET BROKEN ]           [ OVERFLOW / SCROLL ]
-    │                               │                               │
-    ▼                               ▼                               ▼
-Is it .vl-flex-grid?       Is custom CSS using         Is an element setting
-Check flex-grow:            shorthand grid-column?      inline fixed width?
-- Spans 1-12 default to 0.  - Shorthand resets start.   - Overrides min-width: 0.
-- Did author declare        Fix: Use longhand           Fix: Use max-width: 100%.
-  vl-grow="1"?             grid-column-end: span N.    Is long text outside container?
-Fix: Remove vl-grow="1"    Is offset > 6?              Fix: Wrap in .vl-container.
-to restore negative space.          Fix: vl-offset only        Does min-content exceed width?
-                            supports 1 to 6.            Fix: Active shrink cannot prevent it.
-```
-
-#### Diagnostic Scenarios:
-
-#### Scenario A: Offset Collision (Shorthand Conflict)
-- **Symptom:** `vl-offset="2"` has no effect when combined with a span.
-- **Root Cause:** A CSS rule declares shorthand `grid-column: span 4` (or `grid-column: auto / span 4`), which silently resets `grid-column-start` to `auto`.
-- **Correction:** Use longhand `grid-column-end: span 4`. Verify that `[vl-offset="2"]` sets `grid-column-start: 3`. Verify that the offset value is between `1` and `6` (offsets 7–12 are not in Core).
-
-#### Scenario B: Unexpected Flexbox Growth
-- **Symptom:** A card with `vl-col-span="4"` stretches to $100\%$ width on an incomplete row.
-- **Root Cause:** An explicit `vl-grow="1"` was applied, or the item is declared without a supported numeric span (unspanned, invalid `"13"`, or custom `"custom"`).
-- **Correction:** For strict proportional sizing, ensure the span is an integer between `1` and `12`, and remove `vl-grow="1"`.
-
-#### Scenario C: Subgrid Track Misalignment
-- **Symptom:** Card titles or CTAs do not align horizontally across adjacent columns.
-- **Root Cause:** The cards do not declare an explicit multi-row span (e.g. `vl-row-span="3"`), or the CSS uses invalid `grid-row: subgrid`, or internal elements do not map to parent rows.
-- **Correction:** Ensure parent `.vl-grid` has rows defined, each card declares `vl-row-span="3" vl-subgrid="rows"` (`grid-template-rows: subgrid`), and internal elements align with the 3 rows.
-
-#### Scenario D: Mobile Collapse Failure
-- **Symptom:** Multi-column grid squeezes into tiny columns on mobile viewports instead of stacking vertically.
-- **Root Cause:** The grid is not wrapped in `.vl-composition`, or is marked with `vl-collapse="none"`.
-- **Note on Sidebars:** `.vl-sidebar-grid` collapses via `@media (max-width: 40rem)`, not `.vl-composition`. For container-query sidebar collapse, use `.vl-composition > .vl-grid` with spans `3` and `9`.
-- **Correction:** Wrap the `.vl-grid` inside `<section class="vl-composition">` to enable container query collapse at $48\text{rem}$ (or `vl-collapse="sm"` at $32\text{rem}$).
-
-#### Scenario E: Unintentional Horizontal Overflow (Breaking Law I)
-- **Symptom:** Page scrolls horizontally on viewports $\le 480\text{px}$.
-- **Root Cause:** An inner element specifies an inline fixed width (`style="width: 500px;"`), an unbroken string exists outside `.vl-container`, or minimum content size exceeds container width.
-- **Correction:** Replace fixed widths with `width: 100%; max-width: 500px;`. Enclose layout in `.vl-container` for `overflow-wrap: break-word`.
-
----
-
-### Step 5: Correct
-- **The Golden Rule:** **Prefer the smallest justified correction.**
-- Do not automatically blame Vaelis Core or rewrite the entire layout when a single longhand property or container wrapper fixes the issue.
-- Preserve unrelated user styles, custom classes, and functional scripts.
-
----
-
-### Step 6: Verify
-- Retest the specific reproduction scenario across target viewports ($320\text{px}$, $768\text{px}$, $1200\text{px}$).
-- Verify that the fix did not introduce regressions in sibling tracks or responsive collapse behavior.
-- Clearly report:
-  1. Root cause identified.
-  2. Exact minimal correction made.
-  3. Verification method and observed result.
+## 3. Correct & Verify
+- **Prefer the smallest justified fix:** Do not rewrite unrelated markup or styles when one property or wrapper resolves the root cause.
+- **Verify in the rendered DOM** across target viewports (`320px`, `768px`, `1200px`+) and report the root cause, minimal fix, and actually executed checks.

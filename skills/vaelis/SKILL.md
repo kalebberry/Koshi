@@ -1,91 +1,63 @@
 ---
 name: vaelis
 description: >-
-  Architectural layout system for intentional web composition using native
+  Architectural CSS layout system for intentional web composition using native
   CSS Grid, Flexbox, Subgrid, and Container Queries. Use when designing,
-  authoring, refining, or diagnosing layouts, responsive scaffolds,
-  editorial compositions, web-based game interfaces, or bento grids in projects using Vaelis.
+  authoring, refining, or diagnosing responsive layouts, interfaces, or spatial
+  scaffolds in projects using Vaelis.
 ---
 
-# Vaelis — Intentional Web Composition
+# Vaelis — Intent-First Spatial Composition
 
-Vaelis is an architectural composition system built on native CSS. It provides
-a disciplined layout vocabulary for humans and AI agents to construct
-predictable, responsive compositions grounded in craftsmanship and intentional
-negative space.
+Vaelis is a minimal, zero-runtime CSS layout system (`@layer vl-grid`) built on native CSS Grid (`.vl-grid`), Flexbox (`.vl-flex-grid`), Subgrid (`[vl-subgrid]`), and Container Queries (`.vl-composition`, `.vl-cq`).
 
 - **Skill Version:** 0.1.0
-- **Core Compatibility:** v0.2.0 (pure CSS in `@layer vl-grid`, zero runtime JS)
+- **Core Compatibility:** v0.2.0 (`vaelis.css` readable & `vaelis.min.css` minified)
+- **Guiding Principle:** *Vaelis must serve the composition, rather than the composition serving Vaelis.*
 
 ---
 
-## 1. The Four Foundational Pillars
+## 1. Activation Boundaries
 
-1. **CSS Grid — Architecture:** Multi-axis spatial structure, deliberate track geometry (`.vl-grid`).
-2. **Flexbox — Flow:** Content-driven distribution, natural wrapping, proportional bases (`.vl-flex-grid`).
-3. **Subgrid — Alignment:** Shared track relationships across nested DOM cards (`[vl-subgrid]`).
-4. **Container Queries — Context:** Responsive adaptation based on local available space (`.vl-composition`, `.vl-cq`).
-
----
-
-## 2. Activation Boundaries
-
-### Activate This Skill When:
-- The project imports `vaelis.css` or declares Vaelis markup (`.vl-grid`, `.vl-flex-grid`, `.vl-composition`).
-- The user explicitly asks to use, convert to, or troubleshoot Vaelis.
-- Designing responsive scaffolds, bento grids, magazine layouts, or media galleries with Vaelis.
+### Activate When:
+- The project imports `vaelis.css` / `vaelis.min.css` or declares Vaelis markup (`.vl-grid`, `.vl-flex-grid`, `.vl-composition`, `.vl-container`).
+- The user asks to build, refine, convert, or troubleshoot layouts with Vaelis.
 
 ### Do NOT Activate When:
-- Working on generic CSS in projects that do not use or intend to adopt Vaelis.
-- Micro-component styling with no spatial or track relationship to a layout.
-- Styling typography, color palettes, or theme tokens (Vaelis governs spatial layout only).
-- The project uses an incompatible layout framework (e.g. Tailwind, Bootstrap) without an explicit migration request.
+- Working in projects that do not use or intend to adopt Vaelis.
+- Styling typography, color palettes, motion, or micro-components with no layout relationship.
+- Working inside an incompatible layout framework without an explicit migration request.
 
 ---
 
-## 3. Essential Technical Constraints
+## 2. Intent-First Decision Model
 
-1. **Never Invent Attributes:** Only use verified attributes documented in [API Contracts](./references/api-contracts.md). Never use hallucinated attributes like `vl-span`, `vl-width`, `vl-columns`, `vl-flex-col`, or `vl-container="inline-size"`.
-2. **Flexbox Growth Contract (Decision D-1):** In `.vl-flex-grid`, supported numeric spans (`vl-col-span="1..12"`) default to `flex-grow: 0` (proportional basis). Unspanned items receive Vaelis's rule `flex: 1 1 16rem` (growing automatically). Opt-in growth requires explicit `vl-grow="1"`. (Note: In standard native CSS Flexbox, `flex-grow` defaults to `0`).
-3. **Shrinking & Containment:** `flex-shrink: 1` allows items to shrink, but active shrinking does not guarantee overflow prevention if minimum content size exceeds container width.
-4. **Valid Attribute Ranges:** `vl-col-span` supports `1..12` and `custom`. `vl-row-span` supports `1..6` and `custom`. `vl-offset` strictly supports `1..6`. Spans do NOT need to sum to 12; partial rows and intentional asymmetric layouts are fully supported.
-5. **Preserve Offsets (F-05):** Grid item spans use longhand `grid-column-end: span N` to avoid shorthand collisions with `vl-offset` (`grid-column-start: N+1`). Native shorthand declarations (such as `grid-column: 1 / -1` in container collapse) remain valid and intentional where full track resetting is desired.
-6. **Subgrid Syntax:** Subgrid uses `grid-template-rows: subgrid` (via `vl-subgrid="rows"`). Never write `grid-row: subgrid` (invalid CSS).
-7. **Configurable Defaults:** Gutter (`--vl-gutter`), min item size (`--vl-grid-min-item-size`), and container widths are configurable custom properties, not hardcoded constants.
+Decide the spatial structure from the content, audience, and interaction goals **before** choosing implementation primitives:
+
+1. **Composition before framework:** Determine hierarchy, reading/interaction priorities, pane relationships, and responsive behavior independently of Vaelis's column grid.
+2. **Choose the right tool (Native CSS, Vaelis, or Hybrid):** Never maximize Vaelis primitive usage for its own sake. Because Vaelis lives in `@layer vl-grid`, unlayered native CSS composes cleanly alongside it. Use Vaelis where its containers, grids, subgrids, aspect ratios, or container collapse reduce boilerplate; use native CSS directly where mixed fixed/fluid tracks, intermediate tablet arrangements, intrinsic pill strips, or custom micro-layouts serve the design better—even if a region is implemented mostly or entirely in native CSS.
+3. **Technical Authority vs. Creative Freedom:** [Architectural Laws](./references/architectural-laws.md) and [API Contracts](./references/api-contracts.md) are strict technical contracts—never invent `vl-*` attributes or guess ranges. Composition principles and specimens are contextual guidance, never mandatory templates or preferred ratios. Symmetry, dense grids, cards, and conventional layouts are completely valid whenever they serve the brief.
 
 ---
 
-## 4. Creative Authority & Guidance Tiers
+## 3. Context Routing Matrix (Progressive Disclosure)
 
-- **Laws vs. Principles vs. Possibilities:** [Architectural Laws](./references/architectural-laws.md) are strict engineering invariants. Principles are contextual design guidance. Proportions, track counts, and specimens are optional possibilities—never default formulas.
-- **Preserve Creative Intent:** Respect user-provided design direction, content hierarchy, and branding. Symmetry, dense grids, and cards are valid when justified by content.
-- **Negative space is a Principle, Not Dogma:** Unoccupied space may represent intentional negative space or an unconsidered gap; never force asymmetry, minimalism, or any particular aesthetic where the brief calls for something else.
-- **Autonomous vs. Gated Decisions:** Make reversible, proportional adjustments autonomously; confirm consequential architectural direction with the user. Project guidelines always override skill recommendations.
+Load **only** the references relevant to your current task—do not load the entire package:
 
----
-
-## 5. Context Routing Matrix (Progressive Disclosure)
-
-Load ONLY the operational files required for your specific task:
-
-| Task Intent | Primary Runbook / Reference | Supporting Context |
+| Task Intent | Primary Reference | Supporting Context (Load If Needed) |
 | :--- | :--- | :--- |
-| **API Syntax / Properties** | [API Contracts](./references/api-contracts.md) | [Architectural Laws](./references/architectural-laws.md) |
-| **Engineering Invariants & Bounds** | [Architectural Laws](./references/architectural-laws.md) | [Anti-Patterns](./principles/anti-patterns.md) |
-| **Layout Design & Spatial Reasoning** | [Composition Guide](./principles/composition-guide.md) | [Curated Specimens](./examples/curated-specimens.md), [Critique](./editorial/critique.md) |
-| **Editorial Design / Visual References** | [Editorial Reference Index](./editorial/index.md) | [Composition Guide](./principles/composition-guide.md) |
-| **Game UI / Interactive Screen Composition** | [Game UI Index](./game-ui/index.md) | [API Contracts](./references/api-contracts.md) |
-| **Authoring New Composition** | [Compose & Refine](./workflows/compose-and-refine.md) | [Composition Guide](./principles/composition-guide.md), [Critique](./editorial/critique.md) |
-| **Debugging / Layout Triage** | [Diagnose & Fix](./workflows/diagnose-and-fix.md) | [Anti-Patterns](./principles/anti-patterns.md) |
-| **Code Examples & Specimen Patterns** | [Curated Specimens](./examples/curated-specimens.md) | [API Contracts](./references/api-contracts.md) |
-| **Failure Prevention & Common Traps** | [Anti-Patterns](./principles/anti-patterns.md) | [Architectural Laws](./references/architectural-laws.md) |
+| **API Syntax, Tokens & Ranges** | [API Contracts](./references/api-contracts.md) | [Architectural Laws](./references/architectural-laws.md) |
+| **New Layout / Redesign** | [Compose & Refine](./workflows/compose-and-refine.md) | [Composition Guide](./principles/composition-guide.md), [API Contracts](./references/api-contracts.md) |
+| **Debugging / Layout Triage** | [Diagnose & Fix](./workflows/diagnose-and-fix.md) | [Anti-Patterns](./principles/anti-patterns.md), [API Contracts](./references/api-contracts.md) |
+| **Editorial / Portfolio / Marketing** | [Editorial Reference Index](./editorial/index.md) | [Composition Critique](./editorial/critique.md) |
+| **Game UI / Interactive Workspace** | [Game UI Index](./game-ui/index.md) | [Interaction & State](./game-ui/interaction.md) |
+| **Illustrative Markup Examples** | [Curated Specimens](./examples/curated-specimens.md) | [API Contracts](./references/api-contracts.md) |
+| **Failure Prevention & CSS Traps** | [Anti-Patterns](./principles/anti-patterns.md) | [Architectural Laws](./references/architectural-laws.md) |
 
 ---
 
-## 6. Verification Expectations
+## 4. Verification Responsibilities
 
-Before completing any Vaelis layout task:
-- Verify horizontal containment: `scrollWidth <= clientWidth` across viewports down to $320\text{px}$.
-- Verify that offsets and spans compose without collision.
-- Verify that visual reordering (`order`, offsets) maintains a logical reading sequence consistent with DOM source order (WCAG 2.1 SC 1.3.2). Auditing DOM sequence is necessary for reading order, but does not by itself establish complete accessibility compliance.
-- For greenfield or multi-section layouts, inspect rendered desktop and narrow views when browser tools are available and critique with [Editorial Critique](./editorial/critique.md); if unavailable, report static-only review.
+- **Static Contract Check (Optional):** When Node.js is available, run the standalone zero-dependency validator (`vaelis-validate.mjs` or `npm run validate:markup -- <path>`) to catch unknown `vl-*` attributes, invalid ranges, and layout incompatibilities. Static analysis cannot resolve dynamic templates or external CSS cascade overrides—never treat passing static checks as proof of visual quality.
+- **Browser Verification:** Verify actual rendered geometry, horizontal containment (`scrollWidth <= clientWidth` down to `320px`), responsive adaptation, focus order (WCAG 2.1 SC 1.3.2), and interactive states in a browser when tools permit. Before capturing full-page screenshots, wait for images to load and decode (`img.decode()`) and for `document.fonts.ready`.
+- **Honest Reporting:** Distinguish executed browser checks from static-only review. Never claim tests or visual verification passed without running them.

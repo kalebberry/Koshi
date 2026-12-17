@@ -137,7 +137,7 @@ console.log('4. Verifying code blocks for API syntax contracts and hallucination
 const FORBIDDEN_CODE_PATTERNS = [
   { regex: /<[^>]*\bvl-span\s*=/i, desc: 'Hallucinated HTML attribute vl-span (must use vl-col-span)' },
   { regex: /grid-row:\s*subgrid/i, desc: 'Invalid CSS property declaration grid-row: subgrid (must use grid-template-rows: subgrid)' },
-  { regex: /<[^>]*\bvl-offset=["']([7-9]|\d{2,})["']/i, desc: 'Out-of-bounds vl-offset in HTML markup (Core supports 1..6 only)' },
+  { regex: /<[^>]*\bvl-offset=["']([7-9]|\d{2,})["']/i, desc: 'Out-of-bounds numeric vl-offset in HTML markup (Core supports 1..6 or vl-offset="custom" with --vl-offset)' },
   { regex: /<[^>]*\bvl-row-span=["']([7-9]|\d{2,})["']/i, desc: 'Out-of-bounds vl-row-span in HTML markup (Core supports 1..6 only)' },
   { regex: /<[^>]*\bvl-grow=["']([4-9]|\d{2,})["']/i, desc: 'Out-of-bounds vl-grow in HTML markup (Core supports 0..3 only)' },
 ];

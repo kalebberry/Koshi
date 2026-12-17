@@ -1,7 +1,7 @@
 # Vaelis Curated Specimens: Illustrative Architectural Possibilities
 
 **Specification Version:** 0.1.0 (Aligned with Vaelis Core v0.2.0)  
-**Purpose:** Standalone reference implementations demonstrating the breadth of Vaelis's native CSS primitives. These are **illustrative possibilities, not default templates**—choose track counts, proportions, and grouping forms from the content and brief.
+**Purpose:** Context-specific reference illustrations demonstrating Vaelis primitives alongside native CSS. Numbers and spans below serve each example's specific content—never treat them as universal defaults. For authoritative syntax, see [API Contracts](../references/api-contracts.md).
 
 ---
 
@@ -115,7 +115,7 @@ Avoid large empty rails on dense marketing or data pages where above-the-fold in
 </section>
 ```
 
-- **Contract Note (F-05):** `vl-offset="4"` sets `grid-column-start: 5`, while `vl-col-span="7"` uses longhand `grid-column-end: span 7`, so both compose cleanly without collision.
+- **Offset Note:** `vl-offset="4"` starts at column line 5 (`grid-column-start: 5`) and composes with longhand `vl-col-span="7"` (F-05). For `0` or offsets beyond `6` (e.g. placing a 4-track block on columns 9–12), use explicit `vl-offset="custom" style="--vl-offset: 8;"`.
 
 ---
 
@@ -208,7 +208,7 @@ Avoid equal card grids when one item should clearly lead, or across consecutive 
 </section>
 ```
 
-- **Syntax Invariant:** Use `vl-subgrid="rows"` (`grid-template-rows: subgrid`) with an explicit `vl-row-span`. Never write invalid `grid-row: subgrid`.
+- **Subgrid Note:** Declare `vl-subgrid="rows"` with explicit `vl-row-span`. For flush-bordered cards without a stacked mobile gap, set `--vl-subgrid-gap: 0;`.
 
 ---
 
