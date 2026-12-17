@@ -1,116 +1,62 @@
 # Vaelis Workflow: Compose and Refine
 
 **Specification Version:** 0.1.0 (Aligned with Vaelis Core v0.2.0)  
-**Purpose:** Actionable operational runbook for designing, authoring, and refining Vaelis web compositions.
+**Purpose:** Intent-first spatial decision workflow for designing, authoring, and refining layouts with Vaelis and native CSS.
+
+> **Decision Model, Not Ceremony:** Use this as a thinking sequence proportional to the task. Do not write elaborate design proposals for simple edits or when the user has already specified the layout—use the **Fast-Path** below.
 
 ---
 
-## 1. The Adaptable 6-Stage Lifecycle
+## 1. The Intent-First Sequence
 
+```text
+1. Understand ──> 2. Prioritize ──> 3. Spatial Relationships ──> 4. Explore (if justified)
+                                                                          │
+8. Verify <── 7. Render & Critique <── 6. Choose Tooling <── 5. Select Composition
 ```
-Understand ──> Plan ──> Compose ──> Refine ──> Verify ──> Handoff
-     │                                                     ▲
-     └───────────── Fast-Path (Minor / Reversible) ────────┘
-```
 
-The workflow is adaptable. Simple tasks (e.g. modifying a span or offset) use the **Fast-Path Workflow**, skipping detailed stage narration and proceeding directly to Compose and Verify.
+### Step 1: Understand Content, Audience & Desired Experience
+- Identify the content, audience, genre, tone, and functional goals (editorial article, artist portfolio, marketing page, game interface, dense workspace, or experimental piece).
+- Respect existing project design systems, branding, and explicit user layout instructions.
 
----
+### Step 2: Determine Information & Interaction Priorities
+- Decide what must be seen or acted upon first, what supports it, and what is secondary or contextual.
+- For interactive interfaces, identify primary tasks, persistent controls, state visibility (selected, equipped, error, loading), scrolling behavior, and keyboard/touch focus paths.
 
-### Stage 1: Understand
-**Objective:** Capture content, audience, purpose, visual intent, and project constraints without imposing premature layout patterns.
+### Step 3: Identify Meaningful Spatial Relationships
+- Map which elements belong together closely, which need separation, which benefit from equal peer comparison, and which require dominant scale or breathing room.
+- Consider how pane widths, media aspect ratios, reading measures, and primary actions should adapt across desktop, intermediate tablet, and narrow mobile widths.
 
-- **Actions:**
-  1. Identify content elements and relative priority: headlines, body copy, media, data, actions, metadata.
-  2. Identify audience, purpose, and target context: full page, editorial essay, product showcase, index/catalog, dashboard, or embedded region.
-  3. Identify established design conventions: existing typography, spacing scales, density expectations, or brand tone.
-  4. Identify responsive requirements: target breakpoints and container constraints.
-- **Boundaries:**
-  - Never invent branding, marketing copy, or unstated business requirements.
-  - Never assume that an existing layout needs an unrequested overhaul.
-  - Preserve human creative authority. Do not impose minimalism, asymmetry, or editorial styling where the brief calls for symmetry, density, or conventional utility.
+### Step 4: Explore Alternative Directions (When Justified)
+- For open-ended greenfield or substantial redesign tasks, briefly consider 2–3 genuinely different compositional directions (varying visual dominance, grouping structure, density, or responsive adaptation).
+- **Skip this step** when the task is minor, localized, or the user already specified the desired composition.
 
----
+### Step 5: Select a Composition Independently of Framework Capabilities
+- Choose the spatial arrangement that best serves the content and user—without forcing it into a 12-column grid, equal thirds, or a specific Vaelis primitive.
+- Confirm consequential architectural trade-offs with the user only when appropriate; proceed autonomously on routine or reversible choices.
 
-### Stage 2: Plan
-**Objective:** Derive spatial structure from the content and brief—not from fixed ratio presets.
+### Step 6: Choose Native CSS, Vaelis, or a Hybrid Implementation
+- Evaluate each region on technical suitability:
+  - **Use Vaelis** where `.vl-container`, `.vl-grid`, `.vl-flex-grid`, `[vl-subgrid]`, `vl-ratio`, `.vl-flow`, or `.vl-composition` collapse cleanly expresses the chosen layout with less boilerplate. Consult [API Contracts](../references/api-contracts.md) for verified attributes and ranges.
+  - **Use Native CSS** (alone or layered cleanly above `@layer vl-grid`) where mixed fixed/fluid tracks (e.g. fixed rails flanking a fluid workspace), intermediate tablet `@media` arrangements, intrinsic pill/tag flex strips, sticky positioning, persistent mobile bars, or micro-placements are simpler and more accurate.
+- Keep semantic HTML landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<figure>`, `<h1>`–`<h6>`) and logical DOM reading order.
 
-- **Actions:**
-  1. **Explore Directions (Greenfield / Substantial Design Tasks):** Before writing markup, briefly consider **2–3 genuinely different compositional directions** (for example, varying what carries visual dominance, boxed cards vs. unboxed typography/indexes, 12-column vs. non-12 or intrinsic tracks, or container-width shifts across sections). Select the direction that best serves the brief and explain why. *(Skip this step for minor or localized edits—use the Fast-Path Workflow below.)*
-  2. **Select Primitives & Column Systems:**
-     - Multi-axis spatial structure $\to$ `.vl-grid` (`vl-cols="1..12"`, `"16"`, `"custom"`, or intrinsic `auto-fit`).
-     - Content-driven wrapping distribution $\to$ `.vl-flex-grid` (Flexbox).
-     - Synchronized card tracks $\to$ `vl-subgrid="rows"`.
-     - Container-responsive adaptation $\to$ `.vl-composition` or `.vl-cq`.
-     - Container width & bleed $\to$ `.vl-container` (`narrow`, default, `wide`, `full-bleed`).
-  3. **Derive Proportions & Whole-Page Pacing:**
-     - Let content length, reading measure, and focal priority determine spans, offsets, and row spans—not a fixed ratio menu. Spans do **not** need to sum to 12; partial rows, symmetric peer grids, and pronounced asymmetries are all valid when justified by content.
-     - For multi-section pages, plan how consecutive `.vl-composition` bands contrast in density, container width, and vertical rhythm (`--vl-section-space`) while preserving shared alignment anchors.
-  4. **Plan Negative Space:**
-     - Decide whether unoccupied space on incomplete rows should remain as breathing room (default) or expand edge-to-edge (opt-in `vl-grow="1"`). Do not assume all unused space is intentional negative space.
-- **Human Checkpoint:**
-  - If the planned architecture involves significant trade-offs (e.g. restructuring an existing multi-column layout or choosing between distinct creative directions), briefly state the plan and confirm alignment before generating large blocks of code.
+### Step 7: Render, Critique & Refine
+- **When browser tools are available:** Inspect rendered desktop, intermediate tablet, and narrow mobile views. Critique against the brief's actual domain—use [Editorial Critique](../editorial/critique.md) for editorial/portfolio/marketing pages, or [Game UI Interaction & Patterns](../game-ui/interaction.md) for interactive game/app interfaces. Check hierarchy, legibility, contrast, spacing, clipping, and narrow-width usability, then make targeted refinements.
+- **When capturing screenshots:** Wait for relevant images to load and decode (`Promise.all(imgs.map(i => i.decode()))`) and for `document.fonts.ready` so off-screen `decoding="async"` assets and web fonts paint accurately.
+- **When browser tools are unavailable:** Perform a static markup/CSS review and explicitly disclose that visual verification was static-only.
+
+### Step 8: Execute Technical Verification
+- **Static Markup Check (Optional):** Run `vaelis-validate.mjs` (or `npm run validate:markup -- <path>`) when available to verify Vaelis attribute syntax, ranges, and Grid/Flexbox compatibility. Remember static checks cannot resolve dynamic template expressions or external CSS cascade overrides and do not measure visual quality.
+- **Browser & Law Checks:** Verify [Architectural Laws](../references/architectural-laws.md) in the rendered DOM: horizontal containment (`scrollWidth <= clientWidth` down to `320px`), responsive adaptation, interactive controls, and logical DOM reading/focus order (WCAG 2.1 SC 1.3.2).
+- **Strict Reporting Rule:** Never claim tests, responsiveness, or visual alignment passed without executing the check. Distinguish observed verification from static inference.
 
 ---
 
-### Stage 3: Compose
-**Objective:** Generate clean, standards-compliant HTML markup and minimal necessary CSS.
+## 2. Fast-Path (Small Edits & Focused Fixes)
 
-- **Actions:**
-  1. Wrap multi-column layouts in `.vl-composition` with an appropriate collapse threshold (`vl-collapse="sm"`, `"lg"`, `"none"`, or default).
-  2. Apply outer `.vl-container` (selecting `narrow`, default, `wide`, or `full-bleed` as needed) and `.vl-grid` or `.vl-flex-grid`.
-  3. Assign verified child attributes: `vl-col-span`, `vl-row-span`, `vl-offset`, `vl-ratio`, `vl-subgrid`, `vl-grow`. (Never `vl-span`).
-  4. Use native CSS cleanly alongside `@layer vl-grid` where appropriate (e.g., `align-self`, custom `--vl-section-space`, controlled track overlap, or typography).
-  5. Ensure semantic HTML structure (`<section>`, `<article>`, `<header>`, `<figure>`, `<h1>`–`<h6>`).
-- **Boundaries:**
-  - Zero runtime JavaScript dependencies in Core layouts.
-  - Zero invented attributes (refer to [API Contracts](../references/api-contracts.md)).
-  - Prefer native CSS for simple micro-placements where Vaelis provides no benefit.
+For localized changes (adjusting a span, adding `vl-offset="custom"`, changing a gutter, fixing a responsive rule):
 
----
-
-### Stage 4: Refine & Critique
-**Objective:** Evaluate both rendered compositional quality and structural resilience before final verification.
-
-- **Actions:**
-  1. **Rendered Inspection & Critique (When Browser Tools Are Available):** Render and inspect desktop and narrow-container views. Apply the [Editorial Critique](../editorial/critique.md) lens—check brief fit, focal hierarchy, spatial relationships, whole-page rhythm, and whether repeated equal cards or identical splits flatten pacing—then make targeted refinements.
-  2. **Static Review Disclosure (When Visual Tools Are Unavailable):** If rendered inspection is not available in the environment, conduct a static markup/CSS review of hierarchy, pacing, and collapse behavior, and **explicitly distinguish static review from rendered visual verification**.
-  3. **Inspect Alignment & Spacing:** Verify cross-card alignment (`vl-subgrid="rows"` where needed) and gutter/section pacing (`.vl-gap-0` to `.vl-gap-8`, `--vl-section-space`).
-  4. **Inspect Content Resilience & Mobile Flow:** Verify variable content lengths (short vs. long headlines) and confirm container collapse stacks cleanly in logical reading order.
-- **Boundaries:**
-  - Do not impose unrequested aesthetic redesigns when the task only called for a localized adjustment.
-  - Distinguish objective technical improvements from subjective aesthetic taste.
-
----
-
-### Stage 5: Verify
-**Objective:** Audit the generated composition against Vaelis's Architectural Laws.
-
-- **Verification Checklist:**
-  - [ ] **Law I (Containment):** Verified `scrollWidth <= clientWidth` across viewports down to $320\text{px}$. No hardcoded fixed widths overriding `min-width: 0`. Active shrinking does not guarantee containment if content exceeds container width.
-  - [ ] **Law II (Flow):** Spans totaling $>12$ wrap naturally. Explicit Flexbox spans respect `flex-grow: 0` unless `vl-grow="1"` was intentionally requested. Spans totaling $<12$ leave unoccupied space when requested.
-  - [ ] **Law III (Alignment):** Subgrid cards declare explicit row spans (`vl-row-span="3"`) to participate in parent tracks. Uses `grid-template-rows: subgrid`, never invalid `grid-row: subgrid`.
-  - [ ] **Law IV (Nesting):** Nested grids do not leak styles or break outer track geometry.
-  - [ ] **Law V (Accessibility):** DOM source sequence maintains a logical reading order consistent with visual flow (WCAG 2.1 SC 1.3.2).
-- **Strict Verification Reporting Rule:**  
-  *Agents must NEVER state or imply that "all tests pass", "visual alignment is verified", or "layout is responsive" without executing an actual verification command or reading the computed DOM tree.* Distinguish **observed verification** from **inferred correctness**.
-
----
-
-### Stage 6: Handoff
-**Objective:** Deliver clean production markup and communicate meaningful compositional decisions.
-
-- **Actions:**
-  1. Present the complete, clean semantic HTML/CSS markup.
-  2. State consequential layout decisions concisely (e.g., *"Used a 5-column unboxed index grid to match the 5-part catalog, paired with a narrow reading container below and `48rem` container collapse"*).
-  3. Note technical verification performed, whether visual inspection was rendered or static-only, and any remaining open design choices.
-
----
-
-## 2. The Fast-Path Workflow (Minor / Reversible Edits)
-
-When the task is minor (e.g., changing `vl-col-span="6"` to `"4"`, adding `vl-offset="2"`, or adjusting a gap utility):
-
-1. **Direct Compose:** Apply the verified Vaelis attribute directly to the markup.
-2. **Direct Verify:** Check for offset collisions (F-05) and horizontal containment (Law I).
-3. **Direct Handoff:** Present the code diff concisely.
+1. Check [API Contracts](../references/api-contracts.md) if unsure of exact syntax.
+2. Apply the minimal Vaelis or native CSS edit directly.
+3. Verify containment (`320px` overflow) and the affected interaction/breakpoint, then report concisely.

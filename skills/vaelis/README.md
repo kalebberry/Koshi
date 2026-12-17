@@ -9,7 +9,7 @@
 
 ## 1. What is This?
 
-This package contains the canonical **Vaelis Interpretable Context Architecture (ICM)**. It is a standalone, modular context package that enables AI coding assistants (Claude Code, Cursor, Google Antigravity, OpenAI Codex) to compose intentional web layouts using Vaelis Core v0.2.0 using documented API contracts and automated context integrity checks to prevent syntax drift or layout containment violations.
+This package contains the canonical **Vaelis Agent Skill**. It is a standalone, model-independent context package that helps AI coding assistants (Claude Code, Cursor, Google Antigravity, OpenAI Codex) make intent-first spatial decisions using Vaelis Core v0.2.0 (`vaelis.css` readable or `vaelis.min.css` minified) alongside native CSS.
 
 ---
 
@@ -70,12 +70,11 @@ The entry point `SKILL.md` contains concise routing rules (maintained under an i
 
 ---
 
-## 5. Architectural Boundaries
+## 5. Key Boundaries & Verification
 
-- Grid column spans: `1` through `12`. Row spans: `1` through `6`.
-- Offsets: `1` through `6`.
-- Flexbox spans: explicit spans `1` through `12` default to `flex-grow: 0` to preserve negative space. Use `vl-grow="1"` to fill remaining space.
-- Multi-axis sizing: when using `aspect-ratio: 16/9`, omit rigid `min-height: 220px` to prevent horizontal overflow in narrow mobile viewports.
+- **Authoritative Technical Reference:** See [API Contracts](./references/api-contracts.md) for all verified attributes, custom offsets (`vl-offset="custom"` + `--vl-offset`), full-bleed parent-relative containment, direct-child collapse scope, and debug visualizer behavior.
+- **Native CSS First-Class Integration:** All Vaelis rules live in `@layer vl-grid`, so native CSS overrides and hybrid layouts (mixed fixed/fluid tracks, tablet `@media` bridges, pill strips) work cleanly without `!important`.
+- **Optional Standalone Validator:** Consumers can run `vaelis-validate.mjs` (`node vaelis-validate.mjs <path>`) with zero npm dependencies to check static Vaelis markup contracts before browser verification.
 
 ---
 

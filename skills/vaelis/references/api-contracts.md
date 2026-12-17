@@ -2,182 +2,124 @@
 
 **Specification Version:** 0.1.0 (Aligned with Vaelis Core v0.2.0)  
 **Cascade Layer:** `@layer vl-grid`  
-**Runtime Requirements:** 0 KB JavaScript, 100% native CSS.
+**Runtime Requirements:** 0 KB JavaScript, 100% native CSS.  
+**Distributions:** Readable `vaelis.css` (`17,832 B` LF / `3,589 B` gzip / `2,941 B` Brotli) and deterministic minified `vaelis.min.css` (`12,377 B` LF / `3,071 B` gzip / `2,485 B` Brotli, with full MIT copyright and permission notice). Both are verified behaviorally identical across Chromium, Firefox, and WebKit.
+
+> **Authoritative Reference:** This document is the single source of truth for Vaelis Core syntax, attribute ranges, and CSS contracts. Other Skill files reference these rules rather than duplicating them.
 
 ---
 
 ## 1. Design Tokens & Configurable Custom Properties
 
-Vaelis defaults are defined on `:root` within `@layer vl-grid`. All properties are configurable by authors:
+Defined on `:root` inside `@layer vl-grid`. Unlayered author CSS overrides any token cleanly without `!important`:
 
 | Custom Property | Default Value | Purpose |
 | :--- | :--- | :--- |
-| `--vl-gutter` | `1.5rem` ($24\text{px}$) | Spatial gap between grid and flexbox tracks. |
-| `--vl-grid-min-item-size` | `16rem` ($256\text{px}$) | Intrinsic track basis for auto-fit / auto-fill grids and flex items. |
-| `--grid-container-offset` | `clamp(1rem, 3.5vw, 3.5rem)` | Dynamic inline margin offset for `.vl-container`. |
-| `--container-max-width-narrow` | `48rem` ($768\text{px}$) | Maximum width for narrow containers (`container-type="narrow"`). |
-| `--container-max-width-default` | `75rem` ($1200\text{px}$) | Maximum width for default containers. |
-| `--container-max-width-wide` | `90rem` ($1440\text{px}$) | Maximum width for wide containers (`container-type="wide"`). |
-| `--vl-sidebar-width` | `16rem` ($256\text{px}$) | Fixed sidebar column track width in `.vl-sidebar-grid`. |
+| `--vl-gutter` | `1.5rem` (`24px`) | Gap between `.vl-grid` and `.vl-flex-grid` tracks. |
+| `--vl-grid-min-item-size` | `16rem` (`256px`) | Intrinsic track basis for unadorned `.vl-grid` and unspanned `.vl-flex-grid` items. |
+| `--grid-container-offset` | `clamp(1rem, 3.5vw, 3.5rem)` | Fluid inline offset for `.vl-container` (`narrow`, default, `wide`) and `padding-inline` (`offset / 2`) for `full-bleed`. |
+| `--container-max-width-narrow` | `48rem` (`768px`) | Max width for `container-type="narrow"`. |
+| `--container-max-width-default` | `75rem` (`1200px`) | Max width for default `.vl-container` and `.vl-container__inner`. |
+| `--container-max-width-wide` | `90rem` (`1440px`) | Max width for `container-type="wide"`. |
+| `--vl-sidebar-width` | `16rem` (`256px`) | Sidebar track width in `.vl-sidebar-grid`. |
 | `--vl-masonry-columns` | `3` | Column count in `.vl-masonry-grid`. |
-| `--vl-flow-space` | `1rem` ($16\text{px}$) | Vertical separation in `.vl-flow > * + *` (axial flow utility). |
-| `--vl-section-space` | `clamp(2.5rem, 6vw, 6rem)` | Vertical interval between consecutive `.vl-composition` bands (`.vl-composition + .vl-composition`). |
-| `--vl-subgrid-gap` | `0.75rem` ($12\text{px}$) | Vertical flex gap fallback for subgrids during mobile container collapse. |
+| `--vl-flow-space` | `1rem` (`16px`) | Vertical spacing in `.vl-flow > * + *` (axial flow utility, distinct from `.vl-flex-grid`). |
+| `--vl-section-space` | `clamp(2.5rem, 6vw, 6rem)` | Vertical interval between consecutive `.vl-composition` elements. |
+| `--vl-subgrid-gap` | `0.75rem` (`12px`) | Vertical flex gap when `[vl-subgrid]` collapses on narrow containers. |
 
-### Gutter Utility Modifiers
-Override `--vl-gutter` on any container using utility classes:
-- `.vl-gap-0` $\to$ `0`
-- `.vl-gap-2` $\to$ `0.5rem` ($8\text{px}$)
-- `.vl-gap-4` $\to$ `1rem` ($16\text{px}$)
-- `.vl-gap-6` $\to$ `1.5rem` ($24\text{px}$)
-- `.vl-gap-8` $\to$ `2rem` ($32\text{px}$)
+**Gutter utilities:** `.vl-gap-0` (`0`), `.vl-gap-2` (`0.5rem`), `.vl-gap-4` (`1rem`), `.vl-gap-6` (`1.5rem`), `.vl-gap-8` (`2rem`).
 
 ---
 
-## 2. Container Primitives (`.vl-container`)
-
-Constrains layout width while maintaining responsive fluid inline padding via `min(var(--max-width), calc(100% - var(--grid-container-offset)))`:
+## 2. Containers (`.vl-container`)
 
 ```html
-<div class="vl-container">Default 1200px container</div>
-<div class="vl-container" container-type="narrow">Narrow 768px reading column</div>
-<div class="vl-container" container-type="wide">Wide 1440px media canvas</div>
+<div class="vl-container">Default (max 75rem)</div>
+<div class="vl-container" container-type="narrow">Narrow (max 48rem)</div>
+<div class="vl-container" container-type="wide">Wide (max 90rem)</div>
 <div class="vl-container" container-type="full-bleed">
-  <div class="vl-container__inner">Full-bleed edge with padded inner content</div>
+  <div class="vl-container__inner">Parent-relative full width with padded inner content</div>
 </div>
 ```
 
-> **API Boundary:** `.vl-container` governs outer layout max-width and margin offsets; it does **not** establish a CSS Container Query context. Attributes like `vl-container="inline-size"` do not exist in Vaelis. To establish container query contexts, use `.vl-composition` or `.vl-cq`.
+- **Default / `narrow` / `wide`:** `width: min(var(--max-width), calc(100% - var(--grid-container-offset))); margin-inline: auto; min-width: 0; overflow-wrap: break-word;`.
+- **`container-type="full-bleed"`:** Explicitly sets `width: 100%; margin-inline: 0; padding-inline: calc(var(--grid-container-offset) / 2);`. It fills **100% of its parent's available width** with internal inline gutters—it does **not** perform viewport (`100vw`) breakout and stays safely contained inside constrained parents.
+- **Query Context Boundary:** `.vl-container` does **not** establish a CSS Container Query context (`vl-container="inline-size"` does not exist). Use `.vl-composition` or `.vl-cq` for container queries.
 
 ---
 
 ## 3. CSS Grid System (`.vl-grid`)
 
-### Container Placement & Track Modes
-- **Default Intrinsic Grid:** `.vl-grid` without attributes uses `repeat(auto-fit, minmax(min(100%, var(--vl-grid-min-item-size)), 1fr))`.
-- **Automatic 12-Track Transition:** Adding any child with `[vl-col-span]` automatically transitions an unadorned `.vl-grid` into `repeat(12, minmax(0, 1fr))`.
-- **Fixed Track Counts:** `vl-cols="1"` through `"12"`, and `vl-cols="16"`.
-- **Custom Track Counts:** `vl-cols="custom"` combined with inline `style="--vl-cols: N;"`.
-- **Placement Modes:** `.vl-grid--fill` (switches to `auto-fill`), `.vl-grid--fit` (switches to `auto-fit`).
+### Track Modes
+- **Intrinsic (default):** `.vl-grid` without `vl-cols` or child `[vl-col-span]` uses `repeat(var(--vl-grid-placement, auto-fit), minmax(min(100%, var(--vl-grid-min-item-size)), 1fr))`. Switch placement with `.vl-grid--fill` (`auto-fill`) or `.vl-grid--fit` (`auto-fit`).
+- **Implicit 12-Track Transition:** `.vl-grid:not([vl-cols]):has(> [vl-col-span])` automatically transitions to `repeat(12, minmax(0, 1fr))`.
+- **Explicit Tracks:** `vl-cols="1"` through `"12"`, `vl-cols="16"`, or `vl-cols="custom"` with `style="--vl-cols: N;"` (integer `>= 1`).
 
-### Item Attributes (Grid Children)
+### Grid Child Attributes
 
-| Attribute / Property | Supported Values | CSS Longhand Implementation | Behavioral Impact |
+| Attribute | Supported Values | CSS Implementation | Notes |
 | :--- | :--- | :--- | :--- |
-| `vl-col-span` | `"1"` through `"12"` | `grid-column-end: span N;` | Spans $N$ column tracks. |
-| `vl-col-span="custom"` | Requires `--vl-col-span: N;` | `grid-column-end: span var(--vl-col-span, 1);` | Arbitrary integer column span. |
-| `vl-row-span` | `"1"` through `"6"` | `grid-row: span N;` | Spans $N$ explicit row tracks. |
-| `vl-row-span="custom"` | Requires `--vl-row-span: N;` | `grid-row: span var(--vl-row-span, 1);` | Arbitrary integer row span. |
-| `vl-offset` | `"1"` through `"6"` | `grid-column-start: N + 1;` | Shifts item start to line $N+1$ (e.g. `2` starts at line 3). |
-| `vl-order` | `"-4"` through `"4"` | `order: N;` | Visual reordering in flex or grid. |
+| `vl-col-span` | `"1"`–`"12"`, `"custom"` (`--vl-col-span`) | `grid-column-end: span N;` | Longhand preserves `vl-offset` (F-05). Spans do not need to sum to 12. |
+| `vl-row-span` | `"1"`–`"6"`, `"custom"` (`--vl-row-span`) | `grid-row: span N;` | Spans explicit row tracks. |
+| `vl-offset` | `"1"`–`"6"`, `"custom"` (`--vl-offset`) | `grid-column-start: N + 1;` / `calc(max(0, var(--vl-offset, 0)) + 1);` | **Absolute** skip from column line 1 (e.g. `vl-offset="2"` starts at line 3; `vl-offset="custom" style="--vl-offset: 8;"` starts at line 9). |
+| `vl-order` | `"-4"`–`"4"` | `order: N;` | Unconditional visual order (preserves DOM sequence; audit reading order). |
 
-> **Critical Contracts:**
-> 1. **Offsets & Spans (F-05):** Item column spans use longhand `grid-column-end: span N` to avoid shorthand collisions with `vl-offset` (`grid-column-start: N+1`). Shorthand `grid-column: 1 / -1` is reserved strictly for full container width resets during mobile collapse.
-> 2. **Offset Limits:** `vl-offset` strictly supports integer values `1` through `6`. Values `7` through `12` are **not** defined in Core CSS.
-> 3. **Attribute Verification:** Generic `vl-span` is unsupported; always use `vl-col-span` or `vl-row-span`.
-> 4. **Partial Rows:** Column spans do **not** need to sum to 12. Incomplete rows leave remaining tracks vacant as intentional negative space.
+### Offset Contracts & Edge-Value Behavior
+- **Explicit Activation Required:** Custom offsets require explicit `vl-offset="custom"` paired with `--vl-offset`. Setting `--vl-offset` alone does **not** activate grid placement (preventing substring/reference collisions and preserving numeric `vl-offset="1..6"`).
+- **Nested-Grid Isolation:** `.vl-grid > *` resets `--vl-offset: initial;` inside `@layer vl-grid` so outer `--vl-offset` values do not leak via CSS inheritance into nested grids.
+- **Recommended Valid Inputs vs. Observed Browser Degradation:** Always supply a nonnegative integer for `--vl-offset` (`0, 1, 2, ...`). For two non-overlapping explicit siblings sharing a row (`B` after `A`), maintain `offset_B >= offset_A + span_A` and `offset + span <= N` inside an `N`-track grid. If invalid inputs occur, observed cross-engine behavior (Chromium, Firefox, WebKit) is: missing or negative `--vl-offset` clamps to line `1`; fractional values (e.g. `2.5`) round per CSS Values 4 (`calc(2.5 + 1) = 3.5 -> 4`); non-numeric tokens fall back to `auto`; `offset + span > N` creates implicit CSS Grid tracks. Do **not** rely on negative or fractional values as intended inputs.
+- **Never Invent Attributes:** Only `vl-cols`, `vl-col-span`, `vl-row-span`, `vl-offset`, `vl-order`, `vl-grow`, `vl-subgrid`, `vl-collapse`, `vl-ratio`, and `vl-debug` exist (never `vl-span`, `vl-width`, `vl-columns`, or `vl-flex-col`).
 
 ---
 
 ## 4. Flexbox Grid System (`.vl-flex-grid`)
 
-Used for one-dimensional distribution, natural wrapping, and content-driven rhythm.
+Used for one-dimensional proportional rows and natural wrapping.
 
-```html
-<div class="vl-flex-grid">
-  <!-- Unspanned items share available space automatically -->
-  <div>Item A</div>
-  <div>Item B</div>
-  <!-- Explicit span maintains deliberate proportional basis -->
-  <div vl-col-span="4">Card C (384px in 1200px)</div>
-</div>
-```
-
-### Finalized Growth Contract (Decision D-1 — Option A)
-
-In standard native CSS Flexbox, the initial/default value of `flex-grow` is `0`. In Vaelis:
-- Direct children inherit `flex: 1 1 var(--vl-grid-min-item-size)` (`16rem`) from the `.vl-flex-grid > *` baseline rule. Unspanned children therefore grow fluidly to distribute space.
-- Supported numeric spans (`vl-col-span="1..12"`) explicitly set `flex-grow: 0`, establishing a proportional basis while preserving unoccupied space as negative space.
-- Invalid, unsupported, empty, or custom spans (`vl-col-span="custom"`) fall through to `flex-grow: 1`.
-
-| Item Markup | Computed `flex-basis` | Computed `flex-grow` | Layout Behavior |
-| :--- | :--- | :---: | :--- |
-| `<div>` (unspanned) | `var(--vl-grid-min-item-size)` (`16rem`) | **`1`** | Fluid automatic sizing (shares available space). |
-| `<div vl-col-span="4">` | `calc(100% * 4/12 - gutter * 8/12)` | **`0`** | Proportional 4-track basis; preserves negative space. |
-| `<div vl-col-span="13">` | `16rem` (fallback) | **`1`** | Out-of-range span falls through to fluid auto-growth. |
-| `<div vl-col-span="">` | `16rem` (fallback) | **`1`** | Empty attribute falls through to fluid auto-growth. |
-| `<div vl-col-span="custom">` | `16rem` (fallback) | **`1`** | Custom grid syntax in flex falls through to auto-growth. |
-| `<div vl-col-span="4" vl-grow="1">` | Proportional 4-track basis | **`1`** | Opt-in expansion: consumes positive free space. |
-| `<div vl-col-span="4" vl-grow="2">` | Proportional 4-track basis | **`2`** | Weighted expansion (receives $2\times$ free space). |
-| `<div vl-col-span="4" vl-grow="3">` | Proportional 4-track basis | **`3`** | Weighted expansion (receives $3\times$ free space). |
-| `<div vl-grow="0">` | Declared or fallback basis | **`0`** | Explicit non-growth override on unspanned item. |
-
-> **Sizing Disclaimers:**
-> - `flex-shrink: 1` remains active across all flex items. Proportional spans do **not** lock items to fixed pixel widths; items shrink when available row space is constrained.
-> - Active shrinking does **not** guarantee overflow prevention if an item's minimum content size (`min-content`) exceeds the container width or if an unbroken text string exists.
+### Growth Contract (Decision D-1)
+- Direct children inherit `flex: 1 1 var(--vl-grid-min-item-size)` (`16rem`), so unspanned items grow fluidly.
+- Supported numeric spans (`vl-col-span="1..12"`) set gutter-aware `flex-basis` and `flex-grow: 0` (preserving unoccupied row space).
+- Out-of-range (`"13"`), empty (`""`), or Grid custom spans (`"custom"`) fall through to `flex-grow: 1` at `16rem` basis.
+- Opt-in growth modifiers: `vl-grow="0"` | `"1"` | `"2"` | `"3"` (declared after span rules at equal specificity `(0, 2, 0)`).
+- **Shrink Disclaimer:** `flex-shrink: 1` remains active on all items, but active shrinking does not prevent overflow if `min-content` exceeds container width.
+- **Native CSS Note:** For short intrinsic pill, tag, or button strips, use plain native CSS `display: flex; flex-wrap: wrap; gap: 0.5rem;` rather than `.vl-flex-grid` (which applies a `16rem` minimum item basis to unspanned children).
 
 ---
 
 ## 5. CSS Subgrid (`[vl-subgrid]`)
 
-Inherits row or column track lines from a parent `.vl-grid`:
-
-```html
-<div class="vl-grid" vl-cols="12" style="grid-template-rows: auto auto auto;">
-  <!-- Card spanning 4 columns and 3 rows -->
-  <article vl-col-span="4" vl-row-span="3" vl-subgrid="rows">
-    <header>Aligned Header Track</header>
-    <div class="content">Aligned Body Track</div>
-    <footer>Aligned Action Track</footer>
-  </article>
-</div>
-```
-
-- `vl-subgrid` or `vl-subgrid="rows"` $\to$ `display: grid; grid-template-rows: subgrid;`
-- `vl-subgrid="cols"` $\to$ `display: grid; grid-template-columns: subgrid;`
-- `vl-subgrid="both"` $\to$ `display: grid; grid-template-rows: subgrid; grid-template-columns: subgrid;`
-
-> **Syntax Invariant:** Subgrid sets `grid-template-rows: subgrid`. The card item defines how many parent tracks it spans using `vl-row-span="N"` (or `grid-row: span N`). Never write `grid-row: subgrid` (which is invalid CSS syntax).
+- `vl-subgrid` or `vl-subgrid="rows"` -> `display: grid; grid-template-rows: subgrid;`
+- `vl-subgrid="cols"` -> `display: grid; grid-template-columns: subgrid;`
+- `vl-subgrid="both"` -> both axes set to `subgrid`.
+- **Syntax Invariant:** Always declare explicit parent track span via `vl-row-span="N"` (or `grid-row: span N`). Never write invalid `grid-row: subgrid`.
+- **Mobile Collapse Gap:** When `.vl-composition` collapses a `[vl-subgrid]` item, it switches to `display: flex; flex-direction: column; gap: var(--vl-subgrid-gap, 0.75rem);`. For flush-bordered cards where no gap is wanted between stacked internal regions, set `--vl-subgrid-gap: 0;` on the card.
 
 ---
 
 ## 6. Responsive Compositions (`.vl-composition` & `.vl-cq`)
 
-Establishes a CSS Container Query context (`container-type: inline-size`):
+`.vl-composition` establishes `container-type: inline-size` and collapses **direct-child** `.vl-grid` elements (`.vl-composition > .vl-grid`) to a single column (`minmax(0, 1fr)`), resetting `[vl-col-span]` to `1 / -1` and `[vl-offset]` to `auto`:
 
-```html
-<section class="vl-composition" vl-collapse="sm">
-  <div class="vl-grid" vl-cols="12">...</div>
-</section>
-```
+- `vl-collapse="sm"`: collapses at container width `<= 32rem` (`512px`).
+- Default (no attribute or `"md"`): collapses at `<= 48rem` (`768px`).
+- `vl-collapse="lg"`: collapses at `<= 64rem` (`1024px`).
+- `vl-collapse="none"`: disables container collapse.
 
-### Stacking Breakpoints on Direct Child `.vl-grid`
-- `vl-collapse="sm"`: Stacks to single column when container width $\le 32\text{rem}$ ($512\text{px}$).
-- Default (no attribute): Stacks to single column when container width $\le 48\text{rem}$ ($768\text{px}$).
-- `vl-collapse="lg"`: Stacks to single column when container width $\le 64\text{rem}$ ($1024\text{px}$).
-- `vl-collapse="none"`: Disables container collapse entirely; tracks remain multi-column.
-
-> **Scope Note:** Container collapse queries in Vaelis specifically target direct child `.vl-grid` elements. `.vl-sidebar-grid` and `.vl-masonry-grid` collapse via native mobile media queries (`@media (max-width: 40rem)`).
+> **Direct-Child Scope:** Container collapse intentionally targets `.vl-composition > .vl-grid` only, preventing outer compositions from accidentally collapsing nested micro-grids (such as a 2-column slot grid inside a sidebar). Wrap an inner grid in its own `.vl-composition` only if independent container collapse is desired. For intermediate tablet arrangements (e.g. `768px` multi-pane workspaces), pair `vl-collapse="sm"` with an unlayered native `@media` or `@container` rule.
 
 ---
 
-## 7. Aspect Ratio Framing (`vl-ratio`)
+## 7. Aspect Ratio Framing (`vl-ratio`) & Specialized Utilities
 
-Prevents Cumulative Layout Shift (CLS) on media containers:
-
-```html
-<div vl-ratio="16/9"><img src="..." alt="..." /></div>
-<div vl-col-span="4" vl-ratio="silver"><img src="..." alt="..." /></div>
-```
-
-- Supported ratios: `16/9`, `4/3`, `1/1` (or `square`), `3/4`, `golden` ($1.618:1$), `silver` ($1:1.414$, silver ratio).
-- Child media elements (`img`, `video`, `iframe`, `picture`) automatically receive `width: 100%; height: 100%; object-fit: cover; display: block;`.
+- **Aspect Ratios (`vl-ratio`):** `16/9`, `4/3`, `1/1` (`square`), `3/4`, `golden` (`1.618/1`), `silver` (`1/1.414`). Child `img`, `video`, `iframe`, `picture` receive `width: 100%; height: 100%; object-fit: cover; display: block;`.
+- **Sidebar Grid (`.vl-sidebar-grid`):** `minmax(0, var(--vl-sidebar-width, 16rem)) minmax(0, 1fr)`; collapses via `@media (max-width: 40rem)`.
+- **Masonry Grid (`.vl-masonry-grid`):** CSS multi-column (`--vl-masonry-columns: 3`) progressively enhanced with `grid-template-rows: masonry`; collapses via `@media (max-width: 40rem)`.
+- **Vertical Flow (`.vl-flow`):** `.vl-flow > * + * { margin-block-start: var(--vl-flow-space, 1rem); }`.
+- **Lattice Visualizer (`vl-debug`):** Pure-CSS guides and badges (`N / 12` on 12-track numeric grids, `span N` on non-12-track grids, `span custom` on custom spans, `subgrid` on unspanned subgrids, `1 / 1 (declared N)` and `offset N (collapsed)` during `.vl-composition` collapse). **Pure-CSS Limitation:** Badges reflect *declared HTML attributes* and *expected Vaelis collapse state*, not actual computed browser placement when unlayered native CSS overrides grid tracks, spans, or collapse behavior; use browser DevTools Grid Inspector when inspecting native CSS overrides.
 
 ---
 
-## 8. Specialized Utilities
+## 8. Native CSS Integration & Executable Validation
 
-- **Sidebar Grid:** `.vl-sidebar-grid` $\to$ two columns: `minmax(0, var(--vl-sidebar-width, 16rem)) minmax(0, 1fr)`. Collapses to single column at `@media (max-width: 40rem)`.
-- **Masonry Grid:** `.vl-masonry-grid` $\to$ multi-column layout (`columns: var(--vl-masonry-columns, 3)`), progressively enhanced with `grid-template-rows: masonry` where supported. Collapses to 1 column at `@media (max-width: 40rem)`.
-- **Vertical Flow Utility:** `.vl-flow > * + *` $\to$ `margin-block-start: var(--vl-flow-space, 1rem)`. This is strictly an axial vertical spacing utility (the lobotomized owl pattern), completely distinct from `.vl-flex-grid`.
-- **Lattice Visualizer:** Add `vl-debug` to any grid or composition during development to project vermilion guides and track badge overlays.
+- **Cascade Layer Escape Hatch:** All Vaelis rules live inside `@layer vl-grid`. Unlayered project CSS (mixed fixed/fluid tracks like `grid-template-columns: 21rem minmax(0, 1fr) 22.5rem`, intermediate tablet `@media` overrides, `align-self`, `align-items: stretch`, or intentional track overlap) overrides Vaelis cleanly without `!important`.
+- **Optional Consumer Markup Validator (`vaelis-validate.mjs`):** Standalone zero-dependency CLI (`node vaelis-validate.mjs <path>` or `npm run validate:markup -- <path>`, with `--json` and `--strict`). Deterministically checks unknown `vl-*` attributes, invalid ranges, missing/invalid custom properties, incompatible Grid/Flexbox attributes, invalid `grid-row: subgrid`, and potential unintended implicit tracks (`data-vl-allow-implicit` opts out). **Static-Analysis Limitations:** Dynamic template expressions (Astro, JSX/TSX, Vue, Svelte, Mustache/ERB/Liquid), CSS math expressions (`calc()`, `var()`), and custom properties or overrides in external stylesheets cannot be resolved statically and are reported as non-fatal `info`. Always verify actual rendered geometry, overflow, and interactions in a browser.
