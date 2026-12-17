@@ -9,10 +9,11 @@
     "build": "node scripts/package-skill.mjs && astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test:unit": "node tests/grid-math.test.mjs && node tests/compositions.test.mjs",
+    "validate:markup": "node scripts/validate-markup.mjs",
+    "test:unit": "node tests/grid-math.test.mjs && node tests/compositions.test.mjs && node tests/validate-markup.test.mjs",
     "test:e2e": "playwright test",
-    "test:all": "node tests/grid-math.test.mjs && node tests/compositions.test.mjs && playwright test",
-    "test": "node tests/grid-math.test.mjs && node tests/compositions.test.mjs"
+    "test:all": "node tests/grid-math.test.mjs && node tests/compositions.test.mjs && node tests/validate-markup.test.mjs && playwright test",
+    "test": "node tests/grid-math.test.mjs && node tests/compositions.test.mjs && node tests/validate-markup.test.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

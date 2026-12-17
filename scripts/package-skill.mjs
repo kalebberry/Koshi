@@ -26,6 +26,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 import { execFileSync } from 'node:child_process';
+import { minifyCss } from './minify-css.mjs';
 
 const ROOT_DIR = process.cwd();
 const SOURCE_DIR = path.join(ROOT_DIR, 'skills', 'vaelis');
@@ -39,11 +40,13 @@ const PINNED_UNIX_TIME = 1704067200; // 2024-01-01T00:00:00Z
 const PINNED_DOS_TIME = 0;
 const PINNED_DOS_DATE = ((2024 - 1980) << 9) | (1 << 5) | 1;
 
-// Core CSS Integrity Baselines (re-pinned for Phase C1 Core correctness fixes: full-bleed width + consolidated debug visualizer)
-// 1. Canonical Source LF Hash (17,725 bytes)
-const CANONICAL_SOURCE_LF_HASH = 'cdb6157417436571b675c790cadaa27899c1d33a9d697b81c8d7918c9f8b1f92';
-// 2. Distribution Asset Baseline (18,375 bytes, CRLF)
-const PUBLISHED_DISTRIBUTION_BASELINE_HASH = '9b0b6ffabe290678efca3b0b3b4863ee2de0e3ba038d27cc7f382e0d765d6ddb';
+// Core CSS Integrity Baselines (re-pinned for Phase C2: custom offsets + deterministic minified distribution)
+// 1. Canonical Source LF Hash (17,943 bytes)
+const CANONICAL_SOURCE_LF_HASH = 'd8580d298ede24b4c8ee4b25fea408f6becbdb8672e4a40fc6a433881f1b2925';
+// 2. Distribution Asset Baseline (18,598 bytes, CRLF)
+const PUBLISHED_DISTRIBUTION_BASELINE_HASH = 'cb1ef2fe54be8b50e62edb0dd73c186fb02cb18c06bd88315b2f53be76c2208c';
+// 3. Deterministic Minified Distribution Baseline (11,499 bytes, LF)
+const MINIFIED_DISTRIBUTION_BASELINE_HASH = 'cfe552b931da360f82c9350ceb6c5d297de23de1dce579ceb56e2b0b6554b19a';
 
 console.log('\n=== Vaelis Distribution Packaging Pipeline ===\n');
 
@@ -114,7 +117,27 @@ if (verifiedPubHash !== PUBLISHED_DISTRIBUTION_BASELINE_HASH || verifiedDistHash
   console.error(`[!] ERROR: Distributed Core CSS does not match published baseline (${PUBLISHED_DISTRIBUTION_BASELINE_HASH})!`);
   process.exit(1);
 }
-console.log(`   [✓] Published Core v0.2.0 distribution baseline verified: ${verifiedDistHash} (18,375 bytes)`);
+console.log(`   [✓] Published Core v0.2.0 distribution baseline verified: ${verifiedDistHash} (18,598 bytes)`);
+
+// 2c. Deterministic Minified Core CSS Generation & Integrity Verification
+const pubMinCssPath = path.join(PUBLIC_DOWNLOADS, 'vaelis.min.css');
+const distMinCssPath = path.join(DIST_DOWNLOADS, 'vaelis.min.css');
+const minCssPass1 = minifyCss(sourceNormalizedLF);
+const minCssPass2 = minifyCss(sourceNormalizedLF);
+if (minCssPass1 !== minCssPass2) {
+  console.error('[!] ERROR: Minified Core CSS generation is not deterministic!');
+  process.exit(1);
+}
+fs.writeFileSync(pubMinCssPath, minCssPass1, 'utf8');
+fs.writeFileSync(distMinCssPath, minCssPass1, 'utf8');
+const verifiedMinHash = crypto.createHash('sha256').update(Buffer.from(minCssPass1, 'utf8')).digest('hex');
+if (verifiedMinHash !== MINIFIED_DISTRIBUTION_BASELINE_HASH) {
+  console.error(`[!] ERROR: Minified Core CSS checksum (${verifiedMinHash}) does not match pinned baseline (${MINIFIED_DISTRIBUTION_BASELINE_HASH})!`);
+  process.exit(1);
+}
+fs.writeFileSync(`${pubMinCssPath}.sha256`, `${verifiedMinHash}  vaelis.min.css\n`, 'utf8');
+fs.writeFileSync(`${distMinCssPath}.sha256`, `${verifiedMinHash}  vaelis.min.css\n`, 'utf8');
+console.log(`   [✓] Deterministic minified Core CSS verified: ${verifiedMinHash} (${Buffer.byteLength(minCssPass1, 'utf8')} bytes)`);
 
 // 3. Build Standalone Distribution Archives (Deterministic & Cross-Platform)
 console.log('\n3. Building standalone distribution archives...');

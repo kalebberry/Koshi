@@ -76,10 +76,17 @@ const toc = [{"id":"utilities","label":"Attributes & utilities"}];
               </tr>
               <tr>
                 <td><code>vl-offset</code></td>
-                <td><code>"1"</code>–<code>"6"</code></td>
+                <td><code>"1"</code>–<code>"6"</code> | <code>"custom"</code></td>
                 <td>None</td>
                 <td>Grid</td>
-                <td>Shift starting column track line (e.g. 2 starts at line 3)</td>
+                <td>Absolute starting column line skip from track 1 (<code>offset N</code> starts at line <code>N + 1</code>; resets to <code>auto</code> on collapse)</td>
+              </tr>
+              <tr>
+                <td><code>--vl-offset</code></td>
+                <td>Nonnegative integer (e.g. <code>0</code>, <code>8</code>)</td>
+                <td><code>0</code></td>
+                <td>Grid</td>
+                <td>Custom absolute column skip when <code>vl-offset="custom"</code> (clamped at <code>>= 0</code>; non-inherited across nested grids)</td>
               </tr>
               <tr>
                 <td><code>vl-grow</code></td>
@@ -93,14 +100,14 @@ const toc = [{"id":"utilities","label":"Attributes & utilities"}];
                 <td><code>"rows"</code> | <code>"cols"</code> | <code>"both"</code></td>
                 <td>None</td>
                 <td>Grid</td>
-                <td>Inherit parent grid tracks (CSS Subgrid)</td>
+                <td>Inherit parent grid tracks (CSS Subgrid); collapses to flex column with <code>--vl-subgrid-gap</code> (default <code>0.75rem</code>; set <code>0</code> for flush cards)</td>
               </tr>
               <tr>
                 <td><code>vl-collapse</code></td>
                 <td><code>"sm"</code> | <code>"md"</code> | <code>"lg"</code> | <code>"none"</code></td>
                 <td><code>md</code> (48rem / 768px)</td>
                 <td>Composition</td>
-                <td>Container query collapse threshold for .vl-composition</td>
+                <td>Container query collapse threshold for direct-child <code>.vl-composition &gt; .vl-grid</code></td>
               </tr>
               <tr>
                 <td><code>vl-ratio</code></td>

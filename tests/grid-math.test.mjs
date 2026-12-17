@@ -112,11 +112,15 @@ test('supports progressive enhancement for typed attr() in CSS Values Level 5', 
   assert.match(normalizedCss, /grid-template-columns:\s*repeat\(attr\(vl-cols\s+type\(<integer>\),\s*12\),\s*minmax\(0,\s*1fr\)\);/);
 });
 
-test('offsets map correctly to explicit grid column lines', () => {
+test('offsets map correctly to explicit grid column lines and support custom offsets', () => {
   for (let offset = 1; offset <= 6; offset++) {
     const pattern = new RegExp(`\\[vl-offset=['"]${offset}['"]\\]\\s*\\{\\s*grid-column-start:\\s*${offset + 1};\\s*\\}`);
     assert.match(normalizedCss, pattern, `offset ${offset}`);
   }
+  assert.match(
+    normalizedCss,
+    /\[style\*='--vl-offset'\],\s*\[vl-offset='custom'\]\s*\{\s*grid-column-start:\s*calc\(max\(0,\s*var\(--vl-offset,\s*0\)\)\s*\+\s*1\);\s*\}/
+  );
 });
 
 test('row spans map correctly to grid row spans 1 to 6', () => {
