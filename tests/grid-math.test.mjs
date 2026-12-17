@@ -76,9 +76,19 @@ test('aspect ratio primitives map standard ratios', () => {
   assert.match(normalizedCss, /:is\(img,\s*video\)\[vl-ratio\],\s*\[vl-ratio\]\s*>\s*:is\(img,\s*video,\s*iframe,\s*picture\)\s*\{\s*width:\s*100%;\s*height:\s*100%;\s*object-fit:\s*cover;\s*display:\s*block;\s*\}/);
 });
 
-test('lattice visualizer projects debug outlines and badges under vl-debug', () => {
+test('lattice visualizer projects accurate debug outlines and badges under vl-debug', () => {
   assert.match(normalizedCss, /\[vl-debug\]\.vl-grid,\s*\[vl-debug\]\s+\.vl-grid,\s*\.vl-composition\[vl-debug\]\s*\{\s*outline:\s*1px\s+dashed/);
-  assert.match(normalizedCss, /content:\s*attr\(vl-col-span\)\s*'\s*\/ 12'/);
+  assert.match(normalizedCss, /content:\s*var\(--vl-dbg-pre,\s*'span '\)\s*attr\(vl-col-span\)\s*var\(--vl-dbg-suf,\s*''\);/);
+  assert.match(normalizedCss, /--vl-dbg-suf:\s*' \/ 12';/);
+  assert.match(normalizedCss, /--vl-dbg-pre:\s*'1 \/ 1 \(declared ';/);
+  assert.match(normalizedCss, /--vl-dbg-off:\s*' \(collapsed\)';/);
+});
+
+test('full-bleed container explicitly overrides base width to 100% of parent', () => {
+  assert.match(
+    normalizedCss,
+    /\.vl-container\[container-type=['"]full-bleed['"]\]\s*\{[^}]*--max-width:\s*100%;[^}]*width:\s*100%;[^}]*margin-inline:\s*0;[^}]*\}/
+  );
 });
 
 test('vaelis rules are enclosed in the vl-grid cascade layer', () => {

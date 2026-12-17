@@ -85,6 +85,7 @@
 }
 .vl-container[container-type='full-bleed'] {
 	--max-width: 100%;
+	width: 100%;
 	margin-inline: 0;
 	padding-inline: calc(var(--grid-container-offset) / 2);
 }
@@ -487,11 +488,16 @@
 	position: relative;
 	outline: 1px solid var(--vl-debug-border);
 	background-color: var(--vl-debug-bg);
+	--vl-dbg-pre: initial;
+	--vl-dbg-suf: initial;
+	--vl-dbg-off: initial;
 }
 
 [vl-debug].vl-grid > [vl-col-span]::after,
-[vl-debug] .vl-grid > [vl-col-span]::after {
-	content: attr(vl-col-span) ' / 12';
+[vl-debug] .vl-grid > [vl-col-span]::after,
+[vl-debug].vl-grid > [vl-subgrid]::after,
+[vl-debug] .vl-grid > [vl-subgrid]::after {
+	content: var(--vl-dbg-pre, 'span ') attr(vl-col-span) var(--vl-dbg-suf, '');
 	position: absolute;
 	top: 4px;
 	right: 4px;
@@ -508,14 +514,24 @@
 	letter-spacing: 0.02em;
 }
 
-[vl-debug].vl-grid > [vl-subgrid]::after,
-[vl-debug] .vl-grid > [vl-subgrid]::after {
-	content: attr(vl-col-span) ' / 12 · subgrid';
+.vl-grid:where([vl-cols='12'], :not([vl-cols])) > [vl-col-span]:where(:not([vl-col-span='custom'])) {
+	--vl-dbg-pre: '';
+	--vl-dbg-suf: ' / 12';
+}
+
+[vl-debug].vl-grid > [vl-subgrid]:where(:not([vl-col-span]))::after,
+[vl-debug] .vl-grid > [vl-subgrid]:where(:not([vl-col-span]))::after {
+	content: 'subgrid';
+}
+
+[vl-debug].vl-grid > [vl-subgrid][vl-col-span]::after,
+[vl-debug] .vl-grid > [vl-subgrid][vl-col-span]::after {
+	content: var(--vl-dbg-pre, 'span ') attr(vl-col-span) var(--vl-dbg-suf, '') ' · subgrid';
 }
 
 [vl-debug].vl-grid > [vl-offset]::before,
 [vl-debug] .vl-grid > [vl-offset]::before {
-	content: 'offset ' attr(vl-offset);
+	content: 'offset ' attr(vl-offset) var(--vl-dbg-off, '');
 	position: absolute;
 	bottom: 4px;
 	left: 4px;
@@ -552,6 +568,8 @@
 	.vl-composition[vl-collapse='sm'] > .vl-grid > [vl-col-span] {
 		grid-column: 1 / -1;
 		grid-row: auto;
+		--vl-dbg-pre: '1 / 1 (declared ';
+		--vl-dbg-suf: ')';
 	}
 	.vl-composition[vl-collapse='sm'] > .vl-grid > [vl-subgrid] {
 		grid-template-rows: auto;
@@ -561,6 +579,7 @@
 	}
 	.vl-composition[vl-collapse='sm'] > .vl-grid > [vl-offset] {
 		grid-column-start: auto;
+		--vl-dbg-off: ' (collapsed)';
 	}
 }
 
@@ -572,6 +591,8 @@
 	.vl-composition:not([vl-collapse='sm']):not([vl-collapse='lg']):not([vl-collapse='none']) > .vl-grid > [vl-col-span] {
 		grid-column: 1 / -1;
 		grid-row: auto;
+		--vl-dbg-pre: '1 / 1 (declared ';
+		--vl-dbg-suf: ')';
 	}
 	.vl-composition:not([vl-collapse='sm']):not([vl-collapse='lg']):not([vl-collapse='none']) > .vl-grid > [vl-subgrid] {
 		grid-template-rows: auto;
@@ -581,6 +602,7 @@
 	}
 	.vl-composition:not([vl-collapse='sm']):not([vl-collapse='lg']):not([vl-collapse='none']) > .vl-grid > [vl-offset] {
 		grid-column-start: auto;
+		--vl-dbg-off: ' (collapsed)';
 	}
 }
 
@@ -592,6 +614,8 @@
 	.vl-composition[vl-collapse='lg'] > .vl-grid > [vl-col-span] {
 		grid-column: 1 / -1;
 		grid-row: auto;
+		--vl-dbg-pre: '1 / 1 (declared ';
+		--vl-dbg-suf: ')';
 	}
 	.vl-composition[vl-collapse='lg'] > .vl-grid > [vl-subgrid] {
 		grid-template-rows: auto;
@@ -601,6 +625,7 @@
 	}
 	.vl-composition[vl-collapse='lg'] > .vl-grid > [vl-offset] {
 		grid-column-start: auto;
+		--vl-dbg-off: ' (collapsed)';
 	}
 }
 
