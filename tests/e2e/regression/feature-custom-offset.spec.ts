@@ -4,13 +4,14 @@ import { test, expect } from '@playwright/test';
  * Phase C2 Regression Suite — Custom Offset Capability (vl-offset="custom" + --vl-offset)
  *
  * Verifies:
- * 1. Nonnegative integer offsets (0, 8, etc.) map to absolute track-start lines (offset + 1).
- * 2. Compatibility with custom column counts (vl-cols="16", vl-cols="custom") and custom spans.
- * 3. Nested grids do not inherit outer --vl-offset values.
- * 4. Responsive collapse resets grid-column-start to auto for both vl-offset="custom" and inline --vl-offset.
- * 5. Missing, negative, and invalid --vl-offset values degrade safely without negative line placement.
- * 6. Intentional overlap and unlayered native CSS overrides remain fully supported.
- * 7. Existing vl-offset="1..6" behavior remains unchanged.
+ * 1. Nonnegative integer offsets (0, 8) and CSS math expressions map to absolute track-start lines (offset + 1).
+ * 2. Explicit vl-offset="custom" activation prevents style* substring collisions, var(--vl-offset) false activation,
+ *    coexistence interference with numeric vl-offset="1..6", and unintended activation outside Vaelis grids.
+ * 3. Compatibility with custom column counts (vl-cols="custom") and custom spans.
+ * 4. Nested grids do not inherit outer --vl-offset values.
+ * 5. Responsive collapse resets vl-offset="custom" cleanly.
+ * 6. Missing, negative, fractional, and invalid --vl-offset values behave deterministically across engines.
+ * 7. Unintended implicit tracks, intentional overlap, and unlayered native CSS overrides work as expected.
  */
 
 test.describe('Phase C2 — Custom Offset Capability (vl-offset="custom")', () => {
@@ -18,7 +19,7 @@ test.describe('Phase C2 — Custom Offset Capability (vl-offset="custom")', () =
     await page.goto('/harness.html');
   });
 
-  test('nonnegative integer custom offsets (0 and 8) place items on exact absolute column lines in a 12-track grid', async ({ page }) => {
+  test('nonnegative integer custom offsets (0 and 8) and calc() expressions place items on exact absolute column lines', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
@@ -28,16 +29,18 @@ test.describe('Phase C2 — Custom Offset Capability (vl-offset="custom")', () =
           <div vl-offset="custom" style="--vl-offset: 0;" vl-col-span="4" id="off-0">Offset 0</div>
           <div vl-offset="custom" style="--vl-offset: 8;" vl-col-span="4" id="off-8">Offset 8 (cols 9-12)</div>
         </div>
+        <div class="vl-grid vl-gap-0" vl-cols="12">
+          <div vl-offset="custom" style="--vl-offset: calc(2 + 4);" vl-col-span="4" id="off-expr">Offset calc(2+4)</div>
+        </div>
       `;
     });
 
-    // Track width = (1200 - 11*24) / 12 = 78px
-    // Offset 0 -> line 1 (x = 0), span 4 (w = 384px)
-    // Offset 8 -> line 9 (x = 8 * (78 + 24) = 816px), span 4 (w = 384px), right edge = 1200px
     const off0 = await page.locator('#off-0').boundingBox();
     const off8 = await page.locator('#off-8').boundingBox();
+    const offExpr = await page.locator('#off-expr').boundingBox();
     const start0 = await page.locator('#off-0').evaluate((el) => getComputedStyle(el).gridColumnStart);
     const start8 = await page.locator('#off-8').evaluate((el) => getComputedStyle(el).gridColumnStart);
+    const startExpr = await page.locator('#off-expr').evaluate((el) => getComputedStyle(el).gridColumnStart);
 
     expect(start0).toBe('1');
     expect(off0!.x).toBeCloseTo(0, 0);
@@ -46,8 +49,39 @@ test.describe('Phase C2 — Custom Offset Capability (vl-offset="custom")', () =
     expect(start8).toBe('9');
     expect(off8!.x).toBeCloseTo(816, 0);
     expect(off8!.width).toBeCloseTo(384, 0);
-    // Both items fit on the same row (offset_B >= offset_A + span_A -> 8 >= 0 + 4)
     expect(off8!.y).toBeCloseTo(off0!.y, 0);
+
+    // calc(2 + 4) = 6 -> line 7 (x = 600px in 1200px 0-gap grid)
+    expect(startExpr).toBe('7');
+    expect(offExpr!.x).toBeCloseTo(600, 0);
+  });
+
+  test('explicit vl-offset="custom" prevents substring collisions, var() false activation, and numeric vl-offset hijacking', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.evaluate(() => {
+      const stage = document.getElementById('stage')!;
+      stage.style.width = '1200px';
+      stage.innerHTML = `
+        <div class="vl-grid vl-gap-0" vl-cols="12">
+          <div style="--vl-offset-label: 4px;" vl-col-span="4" id="substring-prop">Substring prop</div>
+          <div style="padding-left: calc(var(--vl-offset, 0) * 1rem);" vl-col-span="4" id="var-ref">Var ref</div>
+          <div vl-offset="2" style="--vl-offset: 8;" vl-col-span="4" id="numeric-coexist">Numeric vl-offset=2</div>
+        </div>
+        <div style="--vl-offset: 8;" id="outside-grid">Outside Grid</div>
+      `;
+    });
+
+    const subStart = await page.locator('#substring-prop').evaluate((el) => getComputedStyle(el).gridColumnStart);
+    const varStart = await page.locator('#var-ref').evaluate((el) => getComputedStyle(el).gridColumnStart);
+    const numStart = await page.locator('#numeric-coexist').evaluate((el) => getComputedStyle(el).gridColumnStart);
+    const outStart = await page.locator('#outside-grid').evaluate((el) => getComputedStyle(el).gridColumnStart);
+
+    // None of the non-custom elements should have grid-column-start set by Vaelis custom offset
+    expect(subStart).toBe('auto');
+    expect(varStart).toBe('auto');
+    // Numeric vl-offset="2" must stay line 3 (not hijacked to line 9)
+    expect(numStart).toBe('3');
+    expect(outStart).toBe('auto');
   });
 
   test('custom offset composes with custom column counts and custom spans without collision', async ({ page }) => {
@@ -68,7 +102,6 @@ test.describe('Phase C2 — Custom Offset Capability (vl-offset="custom")', () =
 
     expect(start).toBe('8');
     expect(end).toBe('span 3');
-    // 10 tracks of 100px each, gap 0 -> starts at 700px, width 300px
     expect(box!.x).toBeCloseTo(700, 0);
     expect(box!.width).toBeCloseTo(300, 0);
   });
@@ -94,15 +127,12 @@ test.describe('Phase C2 — Custom Offset Capability (vl-offset="custom")', () =
     const innerNoVar = await page.locator('#inner-no-var').boundingBox();
     const innerWithVar = await page.locator('#inner-with-var').boundingBox();
 
-    // Outer starts at 600px (width 600px -> 6 inner tracks of 100px each)
     expect(outerBox!.x).toBeCloseTo(600, 0);
-    // Inner without --vl-offset must NOT inherit 6; falls back to 0 (line 1 -> x = 600px)
     expect(innerNoVar!.x).toBeCloseTo(600, 0);
-    // Inner with --vl-offset: 3 starts at inner track 4 -> x = 600 + 300 = 900px
     expect(innerWithVar!.x).toBeCloseTo(900, 0);
   });
 
-  test('missing, negative, and invalid --vl-offset values degrade safely', async ({ page }) => {
+  test('missing, negative, fractional, and invalid --vl-offset values behave deterministically across browsers', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
@@ -111,6 +141,7 @@ test.describe('Phase C2 — Custom Offset Capability (vl-offset="custom")', () =
         <div class="vl-grid vl-gap-0" vl-cols="12">
           <div vl-offset="custom" vl-col-span="4" id="missing-var">Missing var</div>
           <div vl-offset="custom" style="--vl-offset: -4;" vl-col-span="4" id="negative-var">Negative var</div>
+          <div vl-offset="custom" style="--vl-offset: 2.5;" vl-col-span="4" id="fractional-var">Fractional 2.5</div>
           <div vl-offset="custom" style="--vl-offset: invalid;" vl-col-span="4" id="invalid-var">Invalid var</div>
         </div>
       `;
@@ -118,18 +149,43 @@ test.describe('Phase C2 — Custom Offset Capability (vl-offset="custom")', () =
 
     const missingStart = await page.locator('#missing-var').evaluate((el) => getComputedStyle(el).gridColumnStart);
     const negStart = await page.locator('#negative-var').evaluate((el) => getComputedStyle(el).gridColumnStart);
+    const fracStart = await page.locator('#fractional-var').evaluate((el) => getComputedStyle(el).gridColumnStart);
     const invStart = await page.locator('#invalid-var').evaluate((el) => getComputedStyle(el).gridColumnStart);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
-    // Missing and negative clamp safely to line 1 (never negative line -1)
+    // Missing and negative clamp safely to line 1
     expect(missingStart).toBe('1');
     expect(negStart).toBe('1');
-    // Non-numeric invalid token falls back to auto
+    // CSS Values 4 rounds calc() to <integer> (half-away-from-zero: 2.5 + 1 = 3.5 -> 4)
+    expect(fracStart).toBe('4');
+    // Non-numeric token is invalid at computed-value time -> falls back to auto
     expect(invStart).toBe('auto');
     expect(overflow).toBe(0);
   });
 
-  test('responsive collapse resets custom offsets (both vl-offset="custom" and standalone --vl-offset) cleanly', async ({ page }) => {
+  test('offset + span exceeding N tracks creates implicit tracks per standard CSS Grid behavior', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.evaluate(() => {
+      const stage = document.getElementById('stage')!;
+      stage.style.width = '1200px';
+      stage.innerHTML = `
+        <div class="vl-grid vl-gap-0" vl-cols="12" id="implicit-grid">
+          <div vl-offset="custom" style="--vl-offset: 10;" vl-col-span="4" id="exceeds-12">Line 11 span 4</div>
+        </div>
+      `;
+    });
+
+    const start = await page.locator('#exceeds-12').evaluate((el) => getComputedStyle(el).gridColumnStart);
+    const end = await page.locator('#exceeds-12').evaluate((el) => getComputedStyle(el).gridColumnEnd);
+    const tracks = await page.locator('#implicit-grid').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+
+    expect(start).toBe('11');
+    expect(end).toBe('span 4');
+    // Grid created 2 implicit column tracks (total 14 computed tracks)
+    expect(tracks).toBe(14);
+  });
+
+  test('responsive collapse resets vl-offset="custom" cleanly', async ({ page }) => {
     await page.setViewportSize({ width: 600, height: 800 });
     await page.evaluate(() => {
       const stage = document.getElementById('stage')!;
@@ -137,20 +193,16 @@ test.describe('Phase C2 — Custom Offset Capability (vl-offset="custom")', () =
         <div class="vl-composition" style="width: 500px;">
           <div class="vl-grid" vl-cols="12">
             <div vl-offset="custom" style="--vl-offset: 8;" vl-col-span="4" id="collapse-attr">Attr Custom</div>
-            <div style="--vl-offset: 7;" vl-col-span="4" id="collapse-style">Style Only</div>
           </div>
         </div>
       `;
     });
 
     const attrBox = await page.locator('#collapse-attr').boundingBox();
-    const styleBox = await page.locator('#collapse-style').boundingBox();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
     expect(attrBox!.x).toBeCloseTo(0, 0);
     expect(attrBox!.width).toBeCloseTo(500, 0);
-    expect(styleBox!.x).toBeCloseTo(0, 0);
-    expect(styleBox!.width).toBeCloseTo(500, 0);
     expect(overflow).toBe(0);
   });
 
@@ -181,10 +233,8 @@ test.describe('Phase C2 — Custom Offset Capability (vl-offset="custom")', () =
     const aBox = await page.locator('#overlap-a').boundingBox();
     const bBox = await page.locator('#overlap-b').boundingBox();
 
-    // Native CSS override wins over @layer vl-grid: line 3 (200px), span 6 (600px)
     expect(overrideBox!.x).toBeCloseTo(200, 0);
     expect(overrideBox!.width).toBeCloseTo(600, 0);
-    // Intentional overlap preserved on row 1
     expect(aBox!.y).toBeCloseTo(bBox!.y, 0);
     expect(aBox!.x).toBeCloseTo(100, 0);
     expect(bBox!.x).toBeCloseTo(400, 0);

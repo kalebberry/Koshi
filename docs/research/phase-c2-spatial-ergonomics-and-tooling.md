@@ -20,27 +20,33 @@ Added additive custom offset support matching existing `vl-cols="custom"` / `vl-
 	--vl-offset: initial;
 }
 
-/* Additive custom offset (clamps negative integers safely to 0 -> line 1) */
-[style*='--vl-offset'],
+/* Additive explicit custom offset (clamps negative integers safely to 0 -> line 1) */
 [vl-offset='custom'] {
 	grid-column-start: calc(max(0, var(--vl-offset, 0)) + 1);
 }
 
-/* Reset both attribute offsets and standalone --vl-offset on responsive collapse */
-.vl-composition[...] > .vl-grid > :is([vl-offset], [style*='--vl-offset']) {
+/* Reset all [vl-offset] (including vl-offset="custom") on responsive collapse */
+.vl-composition[...] > .vl-grid > [vl-offset] {
 	grid-column-start: auto;
 	--vl-dbg-off: ' (collapsed)';
 }
 ```
 
-### Cross-Engine Verification (`tests/e2e/regression/feature-custom-offset.spec.ts`)
-All 6 scenarios × 3 engines (**18 / 18 passed** in Chromium, Firefox, and WebKit):
-- Nonnegative integers (`0` → line 1, `8` → line 9 for far-right `cols 9–12` placement).
+**Selector Safety Decision:** Removed `[style*='--vl-offset']` in favor of explicit `[vl-offset='custom']` activation only. Substring matching on `style` risked false activation on unrelated custom properties (`--vl-offset-label`), inline `var(--vl-offset)` references, elements outside `.vl-grid`, and hijacking numeric `vl-offset="1..6"` when coexisting with `--vl-offset`.
+
+### Cross-Engine Verification & Observed Browser Behavior (`tests/e2e/regression/feature-custom-offset.spec.ts`)
+All 8 scenarios × 3 engines (**24 / 24 passed** in Chromium, Firefox, and WebKit):
+- Nonnegative integers (`0` → line `1`, `8` → line `9`) and CSS math expressions (`calc(2 + 4)` → line `7`).
+- Explicit-only safety: `--vl-offset-label`, `padding-left: calc(var(--vl-offset, 0) * 1rem)`, elements outside `.vl-grid`, and `vl-offset="2" style="--vl-offset: 8"` all leave numeric/unrelated placement untouched.
 - Composition with `vl-cols="custom"` (`--vl-cols: 10`) and `vl-col-span="custom"` (`--vl-col-span: 3`).
 - Nested grid isolation: outer `style="--vl-offset: 6;"` does **not** leak into inner `.vl-grid > [vl-offset="custom"]`.
-- Safe degradation: missing `--vl-offset` → line 1; negative `--vl-offset: -4` → clamped to line 1; non-numeric `--vl-offset: invalid` → `auto`.
-- Responsive collapse reset for both `vl-offset="custom"` and standalone `style="--vl-offset: 7;"`.
-- Unlayered native CSS overrides and intentional row overlap preserved cleanly.
+- **Actual observed browser behavior for edge values (Chromium, Firefox, WebKit):**
+  - Missing `--vl-offset` → `grid-column-start: 1` (fallback `0 + 1`).
+  - Negative `--vl-offset: -4` → `grid-column-start: 1` (clamped via `max(0, ...)`).
+  - Fractional `--vl-offset: 2.5` → `grid-column-start: 4` (CSS Values 4 rounds `calc(2.5 + 1) = 3.5` to `<integer>` half-away-from-zero across all 3 engines).
+  - Non-numeric `--vl-offset: invalid` → `grid-column-start: auto` (invalid at computed-value time).
+  - Exceeding `N` tracks (`--vl-offset: 10` + `vl-col-span="4"` on 12 tracks) → `grid-column-start: 11`, `grid-column-end: span 4`, creating 2 implicit column tracks (`14` total computed tracks) per standard CSS Grid behavior.
+- Responsive collapse reset, unlayered native CSS overrides, and intentional row overlap preserved cleanly.
 
 ---
 
@@ -53,13 +59,18 @@ All 6 scenarios × 3 engines (**18 / 18 passed** in Chromium, Firefox, and WebKi
   3. Missing inline custom properties for `custom` attributes (`warning`) and invalid literal custom property values (`error`).
   4. Incompatible Grid/Flexbox child attributes (`vl-offset`/`vl-row-span`/`vl-subgrid` in `.vl-flex-grid` → `error`; `vl-grow` in `.vl-grid` and `vl-col-span="custom"` in `.vl-flex-grid` → `warning`; `grid-row: subgrid` CSS → `error`).
   5. Potential unintended implicit tracks where `offset + span > N` (`warning`, opt-out via `data-vl-allow-implicit`) and contextual same-row explicit overlap notices (`info`, never blocking intentional overlap).
-- **Dynamic Templates & Escape Hatches:** Vue `:attr` / `v-bind:`, Astro `{expr}`, Mustache `{{...}}`, JS `${...}`, ERB/Liquid bindings are classified as `info` (`dynamic-attribute-value`), never false-positive errors. Verified `0` errors / `0` warnings / `0` info across all 8 files in `src/pages/` and `7 / 7` unit tests passing in `tests/validate-markup.test.mjs`.
+- **Dynamic Templates, Escape Hatches & Hardening:** Supports Astro frontmatter (`--- ... ---`), JSX/TSX (`className`, `style={{ ... }}`), Vue (`:attr`, `v-bind:`), Svelte (`style:--vl-*`), Mustache/ERB/Liquid, valid CSS math expressions (`calc()`, `var()`, `min()`, `max()`, `clamp()`), HTML optional closing tags (`<li>`, `<p>`, `<dt>`, `<dd>`, `<td>`, `<th>`), CSS comments/quoted strings inside `<style>`, external stylesheet custom properties (downgraded to `info`), and inline native CSS overrides. Never infers a 12-column grid from an unknown dynamic `vl-cols` count. Verified `10 / 10` unit tests passing in `tests/validate-markup.test.mjs`, `0` diagnostics across all `8` files in `src/pages/`, and standalone execution of `public/downloads/vaelis-validate.mjs` outside the repository with zero `node_modules`.
+- **Maintainability Assessment (Custom Tokenizer vs. Parsing Libraries):** Keeping `scripts/validate-markup.mjs` as a zero-dependency single-file ESM script (`vaelis-validate.mjs`) is justified because: (a) external consumers can download and execute it with `node vaelis-validate.mjs ./src` without installing the Vaelis website dev environment or transitive npm trees, and (b) its scope is strictly narrow Vaelis attribute/nesting inspection rather than general-purpose HTML/CSS linting (where `parse5` + `postcss` + framework-specific SFC/Astro/JSX parsers would add substantial complexity and still require template-specific adapters).
 
 ---
 
 ## 3. Deterministic Minified Distribution & Size Measurements
 
-Generated deterministically from `src/styles/vaelis.css` via `scripts/minify-css.mjs` inside `scripts/package-skill.mjs` (preserving the MIT license banner, `@layer vl-grid`, `@container`, `@supports`, custom properties, and `calc()` `+`/`-` spacing).
+### Minifier Evaluation (Custom Regex Minifier vs. `esbuild`)
+Compared our initial custom string-aware minifier against `esbuild` (`loader: 'css', minify: true`, already present in `node_modules` with zero new dependencies):
+- **Correctness & Maintenance:** `esbuild` uses a full CSS-spec AST parser/serializer—eliminating maintenance risk around escaped characters, `@layer`, `@container`, `@supports`, typed `attr()`, descendant combinators, and `calc()` spacing.
+- **Compression (before license banner):** `esbuild` produced smaller output across all metrics (`11,320 B` raw / `2,350 B` gzip / `1,997 B` Brotli vs. custom `11,499 B` / `2,450 B` / `2,079 B`).
+- **Decision:** Adopted `esbuild` inside `scripts/minify-css.mjs`, prepending the **full required MIT copyright and permission notice** read directly from `LICENSE`.
 
 Measured consistently using Node.js `zlib` (**gzip level 9**, **Brotli quality 11**):
 
@@ -67,11 +78,11 @@ Measured consistently using Node.js `zlib` (**gzip level 9**, **Brotli quality 1
 | :--- | ---: | ---: | ---: | :--- |
 | **v0.2.0 Baseline (`src/styles/vaelis.css`, LF)** | 16,842 B | — | — | `0b5ad6b5...` |
 | **Phase C1 (`src/styles/vaelis.css`, LF)** | 17,725 B | — | — | `cdb61574...` |
-| **Phase C2 Readable (`src/styles/vaelis.css`, LF)** | **17,943 B** | **3,603 B** | **2,973 B** | `d8580d29...` |
-| **Phase C2 Distribution (`public/downloads/vaelis.css`, CRLF)** | 18,598 B | 3,626 B | 2,982 B | `cb1ef2fe...` |
-| **Phase C2 Minified (`public/downloads/vaelis.min.css`, LF)** | **11,499 B** (-35.9%) | **2,450 B** (-32.0%) | **2,079 B** (-30.1%) | `cfe552b9...` |
+| **Phase C2 Readable (`src/styles/vaelis.css`, LF)** | **17,832 B** | **3,589 B** | **2,941 B** | `f6c901d2...` |
+| **Phase C2 Distribution (`public/downloads/vaelis.css`, CRLF)** | 18,486 B | 3,612 B | 2,965 B | `a54e69b7...` |
+| **Phase C2 Minified (`public/downloads/vaelis.min.css`, LF, `esbuild` + full MIT)** | **12,377 B** (-30.6%) | **3,071 B** (-14.4%) | **2,485 B** (-15.5%) | `26df19f6...` |
 
-*Note:* Transfer-size savings are reported using gzip and Brotli (not raw bytes alone): minification reduces compressed transfer size by **1,153 B (gzip)** and **894 B (Brotli)**, bringing Vaelis Core to **2.08 KB Brotli**. Browser equivalence against `src/styles/vaelis.css` is verified across Chromium, Firefox, and WebKit in `tests/e2e/regression/minified-equivalence.spec.ts`.
+*Note:* Transfer-size savings are reported using gzip and Brotli (not raw bytes alone). Including the full 1,088-byte MIT license notice adds ~500 B gzip/Brotli over a stripped banner while ensuring full legal compliance; compressed transfer size is **2.49 KB Brotli / 3.07 KB gzip**.
 
 ---
 
@@ -91,19 +102,21 @@ Grounded in the three Round 02 *Astral Reliquary* implementations (`AR-832` Nati
 
 ## 5. Complete Regression Report (Branch `feat/spatial-ergonomics`)
 
-- **Unit Tests (`npm run test:unit`):** **`31 / 31` passed** (`17` grid-math + `7` compositions + `7` consumer markup validator tests).
-- **Playwright E2E (`npm run test:e2e`):** **`300 / 300` passed** (`100` tests × 3 engines: **Chromium 100/100, Firefox 100/100, WebKit 100/100**), up from `279 / 279` baseline (added `18` custom-offset tests + `3` minified-equivalence tests).
-- **Packaging & Integrity (`node scripts/package-skill.mjs`):** **`264 / 264` skill checks passed**, `0` warnings, `0` errors; readable LF (`d8580d29...`), readable CRLF (`cb1ef2fe...`), and deterministic minified LF (`cfe552b9...`) SHA-256 hashes verified.
-- **Consumer Markup Validator (`node scripts/validate-markup.mjs src/pages`):** `8` files scanned, `0` errors, `0` warnings, `0` info.
+- **Unit Tests (`npm run test:unit`):** **`34 / 34` passed** (`17` grid-math + `7` compositions + `10` consumer markup validator tests).
+- **Playwright E2E — Readable `src/styles/vaelis.css` (`VAELIS_CSS_TARGET=readable`):** **`306 / 306` passed** (`102` Chromium + `102` Firefox + `102` WebKit; verified `X-Vaelis-Css-Target: readable` HTTP 200 in `smoke.spec.ts`).
+- **Playwright E2E — Minified `public/downloads/vaelis.min.css` (`VAELIS_CSS_TARGET=minified`):** **`306 / 306` passed** (`102` Chromium + `102` Firefox + `102` WebKit; verified `X-Vaelis-Css-Target: minified` HTTP 200 in `smoke.spec.ts`), confirming zero behavioral regressions across the entire suite.
+- **Packaging & Integrity (`node scripts/package-skill.mjs`):** **`264 / 264` skill checks passed**, `0` warnings, `0` errors; readable LF (`f6c901d2...`), readable CRLF (`a54e69b7...`), deterministic minified LF (`26df19f6...`), and standalone `vaelis-validate.mjs` synced and verified.
+- **Standalone Consumer Validator:** Verified running `public/downloads/vaelis-validate.mjs` outside the repository with zero `node_modules` (`0` errors, `0` warnings), and against all `8` pages in `src/pages/`.
 - **Astro Check & Production Build (`npm run build`):** `astro check` passed (`0` errors, `0` warnings, 1 pre-existing deprecation hint); `astro build` built all `8` routes cleanly.
 
 ---
 
-## 6. Recommendations for Phase D (Canonical Agent Skill & Release Prep)
+## 6. Core / Skill Contract Differences to Reconcile in Phase D
 
-1. **Update Canonical Agent Skill (`skills/vaelis/`, `v0.1.0 → v0.2.0`):**
-   - Document `vl-offset="custom"` + `--vl-offset` and absolute start-line semantics in `references/api-contracts.md`.
-   - Update `game-ui/patterns.md` and `game-ui/specimens.md` to explicitly recommend native mixed fixed/fluid tracks (`21rem minmax(0, 1fr) 22.5rem`) or asymmetric `3/6/3` splits plus the `vl-collapse="sm"` + native tablet `@media` bridge for dense RPG/app cockpits.
-   - Add concise notes on `.vl-composition > .vl-grid` direct-child scope, `--vl-subgrid-gap: 0` for flush cards, native Flexbox for short pill strips, and `npm run validate:markup`.
-2. **Expose `vaelis.min.css` Download Route on Public Website:** Add a download link alongside `vaelis.css` on the docs/homepage once Phase C2 is merged.
-3. **Conduct Blind Human Review on Round 02 (and optional Round 03 re-test after Phase D Skill update):** Replace provisional AI-assisted screenshot scores with independent human evaluation, using the fixed `img.decode()` capture harness.
+Because the canonical Agent Skill (`skills/vaelis/`, `v0.1.0`) was intentionally preserved untouched during Phases C1 and C2, Phase D must reconcile the following documented contract differences:
+
+1. **`vl-offset="custom"` + `--vl-offset`:** `skills/vaelis/SKILL.md` (Section 3) and `references/api-contracts.md` currently state "`vl-offset` strictly supports `1..6`". Phase D must update this to `1..6` and `custom` (with `--vl-offset`, clamped at `>= 0`, non-inherited across nested grids).
+2. **`container-type="full-bleed"` width:** `references/api-contracts.md` should note that `full-bleed` spans `100%` of its parent width with internal `padding-inline` (no viewport breakout).
+3. **`[vl-debug]` visualizer labels & pure-CSS boundary:** `references/api-contracts.md` should note accurate non-12-col/custom/collapsed badges and the distinction between declared attributes vs. unlayered native CSS overrides.
+4. **Game UI & Tablet Ergonomics (`game-ui/patterns.md`, `game-ui/specimens.md`):** Recommend native mixed fixed/fluid tracks (`21rem minmax(0, 1fr) 22.5rem`) or asymmetric `3/6/3` splits plus the `vl-collapse="sm"` + native tablet `@media` bridge rather than equal `4/4/4` tracks.
+5. **Ergonomics & Tooling Callouts:** Document `.vl-composition > .vl-grid` direct-child scope, `--vl-subgrid-gap: 0` for flush cards, native Flexbox for short pill strips, `vaelis.min.css`, and standalone `vaelis-validate.mjs`.

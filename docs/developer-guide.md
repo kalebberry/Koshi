@@ -12,7 +12,7 @@ Vaelis is designed to fit your exact workflow. You do not need AI, Astro, Vue, o
 
 | Entry Point | What It Is | Best For | Prerequisites |
 | :--- | :--- | :--- | :--- |
-| **1. Vaelis Core** | Standalone CSS stylesheet (`vaelis.css` readable: ~18 KB raw / 3.6 KB gzip / 3.0 KB Brotli; `vaelis.min.css` minified: ~11.5 KB raw / 2.45 KB gzip / 2.08 KB Brotli). | Any web project (HTML, React, Svelte, Vue, Django, Rails, static sites). | None. Just a `<link>` tag. |
+| **1. Vaelis Core** | Standalone CSS stylesheet (`vaelis.css` readable: `17,832 B` LF / `3,589 B` gzip / `2,941 B` Brotli; `vaelis.min.css` minified with full MIT license notice: `12,377 B` raw / `3,071 B` gzip / `2,485 B` Brotli). | Any web project (HTML, React, Svelte, Vue, Django, Rails, static sites). | None. Just a `<link>` tag. |
 | **2. Public Documentation** | In-depth technical guides, API reference, and architectural laws. | Understanding grid math, subgrid baselines, and container query responsive behavior. | Browser. |
 | **3. Composition Lab** | Interactive visual sandbox with real-time resizing and lattice overlay. | Exploring spatial relationships, testing responsive breakpoints, and visual prototyping. | Modern browser (`/lab/`). |
 | **4. Exported Compositions** | Curated, self-contained HTML/CSS specimens. | Copy-pasting production-ready magazine layouts, bento grids, and hero sections. | None. Copy HTML/CSS. |
@@ -169,17 +169,22 @@ The agent reads `SKILL.md`, consults `references/api-contracts.md` and `referenc
 ## 5. Distributions & Consumer Markup Validator
 
 ### Readable and Minified Distributions
-- **`public/downloads/vaelis.css`** — Readable canonical stylesheet (`17,943 B` LF / `3,603 B` gzip / `2,973 B` Brotli).
-- **`public/downloads/vaelis.min.css`** — Deterministic minified stylesheet (`11,499 B` LF / `2,450 B` gzip / `2,079 B` Brotli) with `.sha256` checksum, preserving the MIT license notice, `@layer vl-grid`, custom properties, container queries, and identical browser geometry.
+- **`public/downloads/vaelis.css`** — Readable canonical stylesheet (`17,832 B` LF / `18,486 B` CRLF; `3,589 B` gzip / `2,941 B` Brotli).
+- **`public/downloads/vaelis.min.css`** — Deterministic `esbuild`-minified stylesheet with full MIT copyright and permission notice (`12,377 B` raw / `3,071 B` gzip / `2,485 B` Brotli) and `.sha256` checksum, verified across the full cross-engine Playwright regression suite.
 
-### Optional Consumer Markup Validator
-Run the zero-dependency development-time validator against any HTML, Astro, Vue, Svelte, or JSX directory:
+### Optional Standalone Consumer Markup Validator
+External consumers do **not** need to install the Vaelis repository or any npm packages. Download `vaelis-validate.mjs` (from `public/downloads/vaelis-validate.mjs` or `/downloads/vaelis-validate.mjs`) and run it directly with Node.js 18+:
 
 ```bash
+# Standalone consumer usage (zero dependencies):
+node vaelis-validate.mjs path/to/your-project
+
+# Inside the Vaelis repository:
 npm run validate:markup -- path/to/your-project
+
 # Machine-readable JSON or fail-on-warnings mode:
-node scripts/validate-markup.mjs path/to/your-project --json
-node scripts/validate-markup.mjs path/to/your-project --strict
+node vaelis-validate.mjs path/to/your-project --json
+node vaelis-validate.mjs path/to/your-project --strict
 ```
 
-Checks unknown `vl-*` attributes, unsupported literal values, invalid numeric ranges, missing inline custom properties on `custom` attributes, incompatible Grid/Flexbox attribute pairings, invalid `grid-row: subgrid` CSS, and potential unintended implicit tracks (opt out with `data-vl-allow-implicit`), while classifying dynamic template bindings as non-fatal `info` notes.
+**Scope & Limitations:** Checks unknown `vl-*` attributes, unsupported literal values, invalid numeric ranges, missing/invalid custom properties, incompatible Grid/Flexbox attribute pairings, invalid `grid-row: subgrid` CSS, and potential unintended implicit tracks (`data-vl-allow-implicit` opts out). Dynamic framework template bindings (JSX/TSX, Astro frontmatter/expressions, Vue `:attr`/`v-bind:`, Svelte `style:--vl-*`, Mustache/ERB/Liquid), CSS math expressions (`calc()`, `var()`), and custom properties defined in external stylesheets cannot be resolved statically and are reported as non-fatal `info` diagnostics rather than errors. Exotic template preprocessors (e.g., Pug, Haml) are not supported.

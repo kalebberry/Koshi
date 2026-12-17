@@ -17,6 +17,7 @@ const MIME_TYPES = {
 };
 
 export function createTestServer(port = 4173) {
+  const cssTarget = process.env.VAELIS_CSS_TARGET === 'minified' ? 'minified' : 'readable';
   const server = http.createServer((req, res) => {
     const url = new URL(req.url || '/', `http://127.0.0.1:${port}`);
     const pathname = decodeURIComponent(url.pathname);
@@ -24,6 +25,8 @@ export function createTestServer(port = 4173) {
 
     if (pathname === '/' || pathname === '/harness.html') {
       filePath = path.join(__dirname, 'fixtures', 'harness.html');
+    } else if (pathname === '/src/styles/vaelis.css' && cssTarget === 'minified') {
+      filePath = path.join(rootDir, 'public', 'downloads', 'vaelis.min.css');
     } else if (pathname.startsWith('/fixtures/')) {
       filePath = path.join(__dirname, 'fixtures', pathname.slice('/fixtures/'.length));
     } else {
@@ -47,6 +50,7 @@ export function createTestServer(port = 4173) {
       res.writeHead(200, {
         'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
         'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'X-Vaelis-Css-Target': cssTarget,
       });
       res.end(content);
     });

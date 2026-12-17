@@ -40,13 +40,13 @@ const PINNED_UNIX_TIME = 1704067200; // 2024-01-01T00:00:00Z
 const PINNED_DOS_TIME = 0;
 const PINNED_DOS_DATE = ((2024 - 1980) << 9) | (1 << 5) | 1;
 
-// Core CSS Integrity Baselines (re-pinned for Phase C2: custom offsets + deterministic minified distribution)
-// 1. Canonical Source LF Hash (17,943 bytes)
-const CANONICAL_SOURCE_LF_HASH = 'd8580d298ede24b4c8ee4b25fea408f6becbdb8672e4a40fc6a433881f1b2925';
-// 2. Distribution Asset Baseline (18,598 bytes, CRLF)
-const PUBLISHED_DISTRIBUTION_BASELINE_HASH = 'cb1ef2fe54be8b50e62edb0dd73c186fb02cb18c06bd88315b2f53be76c2208c';
-// 3. Deterministic Minified Distribution Baseline (11,499 bytes, LF)
-const MINIFIED_DISTRIBUTION_BASELINE_HASH = 'cfe552b931da360f82c9350ceb6c5d297de23de1dce579ceb56e2b0b6554b19a';
+// Core CSS Integrity Baselines (re-pinned for Phase C2 final review: explicit vl-offset="custom" + esbuild minified + full MIT notice)
+// 1. Canonical Source LF Hash (17,832 bytes)
+const CANONICAL_SOURCE_LF_HASH = 'f6c901d2d2e6d535e927eb1c7fd495ef7463955d9aefabaf16bec6698d635e3e';
+// 2. Distribution Asset Baseline (18,486 bytes, CRLF)
+const PUBLISHED_DISTRIBUTION_BASELINE_HASH = 'a54e69b7886b915f38cd579a154ecefca0adad8ff0f09263819660dbd849fad1';
+// 3. Deterministic Minified Distribution Baseline (12,377 bytes, LF, esbuild + full MIT notice)
+const MINIFIED_DISTRIBUTION_BASELINE_HASH = '26df19f6017747e5dd5cdc364efa46f0f10ba083cf2e99c06317065f445fb452';
 
 console.log('\n=== Vaelis Distribution Packaging Pipeline ===\n');
 
@@ -117,7 +117,7 @@ if (verifiedPubHash !== PUBLISHED_DISTRIBUTION_BASELINE_HASH || verifiedDistHash
   console.error(`[!] ERROR: Distributed Core CSS does not match published baseline (${PUBLISHED_DISTRIBUTION_BASELINE_HASH})!`);
   process.exit(1);
 }
-console.log(`   [✓] Published Core v0.2.0 distribution baseline verified: ${verifiedDistHash} (18,598 bytes)`);
+console.log(`   [✓] Published Core v0.2.0 distribution baseline verified: ${verifiedDistHash} (18,486 bytes)`);
 
 // 2c. Deterministic Minified Core CSS Generation & Integrity Verification
 const pubMinCssPath = path.join(PUBLIC_DOWNLOADS, 'vaelis.min.css');
@@ -138,6 +138,13 @@ if (verifiedMinHash !== MINIFIED_DISTRIBUTION_BASELINE_HASH) {
 fs.writeFileSync(`${pubMinCssPath}.sha256`, `${verifiedMinHash}  vaelis.min.css\n`, 'utf8');
 fs.writeFileSync(`${distMinCssPath}.sha256`, `${verifiedMinHash}  vaelis.min.css\n`, 'utf8');
 console.log(`   [✓] Deterministic minified Core CSS verified: ${verifiedMinHash} (${Buffer.byteLength(minCssPass1, 'utf8')} bytes)`);
+
+// 2d. Sync standalone zero-dependency consumer markup validator for external download
+const validatorSrc = path.join(ROOT_DIR, 'scripts', 'validate-markup.mjs');
+const validatorNormalized = fs.readFileSync(validatorSrc, 'utf8').replace(/\r\n/g, '\n');
+fs.writeFileSync(path.join(PUBLIC_DOWNLOADS, 'vaelis-validate.mjs'), validatorNormalized, 'utf8');
+fs.writeFileSync(path.join(DIST_DOWNLOADS, 'vaelis-validate.mjs'), validatorNormalized, 'utf8');
+console.log(`   [✓] Standalone consumer validator synced: vaelis-validate.mjs (${Buffer.byteLength(validatorNormalized, 'utf8')} bytes)`);
 
 // 3. Build Standalone Distribution Archives (Deterministic & Cross-Platform)
 console.log('\n3. Building standalone distribution archives...');

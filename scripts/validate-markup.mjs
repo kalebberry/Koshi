@@ -2,13 +2,17 @@
 /**
  * scripts/validate-markup.mjs
  *
- * Optional, zero-dependency, development-time markup validator for Vaelis consumers.
- * Uses a lightweight state-machine HTML tokenizer/stack parser (not whole-file regexes)
- * to perform deterministic technical checks while avoiding false positives on dynamic
- * framework templates, native CSS overrides, and intentional layout exceptions.
+ * Optional, zero-dependency, standalone development-time markup validator for Vaelis consumers.
+ * Can be run directly via `node validate-markup.mjs <file-or-dir>` without installing
+ * any npm packages or the Vaelis website build environment.
+ *
+ * Uses a lightweight state-machine HTML tokenizer + DOM parent-stack parser and CSS string/comment
+ * stripper to perform deterministic Vaelis contract checks while avoiding false positives on
+ * Astro frontmatter, JSX/TSX, Vue, Svelte, Mustache/ERB/Liquid templates, external stylesheets,
+ * native CSS overrides, and intentional layout exceptions.
  *
  * Usage:
- *   node scripts/validate-markup.mjs <file-or-directory> [--json] [--strict]
+ *   node validate-markup.mjs <file-or-directory> [--json] [--strict]
  */
 
 import fs from 'node:fs';
@@ -19,6 +23,18 @@ const VOID_ELEMENTS = new Set([
   'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
   'link', 'meta', 'param', 'source', 'track', 'wbr',
 ]);
+
+// HTML optional-close sibling pairs (opening tag auto-closes an immediately open matching sibling)
+const AUTO_CLOSE_SIBLINGS = {
+  li: new Set(['li']),
+  p: new Set(['p']),
+  dt: new Set(['dt', 'dd']),
+  dd: new Set(['dt', 'dd']),
+  tr: new Set(['tr']),
+  td: new Set(['td', 'th']),
+  th: new Set(['td', 'th']),
+  option: new Set(['option']),
+};
 
 const KNOWN_VL_ATTRS = new Set([
   'vl-cols',
@@ -58,9 +74,6 @@ const VALID_SETS = {
   'container-type': new Set(['narrow', 'wide', 'full-bleed']),
 };
 
-/**
- * Detect dynamic template bindings (Vue, Astro, JSX, Mustache, Liquid, ERB, Svelte).
- */
 function isDynamicValue(raw) {
   if (raw == null) return false;
   const v = raw.trim();
@@ -73,25 +86,62 @@ function isDynamicValue(raw) {
   );
 }
 
+function isCssExpressionValue(raw) {
+  if (!raw) return false;
+  return /^(var|calc|min|max|clamp)\s*\(/i.test(raw.trim());
+}
+
 /**
- * Parse inline CSS style declarations into a map of property -> value.
+ * Strip CSS comments and quoted strings while preserving line breaks so line numbers stay accurate.
  */
+function stripCssCommentsAndStrings(cssText) {
+  let out = '';
+  let i = 0;
+  const len = cssText.length;
+  while (i < len) {
+    const ch = cssText[i];
+    if (ch === '/' && cssText[i + 1] === '*') {
+      const end = cssText.indexOf('*/', i + 2);
+      const slice = end === -1 ? cssText.slice(i) : cssText.slice(i, end + 2);
+      out += slice.replace(/[^\n]/g, ' ');
+      i = end === -1 ? len : end + 2;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      const q = ch;
+      let j = i + 1;
+      while (j < len) {
+        if (cssText[j] === '\\') {
+          j += 2;
+          continue;
+        }
+        if (cssText[j] === q) {
+          j++;
+          break;
+        }
+        j++;
+      }
+      const slice = cssText.slice(i, j);
+      out += slice.replace(/[^\n]/g, ' ');
+      i = j;
+      continue;
+    }
+    out += ch;
+    i++;
+  }
+  return out;
+}
+
 function parseInlineStyle(styleStr) {
   const map = new Map();
   if (!styleStr || isDynamicValue(styleStr)) return map;
+  const stripped = stripCssCommentsAndStrings(styleStr);
   let current = '';
   let depth = 0;
-  let quote = null;
   const parts = [];
-  for (let i = 0; i < styleStr.length; i++) {
-    const ch = styleStr[i];
-    if (quote) {
-      if (ch === quote && styleStr[i - 1] !== '\\') quote = null;
-      current += ch;
-    } else if (ch === '"' || ch === "'") {
-      quote = ch;
-      current += ch;
-    } else if (ch === '(') {
+  for (let i = 0; i < stripped.length; i++) {
+    const ch = stripped[i];
+    if (ch === '(') {
       depth++;
       current += ch;
     } else if (ch === ')') {
@@ -116,11 +166,7 @@ function parseInlineStyle(styleStr) {
   return map;
 }
 
-/**
- * State-machine HTML tokenizer producing start-tag, end-tag, and style-content tokens
- * with exact 1-based line and column positions.
- */
-function tokenizeHtml(source) {
+function tokenizeHtml(source, filename = '') {
   const tokens = [];
   const len = source.length;
   let i = 0;
@@ -139,20 +185,27 @@ function tokenizeHtml(source) {
     }
   }
 
+  // Skip leading Astro frontmatter (`--- ... ---`) while preserving exact line numbers
+  if ((filename.endsWith('.astro') || /^---\r?\n/.test(source)) && /^---\r?\n/.test(source)) {
+    const fmEnd = source.indexOf('\n---', 3);
+    if (fmEnd !== -1) {
+      const afterDash = source.indexOf('\n', fmEnd + 4);
+      advance(afterDash === -1 ? len : afterDash + 1);
+    }
+  }
+
   while (i < len) {
     if (source[i] !== '<') {
       advance();
       continue;
     }
 
-    // HTML comment
     if (source.startsWith('<!--', i)) {
       const end = source.indexOf('-->', i + 4);
       advance(end === -1 ? len - i : end + 3 - i);
       continue;
     }
 
-    // Doctype or processing instruction or template tag (<% ... %>)
     if (source[i + 1] === '!' || source[i + 1] === '?' || source[i + 1] === '%') {
       const end = source.indexOf('>', i + 2);
       advance(end === -1 ? len - i : end + 1 - i);
@@ -163,11 +216,10 @@ function tokenizeHtml(source) {
     const tagCol = col;
     advance(); // '<'
 
-    // Closing tag
     if (source[i] === '/') {
       advance();
       const nameStart = i;
-      while (i < len && /[A-Za-z0-9:-]/.test(source[i])) advance();
+      while (i < len && /[A-Za-z0-9:_-]/.test(source[i])) advance();
       const tagName = source.slice(nameStart, i).toLowerCase();
       while (i < len && source[i] !== '>') advance();
       if (i < len && source[i] === '>') advance();
@@ -175,12 +227,11 @@ function tokenizeHtml(source) {
       continue;
     }
 
-    // Opening tag name
     if (!/[A-Za-z]/.test(source[i] || '')) {
       continue;
     }
     const nameStart = i;
-    while (i < len && /[A-Za-z0-9:-]/.test(source[i])) advance();
+    while (i < len && /[A-Za-z0-9:_-]/.test(source[i])) advance();
     const tagName = source.slice(nameStart, i).toLowerCase();
     const attrs = [];
     let selfClosing = false;
@@ -198,7 +249,7 @@ function tokenizeHtml(source) {
         break;
       }
 
-      // Skip JSX/Astro spread attributes `{...props}`
+      // Skip JSX/Astro/Svelte spread attributes `{...props}` or shorthand `{var}`
       if (source[i] === '{') {
         let braceDepth = 1;
         advance();
@@ -239,6 +290,16 @@ function tokenizeHtml(source) {
           let braceDepth = 1;
           advance();
           while (i < len && braceDepth > 0) {
+            if (source[i] === '"' || source[i] === "'" || source[i] === '`') {
+              const sq = source[i];
+              advance();
+              while (i < len && source[i] !== sq) {
+                if (source[i] === '\\') advance();
+                advance();
+              }
+              if (i < len) advance();
+              continue;
+            }
             if (source[i] === '{') braceDepth++;
             else if (source[i] === '}') braceDepth--;
             advance();
@@ -270,7 +331,6 @@ function tokenizeHtml(source) {
       col: tagCol,
     });
 
-    // Capture raw text inside <style> or <script> so CSS/JS isn't misparsed as HTML tags
     if (!selfClosing && (tagName === 'style' || tagName === 'script')) {
       const contentLine = line;
       const contentCol = col;
@@ -299,7 +359,7 @@ function tokenizeHtml(source) {
  */
 export function validateMarkup(source, filename = '<input>') {
   const diagnostics = [];
-  const tokens = tokenizeHtml(source);
+  const tokens = tokenizeHtml(source, filename);
   const stack = [];
 
   function push(severity, rule, line, col, message, suggestion = null) {
@@ -316,9 +376,10 @@ export function validateMarkup(source, filename = '<input>') {
 
   for (const tok of tokens) {
     if (tok.type === 'style-text') {
-      const lines = tok.text.split(/\r?\n/);
+      const cleanStyle = stripCssCommentsAndStrings(tok.text);
+      const lines = cleanStyle.split(/\r?\n/);
       lines.forEach((ln, idx) => {
-        if (/grid-row\s*:\s*subgrid\b/i.test(ln)) {
+        if (/\bgrid-row\s*:\s*subgrid\b/i.test(ln)) {
           push(
             'error',
             'invalid-subgrid-css',
@@ -342,42 +403,77 @@ export function validateMarkup(source, filename = '<input>') {
       continue;
     }
 
-    // Start tag
+    // Handle HTML optional closing tags (e.g., <li>A<li>B, <p>A<p>B, <dt>A<dd>B)
+    const closable = AUTO_CLOSE_SIBLINGS[tok.tagName];
+    if (closable && stack.length > 0 && closable.has(stack[stack.length - 1].tagName)) {
+      stack.pop();
+    }
+
     const attrMap = new Map();
     for (const a of tok.attrs) {
       attrMap.set(a.name, a);
     }
 
-    const classAttr = attrMap.get('class');
+    // Support both HTML `class` and JSX `className`
+    const classAttr = attrMap.get('class') || attrMap.get('classname');
+    const hasDynamicClass = Boolean(
+      classAttr && (classAttr.isExpr || isDynamicValue(classAttr.value)) ||
+      attrMap.has(':class') ||
+      attrMap.has('v-bind:class')
+    );
     const classes = new Set(
-      classAttr && classAttr.value && !isDynamicValue(classAttr.value)
+      classAttr && classAttr.value && !classAttr.isExpr && !isDynamicValue(classAttr.value)
         ? classAttr.value.trim().split(/\s+/).filter(Boolean)
         : []
     );
+
     const styleAttr = attrMap.get('style');
-    const inlineStyle = parseInlineStyle(styleAttr?.value);
+    const hasDynamicStyle = Boolean(
+      (styleAttr && (styleAttr.isExpr || isDynamicValue(styleAttr.value))) ||
+      attrMap.has(':style') ||
+      attrMap.has('v-bind:style')
+    );
+    const inlineStyle = hasDynamicStyle ? new Map() : parseInlineStyle(styleAttr?.value);
     const parent = stack.length > 0 ? stack[stack.length - 1] : null;
     const isGrid = classes.has('vl-grid');
     const isFlexGrid = classes.has('vl-flex-grid');
     const isContainer = classes.has('vl-container');
     const allowImplicit = attrMap.has('data-vl-allow-implicit') || parent?.allowImplicit;
 
-    // Check invalid CSS in inline style
-    if (styleAttr && styleAttr.value && /grid-row\s*:\s*subgrid\b/i.test(styleAttr.value)) {
-      push(
-        'error',
-        'invalid-subgrid-css',
-        styleAttr.line,
-        styleAttr.col,
-        'Invalid inline CSS "grid-row: subgrid".',
-        'Use "grid-template-rows: subgrid" or vl-subgrid="rows".'
-      );
+    // Detect explicit native CSS placement overrides in inline style
+    const hasNativeColOverride =
+      inlineStyle.has('grid-column') ||
+      inlineStyle.has('grid-column-start') ||
+      inlineStyle.has('grid-column-end');
+    const hasNativeTrackOverride = inlineStyle.has('grid-template-columns');
+
+    // Check invalid CSS in inline style (stripping comments/strings first)
+    if (styleAttr && styleAttr.value && !hasDynamicStyle) {
+      const cleanInline = stripCssCommentsAndStrings(styleAttr.value);
+      if (/\bgrid-row\s*:\s*subgrid\b/i.test(cleanInline)) {
+        push(
+          'error',
+          'invalid-subgrid-css',
+          styleAttr.line,
+          styleAttr.col,
+          'Invalid inline CSS "grid-row: subgrid".',
+          'Use "grid-template-rows: subgrid" or vl-subgrid="rows".'
+        );
+      }
     }
+
+    // Track whether this element has a dynamic vl-cols binding (so we never falsely infer 12 tracks)
+    let elementHasDynamicCols = false;
 
     // 1. Validate every attribute on this element
     for (const attr of tok.attrs) {
-      // Skip framework directive bindings like :vl-col-span, v-bind:vl-col-span, bind:vl-cols
-      if (/^(:|v-bind:|bind:|@|on:)/.test(attr.rawName)) {
+      // Framework directive bindings: Vue (:attr, v-bind:attr), Svelte (bind:attr, class:x, style:--vl-offset), events (@, on:)
+      if (/^(:|v-bind:|bind:|@|on:|class:|style:)/.test(attr.rawName)) {
+        if (attr.rawName.startsWith('style:--vl-')) {
+          push('info', 'dynamic-custom-property-expression', attr.line, attr.col, `Svelte style directive "${attr.rawName}" is statically unverifiable.`);
+          if (attr.rawName === 'style:--vl-cols') elementHasDynamicCols = true;
+          continue;
+        }
         const stripped = attr.rawName.replace(/^(:|v-bind:|bind:)/, '').toLowerCase();
         if (stripped.startsWith('vl-')) {
           if (!KNOWN_VL_ATTRS.has(stripped)) {
@@ -390,13 +486,13 @@ export function validateMarkup(source, filename = '<input>') {
               ALIAS_SUGGESTIONS[stripped] ? `Did you mean ${ALIAS_SUGGESTIONS[stripped]}?` : 'Use only documented vl-* attributes.'
             );
           } else {
+            if (stripped === 'vl-cols') elementHasDynamicCols = true;
             push('info', 'dynamic-attribute-value', attr.line, attr.col, `Dynamic binding on "${attr.rawName}" cannot be statically range-checked.`);
           }
         }
         continue;
       }
 
-      // Unknown vl-* attribute
       if (attr.name.startsWith('vl-') && !KNOWN_VL_ATTRS.has(attr.name)) {
         push(
           'error',
@@ -409,18 +505,15 @@ export function validateMarkup(source, filename = '<input>') {
         continue;
       }
 
-      // Dynamic template expression inside known attribute
       if (KNOWN_VL_ATTRS.has(attr.name) || (attr.name === 'container-type' && isContainer)) {
         if (attr.isExpr || isDynamicValue(attr.value)) {
+          if (attr.name === 'vl-cols') elementHasDynamicCols = true;
           push('info', 'dynamic-attribute-value', attr.line, attr.col, `Dynamic expression in ${attr.name}="${attr.value}" cannot be statically validated.`);
           continue;
         }
       }
 
-      // Validate known attribute literal values
-      if (attr.name === 'vl-debug') {
-        continue; // Boolean attribute
-      }
+      if (attr.name === 'vl-debug') continue;
 
       if (attr.name === 'container-type' && isContainer) {
         const val = (attr.value ?? '').trim();
@@ -440,7 +533,6 @@ export function validateMarkup(source, filename = '<input>') {
       if (VALID_SETS[attr.name]) {
         const val = (attr.value ?? '').trim();
         if (!VALID_SETS[attr.name].has(val)) {
-          // Special note: integer vl-cols > 12 (other than 16) works only in typed-attr() browsers unless vl-cols="custom" + --vl-cols is used
           if (attr.name === 'vl-cols' && /^\d+$/.test(val) && Number(val) >= 1) {
             push(
               'warning',
@@ -474,21 +566,35 @@ export function validateMarkup(source, filename = '<input>') {
     ];
     for (const chk of customChecks) {
       const a = attrMap.get(chk.attr);
-      if (a && a.value === 'custom' && !isDynamicValue(styleAttr?.value)) {
+      const hasSvelteStyleDirective = tok.attrs.some((x) => x.rawName === `style:${chk.prop}`);
+      if (a && a.value === 'custom' && !hasDynamicStyle && !hasSvelteStyleDirective) {
         if (!inlineStyle.has(chk.prop)) {
+          // If an element has custom CSS classes, the custom property may be supplied by an external stylesheet
+          const hasNonVaelisClass = Array.from(classes).some((c) => !c.startsWith('vl-')) || hasDynamicClass;
           push(
-            'warning',
+            hasNonVaelisClass ? 'info' : 'warning',
             'missing-custom-property',
             a.line,
             a.col,
-            `${chk.attr}="custom" has no inline "${chk.prop}" declaration (may be set via external CSS).`,
+            hasNonVaelisClass
+              ? `${chk.attr}="custom" has no inline "${chk.prop}" (may be supplied by external stylesheet class).`
+              : `${chk.attr}="custom" has no inline "${chk.prop}" declaration.`,
             `Add style="${chk.prop}: <integer>;" or ensure a stylesheet rule defines ${chk.prop}.`
           );
         }
       }
       if (inlineStyle.has(chk.prop)) {
         const rawPropVal = inlineStyle.get(chk.prop);
-        if (!isDynamicValue(rawPropVal) && !/^var\(/i.test(rawPropVal)) {
+        if (isDynamicValue(rawPropVal) || isCssExpressionValue(rawPropVal)) {
+          if (chk.prop === '--vl-cols') elementHasDynamicCols = true;
+          push(
+            'info',
+            'dynamic-custom-property-expression',
+            styleAttr.line,
+            styleAttr.col,
+            `CSS expression "${chk.prop}: ${rawPropVal}" is statically unverifiable.`
+          );
+        } else {
           const num = Number(rawPropVal);
           if (!Number.isInteger(num) || num < chk.min) {
             push(
@@ -497,7 +603,7 @@ export function validateMarkup(source, filename = '<input>') {
               styleAttr.line,
               styleAttr.col,
               `Invalid ${chk.prop}: "${rawPropVal}" (expected integer >= ${chk.min}).`,
-              `Provide a nonnegative integer >= ${chk.min} for ${chk.prop}.`
+              `Provide an integer >= ${chk.min} for ${chk.prop}.`
             );
           }
         }
@@ -553,12 +659,12 @@ export function validateMarkup(source, filename = '<input>') {
       if (/^[1-6]$/.test(offAttr.value || '')) {
         resolvedOffset = Number(offAttr.value);
       } else if (offAttr.value === 'custom' && inlineStyle.has('--vl-offset')) {
-        const n = Number(inlineStyle.get('--vl-offset'));
-        if (Number.isInteger(n) && n >= 0) resolvedOffset = n;
+        const rawOff = inlineStyle.get('--vl-offset');
+        if (!isCssExpressionValue(rawOff)) {
+          const n = Number(rawOff);
+          if (Number.isInteger(n) && n >= 0) resolvedOffset = n;
+        }
       }
-    } else if (inlineStyle.has('--vl-offset')) {
-      const n = Number(inlineStyle.get('--vl-offset'));
-      if (Number.isInteger(n) && n >= 0) resolvedOffset = n;
     }
 
     let resolvedSpan = null;
@@ -567,17 +673,23 @@ export function validateMarkup(source, filename = '<input>') {
       if (/^\d+$/.test(spanAttr.value || '')) {
         resolvedSpan = Number(spanAttr.value);
       } else if (spanAttr.value === 'custom' && inlineStyle.has('--vl-col-span')) {
-        const n = Number(inlineStyle.get('--vl-col-span'));
-        if (Number.isInteger(n) && n >= 1) resolvedSpan = n;
+        const rawSpan = inlineStyle.get('--vl-col-span');
+        if (!isCssExpressionValue(rawSpan)) {
+          const n = Number(rawSpan);
+          if (Number.isInteger(n) && n >= 1) resolvedSpan = n;
+        }
       }
     } else if (inlineStyle.has('--vl-col-span')) {
-      const n = Number(inlineStyle.get('--vl-col-span'));
-      if (Number.isInteger(n) && n >= 1) resolvedSpan = n;
+      const rawSpan = inlineStyle.get('--vl-col-span');
+      if (!isCssExpressionValue(rawSpan)) {
+        const n = Number(rawSpan);
+        if (Number.isInteger(n) && n >= 1) resolvedSpan = n;
+      }
     }
 
-    if (parent?.isGrid) {
-      // If parent had no explicit vl-cols and a direct child has vl-col-span, Vaelis opts into 12 tracks
-      if (parent.declaredCols === null && spanAttr) {
+    if (parent?.isGrid && !parent.hasNativeTrackOverride && !hasNativeColOverride) {
+      // Only infer implicit 12-track grid when parent has NO explicit/dynamic vl-cols attribute
+      if (!parent.hasExplicitColsAttr && parent.declaredCols === null && spanAttr) {
         parent.declaredCols = 12;
       }
       const trackCount = parent.declaredCols;
@@ -605,7 +717,6 @@ export function validateMarkup(source, filename = '<input>') {
         }
       }
 
-      // Contextual same-row overlap notice for consecutive explicitly offset siblings
       if (resolvedOffset !== null) {
         const prev = parent.lastExplicitChild;
         if (prev && prev.offset !== null && resolvedOffset < prev.offset + prev.span && resolvedOffset >= prev.offset) {
@@ -614,8 +725,7 @@ export function validateMarkup(source, filename = '<input>') {
             'explicit-placement-overlap-or-wrap',
             tok.line,
             tok.col,
-            `Sibling offset (${resolvedOffset}) is less than previous explicit item end (${prev.offset} + ${prev.span} = ${prev.offset + prev.span}); item will wrap to a new row unless intentionally overlapping on the same grid-row.`,
-            null
+            `Sibling offset (${resolvedOffset}) is less than previous explicit item end (${prev.offset} + ${prev.span} = ${prev.offset + prev.span}); item will wrap to a new row unless intentionally overlapping on the same grid-row.`
           );
         }
         parent.lastExplicitChild = { offset: resolvedOffset, span: effectiveSpan };
@@ -624,21 +734,27 @@ export function validateMarkup(source, filename = '<input>') {
       }
     }
 
-    // Push element onto DOM stack if non-void
     if (!tok.selfClosing) {
       let declaredCols = null;
-      if (isGrid) {
+      let hasExplicitColsAttr = elementHasDynamicCols || attrMap.has('vl-cols') || inlineStyle.has('--vl-cols');
+      if (isGrid && !elementHasDynamicCols) {
         const colsAttr = attrMap.get('vl-cols');
         if (colsAttr && !colsAttr.isExpr && !isDynamicValue(colsAttr.value)) {
           if (/^\d+$/.test(colsAttr.value || '')) {
             declaredCols = Number(colsAttr.value);
           } else if (colsAttr.value === 'custom' && inlineStyle.has('--vl-cols')) {
-            const n = Number(inlineStyle.get('--vl-cols'));
-            if (Number.isInteger(n) && n >= 1) declaredCols = n;
+            const rawCols = inlineStyle.get('--vl-cols');
+            if (!isCssExpressionValue(rawCols)) {
+              const n = Number(rawCols);
+              if (Number.isInteger(n) && n >= 1) declaredCols = n;
+            }
           }
         } else if (inlineStyle.has('--vl-cols')) {
-          const n = Number(inlineStyle.get('--vl-cols'));
-          if (Number.isInteger(n) && n >= 1) declaredCols = n;
+          const rawCols = inlineStyle.get('--vl-cols');
+          if (!isCssExpressionValue(rawCols)) {
+            const n = Number(rawCols);
+            if (Number.isInteger(n) && n >= 1) declaredCols = n;
+          }
         }
       }
       stack.push({
@@ -646,6 +762,8 @@ export function validateMarkup(source, filename = '<input>') {
         isGrid,
         isFlexGrid,
         declaredCols,
+        hasExplicitColsAttr,
+        hasNativeTrackOverride,
         allowImplicit: Boolean(allowImplicit),
         lastExplicitChild: null,
       });
@@ -692,7 +810,6 @@ export function validatePath(targetPath) {
   return { summary, diagnostics: allDiagnostics };
 }
 
-// CLI entrypoint
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const args = process.argv.slice(2);
@@ -701,7 +818,7 @@ if (isMain) {
   const targets = args.filter((a) => !a.startsWith('--'));
 
   if (targets.length === 0) {
-    console.error('Usage: node scripts/validate-markup.mjs <file-or-dir> [--json] [--strict]');
+    console.error('Usage: node validate-markup.mjs <file-or-dir> [--json] [--strict]');
     process.exit(2);
   }
 
