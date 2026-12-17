@@ -26,6 +26,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 import { execFileSync } from 'node:child_process';
+import { minifyCss } from './minify-css.mjs';
 
 const ROOT_DIR = process.cwd();
 const SOURCE_DIR = path.join(ROOT_DIR, 'skills', 'vaelis');
@@ -39,11 +40,13 @@ const PINNED_UNIX_TIME = 1704067200; // 2024-01-01T00:00:00Z
 const PINNED_DOS_TIME = 0;
 const PINNED_DOS_DATE = ((2024 - 1980) << 9) | (1 << 5) | 1;
 
-// Core CSS Integrity Baselines (re-pinned for Phase C1 Core correctness fixes: full-bleed width + consolidated debug visualizer)
-// 1. Canonical Source LF Hash (17,725 bytes)
-const CANONICAL_SOURCE_LF_HASH = 'cdb6157417436571b675c790cadaa27899c1d33a9d697b81c8d7918c9f8b1f92';
-// 2. Distribution Asset Baseline (18,375 bytes, CRLF)
-const PUBLISHED_DISTRIBUTION_BASELINE_HASH = '9b0b6ffabe290678efca3b0b3b4863ee2de0e3ba038d27cc7f382e0d765d6ddb';
+// Core CSS Integrity Baselines (re-pinned for Phase C2 final review: explicit vl-offset="custom" + esbuild minified + full MIT notice)
+// 1. Canonical Source LF Hash (17,832 bytes)
+const CANONICAL_SOURCE_LF_HASH = 'f6c901d2d2e6d535e927eb1c7fd495ef7463955d9aefabaf16bec6698d635e3e';
+// 2. Distribution Asset Baseline (18,486 bytes, CRLF)
+const PUBLISHED_DISTRIBUTION_BASELINE_HASH = 'a54e69b7886b915f38cd579a154ecefca0adad8ff0f09263819660dbd849fad1';
+// 3. Deterministic Minified Distribution Baseline (12,377 bytes, LF, esbuild + full MIT notice)
+const MINIFIED_DISTRIBUTION_BASELINE_HASH = '26df19f6017747e5dd5cdc364efa46f0f10ba083cf2e99c06317065f445fb452';
 
 console.log('\n=== Vaelis Distribution Packaging Pipeline ===\n');
 
@@ -114,7 +117,34 @@ if (verifiedPubHash !== PUBLISHED_DISTRIBUTION_BASELINE_HASH || verifiedDistHash
   console.error(`[!] ERROR: Distributed Core CSS does not match published baseline (${PUBLISHED_DISTRIBUTION_BASELINE_HASH})!`);
   process.exit(1);
 }
-console.log(`   [✓] Published Core v0.2.0 distribution baseline verified: ${verifiedDistHash} (18,375 bytes)`);
+console.log(`   [✓] Published Core v0.2.0 distribution baseline verified: ${verifiedDistHash} (18,486 bytes)`);
+
+// 2c. Deterministic Minified Core CSS Generation & Integrity Verification
+const pubMinCssPath = path.join(PUBLIC_DOWNLOADS, 'vaelis.min.css');
+const distMinCssPath = path.join(DIST_DOWNLOADS, 'vaelis.min.css');
+const minCssPass1 = minifyCss(sourceNormalizedLF);
+const minCssPass2 = minifyCss(sourceNormalizedLF);
+if (minCssPass1 !== minCssPass2) {
+  console.error('[!] ERROR: Minified Core CSS generation is not deterministic!');
+  process.exit(1);
+}
+fs.writeFileSync(pubMinCssPath, minCssPass1, 'utf8');
+fs.writeFileSync(distMinCssPath, minCssPass1, 'utf8');
+const verifiedMinHash = crypto.createHash('sha256').update(Buffer.from(minCssPass1, 'utf8')).digest('hex');
+if (verifiedMinHash !== MINIFIED_DISTRIBUTION_BASELINE_HASH) {
+  console.error(`[!] ERROR: Minified Core CSS checksum (${verifiedMinHash}) does not match pinned baseline (${MINIFIED_DISTRIBUTION_BASELINE_HASH})!`);
+  process.exit(1);
+}
+fs.writeFileSync(`${pubMinCssPath}.sha256`, `${verifiedMinHash}  vaelis.min.css\n`, 'utf8');
+fs.writeFileSync(`${distMinCssPath}.sha256`, `${verifiedMinHash}  vaelis.min.css\n`, 'utf8');
+console.log(`   [✓] Deterministic minified Core CSS verified: ${verifiedMinHash} (${Buffer.byteLength(minCssPass1, 'utf8')} bytes)`);
+
+// 2d. Sync standalone zero-dependency consumer markup validator for external download
+const validatorSrc = path.join(ROOT_DIR, 'scripts', 'validate-markup.mjs');
+const validatorNormalized = fs.readFileSync(validatorSrc, 'utf8').replace(/\r\n/g, '\n');
+fs.writeFileSync(path.join(PUBLIC_DOWNLOADS, 'vaelis-validate.mjs'), validatorNormalized, 'utf8');
+fs.writeFileSync(path.join(DIST_DOWNLOADS, 'vaelis-validate.mjs'), validatorNormalized, 'utf8');
+console.log(`   [✓] Standalone consumer validator synced: vaelis-validate.mjs (${Buffer.byteLength(validatorNormalized, 'utf8')} bytes)`);
 
 // 3. Build Standalone Distribution Archives (Deterministic & Cross-Platform)
 console.log('\n3. Building standalone distribution archives...');

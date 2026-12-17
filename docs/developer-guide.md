@@ -12,7 +12,7 @@ Vaelis is designed to fit your exact workflow. You do not need AI, Astro, Vue, o
 
 | Entry Point | What It Is | Best For | Prerequisites |
 | :--- | :--- | :--- | :--- |
-| **1. Vaelis Core** | Pure standalone CSS stylesheet (`vaelis.css`, ~17 KB unminified, ~3.5 KB gzip). | Any web project (HTML, React, Svelte, Vue, Django, Rails, static sites). | None. Just a `<link>` tag. |
+| **1. Vaelis Core** | Standalone CSS stylesheet (`vaelis.css` readable: `17,832 B` LF / `3,589 B` gzip / `2,941 B` Brotli; `vaelis.min.css` minified with full MIT license notice: `12,377 B` raw / `3,071 B` gzip / `2,485 B` Brotli). | Any web project (HTML, React, Svelte, Vue, Django, Rails, static sites). | None. Just a `<link>` tag. |
 | **2. Public Documentation** | In-depth technical guides, API reference, and architectural laws. | Understanding grid math, subgrid baselines, and container query responsive behavior. | Browser. |
 | **3. Composition Lab** | Interactive visual sandbox with real-time resizing and lattice overlay. | Exploring spatial relationships, testing responsive breakpoints, and visual prototyping. | Modern browser (`/lab/`). |
 | **4. Exported Compositions** | Curated, self-contained HTML/CSS specimens. | Copy-pasting production-ready magazine layouts, bento grids, and hero sections. | None. Copy HTML/CSS. |
@@ -154,9 +154,37 @@ The agent reads `SKILL.md`, consults `references/api-contracts.md` and `referenc
 
 ---
 
-## 4. Architectural Boundaries & Safe Practices
+## 4. Architectural Boundaries, Safe Practices & Escape Hatches
 
-- **Grid Spans:** Numeric column spans are `1` through `12`. Row spans are `1` through `6`.
-- **Offsets:** Offsets are `1` through `6`. For positions beyond track 7, use CSS `grid-column-start: N;`.
-- **Flexbox Spans:** In `.vl-flex-grid`, explicit spans (`vl-col-span="1..12"`) default to `flex-grow: 0` to preserve negative space. To make cards expand into empty row space, explicitly add `vl-grow="1"`.
+- **Grid Spans:** Numeric column spans are `1` through `12` (or `vl-col-span="custom"` with `--vl-col-span`). Row spans are `1` through `6` (or `vl-row-span="custom"` with `--vl-row-span`).
+- **Absolute Offset Semantics:** `vl-offset="N"` skips `N` tracks from column line 1 (`grid-column-start: N + 1`); it is an absolute track start, not a relative gap after the previous sibling. Numeric offsets support `1` through `6`. For `0` or positions beyond track 7 (e.g., columns 9–12 on a 12-track grid), use `vl-offset="custom" style="--vl-offset: 8;"` (negative integers clamp safely to `0`, and `--vl-offset` does not inherit into nested grids). For non-overlapping explicit siblings sharing a row (`B` after `A`), maintain `offset_B >= offset_A + span_A` and `offset + span <= N`.
+- **Direct-Child Composition Collapse Scope:** `.vl-composition` container-query stacking targets direct-child grids only (`.vl-composition > .vl-grid`), protecting nested micro-grids (such as 2-column slot grids inside a sidebar) from unintended collapse.
+- **Numeric Flexbox Spans:** In `.vl-flex-grid`, explicit numeric spans (`vl-col-span="1..12"`) default to `flex-grow: 0` with gutter-aware `flex-basis` to preserve negative space; unspanned items inherit `flex: 1 1 var(--vl-grid-min-item-size)`. To expand a spanned item, add `vl-grow="1"`. For short intrinsic pill/tag strips, prefer plain native CSS `display: flex; flex-wrap: wrap; gap: 0.5rem;`.
+- **Subgrid Mobile Gap Customization:** When `.vl-composition` collapses a `[vl-subgrid]` item, it switches to `display: flex; flex-direction: column; gap: var(--vl-subgrid-gap, 0.75rem);`. Set `--vl-subgrid-gap: 0;` on flush-bordered cards if no stacked gap is desired.
+- **Native CSS Integration & Escape Hatches:** Because all Vaelis rules live inside `@layer vl-grid`, unlayered project CSS (mixed fixed/fluid tracks like `grid-template-columns: 21rem minmax(0, 1fr) 22rem`, intermediate tablet `@media` overrides, `align-items: stretch`, or intentional overlap on shared rows) overrides Vaelis cleanly without `!important`.
 - **Mobile Containment:** Do not combine fixed inline pixel widths with Vaelis grids. If using `aspect-ratio: 16/9`, omit rigid `min-height: 220px` or apply it conditionally via `@container (min-width: 480px)` to avoid horizontal overflow traps.
+
+---
+
+## 5. Distributions & Consumer Markup Validator
+
+### Readable and Minified Distributions
+- **`public/downloads/vaelis.css`** — Readable canonical stylesheet (`17,832 B` LF / `18,486 B` CRLF; `3,589 B` gzip / `2,941 B` Brotli).
+- **`public/downloads/vaelis.min.css`** — Deterministic `esbuild`-minified stylesheet with full MIT copyright and permission notice (`12,377 B` raw / `3,071 B` gzip / `2,485 B` Brotli) and `.sha256` checksum, verified across the full cross-engine Playwright regression suite.
+
+### Optional Standalone Consumer Markup Validator
+External consumers do **not** need to install the Vaelis repository or any npm packages. Download `vaelis-validate.mjs` (from `public/downloads/vaelis-validate.mjs` or `/downloads/vaelis-validate.mjs`) and run it directly with Node.js 18+:
+
+```bash
+# Standalone consumer usage (zero dependencies):
+node vaelis-validate.mjs path/to/your-project
+
+# Inside the Vaelis repository:
+npm run validate:markup -- path/to/your-project
+
+# Machine-readable JSON or fail-on-warnings mode:
+node vaelis-validate.mjs path/to/your-project --json
+node vaelis-validate.mjs path/to/your-project --strict
+```
+
+**Scope & Limitations:** Checks unknown `vl-*` attributes, unsupported literal values, invalid numeric ranges, missing/invalid custom properties, incompatible Grid/Flexbox attribute pairings, invalid `grid-row: subgrid` CSS, and potential unintended implicit tracks (`data-vl-allow-implicit` opts out). Dynamic framework template bindings (JSX/TSX, Astro frontmatter/expressions, Vue `:attr`/`v-bind:`, Svelte `style:--vl-*`, Mustache/ERB/Liquid), CSS math expressions (`calc()`, `var()`), and custom properties defined in external stylesheets cannot be resolved statically and are reported as non-fatal `info` diagnostics rather than errors. Exotic template preprocessors (e.g., Pug, Haml) are not supported.

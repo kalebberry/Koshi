@@ -14,6 +14,13 @@ test.describe('Vaelis Harness & Core Stylesheet Smoke Suite', () => {
   });
 
   test('production vaelis.css stylesheet is loaded and active in the cascade', async ({ page }) => {
+    const expectedTarget = process.env.VAELIS_CSS_TARGET === 'minified' ? 'minified' : 'readable';
+    const cssRespPromise = page.waitForResponse((res) => res.url().includes('/src/styles/vaelis.css'));
+    await page.reload();
+    const cssResp = await cssRespPromise;
+    expect(cssResp.status()).toBe(200);
+    expect(cssResp.headers()['x-vaelis-css-target']).toBe(expectedTarget);
+
     // Verify that /src/styles/vaelis.css was requested and parsed into document.styleSheets
     const stylesheetLoaded = await page.evaluate(() => {
       const links = Array.from(document.querySelectorAll('link[rel="stylesheet"]')) as HTMLLinkElement[];

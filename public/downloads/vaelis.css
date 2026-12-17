@@ -115,6 +115,7 @@
 }
 .vl-grid > * {
 	min-width: 0;
+	--vl-offset: initial;
 }
 .vl-grid[vl-cols='1'] {
 	grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -310,6 +311,9 @@
 }
 [vl-offset='6'] {
 	grid-column-start: 7;
+}
+[vl-offset='custom'] {
+	grid-column-start: calc(max(0, var(--vl-offset, 0)) + 1);
 }
 
 /* -------------------------------------------------------------------------- */
