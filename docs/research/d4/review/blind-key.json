@@ -1,0 +1,86 @@
+[
+  {
+    "anonId": "D4-01",
+    "task": "task-05",
+    "taskName": "Fast-Path Modification",
+    "condition": "d3b",
+    "outputRel": "docs/research/d4/outputs/task-05/d3b/index.html"
+  },
+  {
+    "anonId": "D4-02",
+    "task": "task-01",
+    "taskName": "Fantasy Equipment Interface",
+    "condition": "d2",
+    "outputRel": "docs/research/d4/outputs/task-01/d2/index.html"
+  },
+  {
+    "anonId": "D4-03",
+    "task": "task-03",
+    "taskName": "Dense Application Workspace",
+    "condition": "d3b",
+    "outputRel": "docs/research/d4/outputs/task-03/d3b/index.html"
+  },
+  {
+    "anonId": "D4-04",
+    "task": "task-03",
+    "taskName": "Dense Application Workspace",
+    "condition": "d2",
+    "outputRel": "docs/research/d4/outputs/task-03/d2/index.html"
+  },
+  {
+    "anonId": "D4-05",
+    "task": "task-01",
+    "taskName": "Fantasy Equipment Interface",
+    "condition": "d3b",
+    "outputRel": "docs/research/d4/outputs/task-01/d3b/index.html"
+  },
+  {
+    "anonId": "D4-06",
+    "task": "task-05",
+    "taskName": "Fast-Path Modification",
+    "condition": "d2",
+    "outputRel": "docs/research/d4/outputs/task-05/d2/index.html"
+  },
+  {
+    "anonId": "D4-07",
+    "task": "task-02",
+    "taskName": "Expressive Game Menu",
+    "condition": "d3b",
+    "outputRel": "docs/research/d4/outputs/task-02/d3b/index.html"
+  },
+  {
+    "anonId": "D4-08",
+    "task": "task-04",
+    "taskName": "Editorial / Artist Portfolio",
+    "condition": "d2",
+    "outputRel": "docs/research/d4/outputs/task-04/d2/index.html"
+  },
+  {
+    "anonId": "D4-09",
+    "task": "task-06",
+    "taskName": "Technical Diagnosis",
+    "condition": "d3b",
+    "outputRel": "docs/research/d4/outputs/task-06/d3b/index.html"
+  },
+  {
+    "anonId": "D4-10",
+    "task": "task-02",
+    "taskName": "Expressive Game Menu",
+    "condition": "d2",
+    "outputRel": "docs/research/d4/outputs/task-02/d2/index.html"
+  },
+  {
+    "anonId": "D4-11",
+    "task": "task-04",
+    "taskName": "Editorial / Artist Portfolio",
+    "condition": "d3b",
+    "outputRel": "docs/research/d4/outputs/task-04/d3b/index.html"
+  },
+  {
+    "anonId": "D4-12",
+    "task": "task-06",
+    "taskName": "Technical Diagnosis",
+    "condition": "d2",
+    "outputRel": "docs/research/d4/outputs/task-06/d2/index.html"
+  }
+]

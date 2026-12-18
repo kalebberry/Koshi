@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harmonic — Audio Stem &amp; Patch Workbench</title>
+  <link rel="stylesheet" href="../../../../../../src/styles/vaelis.css" />
+  <style>
+    :root {
+      /* Vaelis layout token overrides for dense studio chrome */
+      --grid-container-offset: clamp(1rem, 2vw, 2rem);
+      --vl-gutter: 0.875rem;
+      --vl-flow-space: 0.625rem;
+
+      /* Calm modern studio palette */
+      --bg-canvas: #121417;
+      --bg-panel: #191c21;
+      --bg-elevated: #20242b;
+      --bg-interactive: #272c35;
+      --bg-interactive-hover: #303642;
+      --bg-selected: #1b2a2d;
+
+      --border-subtle: #2a2f39;
+      --border-strong: #3a414f;
+      --border-accent: #2d7a74;
+
+      --text-primary: #e6e9ef;
+      --text-secondary: #9aa3b2;
+      --text-muted: #6c7586;
+
+      --accent-teal: #2dd4bf;
+      --accent-teal-dim: rgba(45, 212, 191, 0.14);
+      --accent-amber: #f59e0b;
+      --accent-amber-dim: rgba(245, 158, 11, 0.16);
+      --accent-mute: #e06c75;
+      --accent-mute-dim: rgba(224, 108, 117, 0.16);
+
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       App Shell & Compact Session Transport Header
+       ========================================================================= */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      padding-block: 0.75rem 1.25rem;
+      gap: 0.875rem;
+    }
+
+    .transport-bar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 0.625rem 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.625rem 1rem;
+    }
+
+    .transport-identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem 0.875rem;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: var(--accent-teal);
+      padding-inline-end: 0.75rem;
+      border-inline-end: 1px solid var(--border-subtle);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      flex-shrink: 0;
+    }
+
+    .session-title {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .session-bpm {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.125rem 0.45rem;
+    }
+
+    .transport-telemetry {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem 1rem;
+      min-width: 0;
+    }
+
+    .transport-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.65rem;
+      background: var(--bg-interactive);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .transport-btn:hover {
+      background: var(--bg-interactive-hover);
+    }
+
+    .transport-btn[aria-pressed="true"] {
+      background: var(--accent-teal-dim);
+      border-color: var(--border-accent);
+      color: var(--accent-teal);
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.55rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .stat-pill strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .master-meter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.6rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      min-width: 0;
+    }
+
+    .master-label {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .meter-track {
+      position: relative;
+      height: 6px;
+      width: 100%;
+      background: #101215;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid #232730;
+    }
+
+    .master-meter-group .meter-track {
+      width: 5.5rem;
+      height: 7px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #14b8a6 0%, #2dd4bf 72%, #f59e0b 90%, #e06c75 100%);
+      border-radius: 2px;
+      transition: width 90ms linear;
+    }
+
+    .meter-readout {
+      font-size: 0.75rem;
+      color: var(--text-primary);
+      min-width: 4.25ch;
+      text-align: right;
+    }
+
+    .meter-readout.is-hot {
+      color: var(--accent-amber);
+    }
+
+    .meter-readout.is-silent {
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       3-Pane Studio Workbench Grid (Native CSS for mixed fixed/fluid tracks)
+       ========================================================================= */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(19rem, 23rem) minmax(0, 1fr) minmax(19rem, 22rem);
+      gap: 0.875rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1200px) {
+      .workbench {
+        grid-template-columns: minmax(17.25rem, 19.5rem) minmax(0, 1fr) minmax(16.75rem, 19rem);
+      }
+    }
+
+    /* Intermediate Tablet (768px - 1023px): Stems + Inspector side-by-side, Library spans below */
+    @media (max-width: 1023px) {
+      .workbench {
+        grid-template-columns: minmax(17.5rem, 20.5rem) minmax(0, 1fr);
+      }
+
+      .pane-library {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Mobile (< 768px): Single-column stack */
+    @media (max-width: 767px) {
+      .workbench {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pane-library {
+        grid-column: auto;
+      }
+
+      .brand-mark {
+        border-inline-end: none;
+        padding-inline-end: 0;
+      }
+    }
+
+    /* =========================================================================
+       Shared Studio Pane Chrome
+       ========================================================================= */
+    .pane {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.65rem 0.875rem;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .pane-title {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-secondary);
+    }
+
+    .pane-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .pane-body {
+      padding: 0.75rem 0.875rem 0.875rem;
+      min-width: 0;
+    }
+
+    /* =========================================================================
+       Left Pane: Audio Stems Mixer
+       ========================================================================= */
+    .stem-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .stem-strip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.625rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: border-color 120ms ease, background-color 120ms ease;
+    }
+
+    .stem-strip:hover {
+      border-color: var(--border-strong);
+    }
+
+    .stem-strip.is-selected {
+      background: var(--bg-selected);
+      border-color: var(--border-accent);
+    }
+
+    .stem-strip.is-dimmed {
+      opacity: 0.62;
+    }
+
+    .stem-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .stem-select-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .stem-indicator {
+      width: 6px;
+      height: 16px;
+      border-radius: 2px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .stem-strip.is-selected .stem-indicator {
+      background: var(--accent-teal);
+    }
+
+    .stem-name {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .stem-bus {
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.05rem 0.35rem;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .stem-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .btn-mini {
+      min-width: 1.75rem;
+      height: 1.65rem;
+      padding: 0 0.4rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-interactive);
+      color: var(--text-secondary);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 110ms ease, color 110ms ease, border-color 110ms ease;
+    }
+
+    .btn-mini:hover {
+      background: var(--bg-interactive-hover);
+      color: var(--text-primary);
+    }
+
+    .btn-mini[data-action="mute"][aria-pressed="true"] {
+      background: var(--accent-mute-dim);
+      border-color: var(--accent-mute);
+      color: var(--accent-mute);
+    }
+
+    .btn-mini[data-action="solo"][aria-pressed="true"] {
+      background: var(--accent-amber-dim);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .btn-mini[data-action="select"][aria-pressed="true"] {
+      background: var(--accent-teal-dim);
+      border-color: var(--border-accent);
+      color: var(--accent-teal);
+    }
+
+    .stem-meter-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .stem-patch-count {
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stem-strip.is-selected .stem-patch-count {
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       Center Pane: Active Channel Inspector
+       ========================================================================= */
+    .inspector-header-block {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 0.875rem;
+    }
+
+    .inspector-channel-id {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .inspector-channel-name {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .inspector-status-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .status-badge {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+
+    .status-badge.is-teal {
+      background: var(--accent-teal-dim);
+      border-color: var(--border-accent);
+      color: var(--accent-teal);
+    }
+
+    .status-badge.is-amber {
+      background: var(--accent-amber-dim);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .status-badge.is-mute {
+      background: var(--accent-mute-dim);
+      border-color: var(--accent-mute);
+      color: var(--accent-mute);
+    }
+
+    .inspector-section {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+    }
+
+    .inspector-section + .inspector-section {
+      margin-top: 0.75rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.625rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.2rem 0.5rem;
+      font-size: 0.6875rem;
+      color: var(--text-secondary);
+      transition: background-color 110ms ease, color 110ms ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-interactive);
+      color: var(--text-primary);
+    }
+
+    /* Custom Studio Range Sliders */
+    .slider-control {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .slider-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+    }
+
+    .slider-label-row label {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .slider-sub {
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+      margin-inline-start: 0.25rem;
+      font-weight: 400;
+    }
+
+    .slider-value {
+      font-size: 0.75rem;
+      color: var(--accent-teal);
+    }
+
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #111317;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: var(--text-primary);
+      border: 1px solid var(--accent-teal);
+      cursor: pointer;
+    }
+
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: var(--text-primary);
+      border: 1px solid var(--accent-teal);
+      cursor: pointer;
+    }
+
+    input[type="range"].studio-slider:focus-visible {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 3px;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.625rem;
+      color: var(--text-muted);
+    }
+
+    /* EQ Visual Response Curve */
+    .eq-visual-wrap {
+      background: #121418;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .eq-svg {
+      display: block;
+      width: 100%;
+      height: 64px;
+    }
+
+    .eq-band-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.65rem;
+    }
+
+    /* Applied Presets Chain */
+    .applied-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .applied-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.625rem;
+      padding: 0.5rem 0.65rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      min-width: 0;
+    }
+
+    .applied-item-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.5rem;
+      min-width: 0;
+    }
+
+    .applied-item-name {
+      font-weight: 500;
+      font-size: 0.8125rem;
+      color: var(--text-primary);
+    }
+
+    .cat-tag {
+      font-size: 0.625rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      flex-shrink: 0;
+    }
+
+    .cat-tag[data-cat="EQ"] {
+      color: #5eead4;
+      border-color: rgba(94, 234, 212, 0.3);
+      background: rgba(94, 234, 212, 0.08);
+    }
+
+    .cat-tag[data-cat="Dynamics"] {
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.3);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    .cat-tag[data-cat="Space"] {
+      color: #93c5fd;
+      border-color: rgba(147, 197, 253, 0.3);
+      background: rgba(147, 197, 253, 0.08);
+    }
+
+    .btn-remove {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.22rem 0.5rem;
+      font-size: 0.6875rem;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: background-color 110ms ease, color 110ms ease, border-color 110ms ease;
+    }
+
+    .btn-remove:hover {
+      background: var(--accent-mute-dim);
+      border-color: var(--accent-mute);
+      color: var(--accent-mute);
+    }
+
+    .empty-state {
+      margin: 0;
+      padding: 0.75rem;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    /* =========================================================================
+       Right Pane: Effect Preset Library
+       ========================================================================= */
+    .library-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.45rem 0.65rem;
+      background: #121418;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 0.8125rem;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-teal);
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.2);
+    }
+
+    /* Intrinsic pill strip in native Flexbox */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+    }
+
+    .filter-pill {
+      padding: 0.25rem 0.55rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      transition: background-color 110ms ease, color 110ms ease, border-color 110ms ease;
+    }
+
+    .filter-pill:hover {
+      background: var(--bg-interactive);
+      color: var(--text-primary);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--accent-teal-dim);
+      border-color: var(--border-accent);
+      color: var(--accent-teal);
+      font-weight: 500;
+    }
+
+    /* Intrinsic Vaelis Grid for Preset Cards:
+       1 column in narrow right rail, auto-expands to 2-3 columns on Tablet */
+    .preset-grid {
+      --vl-grid-min-item-size: 14.5rem;
+      --vl-gutter: 0.625rem;
+    }
+
+    .preset-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.625rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .preset-card.is-applied {
+      border-color: var(--border-accent);
+      background: rgba(45, 212, 191, 0.04);
+    }
+
+    .preset-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .preset-name {
+      margin: 0;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .preset-desc {
+      margin: 0;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    .preset-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.25rem;
+    }
+
+    .preset-meta {
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+    }
+
+    .btn-apply {
+      padding: 0.28rem 0.6rem;
+      background: var(--bg-interactive);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: background-color 110ms ease, border-color 110ms ease, color 110ms ease;
+    }
+
+    .btn-apply:hover {
+      background: var(--accent-teal-dim);
+      border-color: var(--border-accent);
+      color: var(--accent-teal);
+    }
+
+    .btn-apply[aria-pressed="true"] {
+      background: var(--accent-teal-dim);
+      border-color: var(--border-accent);
+      color: var(--accent-teal);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="vl-container app-shell" container-type="wide">
+    <!-- 1. Compact Session Transport & Status Header -->
+    <header class="transport-bar" aria-label="Session transport and status">
+      <div class="transport-identity">
+        <span class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          Harmonic
+        </span>
+        <h1 class="session-title">
+          <span>Project: Northbound EP</span>
+          <span class="session-bpm mono">118 BPM</span>
+        </h1>
+      </div>
+
+      <div class="transport-telemetry">
+        <button type="button" id="transport-toggle" class="transport-btn" aria-pressed="false">
+          <span id="transport-icon" aria-hidden="true">&#9654;</span>
+          <span id="transport-label">Monitor</span>
+        </button>
+
+        <div class="stat-pill" aria-label="Active patch count">
+          <span>Active Patches</span>
+          <strong id="active-patch-count" class="mono">0</strong>
+        </div>
+
+        <div class="master-meter-group" aria-label="Master output level">
+          <span class="master-label">Master</span>
+          <div class="meter-track" aria-hidden="true">
+            <div id="master-meter-fill" class="meter-fill"></div>
+          </div>
+          <span id="master-level-readout" class="meter-readout mono">-0.0 dB</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 3-Pane Workbench -->
+    <main class="workbench" aria-label="Audio stem and patch workbench">
+      <!-- 2. Audio Stems Panel -->
+      <section class="pane pane-stems" aria-labelledby="stems-heading">
+        <div class="pane-header">
+          <h2 id="stems-heading" class="pane-title">Audio Stems</h2>
+          <span id="stems-summary" class="pane-meta mono">6 tracks</span>
+        </div>
+        <div class="pane-body">
+          <ul id="stem-list" class="stem-list vl-flow" aria-label="Audio stem channels"></ul>
+        </div>
+      </section>
+
+      <!-- 4. Active Channel Inspector -->
+      <section class="pane pane-inspector" aria-labelledby="inspector-heading">
+        <div class="pane-header">
+          <h2 id="inspector-heading" class="pane-title">Channel Inspector</h2>
+          <span id="inspector-bus-meta" class="pane-meta mono">Selected</span>
+        </div>
+        <div class="pane-body">
+          <div class="inspector-header-block">
+            <div class="inspector-channel-id">
+              <h3 id="inspector-stem-name" class="inspector-channel-name">Drums</h3>
+              <span id="inspector-stem-level" class="meter-readout mono">-7.2 dB</span>
+            </div>
+            <div id="inspector-status-tags" class="inspector-status-tags"></div>
+          </div>
+
+          <!-- Gain Control -->
+          <div class="inspector-section">
+            <div class="section-head">
+              <h4 class="section-title">Channel Gain</h4>
+              <button type="button" id="reset-gain-btn" class="btn-ghost">Reset 0.0 dB</button>
+            </div>
+            <div class="slider-control">
+              <div class="slider-label-row">
+                <label for="gain-slider">Output Trim</label>
+                <span id="gain-value" class="slider-value mono">0.0 dB</span>
+              </div>
+              <input
+                type="range"
+                id="gain-slider"
+                class="studio-slider"
+                min="-24"
+                max="6"
+                step="0.5"
+                value="0"
+              />
+              <div class="slider-scale mono" aria-hidden="true">
+                <span>-24 dB</span>
+                <span>0 dB</span>
+                <span>+6 dB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Band EQ Controls (Vaelis Container-Query Composition) -->
+          <div class="inspector-section">
+            <div class="section-head">
+              <h4 class="section-title">3-Band Channel EQ</h4>
+              <button type="button" id="reset-eq-btn" class="btn-ghost">Flatten EQ</button>
+            </div>
+
+            <div class="eq-visual-wrap" aria-hidden="true">
+              <svg class="eq-svg" viewBox="0 0 300 64" preserveAspectRatio="none">
+                <line x1="0" y1="32" x2="300" y2="32" stroke="#2a2f39" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="75" y1="0" x2="75" y2="64" stroke="#22262e" stroke-width="1" />
+                <line x1="150" y1="0" x2="150" y2="64" stroke="#22262e" stroke-width="1" />
+                <line x1="225" y1="0" x2="225" y2="64" stroke="#22262e" stroke-width="1" />
+                <path id="eq-curve-fill" d="" fill="rgba(45, 212, 191, 0.10)" />
+                <path id="eq-curve-path" d="" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div class="vl-composition" vl-collapse="sm">
+              <div class="vl-grid vl-gap-2" vl-cols="3">
+                <div class="eq-band-card slider-control">
+                  <div class="slider-label-row">
+                    <label for="eq-low">Low <span class="slider-sub mono">100Hz</span></label>
+                    <span id="eq-low-val" class="slider-value mono">0.0 dB</span>
+                  </div>
+                  <input type="range" id="eq-low" class="studio-slider" min="-12" max="12" step="0.5" value="0" />
+                </div>
+
+                <div class="eq-band-card slider-control">
+                  <div class="slider-label-row">
+                    <label for="eq-mid">Mid <span class="slider-sub mono">1.2kHz</span></label>
+                    <span id="eq-mid-val" class="slider-value mono">0.0 dB</span>
+                  </div>
+                  <input type="range" id="eq-mid" class="studio-slider" min="-12" max="12" step="0.5" value="0" />
+                </div>
+
+                <div class="eq-band-card slider-control">
+                  <div class="slider-label-row">
+                    <label for="eq-high">High <span class="slider-sub mono">8.0kHz</span></label>
+                    <span id="eq-high-val" class="slider-value mono">0.0 dB</span>
+                  </div>
+                  <input type="range" id="eq-high" class="studio-slider" min="-12" max="12" step="0.5" value="0" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Applied Presets Chain -->
+          <div class="inspector-section">
+            <div class="section-head">
+              <h4 class="section-title">Applied Presets</h4>
+              <span id="inspector-preset-count" class="pane-meta mono">0 inserts</span>
+            </div>
+            <ul id="applied-presets-list" class="applied-list vl-flow" aria-label="Applied effect presets on selected stem"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Searchable / Filterable Effect Preset Library -->
+      <aside class="pane pane-library" aria-labelledby="library-heading">
+        <div class="pane-header">
+          <h2 id="library-heading" class="pane-title">Effect Preset Library</h2>
+          <span id="library-count" class="pane-meta mono">10 presets</span>
+        </div>
+        <div class="pane-body">
+          <div class="library-controls">
+            <div>
+              <label for="preset-search" class="sr-only">Search effect presets</label>
+              <input
+                type="search"
+                id="preset-search"
+                class="search-input"
+                placeholder="Search presets (e.g. Tape, Plate, Glue)..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="filter-pills" role="group" aria-label="Filter presets by category">
+              <button type="button" class="filter-pill" data-category="All" aria-pressed="true">All</button>
+              <button type="button" class="filter-pill" data-category="EQ" aria-pressed="false">EQ</button>
+              <button type="button" class="filter-pill" data-category="Dynamics" aria-pressed="false">Dynamics</button>
+              <button type="button" class="filter-pill" data-category="Space" aria-pressed="false">Space</button>
+            </div>
+          </div>
+
+          <div id="preset-grid" class="vl-grid preset-grid" aria-label="Available effect presets"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Screen-reader live status updates -->
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      const PRESETS = [
+        {
+          id: "warm-tape",
+          name: "Warm Tape Shelf",
+          category: "EQ",
+          detail: "Analog low-mid weight with gentle 10kHz roll-off.",
+          gainImpact: 0.4
+        },
+        {
+          id: "vocal-air",
+          name: "Vocal Air & Presence",
+          category: "EQ",
+          detail: "3.2kHz articulation lift and silky high shelf.",
+          gainImpact: 0.6
+        },
+        {
+          id: "sub-tightener",
+          name: "Sub Tightener 35Hz",
+          category: "EQ",
+          detail: "High-pass rumble cleanup with 55Hz focus.",
+          gainImpact: 0.5
+        },
+        {
+          id: "mid-scoop",
+          name: "Midrange Pocket Carve",
+          category: "EQ",
+          detail: "Subtle 650Hz dip to clear space for lead stems.",
+          gainImpact: -0.4
+        },
+        {
+          id: "glue-bus",
+          name: "Glue Bus 2:1",
+          category: "Dynamics",
+          detail: "Transparent VCA cohesion with slow attack punch.",
+          gainImpact: 0.8
+        },
+        {
+          id: "opto-leveler",
+          name: "Opto Leveler",
+          category: "Dynamics",
+          detail: "Smooth optical gain riding for sustained phrases.",
+          gainImpact: 0.5
+        },
+        {
+          id: "transient-shaper",
+          name: "Transient Shaper",
+          category: "Dynamics",
+          detail: "Enhances initial stick and pluck attack definition.",
+          gainImpact: 1.0
+        },
+        {
+          id: "studio-plate",
+          name: "Studio Plate 1.4s",
+          category: "Space",
+          detail: "Dense steel plate tail with 22ms pre-delay.",
+          gainImpact: 0.3
+        },
+        {
+          id: "dark-chamber",
+          name: "Dark Chamber",
+          category: "Space",
+          detail: "Warm wood-panel room reflections, muted highs.",
+          gainImpact: 0.2
+        },
+        {
+          id: "ping-pong",
+          name: "Stereo Ping-Pong 1/8",
+          category: "Space",
+          detail: "Tempo-locked 118 BPM dotted-eighth stereo echo.",
+          gainImpact: 0.3
+        }
+      ];
+
+      const state = {
+        selectedStemId: "drums",
+        searchQuery: "",
+        activeCategory: "All",
+        isPlaying: false,
+        jitterPhase: 0,
+        stems: [
+          {
+            id: "drums",
+            name: "Drums",
+            bus: "PERC",
+            baseDb: -7.5,
+            gain: -1.5,
+            muted: false,
+            solo: false,
+            eq: { low: 1.5, mid: -0.5, high: 1.0 },
+            presets: ["glue-bus"]
+          },
+          {
+            id: "sub-bass",
+            name: "Sub Bass",
+            bus: "LOW",
+            baseDb: -8.2,
+            gain: -2.0,
+            muted: false,
+            solo: false,
+            eq: { low: 2.0, mid: -1.5, high: -1.0 },
+            presets: ["sub-tightener"]
+          },
+          {
+            id: "rhodes",
+            name: "Rhodes",
+            bus: "KEYS",
+            baseDb: -10.8,
+            gain: -3.5,
+            muted: false,
+            solo: false,
+            eq: { low: -1.0, mid: 1.0, high: 0.5 },
+            presets: ["warm-tape", "dark-chamber"]
+          },
+          {
+            id: "lead-synth",
+            name: "Lead Synth",
+            bus: "SYNTH",
+            baseDb: -10.0,
+            gain: -4.0,
+            muted: false,
+            solo: false,
+            eq: { low: -2.0, mid: 1.5, high: 2.0 },
+            presets: ["ping-pong"]
+          },
+          {
+            id: "vocal-dry",
+            name: "Vocal Dry",
+            bus: "VOX",
+            baseDb: -6.8,
+            gain: -0.5,
+            muted: false,
+            solo: false,
+            eq: { low: -3.0, mid: 2.0, high: 2.5 },
+            presets: ["vocal-air", "opto-leveler"]
+          },
+          {
+            id: "room-ambience",
+            name: "Room Ambience",
+            bus: "FX",
+            baseDb: -15.4,
+            gain: -6.5,
+            muted: false,
+            solo: false,
+            eq: { low: -2.5, mid: 0.0, high: -1.5 },
+            presets: ["studio-plate"]
+          }
+        ]
+      };
+
+      // DOM refs
+      const stemListEl = document.getElementById("stem-list");
+      const activePatchCountEl = document.getElementById("active-patch-count");
+      const masterMeterFillEl = document.getElementById("master-meter-fill");
+      const masterLevelReadoutEl = document.getElementById("master-level-readout");
+      const stemsSummaryEl = document.getElementById("stems-summary");
+
+      const inspectorStemNameEl = document.getElementById("inspector-stem-name");
+      const inspectorStemLevelEl = document.getElementById("inspector-stem-level");
+      const inspectorBusMetaEl = document.getElementById("inspector-bus-meta");
+      const inspectorStatusTagsEl = document.getElementById("inspector-status-tags");
+      const inspectorPresetCountEl = document.getElementById("inspector-preset-count");
+      const appliedPresetsListEl = document.getElementById("applied-presets-list");
+
+      const gainSliderEl = document.getElementById("gain-slider");
+      const gainValueEl = document.getElementById("gain-value");
+      const resetGainBtn = document.getElementById("reset-gain-btn");
+
+      const eqLowEl = document.getElementById("eq-low");
+      const eqMidEl = document.getElementById("eq-mid");
+      const eqHighEl = document.getElementById("eq-high");
+      const eqLowValEl = document.getElementById("eq-low-val");
+      const eqMidValEl = document.getElementById("eq-mid-val");
+      const eqHighValEl = document.getElementById("eq-high-val");
+      const resetEqBtn = document.getElementById("reset-eq-btn");
+      const eqCurvePathEl = document.getElementById("eq-curve-path");
+      const eqCurveFillEl = document.getElementById("eq-curve-fill");
+
+      const presetSearchEl = document.getElementById("preset-search");
+      const presetGridEl = document.getElementById("preset-grid");
+      const libraryCountEl = document.getElementById("library-count");
+      const filterPillEls = Array.from(document.querySelectorAll(".filter-pill"));
+
+      const transportToggleBtn = document.getElementById("transport-toggle");
+      const transportIconEl = document.getElementById("transport-icon");
+      const transportLabelEl = document.getElementById("transport-label");
+      const liveAnnouncerEl = document.getElementById("live-announcer");
+
+      let meterIntervalId = null;
+
+      function announce(msg) {
+        liveAnnouncerEl.textContent = "";
+        requestAnimationFrame(() => {
+          liveAnnouncerEl.textContent = msg;
+        });
+      }
+
+      function getSelectedStem() {
+        return state.stems.find((s) => s.id === state.selectedStemId) || state.stems[0];
+      }
+
+      function hasAnySolo() {
+        return state.stems.some((s) => s.solo);
+      }
+
+      function isStemAudible(stem) {
+        if (stem.muted) return false;
+        if (hasAnySolo() && !stem.solo) return false;
+        return true;
+      }
+
+      function computeStemDb(stem, index) {
+        if (!isStemAudible(stem)) return -Infinity;
+        const eqEnergy = (stem.eq.low + stem.eq.mid + stem.eq.high) * 0.14;
+        const presetImpact = stem.presets.reduce((acc, pid) => {
+          const p = PRESETS.find((item) => item.id === pid);
+          return acc + (p ? p.gainImpact : 0);
+        }, 0);
+        const jitter = state.isPlaying
+          ? Math.sin(state.jitterPhase + index * 1.37) * 0.75 +
+            Math.cos(state.jitterPhase * 1.7 + index * 0.8) * 0.45
+          : 0;
+        const total = stem.baseDb + stem.gain + eqEnergy + presetImpact + jitter;
+        return Math.max(-60, Math.min(0.6, total));
+      }
+
+      function dbToPercent(db) {
+        if (!Number.isFinite(db) || db <= -54) return 0;
+        const clamped = Math.max(-54, Math.min(0, db));
+        return ((clamped + 54) / 54) * 100;
+      }
+
+      function formatDb(db, showPlus = false) {
+        if (!Number.isFinite(db) || db <= -54) return "-∞ dB";
+        const sign = showPlus && db > 0 ? "+" : "";
+        return `${sign}${db.toFixed(1)} dB`;
+      }
+
+      function computeMasterDb() {
+        let powerSum = 0;
+        state.stems.forEach((stem, idx) => {
+          const db = computeStemDb(stem, idx);
+          if (Number.isFinite(db)) {
+            powerSum += Math.pow(10, db / 10);
+          }
+        });
+        if (powerSum <= 0) return -Infinity;
+        const masterDb = 10 * Math.log10(powerSum) - 2.2;
+        return Math.max(-60, Math.min(0.4, masterDb));
+      }
+
+      function renderTelemetry() {
+        const totalPatches = state.stems.reduce((sum, s) => sum + s.presets.length, 0);
+        activePatchCountEl.textContent = String(totalPatches);
+
+        const audibleCount = state.stems.filter(isStemAudible).length;
+        const soloCount = state.stems.filter((s) => s.solo).length;
+        stemsSummaryEl.textContent =
+          soloCount > 0
+            ? `${soloCount} solo / ${audibleCount} live`
+            : `${audibleCount} of ${state.stems.length} live`;
+
+        const masterDb = computeMasterDb();
+        masterMeterFillEl.style.width = `${dbToPercent(masterDb).toFixed(1)}%`;
+        masterLevelReadoutEl.textContent = formatDb(masterDb);
+        masterLevelReadoutEl.classList.toggle("is-silent", !Number.isFinite(masterDb));
+        masterLevelReadoutEl.classList.toggle("is-hot", Number.isFinite(masterDb) && masterDb > -3.0);
+      }
+
+      function renderStems() {
+        stemListEl.innerHTML = "";
+        state.stems.forEach((stem, idx) => {
+          const audible = isStemAudible(stem);
+          const selected = stem.id === state.selectedStemId;
+          const db = computeStemDb(stem, idx);
+
+          const li = document.createElement("li");
+          li.className = `stem-strip${selected ? " is-selected" : ""}${!audible ? " is-dimmed" : ""}`;
+          li.dataset.stemId = stem.id;
+
+          li.innerHTML = `
+            <div class="stem-top">
+              <button type="button" class="stem-select-btn" data-action="select-row" aria-current="${selected ? "true" : "false"}">
+                <span class="stem-indicator" aria-hidden="true"></span>
+                <span class="stem-name">${stem.name}</span>
+                <span class="stem-bus mono">${stem.bus}</span>
+              </button>
+              <div class="stem-controls" role="group" aria-label="${stem.name} channel controls">
+                <button type="button" class="btn-mini" data-action="mute" aria-pressed="${stem.muted}" aria-label="Mute ${stem.name}" title="Mute">M</button>
+                <button type="button" class="btn-mini" data-action="solo" aria-pressed="${stem.solo}" aria-label="Solo ${stem.name}" title="Solo">S</button>
+                <button type="button" class="btn-mini" data-action="select" aria-pressed="${selected}" aria-label="Select ${stem.name}">Sel</button>
+              </div>
+            </div>
+            <div class="stem-meter-row">
+              <div class="meter-track" aria-hidden="true">
+                <div class="meter-fill" data-meter-id="${stem.id}" style="width: ${dbToPercent(db).toFixed(1)}%"></div>
+              </div>
+              <span class="meter-readout mono${!audible ? " is-silent" : db > -3 ? " is-hot" : ""}" data-readout-id="${stem.id}">${formatDb(db)}</span>
+              <span class="stem-patch-count mono">${stem.presets.length} fx</span>
+            </div>
+          `;
+
+          stemListEl.appendChild(li);
+        });
+      }
+
+      function updateMetersOnly() {
+        renderTelemetry();
+        state.stems.forEach((stem, idx) => {
+          const audible = isStemAudible(stem);
+          const db = computeStemDb(stem, idx);
+          const fill = stemListEl.querySelector(`[data-meter-id="${stem.id}"]`);
+          const readout = stemListEl.querySelector(`[data-readout-id="${stem.id}"]`);
+          if (fill) fill.style.width = `${dbToPercent(db).toFixed(1)}%`;
+          if (readout) {
+            readout.textContent = formatDb(db);
+            readout.classList.toggle("is-silent", !audible);
+            readout.classList.toggle("is-hot", audible && db > -3.0);
+          }
+          if (stem.id === state.selectedStemId) {
+            inspectorStemLevelEl.textContent = formatDb(db);
+            inspectorStemLevelEl.classList.toggle("is-silent", !audible);
+            inspectorStemLevelEl.classList.toggle("is-hot", audible && db > -3.0);
+          }
+        });
+      }
+
+      function renderEqCurve(eq) {
+        // Map -12..+12 dB to SVG Y coordinates (56..8, center at 32)
+        const toY = (db) => 32 - (db / 12) * 22;
+        const yLow = toY(eq.low);
+        const yMid = toY(eq.mid);
+        const yHigh = toY(eq.high);
+
+        const d = `M 0 ${yLow.toFixed(1)} C 45 ${yLow.toFixed(1)}, 95 ${yMid.toFixed(1)}, 150 ${yMid.toFixed(1)} C 205 ${yMid.toFixed(1)}, 255 ${yHigh.toFixed(1)}, 300 ${yHigh.toFixed(1)}`;
+        eqCurvePathEl.setAttribute("d", d);
+        eqCurveFillEl.setAttribute("d", `${d} L 300 64 L 0 64 Z`);
+      }
+
+      function renderInspector() {
+        const stem = getSelectedStem();
+        const idx = state.stems.indexOf(stem);
+        const audible = isStemAudible(stem);
+        const db = computeStemDb(stem, idx);
+
+        inspectorStemNameEl.textContent = stem.name;
+        inspectorBusMetaEl.textContent = `BUS ${stem.bus}`;
+        inspectorStemLevelEl.textContent = formatDb(db);
+        inspectorStemLevelEl.classList.toggle("is-silent", !audible);
+        inspectorStemLevelEl.classList.toggle("is-hot", audible && db > -3.0);
+
+        const tags = [];
+        if (stem.solo) tags.push(`<span class="status-badge is-amber">Solo Active</span>`);
+        if (stem.muted) tags.push(`<span class="status-badge is-mute">Muted</span>`);
+        if (!stem.muted && !audible) tags.push(`<span class="status-badge">Dimmed by Solo</span>`);
+        if (audible && !stem.solo) tags.push(`<span class="status-badge is-teal">Active Signal</span>`);
+        inspectorStatusTagsEl.innerHTML = tags.join("");
+
+        gainSliderEl.value = String(stem.gain);
+        gainValueEl.textContent = formatDb(stem.gain, true);
+
+        eqLowEl.value = String(stem.eq.low);
+        eqMidEl.value = String(stem.eq.mid);
+        eqHighEl.value = String(stem.eq.high);
+        eqLowValEl.textContent = formatDb(stem.eq.low, true);
+        eqMidValEl.textContent = formatDb(stem.eq.mid, true);
+        eqHighValEl.textContent = formatDb(stem.eq.high, true);
+        renderEqCurve(stem.eq);
+
+        inspectorPresetCountEl.textContent = `${stem.presets.length} ${stem.presets.length === 1 ? "insert" : "inserts"}`;
+
+        appliedPresetsListEl.innerHTML = "";
+        if (stem.presets.length === 0) {
+          appliedPresetsListEl.innerHTML = `<li><p class="empty-state">No presets loaded on ${stem.name}. Apply one from the Effect Preset Library.</p></li>`;
+          return;
+        }
+
+        stem.presets.forEach((presetId) => {
+          const preset = PRESETS.find((p) => p.id === presetId);
+          if (!preset) return;
+          const li = document.createElement("li");
+          li.className = "applied-item";
+          li.innerHTML = `
+            <div class="applied-item-info">
+              <span class="cat-tag" data-cat="${preset.category}">${preset.category}</span>
+              <span class="applied-item-name">${preset.name}</span>
+            </div>
+            <button type="button" class="btn-remove" data-remove-preset="${preset.id}" aria-label="Remove ${preset.name} from ${stem.name}">Remove</button>
+          `;
+          appliedPresetsListEl.appendChild(li);
+        });
+      }
+
+      function renderLibrary() {
+        const stem = getSelectedStem();
+        const query = state.searchQuery.trim().toLowerCase();
+
+        const filtered = PRESETS.filter((preset) => {
+          const matchesCat = state.activeCategory === "All" || preset.category === state.activeCategory;
+          const matchesQuery =
+            query === "" ||
+            preset.name.toLowerCase().includes(query) ||
+            preset.detail.toLowerCase().includes(query) ||
+            preset.category.toLowerCase().includes(query);
+          return matchesCat && matchesQuery;
+        });
+
+        libraryCountEl.textContent = `${filtered.length} of ${PRESETS.length}`;
+        presetGridEl.innerHTML = "";
+
+        if (filtered.length === 0) {
+          presetGridEl.innerHTML = `<p class="empty-state">No presets match "${state.searchQuery}".</p>`;
+          return;
+        }
+
+        filtered.forEach((preset) => {
+          const isApplied = stem.presets.includes(preset.id);
+          const card = document.createElement("article");
+          card.className = `preset-card${isApplied ? " is-applied" : ""}`;
+          card.innerHTML = `
+            <div>
+              <div class="preset-card-head">
+                <h3 class="preset-name">${preset.name}</h3>
+                <span class="cat-tag" data-cat="${preset.category}">${preset.category}</span>
+              </div>
+              <p class="preset-desc">${preset.detail}</p>
+            </div>
+            <div class="preset-footer">
+              <span class="preset-meta mono">${isApplied ? `On ${stem.name}` : `Target: ${stem.name}`}</span>
+              <button
+                type="button"
+                class="btn-apply"
+                data-apply-preset="${preset.id}"
+                aria-pressed="${isApplied}"
+                aria-label="${isApplied ? `Remove ${preset.name} from ${stem.name}` : `Apply ${preset.name} to ${stem.name}`}"
+              >${isApplied ? "Applied ✓" : "Apply"}</button>
+            </div>
+          `;
+          presetGridEl.appendChild(card);
+        });
+      }
+
+      function renderAll() {
+        renderTelemetry();
+        renderStems();
+        renderInspector();
+        renderLibrary();
+      }
+
+      // Event Delegation: Stem Controls
+      stemListEl.addEventListener("click", (event) => {
+        const btn = event.target.closest("button");
+        if (!btn) return;
+        const strip = btn.closest(".stem-strip");
+        if (!strip) return;
+        const stem = state.stems.find((s) => s.id === strip.dataset.stemId);
+        if (!stem) return;
+
+        const action = btn.dataset.action;
+        if (action === "mute") {
+          stem.muted = !stem.muted;
+          announce(`${stem.name} ${stem.muted ? "muted" : "unmuted"}`);
+        } else if (action === "solo") {
+          stem.solo = !stem.solo;
+          announce(`${stem.name} solo ${stem.solo ? "enabled" : "disabled"}`);
+        } else if (action === "select" || action === "select-row") {
+          state.selectedStemId = stem.id;
+          announce(`Selected ${stem.name} channel`);
+        }
+        renderAll();
+      });
+
+      // Gain & EQ Controls
+      gainSliderEl.addEventListener("input", () => {
+        const stem = getSelectedStem();
+        stem.gain = parseFloat(gainSliderEl.value);
+        gainValueEl.textContent = formatDb(stem.gain, true);
+        updateMetersOnly();
+      });
+
+      resetGainBtn.addEventListener("click", () => {
+        const stem = getSelectedStem();
+        stem.gain = 0;
+        renderInspector();
+        updateMetersOnly();
+        announce(`${stem.name} gain reset to 0.0 dB`);
+      });
+
+      function handleEqInput() {
+        const stem = getSelectedStem();
+        stem.eq.low = parseFloat(eqLowEl.value);
+        stem.eq.mid = parseFloat(eqMidEl.value);
+        stem.eq.high = parseFloat(eqHighEl.value);
+        eqLowValEl.textContent = formatDb(stem.eq.low, true);
+        eqMidValEl.textContent = formatDb(stem.eq.mid, true);
+        eqHighValEl.textContent = formatDb(stem.eq.high, true);
+        renderEqCurve(stem.eq);
+        updateMetersOnly();
+      }
+
+      eqLowEl.addEventListener("input", handleEqInput);
+      eqMidEl.addEventListener("input", handleEqInput);
+      eqHighEl.addEventListener("input", handleEqInput);
+
+      resetEqBtn.addEventListener("click", () => {
+        const stem = getSelectedStem();
+        stem.eq = { low: 0, mid: 0, high: 0 };
+        renderInspector();
+        updateMetersOnly();
+        announce(`${stem.name} EQ flattened`);
+      });
+
+      // Remove Applied Preset
+      appliedPresetsListEl.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-remove-preset]");
+        if (!btn) return;
+        const presetId = btn.dataset.removePreset;
+        const stem = getSelectedStem();
+        const preset = PRESETS.find((p) => p.id === presetId);
+        stem.presets = stem.presets.filter((id) => id !== presetId);
+        renderAll();
+        if (preset) announce(`Removed ${preset.name} from ${stem.name}`);
+      });
+
+      // Search & Category Filter
+      presetSearchEl.addEventListener("input", () => {
+        state.searchQuery = presetSearchEl.value;
+        renderLibrary();
+      });
+
+      filterPillEls.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          state.activeCategory = pill.dataset.category;
+          filterPillEls.forEach((p) => p.setAttribute("aria-pressed", String(p === pill)));
+          renderLibrary();
+        });
+      });
+
+      // Apply / Toggle Preset from Library
+      presetGridEl.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-apply-preset]");
+        if (!btn) return;
+        const presetId = btn.dataset.applyPreset;
+        const stem = getSelectedStem();
+        const preset = PRESETS.find((p) => p.id === presetId);
+        if (!preset) return;
+
+        if (stem.presets.includes(presetId)) {
+          stem.presets = stem.presets.filter((id) => id !== presetId);
+          announce(`Removed ${preset.name} from ${stem.name}`);
+        } else {
+          stem.presets.push(presetId);
+          announce(`Applied ${preset.name} to ${stem.name}`);
+        }
+        renderAll();
+      });
+
+      // Transport Monitor Toggle
+      transportToggleBtn.addEventListener("click", () => {
+        state.isPlaying = !state.isPlaying;
+        transportToggleBtn.setAttribute("aria-pressed", String(state.isPlaying));
+        transportIconEl.innerHTML = state.isPlaying ? "&#9632;" : "&#9654;";
+        transportLabelEl.textContent = state.isPlaying ? "Monitoring" : "Monitor";
+
+        if (state.isPlaying) {
+          const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!reducedMotion && !meterIntervalId) {
+            meterIntervalId = setInterval(() => {
+              state.jitterPhase += 0.35;
+              updateMetersOnly();
+            }, 140);
+          }
+          announce("Live level monitoring started");
+        } else {
+          if (meterIntervalId) {
+            clearInterval(meterIntervalId);
+            meterIntervalId = null;
+          }
+          state.jitterPhase = 0;
+          updateMetersOnly();
+          announce("Live level monitoring stopped");
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "phase": "D4",
+  "generatedAt": "2026-12-18T02:33:17.332Z",
+  "branch": "research/skill-behavioral-evaluation",
+  "coreVersion": "0.2.0",
+  "skillVersionLabelUnchanged": "0.1.0",
+  "coreStylesheetVerification": {
+    "d2": {
+      "bytesLF": 17832,
+      "sha256LF": "f6c901d2d2e6d535e927eb1c7fd495ef7463955d9aefabaf16bec6698d635e3e"
+    },
+    "d3b": {
+      "bytesLF": 17832,
+      "sha256LF": "f6c901d2d2e6d535e927eb1c7fd495ef7463955d9aefabaf16bec6698d635e3e"
+    },
+    "byteIdenticalAcrossConditions": true
+  },
+  "snapshots": {
+    "originalPreD2": {
+      "commit": "85f6f8feddf89206ffa111b70a58563f7c426b89",
+      "note": "Preserved in Git history for Round 03"
+    },
+    "d2": {
+      "commit": "8be52ff9ccea6c8bd8856c21f020aea64bcaff4a",
+      "extractedPath": "C:\\Users\\kaleb\\.gemini\\antigravity-cli\\brain\\150d10f2-74a6-480e-a799-8ec5b0077e4d\\scratch\\d4-skills\\d2\\skills\\vaelis",
+      "fileCount": 24,
+      "lines": 1195,
+      "words": 11399,
+      "bytesLF": 91294,
+      "estStaticTokens": 22824,
+      "treeSha256": "db3e7297f0499258fb95a0a13a3611df56d34a3afb4ba19fc9a2357d216326cf"
+    },
+    "d3b": {
+      "commit": "7a8def22a332b97fe2ba82f319be3156de764040",
+      "extractedPath": "C:\\Users\\kaleb\\.gemini\\antigravity-cli\\brain\\150d10f2-74a6-480e-a799-8ec5b0077e4d\\scratch\\d4-skills\\d3b\\skills\\vaelis",
+      "fileCount": 24,
+      "lines": 1236,
+      "words": 12162,
+      "bytesLF": 99117,
+      "estStaticTokens": 24779,
+      "treeSha256": "c5ce69256ca4b1ffc5a5e4773d7d36c4d1f8bf648749b9d0e3e6ebe369ab7662"
+    }
+  }
+}

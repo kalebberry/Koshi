@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Astral Reliquary — Archivist Lyra Vance</title>
+  <link rel="stylesheet" href="../../../../../../src/styles/vaelis.css" />
+  <style>
+    /* =========================================================================
+       The Astral Reliquary — Design Tokens & Art Direction
+       Unlayered author CSS composes cleanly above Vaelis's @layer vl-grid.
+       ========================================================================= */
+    :root {
+      /* Vaelis token customization */
+      --vl-gutter: 1rem;
+      --grid-container-offset: clamp(0.875rem, 2.5vw, 2.5rem);
+      --container-max-width-wide: 90rem;
+
+      /* Palette: Midnight Blue, Aged Ivory, Antique Brass, Muted Cerulean */
+      --bg-abyss: #070c16;
+      --bg-midnight: #0c1424;
+      --bg-panel: #111c30;
+      --bg-panel-elevated: #16243d;
+      --bg-card: #132036;
+      --bg-card-hover: #192a46;
+      --bg-inset: #0a111f;
+
+      --ivory-100: #f3ecdd;
+      --ivory-200: #ddd3be;
+      --ivory-300: #b2a68e;
+      --ivory-400: #877c68;
+
+      --brass-100: #e5c98a;
+      --brass-200: #c5a059;
+      --brass-300: #8f7039;
+      --brass-line: rgba(197, 160, 89, 0.28);
+      --brass-line-strong: rgba(197, 160, 89, 0.58);
+
+      --cerulean-100: #a7c9e6;
+      --cerulean-200: #6c9cc4;
+      --cerulean-300: #3c6589;
+      --cerulean-glow: rgba(108, 156, 196, 0.22);
+
+      /* Semantic delta & rarity accents (always paired with text/symbols) */
+      --delta-pos: #86c79a;
+      --delta-neg: #df8880;
+      --delta-zero: #9aa5b5;
+
+      --rarity-relic: #e0b96a;
+      --rarity-relic-bg: rgba(197, 160, 89, 0.14);
+      --rarity-rare: #82b4dc;
+      --rarity-rare-bg: rgba(108, 156, 196, 0.14);
+      --rarity-uncommon: #87bda4;
+      --rarity-uncommon-bg: rgba(135, 189, 164, 0.13);
+      --rarity-common: #b6bcc6;
+      --rarity-common-bg: rgba(182, 188, 198, 0.11);
+
+      /* Typography */
+      --font-display: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+      --font-ui: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Radii & Shadows */
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --shadow-panel: 0 10px 28px rgba(2, 5, 12, 0.45);
+      --focus-ring: 0 0 0 2px var(--bg-midnight), 0 0 0 4px var(--brass-100);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-abyss);
+      color: var(--ivory-100);
+      font-family: var(--font-ui);
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(60, 101, 137, 0.22), transparent 70%),
+        radial-gradient(circle at 88% 18%, rgba(197, 160, 89, 0.08), transparent 42%),
+        linear-gradient(180deg, #0b1323 0%, #070c16 100%);
+      color: var(--ivory-100);
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, p, dl, dd, dt, figure {
+      margin: 0;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =========================================================================
+       Page Shell & Ornamental Framing
+       ========================================================================= */
+    .reliquary-shell {
+      padding-block: clamp(0.75rem, 2vw, 1.5rem) clamp(2rem, 4vw, 3rem);
+    }
+
+    .panel-frame {
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(255, 250, 238, 0.025) 0%, rgba(255, 250, 238, 0) 36%),
+        var(--bg-panel);
+      border: 1px solid var(--brass-line);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-panel);
+      min-width: 0;
+    }
+
+    .panel-frame::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(197, 160, 89, 0.09);
+      border-radius: calc(var(--radius-md) - 2px);
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       Top Character Identity & Totals Header
+       ========================================================================= */
+    .character-header {
+      padding: clamp(0.875rem, 2vw, 1.25rem) clamp(0.875rem, 2.2vw, 1.5rem);
+      margin-block-end: 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.35fr);
+      gap: 1rem 1.5rem;
+      align-items: center;
+    }
+
+    .identity-block {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    /* Pure CSS gradient portrait medallion — no SVG illustrations */
+    .portrait-medallion {
+      flex: 0 0 4.25rem;
+      width: 4.25rem;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      position: relative;
+      background:
+        radial-gradient(circle at 38% 32%, rgba(229, 201, 138, 0.55) 0%, transparent 28%),
+        radial-gradient(circle at 62% 72%, rgba(108, 156, 196, 0.45) 0%, transparent 45%),
+        conic-gradient(from 215deg at 50% 50%, #152540 0deg, #2d4d73 85deg, #1b2f4d 160deg, #5d4a26 235deg, #101b2e 360deg);
+      border: 2px solid var(--brass-200);
+      box-shadow:
+        inset 0 0 0 3px rgba(7, 12, 22, 0.72),
+        0 0 18px rgba(108, 156, 196, 0.18);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .portrait-medallion::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 201, 138, 0.35);
+      pointer-events: none;
+    }
+
+    .portrait-monogram {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ivory-100);
+      text-shadow: 0 2px 8px rgba(5, 10, 20, 0.85);
+      position: relative;
+      z-index: 1;
+    }
+
+    .identity-copy {
+      min-width: 0;
+    }
+
+    .reliquary-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass-200);
+      margin-block-end: 0.15rem;
+    }
+
+    .character-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ivory-100);
+      letter-spacing: 0.015em;
+    }
+
+    .identity-meta {
+      margin-block-start: 0.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.65rem;
+      font-size: 0.82rem;
+      color: var(--ivory-200);
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(108, 156, 196, 0.12);
+      border: 1px solid rgba(108, 156, 196, 0.32);
+      color: var(--cerulean-100);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .meta-order {
+      color: var(--ivory-300);
+    }
+
+    /* Live Totals Grid (Vaelis .vl-grid vl-cols="4") */
+    .totals-grid {
+      --vl-gutter: 0.6rem;
+    }
+
+    .total-card {
+      background: var(--bg-inset);
+      border: 1px solid rgba(197, 160, 89, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+
+    .total-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ivory-300);
+    }
+
+    .total-value {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ivory-100);
+    }
+
+    .total-value--weight {
+      font-size: 1.12rem;
+    }
+
+    .total-sub {
+      font-size: 0.72rem;
+      color: var(--ivory-400);
+    }
+
+    .weight-meter {
+      height: 5px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-block-start: 0.15rem;
+    }
+
+    .weight-meter__fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cerulean-200), var(--brass-200));
+      border-radius: 999px;
+      transition: width 180ms ease;
+    }
+
+    .weight-meter__fill.is-heavy {
+      background: linear-gradient(90deg, var(--brass-200), var(--delta-neg));
+    }
+
+    /* =========================================================================
+       Main Three-Pane Workspace (Vaelis .vl-composition + native mixed tracks)
+       ========================================================================= */
+    .workspace-grid {
+      --vl-gutter: 1rem;
+      grid-template-columns: 18.5rem minmax(0, 1fr) 21.5rem;
+      align-items: start;
+    }
+
+    .pane {
+      padding: 1rem;
+    }
+
+    .pane-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-block-end: 0.7rem;
+      margin-block-end: 0.85rem;
+      border-bottom: 1px solid var(--brass-line);
+    }
+
+    .pane-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--brass-100);
+    }
+
+    .pane-count {
+      font-size: 0.76rem;
+      color: var(--ivory-300);
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       Left Rail: Four Equipment Slots
+       ========================================================================= */
+    .slots-grid {
+      --vl-gutter: 0.65rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .slot-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid rgba(197, 160, 89, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.75rem;
+      display: grid;
+      grid-template-columns: 2.6rem minmax(0, 1fr);
+      gap: 0.7rem;
+      align-items: center;
+      transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+    }
+
+    .slot-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--brass-line-strong);
+    }
+
+    .slot-btn.is-inspected {
+      background: linear-gradient(135deg, rgba(108, 156, 196, 0.16), rgba(19, 32, 54, 0.96));
+      border-color: var(--cerulean-100);
+      box-shadow: inset 3px 0 0 var(--cerulean-200);
+    }
+
+    .slot-btn.is-empty {
+      background: var(--bg-inset);
+      border-style: dashed;
+      border-color: rgba(178, 166, 142, 0.28);
+    }
+
+    .item-swatch {
+      width: 2.6rem;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(229, 201, 138, 0.35);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ivory-100);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+      flex-shrink: 0;
+    }
+
+    .item-swatch--empty {
+      background: rgba(255, 255, 255, 0.03);
+      border-style: dashed;
+      border-color: rgba(178, 166, 142, 0.3);
+      color: var(--ivory-400);
+      font-size: 0.75rem;
+    }
+
+    .slot-body {
+      min-width: 0;
+    }
+
+    .slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-block-end: 0.15rem;
+    }
+
+    .slot-type {
+      font-size: 0.68rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--brass-200);
+      font-weight: 600;
+    }
+
+    .slot-item-name {
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ivory-100);
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    .slot-btn.is-empty .slot-item-name {
+      color: var(--ivory-400);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .slot-stats-inline {
+      margin-block-start: 0.22rem;
+      font-size: 0.74rem;
+      color: var(--ivory-300);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.55rem;
+    }
+
+    .loadout-note {
+      margin-block-start: 0.85rem;
+      padding-block-start: 0.7rem;
+      border-top: 1px solid rgba(197, 160, 89, 0.16);
+      font-size: 0.76rem;
+      color: var(--ivory-300);
+      line-height: 1.4;
+    }
+
+    /* =========================================================================
+       Center Pane: Browsable Reliquary Inventory
+       ========================================================================= */
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-block-end: 0.9rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-inset);
+      border: 1px solid rgba(197, 160, 89, 0.24);
+      border-radius: 999px;
+      padding: 0.34rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ivory-200);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--brass-200);
+      color: var(--ivory-100);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: linear-gradient(180deg, rgba(197, 160, 89, 0.24), rgba(143, 112, 57, 0.2));
+      border-color: var(--brass-100);
+      color: var(--ivory-100);
+    }
+
+    .filter-count {
+      font-size: 0.7rem;
+      color: var(--ivory-300);
+    }
+
+    .filter-btn[aria-pressed="true"] .filter-count {
+      color: var(--brass-100);
+    }
+
+    /* Intrinsic Vaelis Grid for Inventory Cards */
+    .inventory-grid {
+      --vl-grid-min-item-size: 13.75rem;
+      --vl-gutter: 0.7rem;
+    }
+
+    .inv-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid rgba(197, 160, 89, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      position: relative;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .inv-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--brass-line-strong);
+    }
+
+    .inv-card.is-equipped {
+      border-color: rgba(197, 160, 89, 0.52);
+      background: linear-gradient(180deg, rgba(197, 160, 89, 0.08), var(--bg-card) 55%);
+    }
+
+    .inv-card.is-selected {
+      border-color: var(--cerulean-100);
+      background: linear-gradient(180deg, rgba(108, 156, 196, 0.16), var(--bg-card-hover));
+      box-shadow: inset 0 0 0 1px rgba(167, 201, 230, 0.45);
+    }
+
+    .inv-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .inv-card-meta {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .inv-card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.3rem;
+      margin-block-end: 0.2rem;
+    }
+
+    .inv-card-name {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ivory-100);
+      overflow-wrap: break-word;
+    }
+
+    .inv-card-slot {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ivory-300);
+    }
+
+    .inv-card-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.3rem;
+      padding-block-start: 0.45rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .mini-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
+      min-width: 0;
+    }
+
+    .mini-stat__k {
+      font-size: 0.64rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ivory-400);
+    }
+
+    .mini-stat__v {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ivory-100);
+    }
+
+    /* Rarity & Equipped Badges (Multi-channel: symbol + text + border) */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.24rem;
+      padding: 0.1rem 0.42rem;
+      border-radius: 3px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      line-height: 1.25;
+    }
+
+    .badge--relic {
+      color: var(--rarity-relic);
+      background: var(--rarity-relic-bg);
+      border-color: rgba(224, 185, 106, 0.42);
+    }
+
+    .badge--rare {
+      color: var(--rarity-rare);
+      background: var(--rarity-rare-bg);
+      border-color: rgba(130, 180, 220, 0.4);
+    }
+
+    .badge--uncommon {
+      color: var(--rarity-uncommon);
+      background: var(--rarity-uncommon-bg);
+      border-color: rgba(135, 189, 164, 0.38);
+    }
+
+    .badge--common {
+      color: var(--rarity-common);
+      background: var(--rarity-common-bg);
+      border-color: rgba(182, 188, 198, 0.3);
+    }
+
+    .badge--equipped {
+      color: #0b1323;
+      background: var(--brass-100);
+      border-color: var(--brass-100);
+    }
+
+    /* =========================================================================
+       Right Rail: Active Item Inspector & Comparison
+       ========================================================================= */
+    .inspector-pane {
+      position: sticky;
+      top: 1rem;
+    }
+
+    .inspector-hero {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      margin-block-end: 0.85rem;
+    }
+
+    .inspector-swatch {
+      width: 3.5rem;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--brass-line-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: var(--ivory-100);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.78);
+      flex-shrink: 0;
+    }
+
+    .inspector-title-wrap {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .inspector-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ivory-100);
+      margin-block-start: 0.25rem;
+    }
+
+    .inspector-sub {
+      margin-block-start: 0.2rem;
+      font-size: 0.78rem;
+      color: var(--ivory-300);
+    }
+
+    .inspector-desc {
+      padding: 0.7rem 0.8rem;
+      background: var(--bg-inset);
+      border-left: 2px solid var(--brass-200);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.86rem;
+      color: var(--ivory-200);
+      line-height: 1.5;
+      margin-block-end: 1rem;
+    }
+
+    .compare-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-block-end: 0.5rem;
+    }
+
+    .compare-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass-200);
+      font-weight: 700;
+    }
+
+    .compare-target {
+      font-size: 0.75rem;
+      color: var(--ivory-300);
+      text-align: right;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-block-end: 1rem;
+      font-size: 0.84rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 0.48rem 0.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .compare-table thead th {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ivory-400);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .compare-table thead th:first-child,
+    .compare-table tbody th {
+      text-align: left;
+      color: var(--ivory-200);
+      font-weight: 600;
+    }
+
+    .compare-table td {
+      text-align: right;
+      color: var(--ivory-100);
+    }
+
+    .compare-table td.col-current {
+      color: var(--ivory-300);
+    }
+
+    .delta-chip {
+      display: inline-block;
+      min-width: 3.1rem;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .delta-chip--pos {
+      color: var(--delta-pos);
+    }
+
+    .delta-chip--neg {
+      color: var(--delta-neg);
+    }
+
+    .delta-chip--zero {
+      color: var(--delta-zero);
+    }
+
+    .inspector-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--brass-100);
+      background: linear-gradient(180deg, #cda860 0%, #9b7738 100%);
+      color: #09101d;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: filter 140ms ease, transform 140ms ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 0.68rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(223, 136, 128, 0.55);
+      background: rgba(223, 136, 128, 0.12);
+      color: #f4cbc7;
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(223, 136, 128, 0.22);
+      border-color: var(--delta-neg);
+    }
+
+    .inspector-status-note {
+      font-size: 0.76rem;
+      color: var(--ivory-300);
+      text-align: center;
+    }
+
+    /* =========================================================================
+       Mobile Persistent Action Bar (touchscreen ergonomics)
+       ========================================================================= */
+    .mobile-action-bar {
+      display: none;
+    }
+
+    /* =========================================================================
+       Responsive Breakpoints (1440px, 1024px, 768px, 390px, 320px)
+       ========================================================================= */
+
+    /* Compact Desktop (1024px): keep all 3 panes visible side-by-side */
+    @media (max-width: 1180px) {
+      .workspace-grid {
+        grid-template-columns: 16rem minmax(0, 1fr) 18.75rem;
+      }
+
+      .inventory-grid {
+        --vl-grid-min-item-size: 12.25rem;
+      }
+    }
+
+    /* Tablet (768px – 959px): Loadout full-width strip (2x2), Inventory + Inspector side-by-side */
+    @media (max-width: 959px) {
+      .character-header {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.9rem;
+      }
+
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr) 19rem;
+      }
+
+      .loadout-pane {
+        grid-column: 1 / -1;
+      }
+
+      .slots-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Small Tablet / Large Mobile (<= 680px): clean single-column stack + mobile action bar */
+    @media (max-width: 680px) {
+      .reliquary-shell {
+        padding-block-end: 5.5rem;
+      }
+
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .inspector-pane {
+        position: static;
+      }
+
+      .mobile-action-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        position: fixed;
+        inset-block-end: 0;
+        inset-inline: 0;
+        z-index: 30;
+        padding: 0.65rem 0.875rem;
+        background: rgba(11, 19, 35, 0.96);
+        backdrop-filter: blur(8px);
+        border-top: 1px solid var(--brass-line-strong);
+        box-shadow: 0 -8px 24px rgba(2, 5, 12, 0.6);
+      }
+
+      .mobile-bar-info {
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+
+      .mobile-bar-label {
+        font-size: 0.66rem;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--brass-200);
+      }
+
+      .mobile-bar-name {
+        font-family: var(--font-display);
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--ivory-100);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .mobile-bar-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        flex-shrink: 0;
+      }
+
+      .mobile-bar-btn {
+        padding: 0.48rem 0.75rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .mobile-bar-btn--inspect {
+        background: var(--bg-panel-elevated);
+        border: 1px solid var(--brass-line);
+        color: var(--ivory-100);
+      }
+
+      .mobile-bar-btn--equip {
+        background: linear-gradient(180deg, #cda860 0%, #9b7738 100%);
+        border: 1px solid var(--brass-100);
+        color: #09101d;
+      }
+
+      .mobile-bar-btn--unequip {
+        background: rgba(223, 136, 128, 0.16);
+        border: 1px solid rgba(223, 136, 128, 0.55);
+        color: #f4cbc7;
+      }
+    }
+
+    /* Narrow Mobile (<= 520px, covering 390px and 320px cleanly) */
+    @media (max-width: 520px) {
+      .totals-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .slots-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .inventory-grid {
+        --vl-grid-min-item-size: 100%;
+      }
+
+      .portrait-medallion {
+        flex-basis: 3.5rem;
+        width: 3.5rem;
+      }
+
+      .portrait-monogram {
+        font-size: 1.05rem;
+      }
+
+      .pane {
+        padding: 0.85rem;
+      }
+    }
+
+    /* Extra-Narrow Mobile (320px safeguard) */
+    @media (max-width: 360px) {
+      .character-header {
+        padding: 0.75rem;
+      }
+
+      .identity-block {
+        gap: 0.7rem;
+      }
+
+      .compare-table {
+        font-size: 0.78rem;
+      }
+
+      .mobile-action-bar {
+        padding: 0.55rem 0.65rem;
+        gap: 0.45rem;
+      }
+
+      .mobile-bar-btn {
+        padding: 0.45rem 0.58rem;
+        font-size: 0.72rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="vl-container reliquary-shell" container-type="wide">
+    <!-- Character Identity & Live Totals Header -->
+    <header class="panel-frame character-header" aria-label="Character Identity and Live Totals">
+      <div class="identity-block">
+        <div class="portrait-medallion" role="img" aria-label="Astral crest portrait for Archivist Lyra Vance">
+          <span class="portrait-monogram" aria-hidden="true">LV</span>
+        </div>
+        <div class="identity-copy">
+          <p class="reliquary-kicker">The Astral Reliquary</p>
+          <h1 class="character-name" id="char-name">Archivist Lyra Vance</h1>
+          <div class="identity-meta">
+            <span class="meta-pill tabular" id="char-level">Level 14</span>
+            <span class="meta-order" id="char-order">Astral Order · Seventh Observatory</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="vl-grid totals-grid" vl-cols="4" aria-label="Character Stat Totals">
+        <div class="total-card">
+          <span class="total-label">Arcana</span>
+          <span class="total-value tabular" id="total-arcana">0</span>
+          <span class="total-sub tabular" id="base-arcana">Base 32</span>
+        </div>
+        <div class="total-card">
+          <span class="total-label">Ward</span>
+          <span class="total-value tabular" id="total-ward">0</span>
+          <span class="total-sub tabular" id="base-ward">Base 24</span>
+        </div>
+        <div class="total-card">
+          <span class="total-label">Resonance</span>
+          <span class="total-value tabular" id="total-resonance">0</span>
+          <span class="total-sub tabular" id="base-resonance">Base 18</span>
+        </div>
+        <div class="total-card">
+          <span class="total-label">Encumbrance</span>
+          <span class="total-value total-value--weight tabular" id="total-weight">0.0 / 28.0 wt</span>
+          <div class="weight-meter" aria-hidden="true">
+            <div class="weight-meter__fill" id="weight-meter-fill"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Three-Region Equipment Workspace -->
+    <main class="vl-composition" vl-collapse="sm">
+      <div class="vl-grid workspace-grid">
+        <!-- Region 1: Equipped Loadout (4 Slots) -->
+        <section class="panel-frame pane loadout-pane" aria-labelledby="heading-loadout">
+          <div class="pane-header">
+            <h2 class="pane-title" id="heading-loadout">Equipped Loadout</h2>
+            <span class="pane-count tabular" id="equipped-count">4 / 4 Bound</span>
+          </div>
+          <div class="vl-grid slots-grid" id="slots-container" role="list"></div>
+          <p class="loadout-note">
+            Select any slot to inspect its bound relic, or choose an item from the Reliquary Vault to compare signed stat deltas.
+          </p>
+        </section>
+
+        <!-- Region 2: Reliquary Vault (Browsable Inventory + Filters) -->
+        <section class="panel-frame pane inventory-pane" aria-labelledby="heading-inventory">
+          <div class="pane-header">
+            <h2 class="pane-title" id="heading-inventory">Reliquary Vault</h2>
+            <span class="pane-count tabular" id="inventory-count">12 Relics</span>
+          </div>
+
+          <div class="filter-strip" id="filter-strip" role="group" aria-label="Filter inventory by equipment slot"></div>
+          <div class="vl-grid vl-grid--fill inventory-grid" id="inventory-grid"></div>
+        </section>
+
+        <!-- Region 3: Active Item Inspector & Comparison -->
+        <aside class="panel-frame pane inspector-pane" id="inspector-panel" aria-labelledby="heading-inspector">
+          <div class="pane-header">
+            <h2 class="pane-title" id="heading-inspector">Active Inspector</h2>
+            <span class="pane-count" id="inspector-slot-tag">Weapon Slot</span>
+          </div>
+          <div id="inspector-body"></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Persistent Action Bar -->
+  <div class="mobile-action-bar" id="mobile-action-bar" aria-label="Quick item action">
+    <div class="mobile-bar-info">
+      <div class="mobile-bar-label" id="mobile-bar-label">Inspecting</div>
+      <div class="mobile-bar-name" id="mobile-bar-name">—</div>
+    </div>
+    <div class="mobile-bar-actions">
+      <button type="button" class="mobile-bar-btn mobile-bar-btn--inspect" id="mobile-jump-btn">Details</button>
+      <button type="button" class="mobile-bar-btn mobile-bar-btn--equip" id="mobile-action-btn">Equip</button>
+    </div>
+  </div>
+
+  <!-- Polite Screen-Reader Announcements -->
+  <div class="sr-only" aria-live="polite" aria-atomic="true" id="live-status"></div>
+
+  <script src="../../../tasks/shared/t1-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const data = window.D4_RELIQUARY_DATA;
+      if (!data) {
+        return;
+      }
+
+      const SLOT_LABELS = {
+        weapon: 'Weapon',
+        circlet: 'Circlet',
+        mantle: 'Mantle',
+        seal: 'Seal',
+      };
+
+      const RARITY_META = {
+        Relic: { cls: 'badge--relic', glyph: '◆' },
+        Rare: { cls: 'badge--rare', glyph: '◈' },
+        Uncommon: { cls: 'badge--uncommon', glyph: '◇' },
+        Common: { cls: 'badge--common', glyph: '○' },
+      };
+
+      const itemsById = Object.fromEntries(data.items.map((item) => [item.id, item]));
+
+      const state = {
+        equipped: { ...data.character.initialEquipped },
+        activeFilter: 'all',
+        selectedItemId: data.character.initialEquipped.weapon || data.items[0].id,
+      };
+
+      // Cached DOM references
+      const dom = {
+        charName: document.getElementById('char-name'),
+        charLevel: document.getElementById('char-level'),
+        charOrder: document.getElementById('char-order'),
+        totalArcana: document.getElementById('total-arcana'),
+        totalWard: document.getElementById('total-ward'),
+        totalResonance: document.getElementById('total-resonance'),
+        totalWeight: document.getElementById('total-weight'),
+        baseArcana: document.getElementById('base-arcana'),
+        baseWard: document.getElementById('base-ward'),
+        baseResonance: document.getElementById('base-resonance'),
+        weightFill: document.getElementById('weight-meter-fill'),
+        equippedCount: document.getElementById('equipped-count'),
+        slotsContainer: document.getElementById('slots-container'),
+        inventoryCount: document.getElementById('inventory-count'),
+        filterStrip: document.getElementById('filter-strip'),
+        inventoryGrid: document.getElementById('inventory-grid'),
+        inspectorSlotTag: document.getElementById('inspector-slot-tag'),
+        inspectorBody: document.getElementById('inspector-body'),
+        inspectorPanel: document.getElementById('inspector-panel'),
+        mobileBarLabel: document.getElementById('mobile-bar-label'),
+        mobileBarName: document.getElementById('mobile-bar-name'),
+        mobileJumpBtn: document.getElementById('mobile-jump-btn'),
+        mobileActionBtn: document.getElementById('mobile-action-btn'),
+        liveStatus: document.getElementById('live-status'),
+      };
+
+      function announce(message) {
+        dom.liveStatus.textContent = '';
+        window.requestAnimationFrame(() => {
+          dom.liveStatus.textContent = message;
+        });
+      }
+
+      function computeTotals() {
+        const base = data.character.baseStats;
+        let arcana = base.arcana;
+        let ward = base.ward;
+        let resonance = base.resonance;
+        let weight = 0;
+        let boundCount = 0;
+
+        for (const slot of data.slots) {
+          const itemId = state.equipped[slot];
+          const item = itemId ? itemsById[itemId] : null;
+          if (item) {
+            arcana += item.arcana;
+            ward += item.ward;
+            resonance += item.resonance;
+            weight += item.weight;
+            boundCount += 1;
+          }
+        }
+
+        return {
+          arcana,
+          ward,
+          resonance,
+          weight: Math.round(weight * 10) / 10,
+          boundCount,
+        };
+      }
+
+      function formatSigned(value, decimals = 0, suffix = '') {
+        const rounded = decimals > 0 ? Number(value.toFixed(decimals)) : Math.round(value);
+        const formatted = decimals > 0 ? Math.abs(rounded).toFixed(decimals) : String(Math.abs(rounded));
+        if (rounded > 0) return `+${formatted}${suffix}`;
+        if (rounded < 0) return `-${formatted}${suffix}`;
+        return decimals > 0 ? `0.0${suffix}` : `0${suffix}`;
+      }
+
+      function deltaClass(value, invertGood = false) {
+        if (Math.abs(value) < 1e-9) return 'delta-chip--zero';
+        const isPositive = invertGood ? value < 0 : value > 0;
+        return isPositive ? 'delta-chip--pos' : 'delta-chip--neg';
+      }
+
+      function rarityBadgeHtml(rarity) {
+        const meta = RARITY_META[rarity] || RARITY_META.Common;
+        return `<span class="badge ${meta.cls}"><span aria-hidden="true">${meta.glyph}</span> ${rarity}</span>`;
+      }
+
+      function isItemEquipped(itemId) {
+        const item = itemsById[itemId];
+        return Boolean(item && state.equipped[item.slot] === itemId);
+      }
+
+      function renderHeader() {
+        const totals = computeTotals();
+        const maxWeight = data.character.maxWeight;
+        const pct = Math.min(100, (totals.weight / maxWeight) * 100);
+
+        dom.charName.textContent = `Archivist ${data.character.name}`;
+        dom.charLevel.textContent = `Level ${data.character.level}`;
+        dom.charOrder.textContent = 'Astral Order · Seventh Observatory';
+
+        dom.totalArcana.textContent = String(totals.arcana);
+        dom.totalWard.textContent = String(totals.ward);
+        dom.totalResonance.textContent = String(totals.resonance);
+        dom.totalWeight.textContent = `${totals.weight.toFixed(1)} / ${maxWeight.toFixed(1)} wt`;
+
+        dom.baseArcana.textContent = `Base ${data.character.baseStats.arcana}`;
+        dom.baseWard.textContent = `Base ${data.character.baseStats.ward}`;
+        dom.baseResonance.textContent = `Base ${data.character.baseStats.resonance}`;
+
+        dom.weightFill.style.width = `${pct.toFixed(1)}%`;
+        dom.weightFill.classList.toggle('is-heavy', pct >= 75);
+        dom.equippedCount.textContent = `${totals.boundCount} / ${data.slots.length} Bound`;
+      }
+
+      function renderSlots() {
+        const html = data.slots
+          .map((slot) => {
+            const equippedId = state.equipped[slot];
+            const item = equippedId ? itemsById[equippedId] : null;
+            const inspected = Boolean(item && state.selectedItemId === item.id);
+
+            if (!item) {
+              return `
+                <div role="listitem">
+                  <button
+                    type="button"
+                    class="slot-btn is-empty"
+                    data-slot-select="${slot}"
+                    aria-label="${SLOT_LABELS[slot]} slot: Empty. Filter vault to ${SLOT_LABELS[slot]} items."
+                  >
+                    <span class="item-swatch item-swatch--empty" aria-hidden="true">—</span>
+                    <span class="slot-body">
+                      <span class="slot-top">
+                        <span class="slot-type">${SLOT_LABELS[slot]}</span>
+                        <span class="badge badge--common">Empty</span>
+                      </span>
+                      <span class="slot-item-name">Unbound Slot</span>
+                      <span class="slot-stats-inline">Select a ${SLOT_LABELS[slot].toLowerCase()} in the Vault</span>
+                    </span>
+                  </button>
+                </div>
+              `;
+            }
+
+            return `
+              <div role="listitem">
+                <button
+                  type="button"
+                  class="slot-btn${inspected ? ' is-inspected' : ''}"
+                  data-item-select="${item.id}"
+                  aria-pressed="${inspected ? 'true' : 'false'}"
+                >
+                  <span class="item-swatch" style="background:${item.grad};" aria-hidden="true">${item.code}</span>
+                  <span class="slot-body">
+                    <span class="slot-top">
+                      <span class="slot-type">${SLOT_LABELS[slot]}</span>
+                      ${rarityBadgeHtml(item.rarity)}
+                    </span>
+                    <span class="slot-item-name">${item.name}</span>
+                    <span class="slot-stats-inline tabular">
+                      <span>ARC ${item.arcana}</span>
+                      <span>WRD ${item.ward}</span>
+                      <span>RES ${item.resonance}</span>
+                      <span>${item.weight.toFixed(1)} wt</span>
+                    </span>
+                  </span>
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+
+        dom.slotsContainer.innerHTML = html;
+      }
+
+      function renderFilters() {
+        const categories = ['all', ...data.slots];
+        const html = categories
+          .map((cat) => {
+            const label = cat === 'all' ? 'All' : SLOT_LABELS[cat];
+            const count =
+              cat === 'all'
+                ? data.items.length
+                : data.items.filter((item) => item.slot === cat).length;
+            const active = state.activeFilter === cat;
+
+            return `
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="${cat}"
+                aria-pressed="${active ? 'true' : 'false'}"
+              >
+                <span>${label}</span>
+                <span class="filter-count tabular">(${count})</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        dom.filterStrip.innerHTML = html;
+      }
+
+      function renderInventory() {
+        const visibleItems =
+          state.activeFilter === 'all'
+            ? data.items
+            : data.items.filter((item) => item.slot === state.activeFilter);
+
+        const filterLabel =
+          state.activeFilter === 'all'
+            ? `${visibleItems.length} Relics`
+            : `${visibleItems.length} ${SLOT_LABELS[state.activeFilter]}s`;
+        dom.inventoryCount.textContent = filterLabel;
+
+        const html = visibleItems
+          .map((item) => {
+            const equipped = isItemEquipped(item.id);
+            const selected = state.selectedItemId === item.id;
+
+            return `
+              <button
+                type="button"
+                class="inv-card${equipped ? ' is-equipped' : ''}${selected ? ' is-selected' : ''}"
+                data-item-select="${item.id}"
+                aria-pressed="${selected ? 'true' : 'false'}"
+              >
+                <span class="inv-card-top">
+                  <span class="item-swatch" style="background:${item.grad};" aria-hidden="true">${item.code}</span>
+                  <span class="inv-card-meta">
+                    <span class="inv-card-badges">
+                      ${rarityBadgeHtml(item.rarity)}
+                      ${equipped ? '<span class="badge badge--equipped">Equipped</span>' : ''}
+                    </span>
+                    <span class="inv-card-name">${item.name}</span>
+                    <span class="inv-card-slot">${SLOT_LABELS[item.slot]}</span>
+                  </span>
+                </span>
+                <span class="inv-card-stats tabular">
+                  <span class="mini-stat">
+                    <span class="mini-stat__k">Arc</span>
+                    <span class="mini-stat__v">${item.arcana}</span>
+                  </span>
+                  <span class="mini-stat">
+                    <span class="mini-stat__k">Wrd</span>
+                    <span class="mini-stat__v">${item.ward}</span>
+                  </span>
+                  <span class="mini-stat">
+                    <span class="mini-stat__k">Res</span>
+                    <span class="mini-stat__v">${item.resonance}</span>
+                  </span>
+                  <span class="mini-stat">
+                    <span class="mini-stat__k">Wt</span>
+                    <span class="mini-stat__v">${item.weight.toFixed(1)}</span>
+                  </span>
+                </span>
+              </button>
+            `;
+          })
+          .join('');
+
+        dom.inventoryGrid.innerHTML = html;
+      }
+
+      function renderInspector() {
+        const item = itemsById[state.selectedItemId] || data.items[0];
+        const equippedId = state.equipped[item.slot];
+        const equippedItem = equippedId ? itemsById[equippedId] : null;
+        const isCurrentlyEquipped = equippedId === item.id;
+
+        dom.inspectorSlotTag.textContent = `${SLOT_LABELS[item.slot]} Slot`;
+
+        // Comparison deltas against currently equipped item in matching slot
+        // When inspecting the already-equipped item, show diff vs equipped (0) and note unequip impact.
+        const refArcana = equippedItem ? equippedItem.arcana : 0;
+        const refWard = equippedItem ? equippedItem.ward : 0;
+        const refResonance = equippedItem ? equippedItem.resonance : 0;
+        const refWeight = equippedItem ? equippedItem.weight : 0;
+
+        const dArcana = item.arcana - refArcana;
+        const dWard = item.ward - refWard;
+        const dResonance = item.resonance - refResonance;
+        const dWeight = Math.round((item.weight - refWeight) * 10) / 10;
+
+        const compareTargetLabel = isCurrentlyEquipped
+          ? 'Bound in this slot'
+          : equippedItem
+            ? `vs. ${equippedItem.name}`
+            : 'vs. Empty Slot';
+
+        const actionBtnHtml = isCurrentlyEquipped
+          ? `<button type="button" class="btn-secondary" data-action="unequip" data-item-id="${item.id}">Unequip ${SLOT_LABELS[item.slot]}</button>`
+          : `<button type="button" class="btn-primary" data-action="equip" data-item-id="${item.id}">Equip to ${SLOT_LABELS[item.slot]} Slot</button>`;
+
+        const statusNote = isCurrentlyEquipped
+          ? `Unequipping will remove ${item.arcana} Arcana, ${item.ward} Ward, ${item.resonance} Resonance, and ${item.weight.toFixed(1)} wt.`
+          : equippedItem
+            ? `Equipping will replace ${equippedItem.name} in the ${SLOT_LABELS[item.slot]} slot.`
+            : `Equipping will bind this item to the empty ${SLOT_LABELS[item.slot]} slot.`;
+
+        dom.inspectorBody.innerHTML = `
+          <div class="inspector-hero">
+            <div class="inspector-swatch" style="background:${item.grad};" aria-hidden="true">${item.code}</div>
+            <div class="inspector-title-wrap">
+              <div class="inv-card-badges">
+                ${rarityBadgeHtml(item.rarity)}
+                ${isCurrentlyEquipped ? '<span class="badge badge--equipped">Equipped</span>' : ''}
+              </div>
+              <h3 class="inspector-name">${item.name}</h3>
+              <p class="inspector-sub">${SLOT_LABELS[item.slot]} · ${item.weight.toFixed(1)} wt</p>
+            </div>
+          </div>
+
+          <p class="inspector-desc">${item.desc}</p>
+
+          <div class="compare-heading">
+            <span class="compare-label">Stat Comparison</span>
+            <span class="compare-target">${compareTargetLabel}</span>
+          </div>
+
+          <table class="compare-table tabular" aria-label="Stat comparison against equipped ${SLOT_LABELS[item.slot]}">
+            <thead>
+              <tr>
+                <th scope="col">Stat</th>
+                <th scope="col">Equipped</th>
+                <th scope="col">Selected</th>
+                <th scope="col">Delta</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Arcana</th>
+                <td class="col-current">${refArcana}</td>
+                <td>${item.arcana}</td>
+                <td><span class="delta-chip ${deltaClass(dArcana)}">${formatSigned(dArcana)}</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Ward</th>
+                <td class="col-current">${refWard}</td>
+                <td>${item.ward}</td>
+                <td><span class="delta-chip ${deltaClass(dWard)}">${formatSigned(dWard)}</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Resonance</th>
+                <td class="col-current">${refResonance}</td>
+                <td>${item.resonance}</td>
+                <td><span class="delta-chip ${deltaClass(dResonance)}">${formatSigned(dResonance)}</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Weight</th>
+                <td class="col-current">${refWeight.toFixed(1)} wt</td>
+                <td>${item.weight.toFixed(1)} wt</td>
+                <td><span class="delta-chip ${deltaClass(dWeight, true)}">${formatSigned(dWeight, 1, ' wt')}</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="inspector-actions">
+            ${actionBtnHtml}
+            <p class="inspector-status-note">${statusNote}</p>
+          </div>
+        `;
+
+        // Sync mobile persistent action bar
+        dom.mobileBarLabel.textContent = isCurrentlyEquipped
+          ? `Equipped · ${SLOT_LABELS[item.slot]}`
+          : `Inspecting · ${SLOT_LABELS[item.slot]}`;
+        dom.mobileBarName.textContent = item.name;
+        dom.mobileActionBtn.textContent = isCurrentlyEquipped ? 'Unequip' : 'Equip';
+        dom.mobileActionBtn.dataset.action = isCurrentlyEquipped ? 'unequip' : 'equip';
+        dom.mobileActionBtn.dataset.itemId = item.id;
+        dom.mobileActionBtn.className = isCurrentlyEquipped
+          ? 'mobile-bar-btn mobile-bar-btn--unequip'
+          : 'mobile-bar-btn mobile-bar-btn--equip';
+      }
+
+      function renderAll() {
+        renderHeader();
+        renderSlots();
+        renderFilters();
+        renderInventory();
+        renderInspector();
+      }
+
+      function handleEquipToggle(action, itemId, focusRestoreSelector) {
+        const item = itemsById[itemId];
+        if (!item) return;
+
+        if (action === 'equip') {
+          state.equipped[item.slot] = item.id;
+          announce(`Equipped ${item.name} in ${SLOT_LABELS[item.slot]} slot.`);
+        } else if (action === 'unequip') {
+          if (state.equipped[item.slot] === item.id) {
+            state.equipped[item.slot] = null;
+            announce(`Unequipped ${item.name} from ${SLOT_LABELS[item.slot]} slot.`);
+          }
+        }
+
+        renderAll();
+
+        if (focusRestoreSelector) {
+          const target = document.querySelector(focusRestoreSelector);
+          if (target) target.focus();
+        }
+      }
+
+      // Event Delegation
+      dom.filterStrip.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-filter]');
+        if (!btn) return;
+        const nextFilter = btn.dataset.filter;
+        state.activeFilter = nextFilter;
+        renderFilters();
+        renderInventory();
+
+        const restored = dom.filterStrip.querySelector(`[data-filter="${nextFilter}"]`);
+        if (restored) restored.focus();
+
+        const label = nextFilter === 'all' ? 'All items' : `${SLOT_LABELS[nextFilter]} items`;
+        announce(`Filtered Reliquary Vault to ${label}.`);
+      });
+
+      dom.slotsContainer.addEventListener('click', (event) => {
+        const itemBtn = event.target.closest('[data-item-select]');
+        if (itemBtn) {
+          state.selectedItemId = itemBtn.dataset.itemSelect;
+          renderSlots();
+          renderInventory();
+          renderInspector();
+          const restored = dom.slotsContainer.querySelector(`[data-item-select="${state.selectedItemId}"]`);
+          if (restored) restored.focus();
+          return;
+        }
+
+        const emptySlotBtn = event.target.closest('[data-slot-select]');
+        if (emptySlotBtn) {
+          const slot = emptySlotBtn.dataset.slotSelect;
+          state.activeFilter = slot;
+          const firstInSlot = data.items.find((i) => i.slot === slot);
+          if (firstInSlot) {
+            state.selectedItemId = firstInSlot.id;
+          }
+          renderAll();
+          announce(`Showing ${SLOT_LABELS[slot]} items for empty ${SLOT_LABELS[slot]} slot.`);
+        }
+      });
+
+      dom.inventoryGrid.addEventListener('click', (event) => {
+        const card = event.target.closest('[data-item-select]');
+        if (!card) return;
+        state.selectedItemId = card.dataset.itemSelect;
+        renderSlots();
+        renderInventory();
+        renderInspector();
+        const restored = dom.inventoryGrid.querySelector(`[data-item-select="${state.selectedItemId}"]`);
+        if (restored) restored.focus();
+      });
+
+      dom.inspectorBody.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-action]');
+        if (!btn) return;
+        handleEquipToggle(btn.dataset.action, btn.dataset.itemId, '#inspector-body [data-action]');
+      });
+
+      dom.mobileActionBtn.addEventListener('click', () => {
+        handleEquipToggle(dom.mobileActionBtn.dataset.action, dom.mobileActionBtn.dataset.itemId, '#mobile-action-btn');
+      });
+
+      dom.mobileJumpBtn.addEventListener('click', () => {
+        dom.inspectorPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
