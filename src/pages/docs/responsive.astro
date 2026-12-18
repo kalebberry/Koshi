@@ -38,7 +38,7 @@ const toc = [{"id":"responsive","label":"Responsive compositions"},{"id":"ratios
 <section class="vl-composition" vl-collapse="none">
   <div class="vl-grid" vl-cols="4">...</div>
 </section>`}</code></pre>
-          <p>This opt-in behavior leaves other fixed grids unchanged and respects container boundaries wherever the composition is embedded.</p>
+          <p>This opt-in behavior targets <strong>direct-child grids only</strong> (<code>.vl-composition &gt; .vl-grid</code>), protecting nested micro-grids (such as compact icon or stat grids inside a sidebar) from unintended collapse. For dense multi-pane layouts that need an intermediate tablet arrangement before stacking to one column, pair <code>vl-collapse="sm"</code> with a targeted unlayered <code>@media</code> or <code>@container</code> rule.</p>
         </section>
         <section id="ratios">
           <h2>Aspect ratio framing</h2>

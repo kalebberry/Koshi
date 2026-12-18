@@ -1,6 +1,6 @@
 # Game UI Literacy (experimental)
 
-Optional design context for web-based game menus, HUDs and interactive prototypes using Vaelis Core v0.2.0. Vaelis controls spatial relationships, not game logic, rendering engines, controller APIs, animation systems or visual themes. Native CSS and application code own those responsibilities. Do not imply native Unity, Unreal or Godot compatibility.
+Optional design context for web-based game menus, HUDs and interactive prototypes using Vaelis Core v0.3.0. Vaelis controls spatial relationships, not game logic, rendering engines, controller APIs, animation systems or visual themes. Native CSS and application code own those responsibilities. Do not imply native Unity, Unreal or Godot compatibility.
 
 ## Route by intent
 - Art direction and research: [Game references](./references.md); optionally [Editorial foundations](../editorial/foundations.md).

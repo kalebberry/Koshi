@@ -1,6 +1,6 @@
 # Vaelis Architectural Laws & Physical Bounds
 
-**Specification Version:** 0.1.0 (Derived from Normative Architectural Laws Spec v2.0)  
+**Specification Version:** 0.2.0 (Derived from Normative Architectural Laws Spec v2.0)  
 **Purpose:** Establish immutable engineering invariants, behavioral guarantees, and explicit physical limitations. For exact attribute syntax and token tables, see [API Contracts](./api-contracts.md).
 
 ---

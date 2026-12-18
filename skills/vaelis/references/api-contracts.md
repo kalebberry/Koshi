@@ -1,6 +1,6 @@
 # Vaelis API Contracts & Syntax Specification
 
-**Specification Version:** 0.1.0 (Aligned with Vaelis Core v0.2.0)  
+**Specification Version:** 0.2.0 (Aligned with Vaelis Core v0.3.0)  
 **Cascade Layer:** `@layer vl-grid`  
 **Runtime Requirements:** 0 KB JavaScript, 100% native CSS.  
 **Distributions:** Readable `vaelis.css` (`17,832 B` LF / `3,589 B` gzip / `2,941 B` Brotli) and deterministic minified `vaelis.min.css` (`12,377 B` LF / `3,071 B` gzip / `2,485 B` Brotli, with full MIT copyright and permission notice). Both are verified behaviorally identical across Chromium, Firefox, and WebKit.

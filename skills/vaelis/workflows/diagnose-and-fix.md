@@ -1,6 +1,6 @@
 # Vaelis Workflow: Diagnose and Fix
 
-**Specification Version:** 0.1.0 (Aligned with Vaelis Core v0.2.0)  
+**Specification Version:** 0.2.0 (Aligned with Vaelis Core v0.3.0)  
 **Purpose:** Concise runbook for isolating and repairing layout defects in Vaelis and hybrid native CSS compositions.
 
 ---

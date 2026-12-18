@@ -48,7 +48,7 @@ const toc = [{"id":"containers","label":"Containers"},{"id":"columns","label":"C
   <div vl-col-span="10">10 tracks</div>
   <div vl-col-span="6">6 tracks</div>
 </div>`}</code></pre>
-          <p class="docs-small-note">For broader compatibility, use the <code>style="--vl-cols: N"</code> custom property pattern for arbitrary tracks beyond 12.</p>
+          <p class="docs-small-note">For broader compatibility, use the <code>vl-cols="custom" style="--vl-cols: N"</code> custom property pattern for arbitrary tracks beyond 12. When a workspace needs mixed fixed and fluid tracks (for example, bounded side rails beside a fluid center pane), declare <code>grid-template-columns: 20rem minmax(0, 1fr) 22rem</code> in unlayered project CSS—it overrides <code>@layer vl-grid</code> cleanly without <code>!important</code>.</p>
         </section>
         <section id="gaps">
           <h2>Gutters</h2>
@@ -59,11 +59,16 @@ const toc = [{"id":"containers","label":"Containers"},{"id":"columns","label":"C
         </section>
         <section id="offsets">
           <h2>Offsets</h2>
-          <p>Use <code>vl-offset</code> values 1–6 to set a child's starting grid line. Offsets are explicit positions, not additive margins: ensure the offset and span fit within the grid.</p>
+          <p>Use <code>vl-offset</code> values 1–6—or <code>vl-offset="custom"</code> with <code>--vl-offset</code>—to set a child's absolute starting grid line. Offsets are explicit positions measured from track 1 (<code>offset N</code> starts on grid line <code>N + 1</code>), not additive margins after the previous sibling.</p>
           <pre><code>{`<div class="vl-grid" vl-cols="12">
-  <article vl-col-span="6" vl-offset="3">Shifted content</article>
+  <article vl-col-span="6" vl-offset="3">Starts at line 4, spans 6</article>
+</div>
+
+<!-- Custom offset beyond 6 (e.g. columns 9–12 on a 12-track grid) -->
+<div class="vl-grid" vl-cols="12">
+  <aside vl-col-span="4" vl-offset="custom" style="--vl-offset: 8">Starts at line 9, spans 4</aside>
 </div>`}</code></pre>
-          <p>For example, offset 3 starts on grid line 4; with span 6 it ends at line 10. An offset plus a span that exceeds the grid can create implicit tracks, so choose combinations deliberately.</p>
+          <p>Custom offsets require explicit <code>vl-offset="custom"</code> activation alongside a nonnegative integer <code>--vl-offset</code> (negative integers clamp safely to <code>0</code>, and <code>--vl-offset</code> does not inherit into nested grids). For non-overlapping explicit siblings sharing a row (<code>B</code> after <code>A</code>), ensure <code>offset_B &gt;= offset_A + span_A</code> and <code>offset + span &lt;= N</code>; values exceeding the grid create implicit tracks unless intended. All offsets reset to <code>auto</code> when a direct-child grid collapses inside <code>.vl-composition</code>.</p>
         </section>
         <section id="subgrid">
           <h2>Subgrid alignment</h2>
@@ -114,7 +119,7 @@ const toc = [{"id":"containers","label":"Containers"},{"id":"columns","label":"C
     <a href="#">Action ↗</a>
   </article>
 </div>`}</code></pre>
-          <p class="docs-small-note">Subgrid requires the element to span multiple tracks on the parent grid (e.g. <code>vl-row-span="3"</code>). Use <code>vl-subgrid="cols"</code> to inherit column tracks instead, or <code>vl-subgrid="both"</code> for shared rows and columns.</p>
+          <p class="docs-small-note">Subgrid requires the element to span multiple tracks on the parent grid (e.g. <code>vl-row-span="3"</code>). Use <code>vl-subgrid="cols"</code> to inherit column tracks instead, or <code>vl-subgrid="both"</code> for shared rows and columns. When collapsed inside <code>.vl-composition</code>, a subgrid item switches to a vertical flex column with <code>gap: var(--vl-subgrid-gap, 0.75rem)</code>—set <code>--vl-subgrid-gap: 0</code> on flush-bordered cards if no stacked gap is desired.</p>
         </section>
         <section id="flex">
           <h2>Flexbox & intentional flow</h2>

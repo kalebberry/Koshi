@@ -1,6 +1,6 @@
 # Vaelis Curated Specimens: Illustrative Architectural Possibilities
 
-**Specification Version:** 0.1.0 (Aligned with Vaelis Core v0.2.0)  
+**Specification Version:** 0.2.0 (Aligned with Vaelis Core v0.3.0)  
 **Purpose:** Context-specific reference illustrations demonstrating Vaelis primitives alongside native CSS. Numbers and spans below serve each example's specific content—never treat them as universal defaults. For authoritative syntax, see [API Contracts](../references/api-contracts.md).
 
 ---

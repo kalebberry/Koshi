@@ -11,8 +11,8 @@ description: >-
 
 Vaelis is a minimal, zero-runtime CSS layout system (`@layer vl-grid`) built on native CSS Grid (`.vl-grid`), Flexbox (`.vl-flex-grid`), Subgrid (`[vl-subgrid]`), and Container Queries (`.vl-composition`, `.vl-cq`).
 
-- **Skill Version:** 0.1.0
-- **Core Compatibility:** v0.2.0 (`vaelis.css` readable & `vaelis.min.css` minified)
+- **Skill Version:** 0.2.0
+- **Core Compatibility:** v0.3.0 (`vaelis.css` readable & `vaelis.min.css` minified)
 - **Guiding Principle:** *Vaelis must serve the composition, rather than the composition serving Vaelis.*
 
 ---

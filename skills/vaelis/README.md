@@ -1,7 +1,7 @@
 # Vaelis Agent Skill
 
-**Version:** 0.1.0  
-**Compatible Core Version:** v0.2.0  
+**Version:** 0.2.0  
+**Compatible Core Version:** v0.3.0  
 **Author:** Studio Eien  
 **License:** MIT  
 
@@ -9,7 +9,7 @@
 
 ## 1. What is This?
 
-This package contains the canonical **Vaelis Agent Skill**. It is a standalone, model-independent context package that helps AI coding assistants (Claude Code, Cursor, Google Antigravity, OpenAI Codex) make intent-first spatial decisions using Vaelis Core v0.2.0 (`vaelis.css` readable or `vaelis.min.css` minified) alongside native CSS.
+This package contains the canonical **Vaelis Agent Skill**. It is a standalone, model-independent context package that helps AI coding assistants (Claude Code, Cursor, Google Antigravity, OpenAI Codex) make intent-first spatial decisions using Vaelis Core v0.3.0 (`vaelis.css` readable or `vaelis.min.css` minified) alongside native CSS.
 
 ---
 
@@ -44,7 +44,7 @@ Optional game interface context: [Game UI Literacy](./game-ui/index.md). This su
 The entry point `SKILL.md` contains concise routing rules (maintained under an internal design budget of $\le 100$ lines). When an assistant is asked a question or given a layout task:
 1. The assistant loads `SKILL.md`.
 2. Based on user intent (new layout, subgrid alignment, debugging overflow, flex wrapping), the assistant reads **only the specific relevant child file**.
-3. This eliminates context clutter, demonstrated a 63.7% reduction in selected-document word count in fixture comparisons (without claiming live token savings), and ensures the assistant adheres strictly to Vaelis Core v0.2.0 specifications.
+3. This eliminates context clutter, demonstrated a 63.7% reduction in selected-document word count in fixture comparisons (without claiming live token savings), and ensures the assistant adheres strictly to Vaelis Core v0.3.0 specifications.
 
 ---
 

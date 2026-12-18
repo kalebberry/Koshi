@@ -8,7 +8,8 @@ const toc = [{"id":"thinking","label":"Thinking in Vaelis"},{"id":"system","labe
       <h1 class="display">Start here.</h1>
       <p class="lead">Learn the basics of Vaelis and build your first layout with plain HTML and CSS.</p>
       <div class="actions">
-        <a class="action action-primary" href="/downloads/vaelis.css" download="vaelis.css">Download vaelis.css ↓</a>
+        <a class="action action-primary" href="/downloads/vaelis.min.css" download="vaelis.min.css">Download vaelis.min.css ↓</a>
+        <a class="action action-outline" href="/downloads/vaelis.css" download="vaelis.css">Readable vaelis.css ↓</a>
         <a class="action action-outline" href="https://github.com/kalebberry/koshi">Source on GitHub ↗</a>
       </div>
       <div class="docs-tutorial-banner">
@@ -184,17 +185,67 @@ const toc = [{"id":"thinking","label":"Thinking in Vaelis"},{"id":"system","labe
           <p class="docs-small-note">Use automatic grids for flexible collections; use spans to control how much of a grid each item occupies. Both are plain CSS.</p>
         </section>
         <section id="installation">
-          <h2>Installation & cascade layers</h2>
-          <p>Download the standalone CSS file and serve it from your project. Vaelis requires no framework, JavaScript, or build step.</p>
-          <pre><code>{`<link rel="stylesheet" href="/downloads/vaelis.css" />`}</code></pre>
+          <span class="eyebrow">CORE v0.3.0 · SKILL v0.2.0</span>
+          <h2>Installation, downloads &amp; cascade layers</h2>
+          <p>Download the standalone CSS file and serve it from your project. Vaelis Core requires no framework, JavaScript, or build step. Choose the artifacts that fit your workflow:</p>
+
+          <table>
+            <caption class="visually-hidden">Vaelis v0.3.0 Core and v0.2.0 Agent Skill downloadable distribution artifacts and SHA-256 checksums</caption>
+            <thead>
+              <tr>
+                <th scope="col">Artifact</th>
+                <th scope="col">Version</th>
+                <th scope="col">When to use</th>
+                <th scope="col">Download &amp; integrity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>vaelis.css</code></strong><br /><span class="docs-small-note">Readable Core (18.6 KB raw · 3.7 KB gzip · 3.0 KB Brotli)</span></td>
+                <td>Core v0.3.0</td>
+                <td>Development, debugging, source inspection, or projects with their own CSS bundler/minifier.</td>
+                <td><a href="/downloads/vaelis.css" download="vaelis.css">Download</a> · <a href="/downloads/vaelis.css.sha256" download="vaelis.css.sha256">SHA-256</a></td>
+              </tr>
+              <tr>
+                <td><strong><code>vaelis.min.css</code></strong><br /><span class="docs-small-note">Minified Core + MIT notice (12.4 KB raw · 3.1 KB gzip · 2.5 KB Brotli)</span></td>
+                <td>Core v0.3.0</td>
+                <td>Direct production serving when you want a deterministic, pre-minified stylesheet with equivalent behavior.</td>
+                <td><a href="/downloads/vaelis.min.css" download="vaelis.min.css">Download</a> · <a href="/downloads/vaelis.min.css.sha256" download="vaelis.min.css.sha256">SHA-256</a></td>
+              </tr>
+              <tr>
+                <td><strong><code>vaelis-validate.mjs</code></strong><br /><span class="docs-small-note">Optional CLI validator (zero dependencies, Node.js 18+)</span></td>
+                <td>Core v0.3.0</td>
+                <td>Optional development-time static checks on HTML/template markup for attribute typos, out-of-range values, and likely implicit tracks.</td>
+                <td><a href="/downloads/vaelis-validate.mjs" download="vaelis-validate.mjs">Download</a> · <a href="/downloads/vaelis-validate.mjs.sha256" download="vaelis-validate.mjs.sha256">SHA-256</a></td>
+              </tr>
+              <tr>
+                <td><strong>Agent Skill archives</strong><br /><span class="docs-small-note">Optional Markdown context for AI coding tools</span></td>
+                <td>Skill v0.2.0</td>
+                <td>Teams pairing with AI coding assistants who want intent-first composition guidance and verified Core v0.3.0 contracts.</td>
+                <td><a href="/downloads/vaelis-skill-v0.2.0.zip" download="vaelis-skill-v0.2.0.zip">.zip</a> (<a href="/downloads/vaelis-skill-v0.2.0.zip.sha256" download="vaelis-skill-v0.2.0.zip.sha256">SHA-256</a>)<br /><a href="/downloads/vaelis-skill-v0.2.0.tar.gz" download="vaelis-skill-v0.2.0.tar.gz">.tar.gz</a> (<a href="/downloads/vaelis-skill-v0.2.0.tar.gz.sha256" download="vaelis-skill-v0.2.0.tar.gz.sha256">SHA-256</a>)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="docs-small-note">Compressed sizes are deterministic artifact measurements (gzip level 9, Brotli quality 11), not measured network transfer costs.</p>
+
+          <h3>Linking the stylesheet</h3>
+          <pre><code>{`<!-- Readable (development) or minified (production) -->
+<link rel="stylesheet" href="/downloads/vaelis.min.css" />`}</code></pre>
           <p>For an Astro project, you can instead import the source stylesheet directly from <code>src/styles/vaelis.css</code>. The Composition Lab itself uses Vue, but the grid system does not.</p>
-          <h3>Cascade Layer Integration</h3>
-          <p>Vaelis's rules are enclosed in <code>@layer vl-grid</code>. This lets you control where Vaelis sits in your CSS cascade. For example:</p>
-          <pre><code>{`/* Define your application's cascade layer order */
+
+          <h3>Cascade Layer Integration &amp; Native CSS</h3>
+          <p>All Vaelis rules are enclosed in <code>@layer vl-grid</code>. Unlayered project CSS overrides Vaelis naturally without <code>!important</code>—so you can freely use native CSS for mixed fixed/fluid tracks (such as <code>grid-template-columns: 20rem minmax(0, 1fr) 22rem</code>), intermediate tablet breakpoints, custom overlap, or specialized positioning wherever Vaelis primitives are not the right fit.</p>
+          <pre><code>{`/* Optional explicit layer order */
 @layer reset, vl-grid, components, utilities;
 
-@import url("/downloads/vaelis.css") layer(vl-grid);`}</code></pre>
-          <p>Standalone unlayered stylesheets can override Vaelis rules naturally without resorting to <code>!important</code>.</p>
+@import url("/downloads/vaelis.min.css") layer(vl-grid);`}</code></pre>
+
+          <h3>Optional Standalone Markup Validator</h3>
+          <p><code>vaelis-validate.mjs</code> is a <strong>strictly optional, development-time CLI</strong>—it is never shipped to the browser and requires no npm installation or repository checkout. Run it directly with Node.js 18+:</p>
+          <pre><code>{`node vaelis-validate.mjs path/to/your-project
+node vaelis-validate.mjs path/to/your-project --json
+node vaelis-validate.mjs path/to/your-project --strict`}</code></pre>
+          <p><strong>Static-analysis limitations:</strong> The validator checks deterministic HTML/CSS contracts (unknown <code>vl-*</code> attributes, unsupported literal values, out-of-range numbers, missing custom properties, incompatible Grid/Flexbox pairings, invalid <code>grid-row: subgrid</code>, and likely unintended implicit tracks; add <code>data-vl-allow-implicit</code> to opt out). It is <strong>not</strong> a comprehensive accessibility validator or visual tester. Dynamic framework bindings (JSX/TSX, Astro expressions, Vue, Svelte, Mustache/ERB/Liquid), CSS math expressions (<code>calc()</code>, <code>var()</code>), and custom properties defined in external stylesheets cannot be resolved statically and are reported as non-fatal <code>info</code> diagnostics. Always inspect rendered layouts in a browser.</p>
         </section>
         <section id="ai-skill">
           <span class="eyebrow">OPTIONAL · AGENT SKILL</span>
@@ -219,9 +270,10 @@ const toc = [{"id":"thinking","label":"Thinking in Vaelis"},{"id":"system","labe
           </ol>
 
           <div class="actions">
-            <a class="action action-primary" href="/downloads/vaelis-skill-v0.1.0.zip" download="vaelis-skill-v0.1.0.zip">Download skill (.zip) ↓</a>
-            <a class="action action-outline" href="/downloads/vaelis-skill-v0.1.0.tar.gz" download="vaelis-skill-v0.1.0.tar.gz">Download (.tar.gz) ↓</a>
+            <a class="action action-primary" href="/downloads/vaelis-skill-v0.2.0.zip" download="vaelis-skill-v0.2.0.zip">Download skill v0.2.0 (.zip) ↓</a>
+            <a class="action action-outline" href="/downloads/vaelis-skill-v0.2.0.tar.gz" download="vaelis-skill-v0.2.0.tar.gz">Download (.tar.gz) ↓</a>
           </div>
+          <p class="docs-small-note">Checksums: <a href="/downloads/vaelis-skill-v0.2.0.zip.sha256" download="vaelis-skill-v0.2.0.zip.sha256">vaelis-skill-v0.2.0.zip.sha256</a> · <a href="/downloads/vaelis-skill-v0.2.0.tar.gz.sha256" download="vaelis-skill-v0.2.0.tar.gz.sha256">vaelis-skill-v0.2.0.tar.gz.sha256</a></p>
 
           <h3>Installation directories by tool</h3>
           <p>Each AI coding tool discovers skills from its own directories. Where multiple paths are supported, recommended paths are listed first alongside compatibility paths. Check your tool’s official documentation for the latest conventions.</p>

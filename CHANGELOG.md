@@ -8,10 +8,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [Core 0.3.0 & Skill 0.2.0] - 2026-12-18
+
+Coordinated release of **Vaelis Core v0.3.0** and optional **Vaelis Agent Skill v0.2.0**. See [`docs/releases/v0.3.0-release-notes.md`](docs/releases/v0.3.0-release-notes.md) for full release notes and [`docs/MIGRATION.md`](docs/MIGRATION.md) for upgrade instructions.
+
+### Added
+- **Explicit Custom Offsets (`vl-offset="custom"` + `--vl-offset`):** Supports nonnegative integer absolute column offsets at `0` or beyond track 6, with safe clamping at `0`, nested-grid isolation, and automatic reset on `.vl-composition` collapse.
+- **Deterministic Minified Core (`vaelis.min.css`):** Built with `esbuild`, preserving the full MIT license notice, `@layer vl-grid`, container queries, and typed `attr()` rules, verified across the full Chromium, Firefox, and WebKit Playwright regression suite.
+- **Optional Standalone Consumer Markup Validator (`vaelis-validate.mjs`):** Zero-dependency Node.js CLI for development-time static validation of deterministic Vaelis HTML/CSS contracts, distributed with SHA-256 checksums.
+- **Agent Skill v0.2.0:** Re-architected around an intent-first workflow, reconciled Core `v0.3.0` contracts in `references/api-contracts.md`, contextual spatial intelligence across `game-ui/` and `principles/composition-guide.md` (including mobile fixed-action-bar clearance guidance), browser-tested game UI specimens, and deterministic `vaelis-skill-v0.2.0.{zip,tar.gz}` archives.
+- **Public Download Experience & Migration Guide:** Exposed `vaelis.css`, `vaelis.min.css`, `vaelis-validate.mjs`, Skill `v0.2.0` archives, and per-artifact `.sha256` checksums on `/docs/#installation`, plus a unified [`docs/MIGRATION.md`](docs/MIGRATION.md).
 
 ### Changed
-- **BREAKING (Naming): Kōshi is now Vaelis, and the `kos-` prefix is now `vl-`.** Behavior and rendering are unchanged; only names moved. See the [migration guide](docs/migration-vaelis-rename.md) for a one-line find-and-replace.
+- **BREAKING (Naming): Kōshi is now Vaelis, and the `kos-` prefix is now `vl-`.** Behavior and rendering are unchanged; only names moved. See [`docs/MIGRATION.md`](docs/MIGRATION.md) and [`docs/migration-vaelis-rename.md`](docs/migration-vaelis-rename.md).
   - Attributes: `kos-cols`, `kos-col-span`, `kos-row-span`, `kos-offset`, `kos-subgrid`, `kos-collapse`, `kos-ratio`, `kos-order`, `kos-grow` and `kos-debug` are now `vl-*`.
   - Classes: `.kos-grid`, `.kos-composition`, `.kos-container`, `.kos-flex-grid` and the other `.kos-*` utilities are now `.vl-*`.
   - Custom properties and the cascade layer: `--kos-*` is now `--vl-*`, and `@layer kos-grid` is now `@layer vl-grid`.
@@ -22,14 +31,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Composition Lab and Layout Studies:** restyled with the new tokens and more space; labels are at least 12px.
 
 ### Fixed
+- **Full-bleed container width:** `.vl-container[container-type="full-bleed"]` now fills 100% of its parent's available width with internal inline gutters (`padding-inline: var(--grid-container-offset)`) rather than retaining the base container's outer margin offset.
+- **Debug visualizer accuracy (`vl-debug`):** Removed hardcoded `/ 12` denominators on non-12-track grids, custom spans, and collapsed compositions, and documented pure-CSS limitations regarding unlayered native CSS overrides.
 - **Dropped CSS rules in the Lab styles:** 19 rules written with Sass-style `&--modifier` nesting are not valid native CSS nesting and were silently discarded by the bundler. They are now written as valid selectors.
 - **Landing page horizontal overflow:** the hero plan drawing could push guide columns into implicit grid tracks on narrow screens; each guide now takes an explicit column.
 - **Comparison table on phones:** criterion cells are no longer squeezed; each row stacks as a card.
 
 ### Notes
-- If you pinned `koshi.css` by checksum, re-pin to `vaelis.css`; the stylesheet changed only by the rename.
-- The word-count reduction quoted for the agent skill (63.7%) was measured before the rename and has not been re-measured.
-- The version number has not been bumped yet.
+- If you pinned `koshi.css` or Core `v0.2.0` `vaelis.css` by checksum, re-pin to the `v0.3.0` `.sha256` manifests.
+- The word-count reduction quoted for the agent skill (63.7%) was measured on fixture comparisons prior to the v0.2.0 restructure and is not a claim of live agent token savings.
 
 ---
 

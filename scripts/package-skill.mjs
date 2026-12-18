@@ -1,10 +1,13 @@
 /**
  * scripts/package-skill.mjs
  * 
- * Packages the canonical Vaelis Agent Skill into standalone distribution archives:
- * - dist/downloads/vaelis-skill-v0.1.0.zip
- * - dist/downloads/vaelis-skill-v0.1.0.tar.gz
- * Also syncs archives and checksums to public/downloads/ for website distribution.
+ * Packages the canonical Vaelis Agent Skill v0.2.0 and Vaelis Core v0.3.0 into standalone distribution artifacts:
+ * - dist/downloads/vaelis.css (+ .sha256)
+ * - dist/downloads/vaelis.min.css (+ .sha256)
+ * - dist/downloads/vaelis-validate.mjs (+ .sha256)
+ * - dist/downloads/vaelis-skill-v0.2.0.zip (+ .sha256)
+ * - dist/downloads/vaelis-skill-v0.2.0.tar.gz (+ .sha256)
+ * Also syncs archives, assets, and checksums to public/downloads/ for website distribution.
  * 
  * Cross-Platform Architecture:
  * 1. Zero external binary dependencies (no reliance on OS-specific tar, bsdtar, gzip, or zip).
@@ -15,8 +18,8 @@
  *    - Alphabetical entry sort order
  *    - Normalized LF line endings for packaged skill text files
  * 3. Dual-integrity verification:
- *    - Source Integrity: Canonical source LF hash verified against Core v0.2.0 git baseline.
- *    - Distribution Baseline Integrity: Exact published byte baseline (17,757 bytes, CRLF)
+ *    - Source Integrity: Canonical source LF hash verified against Core v0.3.0 baseline.
+ *    - Distribution Baseline Integrity: Exact published byte baseline (18,552 bytes, CRLF)
  *      preserved and verified for downloadable assets.
  * 4. Isolated extraction and post-packaging validation in temporary directory.
  */
@@ -40,13 +43,13 @@ const PINNED_UNIX_TIME = 1704067200; // 2024-01-01T00:00:00Z
 const PINNED_DOS_TIME = 0;
 const PINNED_DOS_DATE = ((2024 - 1980) << 9) | (1 << 5) | 1;
 
-// Core CSS Integrity Baselines (re-pinned for Phase C2 final review: explicit vl-offset="custom" + esbuild minified + full MIT notice)
-// 1. Canonical Source LF Hash (17,832 bytes)
-const CANONICAL_SOURCE_LF_HASH = 'f6c901d2d2e6d535e927eb1c7fd495ef7463955d9aefabaf16bec6698d635e3e';
-// 2. Distribution Asset Baseline (18,486 bytes, CRLF)
-const PUBLISHED_DISTRIBUTION_BASELINE_HASH = 'a54e69b7886b915f38cd579a154ecefca0adad8ff0f09263819660dbd849fad1';
-// 3. Deterministic Minified Distribution Baseline (12,377 bytes, LF, esbuild + full MIT notice)
-const MINIFIED_DISTRIBUTION_BASELINE_HASH = '26df19f6017747e5dd5cdc364efa46f0f10ba083cf2e99c06317065f445fb452';
+// Core v0.3.0 CSS Integrity Baselines (explicit vl-offset="custom" + esbuild minified + full MIT notice)
+// 1. Canonical Source LF Hash (17,897 bytes)
+const CANONICAL_SOURCE_LF_HASH = 'ecd80e5b783a5dd9000c6529dbb592b8952553d3b1bf292f3a555fc3d73a43d4';
+// 2. Distribution Asset Baseline (18,552 bytes, CRLF)
+const PUBLISHED_DISTRIBUTION_BASELINE_HASH = 'f781a2b3719c107cb02ec86ca72af511ffbe4449c51d30a43dfb2bb2833d2942';
+// 3. Deterministic Minified Distribution Baseline (12,384 bytes, LF, esbuild + full MIT notice)
+const MINIFIED_DISTRIBUTION_BASELINE_HASH = 'ca19dcbf2732ea862be754cb83bb3096f12d53346cbba22d9ad7772d4ac1a23e';
 
 console.log('\n=== Vaelis Distribution Packaging Pipeline ===\n');
 
@@ -72,52 +75,29 @@ const sourceNormalizedLF = sourceRaw.replace(/\r\n/g, '\n');
 const sourceLFHash = crypto.createHash('sha256').update(sourceNormalizedLF, 'utf8').digest('hex');
 
 if (sourceLFHash !== CANONICAL_SOURCE_LF_HASH) {
-  console.error(`[!] ERROR: Source CSS normalized LF hash (${sourceLFHash}) does not match canonical Core v0.2.0 baseline (${CANONICAL_SOURCE_LF_HASH})!`);
-  console.error('    Substantive changes to Core CSS are prohibited during Phase 2.');
+  console.error(`[!] ERROR: Source CSS normalized LF hash (${sourceLFHash}) does not match canonical Core v0.3.0 baseline (${CANONICAL_SOURCE_LF_HASH})!`);
   process.exit(1);
 }
 console.log(`   [✓] Source CSS normalized LF hash verified: ${sourceLFHash}`);
 
 // 2b. Distribution Asset Baseline Integrity
-// Ensure public/downloads/vaelis.css exists and preserves published baseline bytes (17,757 bytes, CRLF)
+// Generate public/downloads/vaelis.css and dist/downloads/vaelis.css with CRLF to guarantee exact byte-identity
 const pubCoreCssPath = path.join(PUBLIC_DOWNLOADS, 'vaelis.css');
 const distCoreCssPath = path.join(DIST_DOWNLOADS, 'vaelis.css');
-
-if (!fs.existsSync(pubCoreCssPath)) {
-  // If not present, generate from normalized source with CRLF to match published baseline
-  const crlfContent = sourceNormalizedLF.replace(/\n/g, '\r\n');
-  fs.writeFileSync(pubCoreCssPath, crlfContent, 'utf8');
-} else {
-  // Verify existing file bytes
-  let pubBuf = fs.readFileSync(pubCoreCssPath);
-  let pubHash = crypto.createHash('sha256').update(pubBuf).digest('hex');
-  if (pubHash !== PUBLISHED_DISTRIBUTION_BASELINE_HASH) {
-    // If line endings were converted by git checkout without .gitattributes, normalize to CRLF baseline
-    const normalizedCRLF = pubBuf.toString('utf8').replace(/\r\n/g, '\n').replace(/\n/g, '\r\n');
-    const fixedBuf = Buffer.from(normalizedCRLF, 'utf8');
-    const fixedHash = crypto.createHash('sha256').update(fixedBuf).digest('hex');
-    if (fixedHash === PUBLISHED_DISTRIBUTION_BASELINE_HASH) {
-      fs.writeFileSync(pubCoreCssPath, fixedBuf);
-      pubBuf = fixedBuf;
-      pubHash = fixedHash;
-    } else {
-      console.error(`[!] ERROR: Distribution Core CSS checksum (${pubHash}) does not match published v0.2.0 baseline (${PUBLISHED_DISTRIBUTION_BASELINE_HASH})!`);
-      process.exit(1);
-    }
-  }
-}
-
-// Sync to dist/downloads/vaelis.css
-fs.copyFileSync(pubCoreCssPath, distCoreCssPath);
+const crlfContent = sourceNormalizedLF.replace(/\n/g, '\r\n');
+fs.writeFileSync(pubCoreCssPath, crlfContent, 'utf8');
+fs.writeFileSync(distCoreCssPath, crlfContent, 'utf8');
 
 const verifiedPubHash = crypto.createHash('sha256').update(fs.readFileSync(pubCoreCssPath)).digest('hex');
 const verifiedDistHash = crypto.createHash('sha256').update(fs.readFileSync(distCoreCssPath)).digest('hex');
 
 if (verifiedPubHash !== PUBLISHED_DISTRIBUTION_BASELINE_HASH || verifiedDistHash !== PUBLISHED_DISTRIBUTION_BASELINE_HASH) {
-  console.error(`[!] ERROR: Distributed Core CSS does not match published baseline (${PUBLISHED_DISTRIBUTION_BASELINE_HASH})!`);
+  console.error(`[!] ERROR: Distributed Core CSS does not match published v0.3.0 baseline (${PUBLISHED_DISTRIBUTION_BASELINE_HASH})!`);
   process.exit(1);
 }
-console.log(`   [✓] Published Core v0.2.0 distribution baseline verified: ${verifiedDistHash} (18,486 bytes)`);
+fs.writeFileSync(`${pubCoreCssPath}.sha256`, `${verifiedPubHash}  vaelis.css\n`, 'utf8');
+fs.writeFileSync(`${distCoreCssPath}.sha256`, `${verifiedDistHash}  vaelis.css\n`, 'utf8');
+console.log(`   [✓] Published Core v0.3.0 distribution baseline verified: ${verifiedDistHash} (${Buffer.byteLength(crlfContent, 'utf8')} bytes)`);
 
 // 2c. Deterministic Minified Core CSS Generation & Integrity Verification
 const pubMinCssPath = path.join(PUBLIC_DOWNLOADS, 'vaelis.min.css');
@@ -142,23 +122,42 @@ console.log(`   [✓] Deterministic minified Core CSS verified: ${verifiedMinHas
 // 2d. Sync standalone zero-dependency consumer markup validator for external download
 const validatorSrc = path.join(ROOT_DIR, 'scripts', 'validate-markup.mjs');
 const validatorNormalized = fs.readFileSync(validatorSrc, 'utf8').replace(/\r\n/g, '\n');
-fs.writeFileSync(path.join(PUBLIC_DOWNLOADS, 'vaelis-validate.mjs'), validatorNormalized, 'utf8');
-fs.writeFileSync(path.join(DIST_DOWNLOADS, 'vaelis-validate.mjs'), validatorNormalized, 'utf8');
-console.log(`   [✓] Standalone consumer validator synced: vaelis-validate.mjs (${Buffer.byteLength(validatorNormalized, 'utf8')} bytes)`);
+const pubValidatorPath = path.join(PUBLIC_DOWNLOADS, 'vaelis-validate.mjs');
+const distValidatorPath = path.join(DIST_DOWNLOADS, 'vaelis-validate.mjs');
+fs.writeFileSync(pubValidatorPath, validatorNormalized, 'utf8');
+fs.writeFileSync(distValidatorPath, validatorNormalized, 'utf8');
+const validatorHash = crypto.createHash('sha256').update(Buffer.from(validatorNormalized, 'utf8')).digest('hex');
+fs.writeFileSync(`${pubValidatorPath}.sha256`, `${validatorHash}  vaelis-validate.mjs\n`, 'utf8');
+fs.writeFileSync(`${distValidatorPath}.sha256`, `${validatorHash}  vaelis-validate.mjs\n`, 'utf8');
+console.log(`   [✓] Standalone consumer validator synced: vaelis-validate.mjs (${Buffer.byteLength(validatorNormalized, 'utf8')} bytes, SHA-256: ${validatorHash})`);
 
 // 3. Build Standalone Distribution Archives (Deterministic & Cross-Platform)
 console.log('\n3. Building standalone distribution archives...');
 
-const ZIP_NAME = 'vaelis-skill-v0.1.0.zip';
-const TAR_NAME = 'vaelis-skill-v0.1.0.tar.gz';
+const ZIP_NAME = 'vaelis-skill-v0.2.0.zip';
+const TAR_NAME = 'vaelis-skill-v0.2.0.tar.gz';
 
 const distZipPath = path.join(DIST_DOWNLOADS, ZIP_NAME);
 const distTarPath = path.join(DIST_DOWNLOADS, TAR_NAME);
 const publicZipPath = path.join(PUBLIC_DOWNLOADS, ZIP_NAME);
 const publicTarPath = path.join(PUBLIC_DOWNLOADS, TAR_NAME);
 
-// Remove stale archives if present
-for (const p of [distZipPath, distTarPath, publicZipPath, publicTarPath]) {
+// Remove stale archives (including legacy v0.1.0 archives) if present
+const staleFiles = [
+  distZipPath,
+  distTarPath,
+  publicZipPath,
+  publicTarPath,
+  path.join(DIST_DOWNLOADS, 'vaelis-skill-v0.1.0.zip'),
+  path.join(DIST_DOWNLOADS, 'vaelis-skill-v0.1.0.zip.sha256'),
+  path.join(DIST_DOWNLOADS, 'vaelis-skill-v0.1.0.tar.gz'),
+  path.join(DIST_DOWNLOADS, 'vaelis-skill-v0.1.0.tar.gz.sha256'),
+  path.join(PUBLIC_DOWNLOADS, 'vaelis-skill-v0.1.0.zip'),
+  path.join(PUBLIC_DOWNLOADS, 'vaelis-skill-v0.1.0.zip.sha256'),
+  path.join(PUBLIC_DOWNLOADS, 'vaelis-skill-v0.1.0.tar.gz'),
+  path.join(PUBLIC_DOWNLOADS, 'vaelis-skill-v0.1.0.tar.gz.sha256'),
+];
+for (const p of staleFiles) {
   if (fs.existsSync(p)) fs.unlinkSync(p);
 }
 
@@ -399,7 +398,7 @@ execFileSync('node', ['scripts/validate-skill.mjs', TEMP_EXTRACT_DIR], { stdio: 
 // Verify absence of evaluation or repository files in extracted folder
 const extractedFiles = fs.readdirSync(TEMP_EXTRACT_DIR, { recursive: true });
 console.log(`   Extracted ${extractedFiles.length} files/directories.`);
-const forbiddenExtractPatterns = ['evaluations', 'node_modules', 'tests', '.git', 'src', 'dist'];
+const forbiddenExtractPatterns = ['evaluations', 'node_modules', 'tests', '.git', 'src', 'dist', 'research'];
 for (const f of extractedFiles) {
   for (const forbidden of forbiddenExtractPatterns) {
     if (f.includes(forbidden)) {

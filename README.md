@@ -2,7 +2,7 @@
 
 **A human-first, native CSS spatial composition system for intentional web layouts.**
 
-Crafted by **Studio Eien** · Released as **v0.2.0** (Core) and **v0.1.0** (Optional Agent Skill).
+Crafted by **Studio Eien** · Released as **v0.3.0** (Core) and **v0.2.0** (Optional Agent Skill).
 
 ---
 
@@ -10,7 +10,7 @@ Crafted by **Studio Eien** · Released as **v0.2.0** (Core) and **v0.1.0** (Opti
 
 Vaelis is a framework-independent CSS layout architecture founded on mathematical rigor, intentional spatial rhythm, and respectful white space.
 
-> **Formerly Kōshi.** The project was renamed Vaelis and the `kos-` prefix became `vl-`. If you are upgrading, see the [rename migration guide](docs/migration-vaelis-rename.md).
+> **Formerly Kōshi.** The project was renamed Vaelis and the `kos-` prefix became `vl-`. If you are upgrading from Kōshi or an earlier Vaelis version, see the [Migration Guide](docs/MIGRATION.md).
 
 Instead of drowning markup in dozens of utility classes or relying on heavy JavaScript layout runtimes, Vaelis uses clean semantic HTML with declarative attribute modifiers (`vl-cols`, `vl-col-span`, `vl-offset`, `vl-subgrid`, `vl-grow`) powered by modern native CSS.
 
@@ -89,11 +89,11 @@ Download `vaelis.css` or link it directly in your HTML `<head>`:
 
 Vaelis is organized so you can adopt only what you need:
 
-1. **[Vaelis Core (`vaelis.css`)](dist/downloads/vaelis.css):** Standalone, production-ready stylesheet (~17 KB unminified, ~3.5 KB gzip).
-2. **[Documentation (`/docs/`)](https://koshi.eien.studio/docs/):** Comprehensive API reference, mathematical formulas, and tutorial guides.
-3. **[Composition Lab (`/lab/`)](https://koshi.eien.studio/lab/):** Interactive visual sandbox with live lattice grid overlay and responsive container resizing.
-4. **Exported Compositions:** Self-contained, framework-agnostic HTML/CSS specimens ready to paste into any project.
-5. **[Optional Agent Skill (`skills/vaelis/`)](docs/agent-skill-installation.md):** 8-file Interpretable Context Architecture (ICM) for AI coding assistants.
+1. **[Vaelis Core (`vaelis.css` / `vaelis.min.css`)](public/downloads/vaelis.min.css):** Standalone, zero-runtime stylesheet (`vaelis.css` readable: `18,552 B` CRLF / `3,664 B` gzip / `3,000 B` Brotli; `vaelis.min.css` minified with full MIT notice: `12,384 B` raw / `3,078 B` gzip / `2,496 B` Brotli; compressed artifact sizes measured at gzip level 9 / Brotli quality 11).
+2. **[Optional Markup Validator (`vaelis-validate.mjs`)](public/downloads/vaelis-validate.mjs):** Zero-dependency, development-time CLI checking deterministic Vaelis HTML/CSS contracts (`node vaelis-validate.mjs <path>`).
+3. **[Documentation (`/docs/`)](https://koshi.eien.studio/docs/):** Comprehensive API reference, mathematical formulas, downloads, and tutorial guides.
+4. **[Composition Lab (`/lab/`)](https://koshi.eien.studio/lab/):** Interactive visual sandbox with live lattice grid overlay and responsive container resizing.
+5. **[Optional Agent Skill v0.2.0 (`skills/vaelis/`)](docs/agent-skill-installation.md):** Intent-first, progressive-disclosure context package for AI coding assistants.
 
 For details on each entry point, see the **[Developer Guide](docs/developer-guide.md)**.
 
@@ -128,19 +128,21 @@ See **[Agent Skill Installation](docs/agent-skill-installation.md)** to install 
 ## 6. Supported API & Architectural Boundaries
 
 ### Supported HTML Attributes
-- **Columns:** `vl-cols="1..12|custom"`
-- **Column Spans:** `vl-col-span="1..12|custom"`
-- **Row Spans:** `vl-row-span="1..6|custom"`
-- **Offsets:** `vl-offset="1..6"`
-- **Visual Order:** `vl-order="-1|0|1|2|first|last"`
-- **Subgrid:** `vl-subgrid="rows"`
-- **Flexbox Growth:** `vl-grow="0|1|2|3"` (explicit spans default to `0` to preserve negative space)
-- **Aspect Ratios:** `vl-ratio="1:1|4:3|16:9|21:9"`
-- **Responsive Collapse:** `vl-collapse="sm|lg|none"` (omit for the default threshold)
-- **Lattice Debug:** `vl-debug`
+- **Columns:** `vl-cols="1..12|16|custom"` (with `--vl-cols`)
+- **Column Spans:** `vl-col-span="1..12|custom"` (with `--vl-col-span`)
+- **Row Spans:** `vl-row-span="1..6|custom"` (with `--vl-row-span`)
+- **Offsets:** `vl-offset="1..6|custom"` (with nonnegative integer `--vl-offset`; absolute starting line `N + 1`)
+- **Visual Order:** `vl-order="-4..4"`
+- **Subgrid:** `vl-subgrid="rows|cols|both"` (collapsed gap customizable via `--vl-subgrid-gap`, default `0.75rem`)
+- **Flexbox Growth:** `vl-grow="0|1|2|3"` (explicit numeric spans default to `0` to preserve negative space)
+- **Aspect Ratios:** `vl-ratio="16/9|4/3|1/1|3/4|golden|silver"`
+- **Responsive Collapse:** `vl-collapse="sm|md|lg|none"` (direct-child `.vl-composition > .vl-grid`; default `48rem`)
+- **Containers:** `.vl-container` with `container-type="narrow|wide|full-bleed"` (`full-bleed` is 100% parent-relative width with internal inline gutters)
+- **Lattice Debug:** `vl-debug` (pure CSS declared/Vaelis-collapsed span badges; use DevTools Grid Inspector when unlayered CSS overrides Vaelis)
 
 ### Architectural Boundaries & Safe Practices
-- Responsive container stacking is activated by wrapping grids in `.vl-composition`.
+- Responsive container stacking targets direct-child grids only (`.vl-composition > .vl-grid`), protecting nested micro-grids.
+- All Core rules live inside `@layer vl-grid`, so unlayered native CSS overrides Vaelis cleanly without `!important` (including mixed fixed/fluid tracks and intermediate tablet breakpoints).
 - Grid item spans use longhand `grid-column-end: span N` to prevent collision with offsets.
 - When using `aspect-ratio: 16/9`, omit rigid `min-height: 220px` or apply it conditionally via container queries (`@container (min-width: 480px)`) to avoid intrinsic size transfer overflow on mobile screens.
 

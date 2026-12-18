@@ -22,7 +22,7 @@ export function buildLicenseBanner() {
     .split('\n')
     .map((line) => (line ? ` * ${line}` : ' *'))
     .join('\n');
-  return `/*!\n * Vaelis Core CSS\n *\n${indented}\n */\n`;
+  return `/*!\n * Vaelis Core CSS v0.3.0\n *\n${indented}\n */\n`;
 }
 
 export function minifyCss(rawCss) {

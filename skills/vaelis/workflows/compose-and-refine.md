@@ -1,6 +1,6 @@
 # Vaelis Workflow: Compose and Refine
 
-**Specification Version:** 0.1.0 (Aligned with Vaelis Core v0.2.0)  
+**Specification Version:** 0.2.0 (Aligned with Vaelis Core v0.3.0)  
 **Purpose:** Intent-first spatial decision workflow for designing, authoring, and refining layouts with Vaelis and native CSS.
 
 > **Decision Model, Not Ceremony:** Use this as a thinking sequence proportional to the task. Do not write elaborate design proposals for simple edits or when the user has already specified the layout—use the **Fast-Path** below.
