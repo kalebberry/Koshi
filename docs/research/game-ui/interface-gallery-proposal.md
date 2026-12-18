@@ -65,7 +65,7 @@
 - **Primary Interactions:** Full-bleed ribbon keyboard/pointer menu navigation (`New Run`, `Codex`, `Settings`, `Exit`) transitioning into a 3-choice horizontal blessing comparison modal over dimmed gameplay.
 - **Spatial Challenges:** Quarantining bold visual breakouts (overlapping art, angled signage) strictly outside the aligned interactive scanning zone.
 - **Relevant Research References:** *Hades Boons* (`F24`), *Splatoon 2* (`F23`), *Devil May Cry 5* (`F25`), *Honkai: Star Rail* (`C13`).
-- **Appropriate Use of Vaelis:** Default `.vl-container` (no `container-type` attribute) + `.vl-flow` for the 3-card horizontal comparison stack.
+- **Appropriate Use of Vaelis:** Default `.vl-container` (no `container-type` attribute) + `.vl-flow` for block-axis (vertical) spacing between stacked choice cards (using native CSS Grid or Flexbox for horizontal layout inside each card or if cards are arranged side-by-side).
 - **Complementary Web Technologies:** Native `<dialog>`, CSS `clip-path` & `transform`, `@layer`-respecting grid overlap for breakout art, `prefers-reduced-motion` choreography.
 - **Responsive Adaptation Challenges:** Gracefully scaling or tucking breakout character art on `< 768px` without breaking the 3-card comparison alignment.
 - **What It Demonstrates About Vaelis:** Proving Vaelis imposes zero blandness—expressive, high-personality game menus compose freely atop `@layer vl-grid`.

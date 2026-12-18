@@ -100,7 +100,7 @@
 
     .hud-alert {
       position: absolute;
-      inset-block-start: 4.9rem;
+      inset-block-start: calc(max(0.75rem, env(safe-area-inset-top)) + 4.4em);
       inset-inline-start: max(0.75rem, env(safe-area-inset-left));
       max-width: min(19rem, calc(100vw - 1.5rem));
       background: var(--scrim);
@@ -165,7 +165,7 @@
     }
 
     @media (max-width: 40rem) {
-      .hud-vitals { inset-block-end: 4.8rem; }
+      .hud-vitals { inset-block-end: 6.4em; }
       .hud-controls { inset-inline: 0.75rem; max-width: none; justify-content: center; }
     }
 
