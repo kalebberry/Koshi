@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aetherfall Encounter — Adaptive Gameplay HUD Specimen</title>
+  <link rel="stylesheet" href="/src/styles/vaelis.css" />
+  <style>
+    :root {
+      --hud-scale: 1;
+      --scrim: rgba(10, 14, 22, 0.72);
+      --border: rgba(255, 255, 255, 0.2);
+      --ink: #f4f7fb;
+      --gold: #eab95c;
+      --danger: #f56565;
+      --vital: #68d391;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-size: calc(1rem * var(--hud-scale));
+      background:
+        radial-gradient(circle at 52% 45%, rgba(92, 165, 255, 0.35), transparent 36%),
+        linear-gradient(180deg, #1b2a42 0%, #0d1522 55%, #161d29 100%);
+      overflow-x: hidden;
+    }
+    body.high-contrast { --scrim: rgba(6, 9, 14, 0.94); }
+    body.large-hud { --hud-scale: 1.15; }
+
+    button { font: inherit; color: inherit; }
+    button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* Simulated gameplay stage */
+    .playfield {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 6rem 1rem 7rem;
+    }
+    .reticle {
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 50%;
+      border: 2px solid rgba(234, 185, 92, 0.8);
+      display: grid;
+      place-items: center;
+      font-size: 0.75em;
+      font-variant-numeric: tabular-nums;
+      background: rgba(10, 14, 22, 0.35);
+    }
+
+    /* Native CSS owns safe-area edge anchoring; passive wrapper never blocks canvas clicks */
+    .hud-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      padding:
+        max(0.75rem, env(safe-area-inset-top))
+        max(0.75rem, env(safe-area-inset-right))
+        max(0.75rem, env(safe-area-inset-bottom))
+        max(0.75rem, env(safe-area-inset-left));
+    }
+
+    .hud-boss {
+      position: absolute;
+      inset-block-start: max(0.75rem, env(safe-area-inset-top));
+      inset-inline: 50%;
+      transform: translateX(-50%);
+      width: min(32rem, calc(100vw - 1.5rem));
+      background: var(--scrim);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.5rem 0.75rem;
+    }
+    .hud-boss__name {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-block-end: 0.35rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .boss-seg {
+      height: 0.55rem;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .boss-seg__fill {
+      height: 100%;
+      background: var(--gold);
+      width: 100%;
+      transition: width 150ms ease;
+    }
+
+    .hud-alert {
+      position: absolute;
+      inset-block-start: 4.9rem;
+      inset-inline-start: max(0.75rem, env(safe-area-inset-left));
+      max-width: min(19rem, calc(100vw - 1.5rem));
+      background: var(--scrim);
+      border-inline-start: 3px solid var(--danger);
+      border-radius: 4px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.82em;
+    }
+    .hud-alert[hidden] { display: none; }
+    .hud-alert strong { display: block; color: var(--danger); font-size: 0.85em; letter-spacing: 0.06em; }
+
+    .hud-vitals {
+      position: absolute;
+      inset-block-end: max(0.75rem, env(safe-area-inset-bottom));
+      inset-inline-start: max(0.75rem, env(safe-area-inset-left));
+      background: var(--scrim);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.5rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      max-width: calc(100vw - 1.5rem);
+    }
+    .pip-row { display: flex; gap: 0.35rem; align-items: center; }
+    .pip {
+      width: 0.85rem;
+      height: 0.85rem;
+      border-radius: 50%;
+      border: 1px solid var(--vital);
+      background: var(--vital);
+    }
+    .pip[data-empty="true"] { background: transparent; opacity: 0.45; }
+    .vital-label { font-size: 0.78em; color: #c7d2e4; }
+
+    .hud-controls {
+      position: absolute;
+      inset-block-end: max(0.75rem, env(safe-area-inset-bottom));
+      inset-inline-end: max(0.75rem, env(safe-area-inset-right));
+      pointer-events: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.4rem;
+      max-width: min(26rem, calc(100vw - 1.5rem));
+      background: var(--scrim);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.45rem;
+    }
+    .ctrl-btn {
+      padding: 0.35rem 0.6rem;
+      font-size: 0.78em;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .ctrl-btn[aria-pressed="true"] {
+      border-color: var(--gold);
+      background: rgba(234, 185, 92, 0.22);
+    }
+
+    @media (max-width: 40rem) {
+      .hud-vitals { inset-block-end: 4.8rem; }
+      .hud-controls { inset-inline: 0.75rem; max-width: none; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .boss-seg__fill { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="playfield" aria-label="Simulated Encounter Viewport">
+    <div class="reticle" aria-hidden="true">READY</div>
+  </main>
+
+  <div class="hud-layer" role="region" aria-label="Encounter HUD">
+    <div class="hud-boss" role="progressbar" aria-label="Boss integrity" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5" id="boss-bar">
+      <div class="hud-boss__name">
+        <span>Vael-Warden Soren</span>
+        <span id="boss-pct">100%</span>
+      </div>
+      <!-- Vaelis .vl-grid used strictly for the 5-segment meter track -->
+      <div class="vl-grid vl-gap-2" vl-cols="5" id="boss-segments">
+        <div class="boss-seg"><div class="boss-seg__fill"></div></div>
+        <div class="boss-seg"><div class="boss-seg__fill"></div></div>
+        <div class="boss-seg"><div class="boss-seg__fill"></div></div>
+        <div class="boss-seg"><div class="boss-seg__fill"></div></div>
+        <div class="boss-seg"><div class="boss-seg__fill"></div></div>
+      </div>
+    </div>
+
+    <div class="hud-alert" id="hud-alert" role="status" aria-live="polite" hidden>
+      <strong>// SUIT MALFUNCTION</strong>
+      <span>Shield recharge delayed (+3s). Recover 1 Relay.</span>
+    </div>
+
+    <div class="hud-vitals" aria-label="Player vitality">
+      <div class="pip-row" aria-label="4 of 5 Integrity Seals">
+        <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip" data-empty="true"></span>
+      </div>
+      <span class="vital-label">Integrity 4 / 5</span>
+    </div>
+
+    <div class="hud-controls" role="group" aria-label="HUD preview controls">
+      <button type="button" class="ctrl-btn" id="btn-strike">Strike Boss</button>
+      <button type="button" class="ctrl-btn" id="btn-alert" aria-pressed="false">Alert</button>
+      <button type="button" class="ctrl-btn" id="btn-scale" aria-pressed="false">Scale 115%</button>
+      <button type="button" class="ctrl-btn" id="btn-scrim" aria-pressed="false">High Scrim</button>
+    </div>
+  </div>
+
+  <script>
+    let bossHp = 5;
+    const bar = document.getElementById('boss-bar');
+    const pct = document.getElementById('boss-pct');
+    const fills = [...document.querySelectorAll('.boss-seg__fill')];
+    const alertBox = document.getElementById('hud-alert');
+
+    document.getElementById('btn-strike').addEventListener('click', () => {
+      bossHp = bossHp > 0 ? bossHp - 1 : 5;
+      bar.setAttribute('aria-valuenow', String(bossHp));
+      pct.textContent = `${bossHp * 20}%`;
+      fills.forEach((el, idx) => {
+        el.style.width = idx < bossHp ? '100%' : '0%';
+      });
+    });
+
+    document.getElementById('btn-alert').addEventListener('click', (e) => {
+      const next = alertBox.hidden;
+      alertBox.hidden = !next;
+      e.currentTarget.setAttribute('aria-pressed', String(next));
+    });
+
+    document.getElementById('btn-scale').addEventListener('click', (e) => {
+      const active = document.body.classList.toggle('large-hud');
+      e.currentTarget.setAttribute('aria-pressed', String(active));
+    });
+
+    document.getElementById('btn-scrim').addEventListener('click', (e) => {
+      const active = document.body.classList.toggle('high-contrast');
+      e.currentTarget.setAttribute('aria-pressed', String(active));
+    });
+  </script>
+</body>
+</html>

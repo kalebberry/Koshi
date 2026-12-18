@@ -21,7 +21,7 @@
 - **Primary Interactions:** Multi-slot equip/unequip, category & rarity filtering, live signed stat-delta comparison (`+12 / -4`), encumbrance tier shift, and armor-set bonus activation.
 - **Spatial Challenges:** Keeping a 24-item browsable vault wide alongside a 6-slot loadout and sticky inspector on desktop; transitioning to a 2-row tablet bridge (`768px`) and a persistent mobile bottom action bar (`390px`).
 - **Relevant Research References:** *Elden Ring* (`A02`), *Monster Hunter: World* (`A04`), *The Witcher 3* (`A05`), *NieR:Automata* (`F22`).
-- **Appropriate Use of Vaelis:** `.vl-container[container-type="wide"]`, `.vl-grid[vl-cols="2"]` for equipment slots, `.vl-grid` for uniform vault tiles, `[vl-ratio="1/1"]`, `.vl-composition[vl-collapse="sm"]`.
+- **Appropriate Use of Vaelis:** `.vl-container[container-type="wide"]`, `.vl-grid[vl-cols="2"]` for equipment slots (optionally wrapped in `.vl-composition[vl-collapse="sm"]` if slot collapse is desired), `.vl-grid` for uniform vault tiles, and `[vl-ratio="1/1"]`. *(Note: `.vl-composition` only collapses direct-child `.vl-grid` elements, so the outer native CSS Grid cockpit owns its own tablet/mobile breakpoints.)*
 - **Complementary Web Technologies:** Native CSS Grid mixed fixed/fluid cockpit tracks, `tabular-nums`, sticky positioning, native `<dialog>` for mobile inspect sheet, vanilla JS state.
 - **Responsive Adaptation Challenges:** Preventing stat tables from pushing controls below the fold on `1024px` and `768px`; preserving one-tap equip on `320px`.
 - **What It Demonstrates About Vaelis:** How Vaelis Core and native CSS Grid combine effortlessly for dense RPG management without forcing equal `4/4/4` tracks.
@@ -65,7 +65,7 @@
 - **Primary Interactions:** Full-bleed ribbon keyboard/pointer menu navigation (`New Run`, `Codex`, `Settings`, `Exit`) transitioning into a 3-choice horizontal blessing comparison modal over dimmed gameplay.
 - **Spatial Challenges:** Quarantining bold visual breakouts (overlapping art, angled signage) strictly outside the aligned interactive scanning zone.
 - **Relevant Research References:** *Hades Boons* (`F24`), *Splatoon 2* (`F23`), *Devil May Cry 5* (`F25`), *Honkai: Star Rail* (`C13`).
-- **Appropriate Use of Vaelis:** `.vl-container[container-type="default"]` + `.vl-flow` for the 3-card horizontal comparison stack.
+- **Appropriate Use of Vaelis:** Default `.vl-container` (no `container-type` attribute) + `.vl-flow` for the 3-card horizontal comparison stack.
 - **Complementary Web Technologies:** Native `<dialog>`, CSS `clip-path` & `transform`, `@layer`-respecting grid overlap for breakout art, `prefers-reduced-motion` choreography.
 - **Responsive Adaptation Challenges:** Gracefully scaling or tucking breakout character art on `< 768px` without breaking the 3-card comparison alignment.
 - **What It Demonstrates About Vaelis:** Proving Vaelis imposes zero blandness—expressive, high-personality game menus compose freely atop `@layer vl-grid`.
@@ -76,7 +76,7 @@
 - **Primary Interactions:** 10-layer map marker filter rail with `Toggle All`, 3-tier floor switcher, active quest pin sync between map and journal, and objective tracking toggle.
 - **Spatial Challenges:** Gradient-scrimmed floating map filters on desktop vs. bottom-sheet filters on mobile; 3-column journal collapsing cleanly to 2 columns on tablet and drill-down on phone.
 - **Relevant Research References:** *Horizon Forbidden West* (`E19`), *Dragon Age: The Veilguard* (`E20`), *The Witcher 3 Quests* (`E18`), *Honkai: Star Rail* (`E21`).
-- **Appropriate Use of Vaelis:** `.vl-container[container-type="wide"]` + `.vl-composition` + `.vl-grid[vl-cols="12"]` for the 3-column quest journal and `.vl-flow` for checklist/prose rhythm.
+- **Appropriate Use of Vaelis:** `.vl-container[container-type="wide"]` + `.vl-composition[vl-collapse="sm"]` + `.vl-grid[vl-cols="12"]` (paired with an unlayered native `@media`/`@container` tablet rule for the 2-column `768px` bridge, since default `.vl-composition` collapses directly to 1 column at `48rem`) and `.vl-flow` for checklist/prose rhythm.
 - **Complementary Web Technologies:** Interactive SVG/Canvas multi-floor map, `linear-gradient` edge scrims, responsive bottom-sheet drawer for map filters.
 - **Responsive Adaptation Challenges:** Avoiding 4-corner HUD collisions on narrow screens; preserving 50–65 ch readable measure in the quest chronicle.
 - **What It Demonstrates About Vaelis:** Seamless transitions between Vaelis-scaffolded structured views (Quest Journal) and native full-bleed canvases (Interactive Map) within one unified app.

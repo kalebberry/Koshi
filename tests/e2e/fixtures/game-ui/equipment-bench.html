@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oathbound Reliquary Bench — Vaelis Hybrid Game UI Specimen</title>
+  <link rel="stylesheet" href="/src/styles/vaelis.css" />
+  <style>
+    :root {
+      --bg: #0f131b;
+      --surface: #171d28;
+      --surface-alt: #1f2736;
+      --border: #334056;
+      --accent: #d9a452;
+      --accent-soft: rgba(217, 164, 82, 0.16);
+      --ink: #eef1f6;
+      --muted: #a6b2c6;
+      --pos: #68d391;
+      --neg: #fc8181;
+      --vl-gutter: 1rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #1b2434 0%, var(--bg) 65%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.45;
+      padding-block: 1rem 5.5rem;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    button { font: inherit; color: inherit; }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding: 0.75rem 1rem;
+      margin-block-end: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .hud-identity { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .hud-crest {
+      width: 2.5rem;
+      flex-shrink: 0;
+      border-radius: 4px;
+      border: 1px solid var(--accent);
+      background: linear-gradient(135deg, #2d3c56, #141a24);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .hud-title { font-size: 1.05rem; letter-spacing: 0.03em; }
+    .hud-sub { font-size: 0.85rem; color: var(--muted); }
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+    }
+    .hud-stat strong { color: var(--accent); margin-inline-start: 0.25rem; }
+
+    /* Native CSS Grid owns the mixed fixed/fluid cockpit tracks */
+    .cockpit-shell {
+      display: grid;
+      grid-template-columns: minmax(15.5rem, 19rem) minmax(0, 1fr) minmax(16.5rem, 21rem);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .pane {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      min-width: 0;
+    }
+    .pane-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .slot-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.6rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+    .slot-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .slot-kind { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.06em; }
+    .slot-name { font-size: 0.88rem; font-weight: 600; overflow-wrap: anywhere; }
+
+    .stat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-table tr + tr { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .stat-table th { text-align: left; font-weight: 500; color: var(--muted); padding: 0.35rem 0; }
+    .stat-table td { text-align: right; padding: 0.35rem 0; font-weight: 600; }
+
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .filter-btn {
+      padding: 0.35rem 0.65rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .filter-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+
+    .vault-scroll {
+      max-height: 30rem;
+      overflow-y: auto;
+      padding-inline-end: 0.25rem;
+      overscroll-behavior: contain;
+    }
+    .vault-grid { --vl-grid-min-item-size: 11.5rem; }
+
+    .item-card {
+      width: 100%;
+      text-align: left;
+      padding: 0.65rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .item-card[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .item-emblem {
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .item-meta { min-width: 0; }
+    .item-name { font-size: 0.9rem; font-weight: 600; display: block; overflow-wrap: anywhere; }
+    .item-sub { font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .badge {
+      font-size: 0.7rem;
+      padding: 0.08rem 0.35rem;
+      border-radius: 3px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pane--inspector { position: sticky; top: 1rem; }
+    .delta-pos { color: var(--pos); }
+    .delta-neg { color: var(--neg); }
+    .delta-zero { color: var(--muted); }
+
+    .action-btn {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      background: var(--accent);
+      color: #11151d;
+      font-weight: 700;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .action-btn[data-mode="unequip"] {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      inset-inline: 0;
+      inset-block-end: 0;
+      background: #121722;
+      border-top: 1px solid var(--border);
+      padding: 0.6rem 0.85rem;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+    .mobile-bar__label { font-size: 0.82rem; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mobile-bar__actions { display: flex; gap: 0.45rem; flex-shrink: 0; }
+    .mobile-bar__btn {
+      padding: 0.45rem 0.7rem;
+      border-radius: 4px;
+      border: 1px solid var(--accent);
+      background: var(--surface-alt);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mobile-bar__btn--primary { background: var(--accent); color: #11151d; }
+
+    /* Intermediate tablet bridge: loadout/stats strip above 2-column vault + inspector */
+    @media (max-width: 60rem) and (min-width: 34rem) {
+      .cockpit-shell {
+        grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 1fr);
+      }
+      .pane--loadout {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(12rem, 0.9fr);
+        gap: 1rem;
+        align-items: start;
+      }
+      .pane--loadout > .pane-title { grid-column: 1 / -1; }
+    }
+
+    /* Narrow phones: single column + persistent bottom action bar */
+    @media (max-width: 33.99rem) {
+      .cockpit-shell { grid-template-columns: minmax(0, 1fr); }
+      .pane--inspector { position: static; }
+      .vault-scroll { max-height: none; overflow: visible; }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="vl-container" container-type="wide">
+    <header class="hud-bar" aria-label="Character Summary">
+      <div class="hud-identity">
+        <div class="hud-crest" vl-ratio="1/1" aria-hidden="true">OR</div>
+        <div>
+          <h1 class="hud-title">Warden Kaelen — Oathbound Bench</h1>
+          <p class="hud-sub">Rank 11 Forgemaster • Hybrid Vaelis + Native CSS Specimen</p>
+        </div>
+      </div>
+      <div class="hud-stats" aria-live="polite" id="hud-stats">
+        <span>Might<strong id="tot-might">0</strong></span>
+        <span>Aegis<strong id="tot-aegis">0</strong></span>
+        <span>Focus<strong id="tot-focus">0</strong></span>
+        <span>Load<strong id="tot-weight">0.0 / 24.0</strong></span>
+      </div>
+    </header>
+
+    <main class="cockpit-shell" aria-label="Equipment and Inventory Management">
+      <section class="pane pane--loadout vl-flow" aria-labelledby="loadout-heading">
+        <h2 class="pane-title" id="loadout-heading">Equipped Loadout</h2>
+        <div class="vl-grid vl-gap-2" vl-cols="2" id="slot-grid"></div>
+        <table class="stat-table" aria-label="Character Attributes">
+          <tbody>
+            <tr><th scope="row">Total Might</th><td id="stat-might">0</td></tr>
+            <tr><th scope="row">Total Aegis</th><td id="stat-aegis">0</td></tr>
+            <tr><th scope="row">Total Focus</th><td id="stat-focus">0</td></tr>
+            <tr><th scope="row">Carry Weight</th><td id="stat-weight">0.0 / 24.0</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="pane pane--vault vl-flow" aria-labelledby="vault-heading">
+        <h2 class="pane-title" id="vault-heading">Reliquary Vault</h2>
+        <div class="filter-strip" role="group" aria-label="Filter items by slot">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="weapon" aria-pressed="false">Weapon</button>
+          <button type="button" class="filter-btn" data-filter="ward" aria-pressed="false">Ward</button>
+          <button type="button" class="filter-btn" data-filter="helm" aria-pressed="false">Helm</button>
+        </div>
+        <div class="vault-scroll">
+          <div class="vl-grid vl-gap-2 vault-grid" id="vault-grid"></div>
+        </div>
+      </section>
+
+      <aside class="pane pane--inspector vl-flow" id="inspector-pane" aria-labelledby="inspector-heading">
+        <h2 class="pane-title" id="inspector-heading">Active Inspector</h2>
+        <div id="inspector-body" class="vl-flow"></div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="mobile-bar" role="region" aria-label="Quick item actions" id="mobile-bar">
+    <span class="mobile-bar__label" id="mobile-bar-label">Selected item</span>
+    <div class="mobile-bar__actions">
+      <button type="button" class="mobile-bar__btn" id="mobile-inspect-btn">Inspect</button>
+      <button type="button" class="mobile-bar__btn mobile-bar__btn--primary" id="mobile-equip-btn">Equip</button>
+    </div>
+  </div>
+
+  <script>
+    const BASE = { might: 20, aegis: 18, focus: 15 };
+    const SLOTS = ['weapon', 'ward', 'helm', 'signet'];
+    const ITEMS = [
+      { id: 'w1', name: 'Ashen Halberd', slot: 'weapon', code: 'AH', grad: 'linear-gradient(135deg,#663322,#241512)', might: 16, aegis: 2, focus: 4, weight: 6.5, note: 'Balanced iron polearm etched with ember wards.' },
+      { id: 'w2', name: 'Vesper Lance', slot: 'weapon', code: 'VL', grad: 'linear-gradient(135deg,#2a4a6e,#141f2e)', might: 22, aegis: 0, focus: 8, weight: 8.0, note: 'Heavy dusk-steel lance favoring decisive strikes.' },
+      { id: 'd1', name: 'Kite Bulwark', slot: 'ward', code: 'KB', grad: 'linear-gradient(135deg,#385143,#17241d)', might: 2, aegis: 14, focus: 2, weight: 5.0, note: 'Riveted cedar shield plated in tempered brass.' },
+      { id: 'd2', name: 'Mirror Aegis', slot: 'ward', code: 'MA', grad: 'linear-gradient(135deg,#5a4c28,#221c0e)', might: 0, aegis: 18, focus: 9, weight: 4.5, note: 'Polished ward-plate that channels focus into defense.' },
+      { id: 'h1', name: 'Cinder Visor', slot: 'helm', code: 'CV', grad: 'linear-gradient(135deg,#55323f,#211319)', might: 4, aegis: 9, focus: 5, weight: 3.5, note: 'Slotted iron helm lined with heat-cured leather.' },
+      { id: 'h2', name: 'Owl Coronet', slot: 'helm', code: 'OC', grad: 'linear-gradient(135deg,#35406b,#151a2e)', might: 1, aegis: 6, focus: 13, weight: 2.0, note: 'Light silver circlet favored by nocturnal scouts.' },
+      { id: 's1', name: 'Oath Signet', slot: 'signet', code: 'OS', grad: 'linear-gradient(135deg,#6b5222,#261c0a)', might: 5, aegis: 5, focus: 6, weight: 0.5, note: 'Engraved bronze band sworn at the first kiln.' },
+    ];
+
+    const state = {
+      equipped: { weapon: 'w1', ward: 'd1', helm: 'h1', signet: 's1' },
+      selectedId: 'w2',
+      filter: 'all',
+    };
+
+    const byId = (id) => ITEMS.find((i) => i.id === id) || null;
+
+    function totals() {
+      let might = BASE.might, aegis = BASE.aegis, focus = BASE.focus, weight = 0;
+      for (const s of SLOTS) {
+        const it = byId(state.equipped[s]);
+        if (it) { might += it.might; aegis += it.aegis; focus += it.focus; weight += it.weight; }
+      }
+      return { might, aegis, focus, weight };
+    }
+
+    function fmtDelta(n, unit = '') {
+      const cls = n > 0 ? 'delta-pos' : n < 0 ? 'delta-neg' : 'delta-zero';
+      const sign = n > 0 ? '+' : '';
+      return `<span class="${cls}">${sign}${unit ? n.toFixed(1) + unit : n}</span>`;
+    }
+
+    function render(preserveFocusSelector) {
+      const t = totals();
+      document.getElementById('tot-might').textContent = t.might;
+      document.getElementById('tot-aegis').textContent = t.aegis;
+      document.getElementById('tot-focus').textContent = t.focus;
+      document.getElementById('tot-weight').textContent = `${t.weight.toFixed(1)} / 24.0`;
+      document.getElementById('stat-might').textContent = t.might;
+      document.getElementById('stat-aegis').textContent = t.aegis;
+      document.getElementById('stat-focus').textContent = t.focus;
+      document.getElementById('stat-weight').textContent = `${t.weight.toFixed(1)} / 24.0`;
+
+      const slotGrid = document.getElementById('slot-grid');
+      slotGrid.innerHTML = SLOTS.map((slot) => {
+        const eq = byId(state.equipped[slot]);
+        const active = eq && eq.id === state.selectedId;
+        return `<button type="button" class="slot-btn" data-slot="${slot}" aria-pressed="${active ? 'true' : 'false'}">
+          <span class="slot-kind">${slot}</span>
+          <span class="slot-name">${eq ? eq.name : 'Empty Slot'}</span>
+        </button>`;
+      }).join('');
+
+      const visible = state.filter === 'all' ? ITEMS : ITEMS.filter((i) => i.slot === state.filter);
+      const vaultGrid = document.getElementById('vault-grid');
+      vaultGrid.innerHTML = visible.map((it) => {
+        const isEq = state.equipped[it.slot] === it.id;
+        const isSel = state.selectedId === it.id;
+        return `<button type="button" class="item-card" data-item="${it.id}" aria-pressed="${isSel ? 'true' : 'false'}">
+          <span class="item-emblem" vl-ratio="1/1" style="background:${it.grad}" aria-hidden="true">${it.code}</span>
+          <span class="item-meta">
+            <span class="item-name">${it.name}</span>
+            <span class="item-sub"><span>${it.slot}</span>${isEq ? '<span class="badge">Equipped</span>' : ''}</span>
+          </span>
+        </button>`;
+      }).join('');
+
+      const sel = byId(state.selectedId) || ITEMS[0];
+      const cur = byId(state.equipped[sel.slot]);
+      const isEq = cur && cur.id === sel.id;
+      const dM = isEq ? 0 : sel.might - (cur ? cur.might : 0);
+      const dA = isEq ? 0 : sel.aegis - (cur ? cur.aegis : 0);
+      const dF = isEq ? 0 : sel.focus - (cur ? cur.focus : 0);
+      const dW = isEq ? 0 : sel.weight - (cur ? cur.weight : 0);
+
+      document.getElementById('inspector-body').innerHTML = `
+        <div>
+          <h3>${sel.name}</h3>
+          <p class="hud-sub">${sel.slot.toUpperCase()} • ${isEq ? 'Equipped' : 'In Vault'}</p>
+        </div>
+        <p>${sel.note}</p>
+        <table class="stat-table" aria-label="Item Comparison">
+          <tbody>
+            <tr><th scope="row">Might</th><td>${sel.might} (${fmtDelta(dM)})</td></tr>
+            <tr><th scope="row">Aegis</th><td>${sel.aegis} (${fmtDelta(dA)})</td></tr>
+            <tr><th scope="row">Focus</th><td>${sel.focus} (${fmtDelta(dF)})</td></tr>
+            <tr><th scope="row">Weight</th><td>${sel.weight.toFixed(1)} (${fmtDelta(dW, '')})</td></tr>
+          </tbody>
+        </table>
+        <button type="button" class="action-btn" id="primary-equip-btn" data-mode="${isEq ? 'unequip' : 'equip'}">
+          ${isEq ? 'Unequip ' + sel.name : 'Equip ' + sel.name}
+        </button>
+      `;
+
+      document.getElementById('mobile-bar-label').textContent = `${sel.name} (${isEq ? 'Equipped' : 'Vault'})`;
+      const mEq = document.getElementById('mobile-equip-btn');
+      mEq.textContent = isEq ? 'Unequip' : 'Equip';
+
+      if (preserveFocusSelector) {
+        const el = document.querySelector(preserveFocusSelector);
+        if (el) el.focus();
+      }
+    }
+
+    function toggleEquip(preserveFocusSelector) {
+      const sel = byId(state.selectedId);
+      if (!sel) return;
+      if (state.equipped[sel.slot] === sel.id) {
+        state.equipped[sel.slot] = null;
+      } else {
+        state.equipped[sel.slot] = sel.id;
+      }
+      render(preserveFocusSelector);
+    }
+
+    document.addEventListener('click', (e) => {
+      const filterBtn = e.target.closest('[data-filter]');
+      if (filterBtn) {
+        state.filter = filterBtn.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach((b) =>
+          b.setAttribute('aria-pressed', b === filterBtn ? 'true' : 'false')
+        );
+        render();
+        return;
+      }
+      const itemBtn = e.target.closest('[data-item]');
+      if (itemBtn) {
+        state.selectedId = itemBtn.dataset.item;
+        render(`[data-item="${state.selectedId}"]`);
+        return;
+      }
+      const slotBtn = e.target.closest('[data-slot]');
+      if (slotBtn) {
+        const id = state.equipped[slotBtn.dataset.slot];
+        if (id) {
+          state.selectedId = id;
+          render(`[data-slot="${slotBtn.dataset.slot}"]`);
+        }
+        return;
+      }
+      if (e.target.id === 'primary-equip-btn') {
+        toggleEquip('#primary-equip-btn');
+      } else if (e.target.id === 'mobile-equip-btn') {
+        toggleEquip('#mobile-equip-btn');
+      } else if (e.target.id === 'mobile-inspect-btn') {
+        document.getElementById('inspector-pane').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
