@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Northern Almanac — Field Notes</title>
+  <link rel="stylesheet" href="../../../../../../src/styles/vaelis.css" />
+  <style>
+    :root {
+      --paper: #f6f3ec;
+      --ink: #1c1b19;
+      --muted: #5c574f;
+      --rule: #d5cfc3;
+      --accent: #7a3e2b;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.55;
+      padding-block: 2.5rem;
+    }
+    h1, h2, h3, p { margin: 0; }
+    .site-head {
+      padding-block-end: 1.5rem;
+      border-block-end: 1px solid var(--rule);
+      margin-block-end: 2.5rem;
+    }
+    .kicker {
+      font-family: system-ui, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .site-title { font-size: clamp(1.9rem, 4vw, 2.8rem); margin-block: 0.35rem; }
+    .note-card {
+      background: #fffdf8;
+      border: 1px solid var(--rule);
+      padding: 1.5rem;
+      row-gap: 1rem;
+      --vl-subgrid-gap: 1rem;
+    }
+    .note-card h3 { font-size: 1.25rem; line-height: 1.25; }
+    .note-card p { color: var(--muted); font-size: 0.96rem; }
+    .note-link {
+      font-family: system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border-block-start: 1px solid var(--rule);
+      padding-block-start: 0.75rem;
+      display: block;
+    }
+    .site-foot {
+      margin-block-start: 3rem;
+      padding-block-start: 1.25rem;
+      border-block-start: 1px solid var(--rule);
+      font-family: system-ui, sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="vl-container">
+    <header class="site-head">
+      <p class="kicker">Northern Almanac • Issue 14</p>
+      <h1 class="site-title">Field Notes on Timber &amp; Tide</h1>
+    </header>
+
+    <main class="vl-composition">
+      <div class="vl-grid vl-gap-6" vl-cols="2">
+        <article class="note-card" vl-subgrid="rows" vl-row-span="3">
+          <h3>Salt-Cured Cedar Boathouses</h3>
+          <p>Short study of coastal joinery.</p>
+          <a class="note-link" href="#boathouses">Read essay →</a>
+        </article>
+
+        <article class="note-card" vl-subgrid="rows" vl-row-span="3">
+          <h3>Winter Light Across the Estuary &amp; Tidal Flats</h3>
+          <p>An extended photographic survey documenting how low December sun alters the perceived grain of weathered larch planks, basalt breakwaters, and hand-pitched shingle roofs along the outer fjord.</p>
+          <a class="note-link" href="#estuary">Read essay →</a>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-foot">
+      Northern Almanac Press — Archival Edition
+    </footer>
+  </div>
+</body>
+</html>

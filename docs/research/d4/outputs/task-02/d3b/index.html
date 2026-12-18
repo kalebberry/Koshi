@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sable &amp; Brass: The Clockwork Choir</title>
+  <link rel="stylesheet" href="../../../../../../src/styles/vaelis.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       SABLE & BRASS: THE CLOCKWORK CHOIR
+       Unlayered author CSS composing cleanly above @layer vl-grid
+       ========================================================================= */
+    :root {
+      /* Palette: Deep Soot, Antique Brass, Crimson Accent, Aged Bone */
+      --soot-950: #09080a;
+      --soot-900: #110f13;
+      --soot-850: #17141a;
+      --soot-800: #1f1b22;
+      --soot-700: #2b262f;
+
+      --brass-100: #f2dfb6;
+      --brass-300: #dfc080;
+      --brass-400: #c59b52;
+      --brass-500: #9e7838;
+      --brass-700: #5a441f;
+      --brass-900: #2c210e;
+
+      --crimson-300: #e55b65;
+      --crimson-400: #c82b36;
+      --crimson-500: #9e1f28;
+      --crimson-700: #5e1117;
+      --crimson-900: #2c090c;
+
+      --bone-100: #f0e8da;
+      --bone-200: #dcd0bc;
+      --bone-300: #b8aa94;
+      --bone-400: #8d816f;
+
+      --verdigris-300: #7eb8a2;
+      --verdigris-800: #1a322a;
+
+      /* Typography */
+      --font-display: "Cinzel", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --font-editorial: "Cormorant Garamond", Georgia, serif;
+      --font-ui: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      /* Vaelis Token Overrides */
+      --vl-gutter: clamp(1rem, 2.2vw, 1.75rem);
+      --grid-container-offset: clamp(1rem, 3.5vw, 3.5rem);
+      --container-max-width-wide: 86rem;
+      --vl-subgrid-gap: 0.75rem;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+      background-color: var(--soot-950);
+      font-size: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-ui);
+      color: var(--bone-100);
+      background-color: var(--soot-950);
+      line-height: 1.5;
+      overflow-x: clip;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================================
+       LAYERED GOTHIC-CLOCKWORK ATMOSPHERE (Pure CSS Gradients & Framing)
+       ========================================================================= */
+    .atelier-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        /* Cathedral upper light shafts */
+        radial-gradient(ellipse 68% 48% at 72% 18%, rgba(197, 155, 82, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 52% 44% at 22% 84%, rgba(158, 31, 40, 0.14) 0%, transparent 62%),
+        /* Deep architectural vignette */
+        radial-gradient(circle at 50% 42%, rgba(28, 24, 31, 0.45) 0%, rgba(9, 8, 10, 0.94) 78%),
+        /* Subtle vertical gothic ribbing */
+        repeating-linear-gradient(
+          90deg,
+          rgba(197, 155, 82, 0.025) 0px,
+          rgba(197, 155, 82, 0.025) 1px,
+          transparent 1px,
+          transparent 72px
+        ),
+        linear-gradient(180deg, #120f15 0%, #0b090d 55%, #080709 100%);
+    }
+
+    /* Concentric clockwork astrolabe rings crafted purely with CSS gradients */
+    .clockwork-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .clockwork-ring--outer {
+      width: min(76vmax, 66rem);
+      aspect-ratio: 1;
+      top: 50%;
+      right: -14%;
+      transform: translateY(-50%);
+      background:
+        repeating-conic-gradient(
+          from 0deg,
+          rgba(197, 155, 82, 0.12) 0deg 2deg,
+          transparent 2deg 15deg
+        );
+      -webkit-mask-image: radial-gradient(circle, transparent 61%, #000 61.5%, #000 66%, transparent 66.5%, transparent 78%, #000 78.5%, #000 79.5%, transparent 80%);
+      mask-image: radial-gradient(circle, transparent 61%, #000 61.5%, #000 66%, transparent 66.5%, transparent 78%, #000 78.5%, #000 79.5%, transparent 80%);
+      opacity: 0.65;
+      animation: slow-turn 140s linear infinite;
+    }
+
+    .clockwork-ring--inner {
+      width: min(50vmax, 44rem);
+      aspect-ratio: 1;
+      top: 50%;
+      right: -2%;
+      transform: translateY(-50%);
+      background:
+        repeating-conic-gradient(
+          from 7.5deg,
+          rgba(200, 43, 54, 0.16) 0deg 1.5deg,
+          transparent 1.5deg 10deg
+        );
+      -webkit-mask-image: radial-gradient(circle, transparent 52%, #000 52.5%, #000 55%, transparent 55.5%, transparent 68%, #000 68.5%, #000 70%, transparent 70.5%);
+      mask-image: radial-gradient(circle, transparent 52%, #000 52.5%, #000 55%, transparent 55.5%, transparent 68%, #000 68.5%, #000 70%, transparent 70.5%);
+      opacity: 0.55;
+      animation: slow-turn-reverse 95s linear infinite;
+    }
+
+    @keyframes slow-turn {
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    @keyframes slow-turn-reverse {
+      to { transform: translateY(-50%) rotate(-360deg); }
+    }
+
+    /* Decorative brass corner frame lines on viewport */
+    .atelier-frame {
+      position: fixed;
+      inset: 0.75rem;
+      z-index: 0;
+      pointer-events: none;
+      border: 1px solid rgba(197, 155, 82, 0.14);
+    }
+
+    .atelier-frame::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(197, 155, 82, 0.06);
+    }
+
+    /* =========================================================================
+       SHELL & TOP STATUS CHROME
+       ========================================================================= */
+    .game-shell {
+      position: relative;
+      z-index: 1;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-block: clamp(1rem, 2.5vh, 1.75rem);
+      gap: clamp(1.25rem, 3vh, 2.25rem);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(197, 155, 82, 0.22);
+    }
+
+    .edition-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bone-300);
+    }
+
+    .edition-mark__pip {
+      width: 0.5rem;
+      height: 0.5rem;
+      transform: rotate(45deg);
+      background: var(--crimson-400);
+      box-shadow: 0 0 10px rgba(200, 43, 54, 0.65);
+      flex-shrink: 0;
+    }
+
+    .top-bar__controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .oath-pill-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 2.25rem;
+      padding: 0.35rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-100);
+      background: linear-gradient(180deg, rgba(44, 33, 14, 0.85), rgba(23, 20, 26, 0.92));
+      border: 1px solid rgba(197, 155, 82, 0.45);
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    }
+
+    .oath-pill-btn:hover {
+      border-color: var(--brass-300);
+      background: linear-gradient(180deg, rgba(90, 68, 31, 0.75), rgba(31, 27, 34, 0.95));
+    }
+
+    .oath-pill-btn[data-active="true"] {
+      border-color: var(--crimson-400);
+      background: linear-gradient(180deg, rgba(94, 17, 23, 0.75), rgba(25, 16, 20, 0.95));
+      color: var(--bone-100);
+    }
+
+    .oath-pill-btn__count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.35rem;
+      height: 1.35rem;
+      padding-inline: 0.3rem;
+      font-variant-numeric: tabular-nums;
+      background: rgba(197, 155, 82, 0.2);
+      border: 1px solid rgba(197, 155, 82, 0.45);
+      color: var(--brass-100);
+    }
+
+    .oath-pill-btn[data-active="true"] .oath-pill-btn__count {
+      background: var(--crimson-500);
+      border-color: var(--crimson-300);
+      color: var(--bone-100);
+    }
+
+    /* =========================================================================
+       MAIN STAGE (Vaelis .vl-composition + 12-track .vl-grid)
+       ========================================================================= */
+    .main-stage {
+      align-items: start;
+    }
+
+    /* Left Column: Title Lockup + 5 Top-Level Command Options */
+    .command-column {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.35rem, 3vh, 2.25rem);
+    }
+
+    .title-lockup {
+      position: relative;
+      padding-left: 1.15rem;
+      border-left: 2px solid var(--brass-400);
+    }
+
+    .title-lockup::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 0;
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      background: var(--crimson-400);
+      border: 1px solid var(--brass-300);
+    }
+
+    .title-overline {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass-300);
+    }
+
+    .game-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.4vw, 3.65rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bone-100);
+      text-shadow:
+        0 2px 0 rgba(9, 8, 10, 0.9),
+        0 10px 30px rgba(0, 0, 0, 0.75);
+      background: linear-gradient(180deg, #f6ebd4 0%, #dfc080 58%, #9e7838 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .game-subtitle {
+      margin: 0.5rem 0 0;
+      font-family: var(--font-editorial);
+      font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bone-200);
+    }
+
+    .title-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .title-rule__line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, var(--brass-400), rgba(197, 155, 82, 0.08));
+    }
+
+    .title-rule__diamond {
+      width: 0.45rem;
+      height: 0.45rem;
+      transform: rotate(45deg);
+      border: 1px solid var(--brass-400);
+      background: var(--soot-900);
+    }
+
+    /* Command List */
+    .command-nav__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .command-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 3.35rem;
+      padding: 0.75rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      color: var(--bone-200);
+      background: linear-gradient(90deg, rgba(25, 21, 29, 0.88) 0%, rgba(17, 15, 19, 0.65) 100%);
+      border: 1px solid rgba(197, 155, 82, 0.22);
+      border-left: 3px solid rgba(197, 155, 82, 0.35);
+      transition:
+        border-color 160ms ease,
+        background 160ms ease,
+        color 160ms ease,
+        transform 160ms ease,
+        box-shadow 160ms ease;
+    }
+
+    .command-btn__main {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      min-width: 0;
+    }
+
+    .command-btn__num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--brass-400);
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+
+    .command-btn__label {
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      overflow-wrap: break-word;
+    }
+
+    .command-btn__meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bone-400);
+      flex-shrink: 0;
+    }
+
+    .command-btn__badge {
+      padding: 0.18rem 0.5rem;
+      border: 1px solid rgba(197, 155, 82, 0.38);
+      background: rgba(197, 155, 82, 0.1);
+      color: var(--brass-100);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .command-btn__badge[data-sworn="true"] {
+      border-color: var(--crimson-400);
+      background: rgba(158, 31, 40, 0.32);
+      color: var(--bone-100);
+    }
+
+    .command-btn__chevron {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--brass-400);
+      opacity: 0.4;
+      transition: transform 160ms ease, opacity 160ms ease;
+    }
+
+    .command-btn:hover,
+    .command-btn[aria-current="true"] {
+      color: var(--bone-100);
+      border-color: rgba(223, 192, 128, 0.65);
+      border-left-color: var(--crimson-400);
+      background: linear-gradient(
+        90deg,
+        rgba(158, 31, 40, 0.24) 0%,
+        rgba(44, 33, 14, 0.48) 38%,
+        rgba(23, 20, 26, 0.85) 100%
+      );
+      box-shadow: inset 0 1px 0 rgba(242, 223, 182, 0.16), 0 8px 24px rgba(0, 0, 0, 0.42);
+      transform: translateX(4px);
+    }
+
+    .command-btn:hover .command-btn__chevron,
+    .command-btn[aria-current="true"] .command-btn__chevron {
+      opacity: 1;
+      transform: translateX(3px);
+      color: var(--brass-100);
+    }
+
+    .command-btn[aria-current="true"] .command-btn__num {
+      color: var(--crimson-300);
+    }
+
+    /* Prominent accessible focus ring for all interactive controls */
+    :is(button, a, [tabindex]):focus-visible {
+      outline: 2px solid var(--brass-100);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 5px rgba(200, 43, 54, 0.45);
+    }
+
+    /* Live Chronicle Status Strip beneath menu */
+    .action-chronicle {
+      padding: 0.7rem 0.95rem;
+      background: rgba(17, 15, 19, 0.78);
+      border: 1px solid rgba(197, 155, 82, 0.2);
+      border-left: 2px solid var(--brass-500);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--bone-300);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 2.65rem;
+    }
+
+    .action-chronicle__dot {
+      width: 0.42rem;
+      height: 0.42rem;
+      border-radius: 50%;
+      background: var(--brass-400);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       RIGHT COLUMN: LIVE CONTEXTUAL PREVIEW PANEL
+       ========================================================================= */
+    .preview-panel {
+      position: relative;
+      background:
+        linear-gradient(165deg, rgba(29, 25, 34, 0.94) 0%, rgba(15, 13, 18, 0.96) 100%);
+      border: 1px solid rgba(197, 155, 82, 0.36);
+      box-shadow:
+        inset 0 0 0 1px rgba(197, 155, 82, 0.1),
+        0 24px 56px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    /* Brass corner brackets */
+    .preview-panel::before,
+    .preview-panel::after {
+      content: "";
+      position: absolute;
+      width: 1.25rem;
+      height: 1.25rem;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .preview-panel::before {
+      top: 0.5rem;
+      left: 0.5rem;
+      border-top: 2px solid var(--brass-300);
+      border-left: 2px solid var(--brass-300);
+    }
+
+    .preview-panel::after {
+      bottom: 0.5rem;
+      right: 0.5rem;
+      border-bottom: 2px solid var(--brass-300);
+      border-right: 2px solid var(--brass-300);
+    }
+
+    /* Atmospheric CSS-only gothic-clockwork emblem banner */
+    .preview-banner {
+      position: relative;
+      padding: clamp(1.15rem, 2.5vw, 1.75rem);
+      border-bottom: 1px solid rgba(197, 155, 82, 0.26);
+      background:
+        /* Rose-window stained glass & clockwork radial framing */
+        radial-gradient(circle at 86% 50%, rgba(200, 43, 54, 0.28) 0%, rgba(197, 155, 82, 0.16) 24%, transparent 56%),
+        repeating-conic-gradient(
+          from -10deg at 86% 50%,
+          rgba(197, 155, 82, 0.1) 0deg 4deg,
+          transparent 4deg 20deg
+        ),
+        linear-gradient(115deg, rgba(17, 14, 21, 0.96) 0%, rgba(30, 22, 27, 0.82) 60%, rgba(44, 20, 24, 0.72) 100%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .preview-banner__kicker {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson-300);
+    }
+
+    .preview-banner__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--bone-100);
+      line-height: 1.18;
+    }
+
+    .preview-banner__subtitle {
+      margin: 0.35rem 0 0;
+      font-family: var(--font-editorial);
+      font-size: 1.12rem;
+      font-style: italic;
+      color: var(--bone-200);
+    }
+
+    .preview-sigil {
+      width: 4.25rem;
+      height: 4.25rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brass-100);
+      border: 1px solid rgba(223, 192, 128, 0.6);
+      background:
+        radial-gradient(circle, rgba(158, 31, 40, 0.45) 0%, rgba(17, 15, 19, 0.95) 68%),
+        repeating-conic-gradient(from 0deg, rgba(197, 155, 82, 0.3) 0deg 6deg, transparent 6deg 30deg);
+      box-shadow: inset 0 0 0 4px rgba(17, 15, 19, 0.85), 0 0 24px rgba(158, 31, 40, 0.35);
+    }
+
+    .preview-body {
+      padding: clamp(1.15rem, 2.5vw, 1.75rem);
+      --vl-flow-space: 1.25rem;
+    }
+
+    .preview-prose {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--bone-200);
+      max-width: 62ch;
+      line-height: 1.62;
+    }
+
+    /* Compact Metric Grid inside Preview (intrinsic responsive Vaelis grid) */
+    .preview-metrics {
+      --vl-grid-min-item-size: 9.5rem;
+      --vl-gutter: 0.75rem;
+    }
+
+    .metric-cell {
+      padding: 0.75rem 0.9rem;
+      background: rgba(11, 9, 13, 0.72);
+      border: 1px solid rgba(197, 155, 82, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+    }
+
+    .metric-cell__label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bone-400);
+    }
+
+    .metric-cell__value {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--brass-100);
+    }
+
+    .metric-cell__note {
+      font-size: 0.76rem;
+      color: var(--bone-300);
+    }
+
+    /* Active Oaths Ledger inside Preview */
+    .oath-ledger {
+      padding: 1rem 1.05rem;
+      background: linear-gradient(180deg, rgba(31, 22, 26, 0.72), rgba(14, 12, 16, 0.88));
+      border: 1px solid rgba(197, 155, 82, 0.26);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .oath-ledger__header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(197, 155, 82, 0.18);
+    }
+
+    .oath-ledger__heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass-300);
+    }
+
+    .oath-ledger__tier {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.55rem;
+      border: 1px solid rgba(197, 155, 82, 0.35);
+      color: var(--brass-100);
+      background: rgba(197, 155, 82, 0.1);
+    }
+
+    .oath-ledger__tier[data-elevated="true"] {
+      border-color: var(--crimson-400);
+      background: rgba(158, 31, 40, 0.32);
+      color: var(--bone-100);
+    }
+
+    .oath-chip-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .oath-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.32rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      background: rgba(158, 31, 40, 0.22);
+      border: 1px solid rgba(200, 43, 54, 0.55);
+      color: var(--bone-100);
+    }
+
+    .oath-chip__glyph {
+      color: var(--brass-300);
+    }
+
+    .oath-ledger__empty {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--bone-300);
+      font-style: italic;
+    }
+
+    .preview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.4rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      appearance: none;
+      min-height: 2.75rem;
+      padding: 0.6rem 1.25rem;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms ease;
+    }
+
+    .btn-primary {
+      color: var(--bone-100);
+      background: linear-gradient(180deg, var(--crimson-400) 0%, var(--crimson-700) 100%);
+      border: 1px solid var(--brass-300);
+      box-shadow: inset 0 1px 0 rgba(255, 232, 210, 0.25), 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #d83642 0%, var(--crimson-500) 100%);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      color: var(--brass-100);
+      background: rgba(23, 20, 26, 0.9);
+      border: 1px solid rgba(197, 155, 82, 0.45);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(44, 33, 14, 0.65);
+      border-color: var(--brass-300);
+    }
+
+    /* =========================================================================
+       BOTTOM KEYBIND / CONTROL FOOTER
+       ========================================================================= */
+    .bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(197, 155, 82, 0.2);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--bone-400);
+    }
+
+    .key-hints {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .key-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.14rem 0.42rem;
+      color: var(--brass-100);
+      background: rgba(31, 27, 34, 0.95);
+      border: 1px solid rgba(197, 155, 82, 0.42);
+      border-bottom-width: 2px;
+    }
+
+    /* =========================================================================
+       OATH MODIFIERS DIALOG / OVERLAY (Native <dialog> + Vaelis Subgrid)
+       ========================================================================= */
+    dialog.oath-dialog {
+      width: min(68rem, calc(100vw - 1.5rem));
+      max-width: 100%;
+      max-height: min(90dvh, 56rem);
+      margin: auto;
+      padding: 0;
+      color: var(--bone-100);
+      background: linear-gradient(170deg, #1b1720 0%, #100e13 100%);
+      border: 1px solid rgba(223, 192, 128, 0.55);
+      box-shadow:
+        0 0 0 1px rgba(158, 31, 40, 0.35),
+        0 30px 90px rgba(0, 0, 0, 0.88);
+      overflow: hidden;
+    }
+
+    dialog.oath-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog.oath-dialog::backdrop {
+      background:
+        radial-gradient(circle at 50% 40%, rgba(28, 12, 16, 0.74), rgba(6, 5, 7, 0.9));
+      backdrop-filter: blur(5px);
+    }
+
+    .oath-dialog__header {
+      padding: clamp(1rem, 2.5vw, 1.5rem) clamp(1rem, 2.5vw, 1.75rem);
+      border-bottom: 1px solid rgba(197, 155, 82, 0.28);
+      background:
+        linear-gradient(90deg, rgba(158, 31, 40, 0.2) 0%, rgba(23, 20, 26, 0.95) 60%);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .oath-dialog__kicker {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson-300);
+    }
+
+    .oath-dialog__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-100);
+    }
+
+    .oath-dialog__desc {
+      margin: 0.35rem 0 0;
+      font-size: 0.9rem;
+      color: var(--bone-300);
+      max-width: 60ch;
+    }
+
+    .dialog-close-btn {
+      appearance: none;
+      min-width: 2.5rem;
+      min-height: 2.5rem;
+      padding: 0.35rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--bone-200);
+      background: rgba(17, 15, 19, 0.9);
+      border: 1px solid rgba(197, 155, 82, 0.4);
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .dialog-close-btn:hover {
+      border-color: var(--crimson-400);
+      color: var(--bone-100);
+      background: rgba(94, 17, 23, 0.6);
+    }
+
+    .oath-dialog__body {
+      padding: clamp(1rem, 2.5vw, 1.65rem);
+      overflow-y: auto;
+      flex: 1 1 auto;
+    }
+
+    /* 3-Column Subgrid Oath Modifier Cards */
+    .oath-cards-grid {
+      --vl-gutter: 1rem;
+    }
+
+    .oath-card {
+      --vl-subgrid-gap: 0.65rem;
+      padding: 1.1rem;
+      background: linear-gradient(180deg, rgba(25, 22, 30, 0.95) 0%, rgba(14, 12, 17, 0.98) 100%);
+      border: 1px solid rgba(197, 155, 82, 0.28);
+      border-top: 3px solid rgba(197, 155, 82, 0.45);
+      transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+      align-content: start;
+    }
+
+    .oath-card[data-selected="true"] {
+      border-color: rgba(223, 192, 128, 0.72);
+      border-top-color: var(--crimson-400);
+      background:
+        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(158, 31, 40, 0.28) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(32, 23, 27, 0.98) 0%, rgba(16, 12, 15, 0.98) 100%);
+      box-shadow: inset 0 0 0 1px rgba(200, 43, 54, 0.38), 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .oath-card__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .oath-card__category {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass-400);
+      margin-bottom: 0.25rem;
+    }
+
+    .oath-card__name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--bone-100);
+    }
+
+    .oath-card__state {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.5rem;
+      border: 1px solid rgba(197, 155, 82, 0.32);
+      background: rgba(17, 15, 19, 0.85);
+      color: var(--bone-400);
+      white-space: nowrap;
+    }
+
+    .oath-card[data-selected="true"] .oath-card__state {
+      border-color: var(--crimson-300);
+      background: var(--crimson-500);
+      color: var(--bone-100);
+    }
+
+    .oath-card__lore {
+      margin: 0;
+      font-family: var(--font-editorial);
+      font-size: 1.02rem;
+      font-style: italic;
+      color: var(--bone-300);
+      line-height: 1.45;
+    }
+
+    .tradeoff-list {
+      list-style: none;
+      margin: 0;
+      padding: 0.75rem 0;
+      border-top: 1px solid rgba(197, 155, 82, 0.16);
+      border-bottom: 1px solid rgba(197, 155, 82, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .tradeoff-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.55rem;
+      align-items: baseline;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .tradeoff-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 0.12rem 0.4rem;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tradeoff-tag--burden {
+      color: #f4b2b7;
+      background: rgba(158, 31, 40, 0.32);
+      border-color: rgba(229, 91, 101, 0.45);
+    }
+
+    .tradeoff-tag--boon {
+      color: var(--brass-100);
+      background: rgba(158, 120, 56, 0.28);
+      border-color: rgba(223, 192, 128, 0.45);
+    }
+
+    .oath-toggle-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 2.7rem;
+      padding: 0.55rem 0.9rem;
+      margin-top: 0.25rem;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--brass-100);
+      background: rgba(23, 20, 26, 0.95);
+      border: 1px solid rgba(197, 155, 82, 0.45);
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    .oath-toggle-btn:hover {
+      border-color: var(--brass-300);
+      background: rgba(62, 47, 22, 0.7);
+    }
+
+    .oath-toggle-btn[aria-pressed="true"] {
+      color: var(--bone-100);
+      background: linear-gradient(180deg, var(--crimson-400) 0%, var(--crimson-700) 100%);
+      border-color: var(--brass-300);
+    }
+
+    .oath-dialog__footer {
+      padding: 0.95rem clamp(1rem, 2.5vw, 1.75rem);
+      border-top: 1px solid rgba(197, 155, 82, 0.28);
+      background: rgba(12, 10, 14, 0.96);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1.25rem;
+    }
+
+    .oath-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--bone-200);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .oath-summary strong {
+      color: var(--brass-100);
+      font-weight: 600;
+    }
+
+    .oath-dialog__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* =========================================================================
+       RESPONSIVE TUNING & ACCESSIBILITY
+       ========================================================================= */
+    @media (max-width: 64rem) {
+      .clockwork-ring--outer {
+        right: -30%;
+        opacity: 0.42;
+      }
+      .clockwork-ring--inner {
+        right: -20%;
+        opacity: 0.35;
+      }
+    }
+
+    @media (max-width: 48rem) {
+      .atelier-frame {
+        inset: 0.4rem;
+      }
+      .command-btn:hover,
+      .command-btn[aria-current="true"] {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 24rem) {
+      .preview-metrics {
+        --vl-grid-min-item-size: 7.5rem;
+      }
+      .command-btn {
+        padding: 0.7rem 0.8rem;
+        gap: 0.5rem;
+      }
+      .command-btn__meta {
+        font-size: 0.65rem;
+      }
+      .oath-dialog__actions {
+        width: 100%;
+      }
+      .oath-dialog__actions > button {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .clockwork-ring--outer,
+      .clockwork-ring--inner {
+        animation: none;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Layered CSS-only gothic-clockwork atmosphere -->
+  <div class="atelier-backdrop" aria-hidden="true">
+    <div class="clockwork-ring clockwork-ring--outer"></div>
+    <div class="clockwork-ring clockwork-ring--inner"></div>
+  </div>
+  <div class="atelier-frame" aria-hidden="true"></div>
+
+  <div class="vl-container game-shell" container-type="wide">
+    <!-- Top Atmospheric Status Chrome -->
+    <header class="top-bar">
+      <div class="edition-mark">
+        <span class="edition-mark__pip" aria-hidden="true"></span>
+        <span>Choir Edition · Build 1.4.2</span>
+      </div>
+      <div class="top-bar__controls">
+        <button
+          type="button"
+          class="oath-pill-btn"
+          id="header-oath-btn"
+          data-active="false"
+          aria-haspopup="dialog"
+          aria-controls="oath-dialog"
+        >
+          <span>Sworn Oaths</span>
+          <span class="oath-pill-btn__count" id="header-oath-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Composition Stage (Vaelis Container Query + 12-Track Grid) -->
+    <main class="vl-composition" vl-collapse="md">
+      <div class="vl-grid main-stage">
+        <!-- Left Column: Expressive Title Lockup + 5 Interactive Commands -->
+        <section class="command-column" vl-col-span="5" aria-labelledby="game-title">
+          <div class="title-lockup">
+            <p class="title-overline">Act IV · The Belfry of Ash</p>
+            <h1 class="game-title" id="game-title">Sable &amp; Brass</h1>
+            <p class="game-subtitle">The Clockwork Choir</p>
+            <div class="title-rule" aria-hidden="true">
+              <span class="title-rule__diamond"></span>
+              <span class="title-rule__line"></span>
+            </div>
+          </div>
+
+          <nav aria-label="Main game commands">
+            <ul class="command-nav__list" id="command-list">
+              <li>
+                <button
+                  type="button"
+                  class="command-btn"
+                  data-command="continue"
+                  aria-current="true"
+                >
+                  <span class="command-btn__main">
+                    <span class="command-btn__num">I</span>
+                    <span class="command-btn__label">Continue Expedition</span>
+                  </span>
+                  <span class="command-btn__meta">
+                    <span>Slot 01</span>
+                    <span class="command-btn__chevron" aria-hidden="true">›</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="command-btn"
+                  data-command="new-choir"
+                  aria-current="false"
+                >
+                  <span class="command-btn__main">
+                    <span class="command-btn__num">II</span>
+                    <span class="command-btn__label">New Choir</span>
+                  </span>
+                  <span class="command-btn__meta">
+                    <span>3 Vessels</span>
+                    <span class="command-btn__chevron" aria-hidden="true">›</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="command-btn"
+                  id="cmd-oath-modifiers"
+                  data-command="oath-modifiers"
+                  aria-current="false"
+                  aria-haspopup="dialog"
+                  aria-controls="oath-dialog"
+                >
+                  <span class="command-btn__main">
+                    <span class="command-btn__num">III</span>
+                    <span class="command-btn__label">Oath Modifiers</span>
+                  </span>
+                  <span class="command-btn__meta">
+                    <span class="command-btn__badge" id="menu-oath-badge" data-sworn="false">0 Sworn</span>
+                    <span class="command-btn__chevron" aria-hidden="true">›</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="command-btn"
+                  data-command="archives"
+                  aria-current="false"
+                >
+                  <span class="command-btn__main">
+                    <span class="command-btn__num">IV</span>
+                    <span class="command-btn__label">Archives</span>
+                  </span>
+                  <span class="command-btn__meta">
+                    <span>71%</span>
+                    <span class="command-btn__chevron" aria-hidden="true">›</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="command-btn"
+                  data-command="settings"
+                  aria-current="false"
+                >
+                  <span class="command-btn__main">
+                    <span class="command-btn__num">V</span>
+                    <span class="command-btn__label">Settings</span>
+                  </span>
+                  <span class="command-btn__meta">
+                    <span>System</span>
+                    <span class="command-btn__chevron" aria-hidden="true">›</span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Live feedback strip for command activations and state changes -->
+          <div class="action-chronicle" role="status" aria-live="polite" id="chronicle-status">
+            <span class="action-chronicle__dot" aria-hidden="true"></span>
+            <span id="chronicle-text">Belltower Nave save ready. Select a command or swear Oath Modifiers.</span>
+          </div>
+        </section>
+
+        <!-- Right Column: Live Contextual Preview Panel -->
+        <aside class="preview-panel" vl-col-span="7" aria-labelledby="preview-heading">
+          <div class="preview-banner">
+            <div>
+              <p class="preview-banner__kicker" id="preview-kicker">Save Slot 01 · Active Pilgrimage</p>
+              <h2 class="preview-banner__title" id="preview-heading">The Gilded Ossuary — Belltower Nave</h2>
+              <p class="preview-banner__subtitle" id="preview-subtitle">Cantor Vesper · Level 42 Brass-Bound Vessel</p>
+            </div>
+            <div class="preview-sigil" id="preview-sigil" aria-hidden="true">IV</div>
+          </div>
+
+          <div class="preview-body vl-flow">
+            <p class="preview-prose" id="preview-prose">
+              The pendulum above the Ossuary has stalled at the eleventh chime. Resume your ascent through the tarnished transept before the Choir’s bronze seraphs wind anew.
+            </p>
+
+            <!-- Intrinsic Vaelis Grid for contextual metrics -->
+            <div class="vl-grid preview-metrics" id="preview-metrics" aria-label="Contextual details">
+              <!-- Populated dynamically by script -->
+            </div>
+
+            <!-- Live Oath Modifiers Ledger (persisted state from dialog) -->
+            <section class="oath-ledger" aria-labelledby="oath-ledger-heading">
+              <div class="oath-ledger__header">
+                <h3 class="oath-ledger__heading" id="oath-ledger-heading">Sworn Oath Modifiers</h3>
+                <span class="oath-ledger__tier" id="preview-oath-tier" data-elevated="false">Pilgrim · +0% Yield</span>
+              </div>
+              <div id="preview-oath-list">
+                <p class="oath-ledger__empty">No oaths sworn. The Belltower tolls at standard cadence.</p>
+              </div>
+            </section>
+
+            <div class="preview-actions">
+              <button type="button" class="btn-primary" id="preview-primary-action">
+                Resume Expedition
+              </button>
+              <button type="button" class="btn-secondary" id="preview-oath-action" aria-haspopup="dialog" aria-controls="oath-dialog">
+                Configure Oaths
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer Key Hints -->
+    <footer class="bottom-bar">
+      <div class="key-hints" aria-label="Keyboard controls">
+        <span class="key-hint"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span class="key-hint"><kbd>Enter</kbd> Activate</span>
+        <span class="key-hint"><kbd>O</kbd> Oath Modifiers</span>
+        <span class="key-hint"><kbd>Esc</kbd> Close Overlay</span>
+      </div>
+      <span>Sable &amp; Brass · Original Interactive Prototype</span>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       OATH MODIFIERS DIALOG / OVERLAY
+       ========================================================================= -->
+  <dialog class="oath-dialog" id="oath-dialog" aria-labelledby="oath-dialog-title" aria-describedby="oath-dialog-desc">
+    <div class="oath-dialog__header">
+      <div>
+        <p class="oath-dialog__kicker">Run Modifiers · Brass Covenant</p>
+        <h2 class="oath-dialog__title" id="oath-dialog-title">Oath Modifiers</h2>
+        <p class="oath-dialog__desc" id="oath-dialog-desc">
+          Swear up to three run oaths to alter the Choir’s mechanics. Every burden carries a commensurate mechanical boon and persists to your expedition.
+        </p>
+      </div>
+      <button type="button" class="dialog-close-btn" id="oath-close-x" aria-label="Close Oath Modifiers dialog">
+        <span aria-hidden="true">✕</span>
+        <span>Esc</span>
+      </button>
+    </div>
+
+    <div class="oath-dialog__body">
+      <!-- Vaelis Container Query + 3-Column Subgrid Cards -->
+      <div class="vl-composition" vl-collapse="md">
+        <div class="vl-grid oath-cards-grid" vl-cols="3">
+          <!-- Modifier 1: Gilded Rust -->
+          <article class="oath-card" vl-subgrid="rows" vl-row-span="4" data-oath-card="gilded-rust" data-selected="false">
+            <div class="oath-card__top">
+              <div>
+                <span class="oath-card__category">Oath I · Fragility</span>
+                <h3 class="oath-card__name">Gilded Rust</h3>
+              </div>
+              <span class="oath-card__state" data-state-label>Dormant</span>
+            </div>
+
+            <p class="oath-card__lore">
+              Corroded plating flakes from your vessel, thinning every ward while exposing veins of gilded scrap inside fallen automatons.
+            </p>
+
+            <ul class="tradeoff-list" aria-label="Gilded Rust mechanical trade-offs">
+              <li class="tradeoff-item">
+                <span class="tradeoff-tag tradeoff-tag--burden">−35%</span>
+                <span>Armor integrity &amp; flask healing potency</span>
+              </li>
+              <li class="tradeoff-item">
+                <span class="tradeoff-tag tradeoff-tag--boon">+60%</span>
+                <span>Brass shard yield &amp; rare relic drops</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              class="oath-toggle-btn"
+              data-oath-toggle="gilded-rust"
+              aria-pressed="false"
+            >
+              Swear Gilded Rust
+            </button>
+          </article>
+
+          <!-- Modifier 2: Silent Pendulum -->
+          <article class="oath-card" vl-subgrid="rows" vl-row-span="4" data-oath-card="silent-pendulum" data-selected="false">
+            <div class="oath-card__top">
+              <div>
+                <span class="oath-card__category">Oath II · Precision</span>
+                <h3 class="oath-card__name">Silent Pendulum</h3>
+              </div>
+              <span class="oath-card__state" data-state-label>Dormant</span>
+            </div>
+
+            <p class="oath-card__lore">
+              The belltower’s warning chimes fall mute. Parries must be read purely from steel and posture, rewarding ruthless counter-strikes.
+            </p>
+
+            <ul class="tradeoff-list" aria-label="Silent Pendulum mechanical trade-offs">
+              <li class="tradeoff-item">
+                <span class="tradeoff-tag tradeoff-tag--burden">−100%</span>
+                <span>Enemy parry flash &amp; audio telegraph cues</span>
+              </li>
+              <li class="tradeoff-item">
+                <span class="tradeoff-tag tradeoff-tag--boon">+45%</span>
+                <span>Riposte critical damage &amp; +25% Resonance</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              class="oath-toggle-btn"
+              data-oath-toggle="silent-pendulum"
+              aria-pressed="false"
+            >
+              Swear Silent Pendulum
+            </button>
+          </article>
+
+          <!-- Modifier 3: Shattered Escapement -->
+          <article class="oath-card" vl-subgrid="rows" vl-row-span="4" data-oath-card="shattered-escapement" data-selected="false">
+            <div class="oath-card__top">
+              <div>
+                <span class="oath-card__category">Oath III · Tempo</span>
+                <h3 class="oath-card__name">Shattered Escapement</h3>
+              </div>
+              <span class="oath-card__state" data-state-label>Dormant</span>
+            </div>
+
+            <p class="oath-card__lore">
+              A cracked escapement wheel unchains the tempo of battle—foes strike relentlessly, yet your own clockwork limbs draw less breath.
+            </p>
+
+            <ul class="tradeoff-list" aria-label="Shattered Escapement mechanical trade-offs">
+              <li class="tradeoff-item">
+                <span class="tradeoff-tag tradeoff-tag--burden">+30%</span>
+                <span>Enemy attack speed &amp; aggressive cadence</span>
+              </li>
+              <li class="tradeoff-item">
+                <span class="tradeoff-tag tradeoff-tag--boon">−25%</span>
+                <span>Stamina cost &amp; +50% Overclock gauge gain</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              class="oath-toggle-btn"
+              data-oath-toggle="shattered-escapement"
+              aria-pressed="false"
+            >
+              Swear Shattered Escapement
+            </button>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="oath-dialog__footer">
+      <div class="oath-summary" id="dialog-oath-summary" aria-live="polite">
+        <span>Active Oaths: <strong id="dialog-oath-count">0 / 3</strong></span>
+        <span>Covenant Tier: <strong id="dialog-oath-tier">Pilgrim</strong></span>
+        <span>Brass Yield: <strong id="dialog-oath-yield">+0%</strong></span>
+      </div>
+      <div class="oath-dialog__actions">
+        <button type="button" class="btn-secondary" id="oath-clear-btn">Clear All</button>
+        <button type="button" class="btn-primary" id="oath-confirm-btn">Seal &amp; Return</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "sable-brass-sworn-oaths-v1";
+
+      const OATHS = {
+        "gilded-rust": {
+          id: "gilded-rust",
+          name: "Gilded Rust",
+          shortSummary: "−35% Armor/Healing · +60% Brass Yield",
+          yieldBonus: 60
+        },
+        "silent-pendulum": {
+          id: "silent-pendulum",
+          name: "Silent Pendulum",
+          shortSummary: "No Parry Cues · +45% Riposte & +25% Resonance",
+          yieldBonus: 25
+        },
+        "shattered-escapement": {
+          id: "shattered-escapement",
+          name: "Shattered Escapement",
+          shortSummary: "+30% Enemy Speed · −25% Stamina & +50% Overclock",
+          yieldBonus: 35
+        }
+      };
+
+      const COMMAND_DATA = {
+        continue: {
+          kicker: "Save Slot 01 · Active Pilgrimage",
+          title: "The Gilded Ossuary — Belltower Nave",
+          subtitle: "Cantor Vesper · Level 42 Brass-Bound Vessel",
+          sigil: "IV",
+          prose:
+            "The pendulum above the Ossuary has stalled at the eleventh chime. Resume your ascent through the tarnished transept before the Choir’s bronze seraphs wind anew.",
+          primaryLabel: "Resume Expedition",
+          metrics: [
+            { label: "Playtime", value: "38h 14m", note: "Last saved 2h ago" },
+            { label: "Crimson Cinders", value: "14,820", note: "Next tuning: 16,400" },
+            { label: "Choir Silenced", value: "7 / 11", note: "Act IV · High Nave" },
+            { label: "Vessel Loadout", value: "Halberd + Bell", note: "Medium Roll · 64%" }
+          ],
+          onActivate: (swornCount) =>
+            `Loading Slot 01 (Belltower Nave) with ${swornCount} sworn oath${swornCount === 1 ? "" : "s"} active.`
+        },
+        "new-choir": {
+          kicker: "Fresh Pilgrimage · Select Starting Vessel",
+          title: "Begin a New Choir",
+          subtitle: "Three Brass-Forged Archetypes Available",
+          sigil: "II",
+          prose:
+            "Enter the Soot Catacombs at the First Chime with an untempered frame. Choose between the Iron Cantor, Ash Bellringer, or Brass Surgeon—any sworn Oath Modifiers apply immediately.",
+          primaryLabel: "Create New Vessel",
+          metrics: [
+            { label: "Iron Cantor", value: "STR 15 · VIT 14", note: "Weighted Censer Mace" },
+            { label: "Ash Bellringer", value: "RES 16 · DEX 13", note: "Tuning Fork Rapier" },
+            { label: "Brass Surgeon", value: "DEX 15 · TEC 15", note: "Paired Escapement Blades" },
+            { label: "Empty Slots", value: "2 / 3 Open", note: "Slot 01 preserved" }
+          ],
+          onActivate: (swornCount) =>
+            `New Choir vessel chamber prepared (${swornCount} sworn oath${swornCount === 1 ? "" : "s"} queued).`
+        },
+        "oath-modifiers": {
+          kicker: "Run Modifiers · Brass Covenant",
+          title: "Oath Modifiers Ledger",
+          subtitle: "Three Mechanical Trade-Offs · Persist Across Runs",
+          sigil: "III",
+          prose:
+            "Bind your expedition to the Choir’s harsher laws. Combine Gilded Rust, Silent Pendulum, and Shattered Escapement to heighten combat lethality in exchange for accelerated brass yield and overclock mastery.",
+          primaryLabel: "Open Oath Ledger",
+          metrics: [
+            { label: "Gilded Rust", value: "−35% / +60%", note: "Fragility vs. Brass Yield" },
+            { label: "Silent Pendulum", value: "No Cues / +45%", note: "Pure Parry vs. Riposte" },
+            { label: "Shattered Escapement", value: "+30% / −25%", note: "Foe Speed vs. Stamina" },
+            { label: "Covenant Limit", value: "Up to 3", note: "Toggle any combination" }
+          ],
+          onActivate: null // Opens dialog directly
+        },
+        archives: {
+          kicker: "Codex & Automaton Schematics",
+          title: "The Belfry Archives",
+          subtitle: "71% Restored · 59 Entries Indexed",
+          sigil: "IV",
+          prose:
+            "Review recovered liturgy plates, clockwork bestiary blueprints, and brass-etched boss melodies. New entries unlock as you silence the Choir’s remaining conductors.",
+          primaryLabel: "Inspect Archives",
+          metrics: [
+            { label: "Lore Folios", value: "34 / 48", note: "Act IV notes partial" },
+            { label: "Automaton Plates", value: "19 / 24", note: "Seraph blueprints added" },
+            { label: "Choir Scores", value: "6 / 9", note: "Audio playback ready" },
+            { label: "Relic Catalogue", value: "28 / 40", note: "4 gilded variants" }
+          ],
+          onActivate: () => "Archives index ready: 34 Lore Folios, 19 Automaton Plates, 6 Choir Scores."
+        },
+        settings: {
+          kicker: "Audio, Display & Accessibility",
+          title: "Clockwork Calibration",
+          subtitle: "Keyboard, Visual Contrast & Motion Profiles",
+          sigil: "V",
+          prose:
+            "Tune choral reverb, clockwork foley clarity, high-contrast parry indicators, and reduced-motion framing. All UI typography scales cleanly with system font preferences.",
+          primaryLabel: "Open Calibration",
+          metrics: [
+            { label: "Choir Audio", value: "85% Master", note: "Spatial bell mix on" },
+            { label: "Display Mode", value: "HDR Brass", note: "60 FPS locked" },
+            { label: "Motion Profile", value: "System Pref", note: "Respects reduced motion" },
+            { label: "Input Profile", value: "Keyboard / Mouse", note: "Full focus navigation" }
+          ],
+          onActivate: () => "Calibration profile active: 85% Master Audio, HDR Brass, System Motion."
+        }
+      };
+
+      // State
+      let activeCommand = "continue";
+      let swornOaths = loadSwornOaths();
+      let lastDialogTrigger = null;
+
+      // DOM References
+      const commandButtons = Array.from(document.querySelectorAll(".command-btn"));
+      const headerOathBtn = document.getElementById("header-oath-btn");
+      const headerOathCount = document.getElementById("header-oath-count");
+      const menuOathBadge = document.getElementById("menu-oath-badge");
+      const chronicleText = document.getElementById("chronicle-text");
+
+      const previewKicker = document.getElementById("preview-kicker");
+      const previewHeading = document.getElementById("preview-heading");
+      const previewSubtitle = document.getElementById("preview-subtitle");
+      const previewSigil = document.getElementById("preview-sigil");
+      const previewProse = document.getElementById("preview-prose");
+      const previewMetrics = document.getElementById("preview-metrics");
+      const previewOathTier = document.getElementById("preview-oath-tier");
+      const previewOathList = document.getElementById("preview-oath-list");
+      const previewPrimaryAction = document.getElementById("preview-primary-action");
+      const previewOathAction = document.getElementById("preview-oath-action");
+
+      const oathDialog = document.getElementById("oath-dialog");
+      const oathCloseX = document.getElementById("oath-close-x");
+      const oathClearBtn = document.getElementById("oath-clear-btn");
+      const oathConfirmBtn = document.getElementById("oath-confirm-btn");
+      const dialogOathCount = document.getElementById("dialog-oath-count");
+      const dialogOathTier = document.getElementById("dialog-oath-tier");
+      const dialogOathYield = document.getElementById("dialog-oath-yield");
+      const oathToggleButtons = Array.from(document.querySelectorAll("[data-oath-toggle]"));
+
+      function loadSwornOaths() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return new Set();
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return new Set();
+          return new Set(parsed.filter((id) => Boolean(OATHS[id])));
+        } catch {
+          return new Set();
+        }
+      }
+
+      function saveSwornOaths() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(swornOaths)));
+        } catch {
+          // Storage may be unavailable in restricted contexts; in-memory state still persists.
+        }
+      }
+
+      function getCovenantStats() {
+        const list = Array.from(swornOaths).map((id) => OATHS[id]);
+        const count = list.length;
+        const totalYield = list.reduce((sum, item) => sum + item.yieldBonus, 0);
+        const tiers = ["Pilgrim", "Penitent", "Heretic", "Clockwork Martyr"];
+        return {
+          list,
+          count,
+          totalYield,
+          tier: tiers[Math.min(count, tiers.length - 1)]
+        };
+      }
+
+      function announce(message) {
+        chronicleText.textContent = message;
+      }
+
+      function renderOathState() {
+        const { list, count, totalYield, tier } = getCovenantStats();
+
+        // Update header pill
+        headerOathCount.textContent = String(count);
+        headerOathBtn.dataset.active = count > 0 ? "true" : "false";
+        headerOathBtn.setAttribute(
+          "aria-label",
+          `Sworn Oaths: ${count} active (${tier}, +${totalYield}% brass yield). Open Oath Modifiers.`
+        );
+
+        // Update Oath Modifiers command badge
+        menuOathBadge.textContent = count > 0 ? `${count} Sworn` : "0 Sworn";
+        menuOathBadge.dataset.sworn = count > 0 ? "true" : "false";
+
+        // Update Preview Oath Ledger
+        previewOathTier.textContent = `${tier} · +${totalYield}% Yield`;
+        previewOathTier.dataset.elevated = count > 0 ? "true" : "false";
+
+        if (count === 0) {
+          previewOathList.innerHTML =
+            '<p class="oath-ledger__empty">No oaths sworn. The Belltower tolls at standard cadence.</p>';
+        } else {
+          const ul = document.createElement("ul");
+          ul.className = "oath-chip-list";
+          list.forEach((oath) => {
+            const li = document.createElement("li");
+            li.className = "oath-chip";
+            li.innerHTML = `<span class="oath-chip__glyph" aria-hidden="true">✦</span><span><strong>${oath.name}</strong> · ${oath.shortSummary}</span>`;
+            ul.appendChild(li);
+          });
+          previewOathList.replaceChildren(ul);
+        }
+
+        // Update Dialog cards and summary
+        oathToggleButtons.forEach((btn) => {
+          const id = btn.dataset.oathToggle;
+          const isSelected = swornOaths.has(id);
+          const card = btn.closest("[data-oath-card]");
+          const stateLabel = card.querySelector("[data-state-label]");
+
+          btn.setAttribute("aria-pressed", String(isSelected));
+          btn.textContent = isSelected ? `✓ Sworn — Release ${OATHS[id].name}` : `Swear ${OATHS[id].name}`;
+          card.dataset.selected = String(isSelected);
+          stateLabel.textContent = isSelected ? "Sworn" : "Dormant";
+        });
+
+        dialogOathCount.textContent = `${count} / 3`;
+        dialogOathTier.textContent = tier;
+        dialogOathYield.textContent = `+${totalYield}%`;
+        oathClearBtn.disabled = count === 0;
+      }
+
+      function selectCommand(commandId) {
+        if (!COMMAND_DATA[commandId]) return;
+        activeCommand = commandId;
+        const data = COMMAND_DATA[commandId];
+
+        commandButtons.forEach((btn) => {
+          btn.setAttribute("aria-current", btn.dataset.command === commandId ? "true" : "false");
+        });
+
+        previewKicker.textContent = data.kicker;
+        previewHeading.textContent = data.title;
+        previewSubtitle.textContent = data.subtitle;
+        previewSigil.textContent = data.sigil;
+        previewProse.textContent = data.prose;
+        previewPrimaryAction.textContent = data.primaryLabel;
+
+        // Render metrics
+        const fragment = document.createDocumentFragment();
+        data.metrics.forEach((m) => {
+          const cell = document.createElement("div");
+          cell.className = "metric-cell";
+          cell.innerHTML = `
+            <span class="metric-cell__label">${m.label}</span>
+            <span class="metric-cell__value">${m.value}</span>
+            <span class="metric-cell__note">${m.note}</span>
+          `;
+          fragment.appendChild(cell);
+        });
+        previewMetrics.replaceChildren(fragment);
+      }
+
+      function activateCommand(commandId, triggerEl) {
+        selectCommand(commandId);
+        if (commandId === "oath-modifiers") {
+          openOathDialog(triggerEl);
+          return;
+        }
+        const data = COMMAND_DATA[commandId];
+        if (data && typeof data.onActivate === "function") {
+          announce(data.onActivate(swornOaths.size));
+        }
+      }
+
+      function openOathDialog(triggerEl) {
+        lastDialogTrigger = triggerEl || document.activeElement;
+        renderOathState();
+        if (typeof oathDialog.showModal === "function") {
+          if (!oathDialog.open) {
+            oathDialog.showModal();
+          }
+        } else {
+          oathDialog.setAttribute("open", "");
+        }
+        // Focus the first oath toggle for immediate keyboard control
+        const firstToggle = oathToggleButtons[0];
+        if (firstToggle) firstToggle.focus();
+      }
+
+      function closeOathDialog(announceUpdate = true) {
+        if (oathDialog.open) {
+          if (typeof oathDialog.close === "function") {
+            oathDialog.close();
+          } else {
+            oathDialog.removeAttribute("open");
+          }
+        }
+        saveSwornOaths();
+        renderOathState();
+        if (announceUpdate) {
+          const { count, tier, totalYield } = getCovenantStats();
+          announce(
+            count > 0
+              ? `Covenant sealed: ${count} oath${count === 1 ? "" : "s"} active (${tier}, +${totalYield}% brass yield).`
+              : "Covenant cleared: no Oath Modifiers active."
+          );
+        }
+        if (lastDialogTrigger && typeof lastDialogTrigger.focus === "function") {
+          lastDialogTrigger.focus();
+        }
+      }
+
+      // Command button interactions (hover, focus, click, arrow-key navigation)
+      commandButtons.forEach((btn, idx) => {
+        const cmdId = btn.dataset.command;
+
+        btn.addEventListener("mouseenter", () => selectCommand(cmdId));
+        btn.addEventListener("focus", () => selectCommand(cmdId));
+        btn.addEventListener("click", () => activateCommand(cmdId, btn));
+
+        btn.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            const next = commandButtons[(idx + 1) % commandButtons.length];
+            next.focus();
+          } else if (event.key === "ArrowUp") {
+            event.preventDefault();
+            const prev = commandButtons[(idx - 1 + commandButtons.length) % commandButtons.length];
+            prev.focus();
+          } else if (event.key === "Home") {
+            event.preventDefault();
+            commandButtons[0].focus();
+          } else if (event.key === "End") {
+            event.preventDefault();
+            commandButtons[commandButtons.length - 1].focus();
+          }
+        });
+      });
+
+      // Preview & Header buttons
+      previewPrimaryAction.addEventListener("click", () => {
+        activateCommand(activeCommand, previewPrimaryAction);
+      });
+
+      previewOathAction.addEventListener("click", () => {
+        openOathDialog(previewOathAction);
+      });
+
+      headerOathBtn.addEventListener("click", () => {
+        openOathDialog(headerOathBtn);
+      });
+
+      // Dialog oath toggles
+      oathToggleButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.oathToggle;
+          if (swornOaths.has(id)) {
+            swornOaths.delete(id);
+          } else {
+            swornOaths.add(id);
+          }
+          saveSwornOaths();
+          renderOathState();
+        });
+      });
+
+      oathClearBtn.addEventListener("click", () => {
+        swornOaths.clear();
+        saveSwornOaths();
+        renderOathState();
+      });
+
+      oathConfirmBtn.addEventListener("click", () => closeOathDialog(true));
+      oathCloseX.addEventListener("click", () => closeOathDialog(true));
+
+      // Backdrop click closes dialog cleanly
+      oathDialog.addEventListener("click", (event) => {
+        if (event.target === oathDialog) {
+          closeOathDialog(true);
+        }
+      });
+
+      // Native Escape cancellation restores focus & persists state
+      oathDialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        closeOathDialog(true);
+      });
+
+      // Global shortcut 'O' to open Oath Modifiers when dialog is closed
+      document.addEventListener("keydown", (event) => {
+        if (
+          !oathDialog.open &&
+          (event.key === "o" || event.key === "O") &&
+          !event.ctrlKey &&
+          !event.metaKey &&
+          !event.altKey
+        ) {
+          event.preventDefault();
+          openOathDialog(document.activeElement || document.getElementById("cmd-oath-modifiers"));
+        }
+      });
+
+      // Initial render
+      selectCommand("continue");
+      renderOathState();
+    })();
+  </script>
+</body>
+</html>

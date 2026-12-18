@@ -1,0 +1,25 @@
+window.D4_RELIQUARY_DATA = {
+  character: {
+    name: 'Lyra Vance',
+    title: 'Astral Archivist — Seventh Observatory',
+    level: 14,
+    maxWeight: 28.0,
+    baseStats: { arcana: 32, ward: 24, resonance: 18 },
+    initialEquipped: { weapon: 'w1', circlet: 'c1', mantle: 'm1', seal: 's1' },
+  },
+  slots: ['weapon', 'circlet', 'mantle', 'seal'],
+  items: [
+    { id: 'w1', name: 'Meridian Staff', slot: 'weapon', rarity: 'Rare', code: 'MS', grad: 'linear-gradient(135deg,#25486b,#101d2e)', arcana: 18, ward: 4, resonance: 12, weight: 5.5, desc: 'Brass-bound cedar staff calibrated to twilight alignments.' },
+    { id: 'w2', name: 'Umbral Eclipse Scepter', slot: 'weapon', rarity: 'Relic', code: 'UE', grad: 'linear-gradient(135deg,#4c295c,#171022)', arcana: 26, ward: 2, resonance: 17, weight: 6.5, desc: 'Obsidian rod that amplifies arcane reach at the cost of ward.' },
+    { id: 'w3', name: 'Astrolabe Rod', slot: 'weapon', rarity: 'Uncommon', code: 'AR', grad: 'linear-gradient(135deg,#4f4222,#1a160c)', arcana: 14, ward: 9, resonance: 10, weight: 4.5, desc: 'Rotating brass rings steady defensive channeling.' },
+    { id: 'c1', name: 'Waxing Moonstone Circlet', slot: 'circlet', rarity: 'Rare', code: 'WM', grad: 'linear-gradient(135deg,#2c5766,#112029)', arcana: 11, ward: 8, resonance: 14, weight: 2.0, desc: 'Pale silver band set with a tidal crescent prism.' },
+    { id: 'c2', name: 'Crown of Quiet Ash', slot: 'circlet', rarity: 'Relic', code: 'CA', grad: 'linear-gradient(135deg,#5e3a28,#1f130d)', arcana: 16, ward: 5, resonance: 19, weight: 2.5, desc: 'Forged from kiln-glass salvaged in the Sunken Choir.' },
+    { id: 'c3', name: 'Brass Surveyor Diadem', slot: 'circlet', rarity: 'Common', code: 'BS', grad: 'linear-gradient(135deg,#444a57,#191c22)', arcana: 7, ward: 11, resonance: 6, weight: 1.5, desc: 'Practical observatory visor with etched range ticks.' },
+    { id: 'm1', name: 'Starweaver Cloak', slot: 'mantle', rarity: 'Rare', code: 'SC', grad: 'linear-gradient(135deg,#1f365c,#0d1524)', arcana: 9, ward: 16, resonance: 11, weight: 4.5, desc: 'Indigo wool threaded with fine cerulean ward-wire.' },
+    { id: 'm2', name: 'Aegis of the Vault', slot: 'mantle', rarity: 'Relic', code: 'AV', grad: 'linear-gradient(135deg,#2a4f44,#101e1a)', arcana: 5, ward: 24, resonance: 8, weight: 7.0, desc: 'Heavy gilded mantle built to withstand relic surges.' },
+    { id: 'm3', name: 'Pilgrim Ash-Shawl', slot: 'mantle', rarity: 'Uncommon', code: 'PA', grad: 'linear-gradient(135deg,#4a3b34,#1c1613)', arcana: 12, ward: 10, resonance: 13, weight: 3.0, desc: 'Lightweight woven cloak favored by wandering scribes.' },
+    { id: 's1', name: 'Solstice Signet', slot: 'seal', rarity: 'Uncommon', code: 'SS', grad: 'linear-gradient(135deg,#664f21,#211a0b)', arcana: 6, ward: 6, resonance: 9, weight: 0.5, desc: 'Warm bronze seal tuned to seasonal ley currents.' },
+    { id: 's2', name: 'Nadir Prism Seal', slot: 'seal', rarity: 'Relic', code: 'NP', grad: 'linear-gradient(135deg,#303a70,#12162e)', arcana: 13, ward: 3, resonance: 16, weight: 1.0, desc: 'Deep indigo crystal that sharpens harmonic resonance.' },
+    { id: 's3', name: 'Iron Ledger Stamp', slot: 'seal', rarity: 'Common', code: 'IL', grad: 'linear-gradient(135deg,#454c54,#181b1f)', arcana: 3, ward: 10, resonance: 4, weight: 1.0, desc: 'Sturdy archival signet offering dependable ward.' },
+  ],
+};

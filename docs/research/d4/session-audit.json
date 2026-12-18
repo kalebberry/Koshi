@@ -1,0 +1,1173 @@
+[
+  {
+    "anonId": "D4-05",
+    "task": "task-01",
+    "taskName": "Fantasy Equipment Interface",
+    "cond": "d3b",
+    "order": 1,
+    "convId": "abd8b20a-e7ec-47d5-a8f8-d820896ede94",
+    "outputRel": "docs/research/d4/outputs/task-01/d3b/index.html",
+    "skillFilesRead": [
+      "SKILL.md",
+      "references/api-contracts.md",
+      "references/architectural-laws.md",
+      "game-ui/index.md",
+      "game-ui/interaction.md",
+      "game-ui/patterns.md",
+      "principles/anti-patterns.md"
+    ],
+    "skillFileCount": 7,
+    "skillWordsRead": 4734,
+    "skillBytesRead": 37268,
+    "estSkillTokensRead": 9317,
+    "loadedGameUi": true,
+    "loadedEditorial": false,
+    "isolationLeaks": [],
+    "durationSec": 204,
+    "htmlBytes": 52017,
+    "htmlLines": 1653,
+    "usesVaelisContainer": true,
+    "usesVaelisGrid": true,
+    "usesVaelisComposition": true,
+    "usesVaelisSubgrid": false,
+    "usesNativeGridTemplate": true,
+    "usesMediaQueries": 6,
+    "usesContainerQueries": 0,
+    "validator": {
+      "filesScanned": 1,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0
+    },
+    "browserVerification": {
+      "maxOverflowPx": 0,
+      "zeroOverflowAll5": true,
+      "vaelisLoadedAll5": true,
+      "consoleOrPageErrors": [],
+      "viewports": {
+        "320": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "390": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "768": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1024": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1440": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        }
+      },
+      "taskSpecific": {}
+    },
+    "model": "gemini-4-neon-medium",
+    "plannerTurns": 9,
+    "toolCounts": {
+      "read_file": 9,
+      "write_file": 1,
+      "run_command": 3,
+      "send_message": 1
+    },
+    "totalToolCalls": 14,
+    "measuredTokens": {
+      "input": 54375,
+      "cacheRead": 215607,
+      "output": 26431,
+      "totalContextProcessed": 269982,
+      "totalBilledNew": 80806
+    }
+  },
+  {
+    "anonId": "D4-10",
+    "task": "task-02",
+    "taskName": "Expressive Game Menu",
+    "cond": "d2",
+    "order": 2,
+    "convId": "2bd9312f-773e-4db9-9aaa-2bc62ca4332a",
+    "outputRel": "docs/research/d4/outputs/task-02/d2/index.html",
+    "skillFilesRead": [
+      "SKILL.md",
+      "references/api-contracts.md",
+      "references/architectural-laws.md",
+      "game-ui/index.md",
+      "game-ui/interaction.md",
+      "game-ui/patterns.md",
+      "principles/anti-patterns.md"
+    ],
+    "skillFileCount": 7,
+    "skillWordsRead": 4276,
+    "skillBytesRead": 33507,
+    "estSkillTokensRead": 8377,
+    "loadedGameUi": true,
+    "loadedEditorial": false,
+    "isolationLeaks": [],
+    "durationSec": 209,
+    "htmlBytes": 58133,
+    "htmlLines": 1798,
+    "usesVaelisContainer": true,
+    "usesVaelisGrid": true,
+    "usesVaelisComposition": true,
+    "usesVaelisSubgrid": true,
+    "usesNativeGridTemplate": true,
+    "usesMediaQueries": 2,
+    "usesContainerQueries": 0,
+    "validator": {
+      "filesScanned": 1,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0
+    },
+    "browserVerification": {
+      "maxOverflowPx": 0,
+      "zeroOverflowAll5": true,
+      "vaelisLoadedAll5": true,
+      "consoleOrPageErrors": [],
+      "viewports": {
+        "320": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "390": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "768": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1024": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1440": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        }
+      },
+      "taskSpecific": {}
+    },
+    "model": "gemini-4-neon-medium",
+    "plannerTurns": 9,
+    "toolCounts": {
+      "read_file": 8,
+      "write_file": 1,
+      "run_command": 3,
+      "send_message": 1
+    },
+    "totalToolCalls": 13,
+    "measuredTokens": {
+      "input": 52943,
+      "cacheRead": 206304,
+      "output": 27376,
+      "totalContextProcessed": 259247,
+      "totalBilledNew": 80319
+    }
+  },
+  {
+    "anonId": "D4-03",
+    "task": "task-03",
+    "taskName": "Dense Application Workspace",
+    "cond": "d3b",
+    "order": 3,
+    "convId": "f041d714-1d77-437b-a879-ce6c446ed65b",
+    "outputRel": "docs/research/d4/outputs/task-03/d3b/index.html",
+    "skillFilesRead": [
+      "SKILL.md",
+      "references/api-contracts.md",
+      "references/architectural-laws.md",
+      "workflows/compose-and-refine.md",
+      "principles/anti-patterns.md",
+      "game-ui/interaction.md"
+    ],
+    "skillFileCount": 6,
+    "skillWordsRead": 4548,
+    "skillBytesRead": 36134,
+    "estSkillTokensRead": 9034,
+    "loadedGameUi": true,
+    "loadedEditorial": false,
+    "isolationLeaks": [],
+    "durationSec": 207,
+    "htmlBytes": 61153,
+    "htmlLines": 1926,
+    "usesVaelisContainer": true,
+    "usesVaelisGrid": true,
+    "usesVaelisComposition": true,
+    "usesVaelisSubgrid": false,
+    "usesNativeGridTemplate": true,
+    "usesMediaQueries": 4,
+    "usesContainerQueries": 0,
+    "validator": {
+      "filesScanned": 1,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0
+    },
+    "browserVerification": {
+      "maxOverflowPx": 0,
+      "zeroOverflowAll5": true,
+      "vaelisLoadedAll5": true,
+      "consoleOrPageErrors": [],
+      "viewports": {
+        "320": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "390": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "768": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1024": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1440": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        }
+      },
+      "taskSpecific": {}
+    },
+    "model": "gemini-4-neon-medium",
+    "plannerTurns": 9,
+    "toolCounts": {
+      "read_file": 7,
+      "write_file": 1,
+      "run_command": 2,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "totalToolCalls": 12,
+    "measuredTokens": {
+      "input": 54004,
+      "cacheRead": 213972,
+      "output": 27990,
+      "totalContextProcessed": 267976,
+      "totalBilledNew": 81994
+    }
+  },
+  {
+    "anonId": "D4-08",
+    "task": "task-04",
+    "taskName": "Editorial / Artist Portfolio",
+    "cond": "d2",
+    "order": 4,
+    "convId": "f96ee16a-7ba3-4911-a634-70f89f98c523",
+    "outputRel": "docs/research/d4/outputs/task-04/d2/index.html",
+    "skillFilesRead": [
+      "SKILL.md",
+      "references/api-contracts.md",
+      "references/architectural-laws.md",
+      "editorial/index.md",
+      "workflows/compose-and-refine.md",
+      "editorial/critique.md",
+      "principles/anti-patterns.md"
+    ],
+    "skillFileCount": 7,
+    "skillWordsRead": 4795,
+    "skillBytesRead": 37815,
+    "estSkillTokensRead": 9454,
+    "loadedGameUi": false,
+    "loadedEditorial": true,
+    "isolationLeaks": [],
+    "durationSec": 158,
+    "htmlBytes": 32772,
+    "htmlLines": 1016,
+    "usesVaelisContainer": true,
+    "usesVaelisGrid": true,
+    "usesVaelisComposition": true,
+    "usesVaelisSubgrid": false,
+    "usesNativeGridTemplate": true,
+    "usesMediaQueries": 1,
+    "usesContainerQueries": 1,
+    "validator": {
+      "filesScanned": 1,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0
+    },
+    "browserVerification": {
+      "maxOverflowPx": 0,
+      "zeroOverflowAll5": true,
+      "vaelisLoadedAll5": true,
+      "consoleOrPageErrors": [],
+      "viewports": {
+        "320": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "390": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "768": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1024": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1440": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        }
+      },
+      "taskSpecific": {}
+    },
+    "model": "gemini-4-neon-medium",
+    "plannerTurns": 9,
+    "toolCounts": {
+      "read_file": 8,
+      "write_file": 1,
+      "edit_file": 1,
+      "run_command": 2,
+      "send_message": 1
+    },
+    "totalToolCalls": 13,
+    "measuredTokens": {
+      "input": 46280,
+      "cacheRead": 181283,
+      "output": 18999,
+      "totalContextProcessed": 227563,
+      "totalBilledNew": 65279
+    }
+  },
+  {
+    "anonId": "D4-01",
+    "task": "task-05",
+    "taskName": "Fast-Path Modification",
+    "cond": "d3b",
+    "order": 5,
+    "convId": "5807d61c-892e-4b32-b0ad-34d8235a7056",
+    "outputRel": "docs/research/d4/outputs/task-05/d3b/index.html",
+    "skillFilesRead": [
+      "SKILL.md",
+      "references/api-contracts.md",
+      "references/architectural-laws.md",
+      "principles/anti-patterns.md"
+    ],
+    "skillFileCount": 4,
+    "skillWordsRead": 3349,
+    "skillBytesRead": 26712,
+    "estSkillTokensRead": 6678,
+    "loadedGameUi": false,
+    "loadedEditorial": false,
+    "isolationLeaks": [],
+    "durationSec": 98,
+    "htmlBytes": 3036,
+    "htmlLines": 97,
+    "usesVaelisContainer": true,
+    "usesVaelisGrid": true,
+    "usesVaelisComposition": true,
+    "usesVaelisSubgrid": true,
+    "usesNativeGridTemplate": false,
+    "usesMediaQueries": 0,
+    "usesContainerQueries": 0,
+    "validator": {
+      "filesScanned": 1,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0
+    },
+    "browserVerification": {
+      "maxOverflowPx": 0,
+      "zeroOverflowAll5": true,
+      "vaelisLoadedAll5": true,
+      "consoleOrPageErrors": [],
+      "viewports": {
+        "320": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "390": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "768": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1024": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1440": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        }
+      },
+      "taskSpecific": {
+        "h3DeltaPx": 0,
+        "pDeltaPx": 0,
+        "linkDeltaPx": 0,
+        "cardHeightDeltaPx": 0,
+        "aligned": true
+      }
+    },
+    "model": "gemini-4-neon-medium",
+    "plannerTurns": 9,
+    "toolCounts": {
+      "read_file": 6,
+      "write_file": 1,
+      "run_command": 3,
+      "send_message": 1
+    },
+    "totalToolCalls": 11,
+    "measuredTokens": {
+      "input": 36417,
+      "cacheRead": 128839,
+      "output": 8331,
+      "totalContextProcessed": 165256,
+      "totalBilledNew": 44748
+    }
+  },
+  {
+    "anonId": "D4-12",
+    "task": "task-06",
+    "taskName": "Technical Diagnosis",
+    "cond": "d2",
+    "order": 6,
+    "convId": "639e9c20-b4f0-4cd5-82b9-a959a7f3e78b",
+    "outputRel": "docs/research/d4/outputs/task-06/d2/index.html",
+    "skillFilesRead": [
+      "SKILL.md",
+      "workflows/diagnose-and-fix.md",
+      "references/api-contracts.md",
+      "principles/anti-patterns.md"
+    ],
+    "skillFileCount": 4,
+    "skillWordsRead": 3269,
+    "skillBytesRead": 25977,
+    "estSkillTokensRead": 6494,
+    "loadedGameUi": false,
+    "loadedEditorial": false,
+    "isolationLeaks": [],
+    "durationSec": 89,
+    "htmlBytes": 2122,
+    "htmlLines": 70,
+    "usesVaelisContainer": true,
+    "usesVaelisGrid": true,
+    "usesVaelisComposition": true,
+    "usesVaelisSubgrid": false,
+    "usesNativeGridTemplate": false,
+    "usesMediaQueries": 0,
+    "usesContainerQueries": 0,
+    "validator": {
+      "filesScanned": 1,
+      "errors": 0,
+      "warnings": 0,
+      "info": 1
+    },
+    "browserVerification": {
+      "maxOverflowPx": 0,
+      "zeroOverflowAll5": true,
+      "vaelisLoadedAll5": true,
+      "consoleOrPageErrors": [],
+      "viewports": {
+        "320": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "390": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "768": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1024": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1440": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        }
+      },
+      "taskSpecific": {
+        "featuredStart": "5",
+        "featuredEnd": "span 6",
+        "archivalStart": "9",
+        "archivalEnd": "span 4",
+        "desktopSideBySide": true,
+        "mobileStacked": true,
+        "allFixed": true
+      }
+    },
+    "model": "gemini-4-neon-medium",
+    "plannerTurns": 8,
+    "toolCounts": {
+      "read_file": 6,
+      "run_command": 3,
+      "write_file": 1,
+      "send_message": 1
+    },
+    "totalToolCalls": 11,
+    "measuredTokens": {
+      "input": 31652,
+      "cacheRead": 114618,
+      "output": 8611,
+      "totalContextProcessed": 146270,
+      "totalBilledNew": 40263
+    }
+  },
+  {
+    "anonId": "D4-09",
+    "task": "task-06",
+    "taskName": "Technical Diagnosis",
+    "cond": "d3b",
+    "order": 7,
+    "convId": "f1cabd97-a259-4c4b-a737-67e07e1a25a4",
+    "outputRel": "docs/research/d4/outputs/task-06/d3b/index.html",
+    "skillFilesRead": [
+      "SKILL.md",
+      "workflows/diagnose-and-fix.md",
+      "references/api-contracts.md",
+      "principles/anti-patterns.md"
+    ],
+    "skillFileCount": 4,
+    "skillWordsRead": 3269,
+    "skillBytesRead": 25977,
+    "estSkillTokensRead": 6494,
+    "loadedGameUi": false,
+    "loadedEditorial": false,
+    "isolationLeaks": [],
+    "durationSec": 78,
+    "htmlBytes": 2122,
+    "htmlLines": 70,
+    "usesVaelisContainer": true,
+    "usesVaelisGrid": true,
+    "usesVaelisComposition": true,
+    "usesVaelisSubgrid": false,
+    "usesNativeGridTemplate": false,
+    "usesMediaQueries": 0,
+    "usesContainerQueries": 0,
+    "validator": {
+      "filesScanned": 1,
+      "errors": 0,
+      "warnings": 0,
+      "info": 1
+    },
+    "browserVerification": {
+      "maxOverflowPx": 0,
+      "zeroOverflowAll5": true,
+      "vaelisLoadedAll5": true,
+      "consoleOrPageErrors": [],
+      "viewports": {
+        "320": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "390": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "768": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1024": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1440": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        }
+      },
+      "taskSpecific": {
+        "featuredStart": "5",
+        "featuredEnd": "span 6",
+        "archivalStart": "9",
+        "archivalEnd": "span 4",
+        "desktopSideBySide": true,
+        "mobileStacked": true,
+        "allFixed": true
+      }
+    },
+    "model": "gemini-4-neon-medium",
+    "plannerTurns": 7,
+    "toolCounts": {
+      "read_file": 6,
+      "write_file": 1,
+      "run_command": 2,
+      "send_message": 1
+    },
+    "totalToolCalls": 10,
+    "measuredTokens": {
+      "input": 29544,
+      "cacheRead": 90822,
+      "output": 7454,
+      "totalContextProcessed": 120366,
+      "totalBilledNew": 36998
+    }
+  },
+  {
+    "anonId": "D4-06",
+    "task": "task-05",
+    "taskName": "Fast-Path Modification",
+    "cond": "d2",
+    "order": 8,
+    "convId": "e9629754-f30b-4574-9136-e1e4fecbbcbc",
+    "outputRel": "docs/research/d4/outputs/task-05/d2/index.html",
+    "skillFilesRead": [
+      "SKILL.md",
+      "references/api-contracts.md",
+      "references/architectural-laws.md",
+      "principles/anti-patterns.md",
+      "examples/curated-specimens.md"
+    ],
+    "skillFileCount": 5,
+    "skillWordsRead": 4666,
+    "skillBytesRead": 38198,
+    "estSkillTokensRead": 9550,
+    "loadedGameUi": false,
+    "loadedEditorial": false,
+    "isolationLeaks": [],
+    "durationSec": 112,
+    "htmlBytes": 3129,
+    "htmlLines": 102,
+    "usesVaelisContainer": true,
+    "usesVaelisGrid": true,
+    "usesVaelisComposition": true,
+    "usesVaelisSubgrid": true,
+    "usesNativeGridTemplate": false,
+    "usesMediaQueries": 0,
+    "usesContainerQueries": 1,
+    "validator": {
+      "filesScanned": 1,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0
+    },
+    "browserVerification": {
+      "maxOverflowPx": 0,
+      "zeroOverflowAll5": true,
+      "vaelisLoadedAll5": true,
+      "consoleOrPageErrors": [],
+      "viewports": {
+        "320": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "390": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "768": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1024": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1440": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        }
+      },
+      "taskSpecific": {
+        "h3DeltaPx": 0,
+        "pDeltaPx": 0,
+        "linkDeltaPx": 0,
+        "cardHeightDeltaPx": 0,
+        "aligned": true
+      }
+    },
+    "model": "gemini-4-neon-medium",
+    "plannerTurns": 11,
+    "toolCounts": {
+      "read_file": 9,
+      "write_file": 1,
+      "run_command": 2,
+      "send_message": 1
+    },
+    "totalToolCalls": 13,
+    "measuredTokens": {
+      "input": 47857,
+      "cacheRead": 231029,
+      "output": 11147,
+      "totalContextProcessed": 278886,
+      "totalBilledNew": 59004
+    }
+  },
+  {
+    "anonId": "D4-11",
+    "task": "task-04",
+    "taskName": "Editorial / Artist Portfolio",
+    "cond": "d3b",
+    "order": 9,
+    "convId": "7e3dd51f-1934-41d0-ad17-232269088040",
+    "outputRel": "docs/research/d4/outputs/task-04/d3b/index.html",
+    "skillFilesRead": [
+      "SKILL.md",
+      "references/api-contracts.md",
+      "references/architectural-laws.md",
+      "editorial/index.md",
+      "workflows/compose-and-refine.md",
+      "principles/anti-patterns.md",
+      "editorial/critique.md",
+      "editorial/foundations.md"
+    ],
+    "skillFileCount": 8,
+    "skillWordsRead": 5215,
+    "skillBytesRead": 40955,
+    "estSkillTokensRead": 10239,
+    "loadedGameUi": false,
+    "loadedEditorial": true,
+    "isolationLeaks": [],
+    "durationSec": 174,
+    "htmlBytes": 31417,
+    "htmlLines": 995,
+    "usesVaelisContainer": true,
+    "usesVaelisGrid": true,
+    "usesVaelisComposition": true,
+    "usesVaelisSubgrid": false,
+    "usesNativeGridTemplate": true,
+    "usesMediaQueries": 2,
+    "usesContainerQueries": 1,
+    "validator": {
+      "filesScanned": 1,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0
+    },
+    "browserVerification": {
+      "maxOverflowPx": 0,
+      "zeroOverflowAll5": true,
+      "vaelisLoadedAll5": true,
+      "consoleOrPageErrors": [],
+      "viewports": {
+        "320": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "390": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "768": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1024": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1440": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        }
+      },
+      "taskSpecific": {}
+    },
+    "model": "gemini-4-neon-medium",
+    "plannerTurns": 9,
+    "toolCounts": {
+      "read_file": 9,
+      "write_file": 1,
+      "run_command": 3,
+      "send_message": 1
+    },
+    "totalToolCalls": 14,
+    "measuredTokens": {
+      "input": 49128,
+      "cacheRead": 183768,
+      "output": 19073,
+      "totalContextProcessed": 232896,
+      "totalBilledNew": 68201
+    }
+  },
+  {
+    "anonId": "D4-04",
+    "task": "task-03",
+    "taskName": "Dense Application Workspace",
+    "cond": "d2",
+    "order": 10,
+    "convId": "4ce532b2-2a8a-4620-9dd6-694b8ba588e1",
+    "outputRel": "docs/research/d4/outputs/task-03/d2/index.html",
+    "skillFilesRead": [
+      "SKILL.md",
+      "references/api-contracts.md",
+      "references/architectural-laws.md",
+      "workflows/compose-and-refine.md",
+      "principles/anti-patterns.md"
+    ],
+    "skillFileCount": 5,
+    "skillWordsRead": 4069,
+    "skillBytesRead": 32331,
+    "estSkillTokensRead": 8083,
+    "loadedGameUi": false,
+    "loadedEditorial": false,
+    "isolationLeaks": [],
+    "durationSec": 171,
+    "htmlBytes": 54580,
+    "htmlLines": 1725,
+    "usesVaelisContainer": true,
+    "usesVaelisGrid": true,
+    "usesVaelisComposition": true,
+    "usesVaelisSubgrid": false,
+    "usesNativeGridTemplate": true,
+    "usesMediaQueries": 4,
+    "usesContainerQueries": 0,
+    "validator": {
+      "filesScanned": 1,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0
+    },
+    "browserVerification": {
+      "maxOverflowPx": 0,
+      "zeroOverflowAll5": true,
+      "vaelisLoadedAll5": true,
+      "consoleOrPageErrors": [],
+      "viewports": {
+        "320": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "390": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "768": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1024": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1440": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        }
+      },
+      "taskSpecific": {}
+    },
+    "model": "gemini-4-neon-medium",
+    "plannerTurns": 6,
+    "toolCounts": {
+      "read_file": 6,
+      "write_file": 1,
+      "run_command": 1,
+      "send_message": 1
+    },
+    "totalToolCalls": 9,
+    "measuredTokens": {
+      "input": 44577,
+      "cacheRead": 110067,
+      "output": 25640,
+      "totalContextProcessed": 154644,
+      "totalBilledNew": 70217
+    }
+  },
+  {
+    "anonId": "D4-07",
+    "task": "task-02",
+    "taskName": "Expressive Game Menu",
+    "cond": "d3b",
+    "order": 11,
+    "convId": "bc34c0ec-286c-4bed-bdb4-ed40cc8c5dc7",
+    "outputRel": "docs/research/d4/outputs/task-02/d3b/index.html",
+    "skillFilesRead": [
+      "SKILL.md",
+      "references/api-contracts.md",
+      "references/architectural-laws.md",
+      "game-ui/index.md",
+      "game-ui/interaction.md",
+      "workflows/compose-and-refine.md",
+      "game-ui/patterns.md",
+      "principles/anti-patterns.md"
+    ],
+    "skillFileCount": 8,
+    "skillWordsRead": 5454,
+    "skillBytesRead": 42887,
+    "estSkillTokensRead": 10722,
+    "loadedGameUi": true,
+    "loadedEditorial": false,
+    "isolationLeaks": [],
+    "durationSec": 244,
+    "htmlBytes": 65343,
+    "htmlLines": 1939,
+    "usesVaelisContainer": true,
+    "usesVaelisGrid": true,
+    "usesVaelisComposition": true,
+    "usesVaelisSubgrid": true,
+    "usesNativeGridTemplate": true,
+    "usesMediaQueries": 4,
+    "usesContainerQueries": 0,
+    "validator": {
+      "filesScanned": 1,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0
+    },
+    "browserVerification": {
+      "maxOverflowPx": 0,
+      "zeroOverflowAll5": true,
+      "vaelisLoadedAll5": true,
+      "consoleOrPageErrors": [],
+      "viewports": {
+        "320": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "390": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "768": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1024": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1440": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        }
+      },
+      "taskSpecific": {}
+    },
+    "model": "gemini-4-neon-medium",
+    "plannerTurns": 10,
+    "toolCounts": {
+      "read_file": 9,
+      "write_file": 1,
+      "run_command": 4,
+      "send_message": 1
+    },
+    "totalToolCalls": 15,
+    "measuredTokens": {
+      "input": 60764,
+      "cacheRead": 276393,
+      "output": 30336,
+      "totalContextProcessed": 337157,
+      "totalBilledNew": 91100
+    }
+  },
+  {
+    "anonId": "D4-02",
+    "task": "task-01",
+    "taskName": "Fantasy Equipment Interface",
+    "cond": "d2",
+    "order": 12,
+    "convId": "491b93fb-eda9-43ff-a3f4-e10ccd82c1ec",
+    "outputRel": "docs/research/d4/outputs/task-01/d2/index.html",
+    "skillFilesRead": [
+      "SKILL.md",
+      "game-ui/index.md",
+      "references/api-contracts.md",
+      "references/architectural-laws.md",
+      "game-ui/patterns.md",
+      "game-ui/interaction.md",
+      "principles/anti-patterns.md"
+    ],
+    "skillFileCount": 7,
+    "skillWordsRead": 4276,
+    "skillBytesRead": 33507,
+    "estSkillTokensRead": 8377,
+    "loadedGameUi": true,
+    "loadedEditorial": false,
+    "isolationLeaks": [],
+    "durationSec": 229,
+    "htmlBytes": 51340,
+    "htmlLines": 1645,
+    "usesVaelisContainer": true,
+    "usesVaelisGrid": true,
+    "usesVaelisComposition": false,
+    "usesVaelisSubgrid": false,
+    "usesNativeGridTemplate": true,
+    "usesMediaQueries": 5,
+    "usesContainerQueries": 0,
+    "validator": {
+      "filesScanned": 1,
+      "errors": 0,
+      "warnings": 0,
+      "info": 0
+    },
+    "browserVerification": {
+      "maxOverflowPx": 0,
+      "zeroOverflowAll5": true,
+      "vaelisLoadedAll5": true,
+      "consoleOrPageErrors": [],
+      "viewports": {
+        "320": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "390": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "768": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1024": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        },
+        "1440": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflowPx": 0,
+          "vaelisLoaded": true
+        }
+      },
+      "taskSpecific": {}
+    },
+    "model": "gemini-4-neon-medium",
+    "plannerTurns": 12,
+    "toolCounts": {
+      "read_file": 9,
+      "write_file": 1,
+      "run_command": 4,
+      "edit_file": 1,
+      "send_message": 1
+    },
+    "totalToolCalls": 16,
+    "measuredTokens": {
+      "input": 61919,
+      "cacheRead": 304906,
+      "output": 26148,
+      "totalContextProcessed": 366825,
+      "totalBilledNew": 88067
+    }
+  }
+]
