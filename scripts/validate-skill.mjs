@@ -8,7 +8,7 @@
  * - Integrity of all Markdown relative links
  * - API contract conformance in code blocks (attribute names, valid values, absence of hallucinations)
  * - Absence of machine-specific absolute file paths
- * - Core v0.2.0 compatibility metadata
+ * - Core v0.3.0 compatibility and Skill v0.2.0 metadata
  */
 
 import fs from 'node:fs';
@@ -98,8 +98,11 @@ if (fs.existsSync(skillMdPath)) {
   const hasDescription = /description:\s*/.test(content);
   assert(hasDescription, 'SKILL.md frontmatter must contain a description');
 
-  const hasCoreCompat = /v0\.2\.0/.test(content);
-  assert(hasCoreCompat, 'SKILL.md must declare compatibility with Vaelis Core v0.2.0');
+  const hasSkillVersion = /Skill Version:\*\*\s*0\.2\.0/.test(content);
+  assert(hasSkillVersion, 'SKILL.md must declare Skill Version: 0.2.0');
+
+  const hasCoreCompat = /v0\.3\.0/.test(content);
+  assert(hasCoreCompat, 'SKILL.md must declare compatibility with Vaelis Core v0.3.0');
 }
 
 // 3. Validate Markdown Relative Links

@@ -1,6 +1,6 @@
 # Vaelis Anti-Patterns & Common Failure Modes
 
-**Specification Version:** 0.1.0 (Aligned with Vaelis Core v0.2.0)  
+**Specification Version:** 0.2.0 (Aligned with Vaelis Core v0.3.0)  
 **Purpose:** High-value CSS failure modes, containment traps, and judgment errors with remedies. For full attribute syntax and ranges, see [API Contracts](../references/api-contracts.md).
 
 ---

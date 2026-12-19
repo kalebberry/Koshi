@@ -1,7 +1,7 @@
 # Vaelis Developer Guide — Entry Points & Workflows
 
 **Product:** Vaelis — Studio Eien  
-**Core Version:** v0.2.0 | **Skill Version:** v0.1.0  
+**Core Version:** v0.3.0 | **Skill Version:** v0.2.0  
 **Design Philosophy:** Human-First · Native CSS · Progressive Enhancement · Zero Runtime JavaScript
 
 ---
@@ -12,7 +12,7 @@ Vaelis is designed to fit your exact workflow. You do not need AI, Astro, Vue, o
 
 | Entry Point | What It Is | Best For | Prerequisites |
 | :--- | :--- | :--- | :--- |
-| **1. Vaelis Core** | Standalone CSS stylesheet (`vaelis.css` readable: `17,832 B` LF / `3,589 B` gzip / `2,941 B` Brotli; `vaelis.min.css` minified with full MIT license notice: `12,377 B` raw / `3,071 B` gzip / `2,485 B` Brotli). | Any web project (HTML, React, Svelte, Vue, Django, Rails, static sites). | None. Just a `<link>` tag. |
+| **1. Vaelis Core** | Standalone CSS stylesheet (`vaelis.css` readable with full MIT notice: `18,958 B` LF / `19,634 B` CRLF / `4,274 B` gzip / `3,411 B` Brotli; `vaelis.min.css` minified with full MIT notice: `12,384 B` raw / `3,078 B` gzip / `2,496 B` Brotli). | Any web project (HTML, React, Svelte, Vue, Django, Rails, static sites). | None. Just a `<link>` tag. |
 | **2. Public Documentation** | In-depth technical guides, API reference, and architectural laws. | Understanding grid math, subgrid baselines, and container query responsive behavior. | Browser. |
 | **3. Composition Lab** | Interactive visual sandbox with real-time resizing and lattice overlay. | Exploring spatial relationships, testing responsive breakpoints, and visual prototyping. | Modern browser (`/lab/`). |
 | **4. Exported Compositions** | Curated, self-contained HTML/CSS specimens. | Copy-pasting production-ready magazine layouts, bento grids, and hero sections. | None. Copy HTML/CSS. |
@@ -169,8 +169,8 @@ The agent reads `SKILL.md`, consults `references/api-contracts.md` and `referenc
 ## 5. Distributions & Consumer Markup Validator
 
 ### Readable and Minified Distributions
-- **`public/downloads/vaelis.css`** — Readable canonical stylesheet (`17,832 B` LF / `18,486 B` CRLF; `3,589 B` gzip / `2,941 B` Brotli).
-- **`public/downloads/vaelis.min.css`** — Deterministic `esbuild`-minified stylesheet with full MIT copyright and permission notice (`12,377 B` raw / `3,071 B` gzip / `2,485 B` Brotli) and `.sha256` checksum, verified across the full cross-engine Playwright regression suite.
+- **`public/downloads/vaelis.css`** — Readable canonical stylesheet with full MIT copyright and permission notice (`18,958 B` LF / `19,634 B` CRLF; `4,274 B` gzip / `3,411 B` Brotli at gzip level 9 / Brotli quality 11) with `.sha256` checksum.
+- **`public/downloads/vaelis.min.css`** — Deterministic `esbuild`-minified stylesheet with full MIT copyright and permission notice (`12,384 B` raw / `3,078 B` gzip / `2,496 B` Brotli) and `.sha256` checksum, verified across the full cross-engine Playwright regression suite.
 
 ### Optional Standalone Consumer Markup Validator
 External consumers do **not** need to install the Vaelis repository or any npm packages. Download `vaelis-validate.mjs` (from `public/downloads/vaelis-validate.mjs` or `/downloads/vaelis-validate.mjs`) and run it directly with Node.js 18+:

@@ -95,4 +95,4 @@ Instead of defaulting to a side-by-side split, anchor display typography and com
 
 Alternate high-density grids with a low-density breathing band: a single centered pull-quote (`vl-offset="2" vl-col-span="8"`) or an edge-to-edge visual interlude with generous `--vl-section-space`. For deliberate grid breaking, layer a narrow centered inset or caption across the top/bottom boundary of a full-bleed band using native CSS Grid overlap on top of `@layer vl-grid`, and reset to a linear stack inside `@container (max-width: 48rem)` to preserve containment and reading order.
 
-All examples assume Core v0.2.0 and an existing project stylesheet. See [API contracts](../references/api-contracts.md) and [Compose and Refine](../workflows/compose-and-refine.md). Verify actual content, reading order and narrow-container behavior before claiming correctness.
+All examples assume Core v0.3.0 and an existing project stylesheet. See [API contracts](../references/api-contracts.md) and [Compose and Refine](../workflows/compose-and-refine.md). Verify actual content, reading order and narrow-container behavior before claiming correctness.

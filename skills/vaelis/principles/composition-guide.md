@@ -1,6 +1,6 @@
 # Vaelis Composition Guide: Contextual Spatial Reasoning
 
-**Specification Version:** 0.1.0 (Aligned with Vaelis Core v0.2.0)  
+**Specification Version:** 0.2.0 (Aligned with Vaelis Core v0.3.0)  
 **Scope:** Contextual spatial principles for choosing layout structure, proportions, density, and responsive adaptation across websites and interactive interfaces. For exact syntax and token defaults, see [API Contracts](../references/api-contracts.md).
 
 > **Guidance Tier:** [Architectural Laws](../references/architectural-laws.md) are strict engineering invariants. The principles below are contextual design guidance—never mandatory formulas or preferred ratios.

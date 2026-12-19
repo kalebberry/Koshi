@@ -1,7 +1,7 @@
 # Vaelis Agent Skill — Installation & Integration Guide
 
-**Skill Version:** v0.1.0  
-**Compatible Core Version:** v0.2.0  
+**Skill Version:** v0.2.0  
+**Compatible Core Version:** v0.3.0  
 **Design Philosophy:** Human-First · Interpretable Context Architecture (ICM) · Zero Runtime Dependencies
 
 ---
@@ -165,7 +165,7 @@ To prevent architectural drift and maintenance overhead:
 
 ## 5. Verification & Health Check
 
-To verify that your installed skill is structurally sound and compatible with Vaelis Core v0.2.0, run the automated verification script:
+To verify that your installed skill is structurally sound and compatible with Vaelis Core v0.3.0, run the automated verification script:
 
 ```bash
 node scripts/validate-skill.mjs
@@ -176,4 +176,4 @@ The script verifies:
 2. `SKILL.md` frontmatter adheres to specification.
 3. All internal Markdown relative links resolve to existing files.
 4. No invented attributes (`vl-span`) or invalid properties (`grid-row: subgrid`) are present.
-5. All attribute ranges (`vl-cols="1..12|custom"`, `vl-offset="1..6"`, `vl-row-span="1..6"`, `vl-grow="0..3"`) match Core v0.2.0.
+5. All attribute ranges (`vl-cols="1..12|16|custom"`, `vl-offset="1..6|custom"`, `vl-row-span="1..6|custom"`, `vl-grow="0..3"`) match Core v0.3.0.

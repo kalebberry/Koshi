@@ -1,6 +1,6 @@
 # Editorial Reference Library
 
-Optional design literacy for Vaelis Core v0.2.0. This is advisory context, not an API contract or mandatory aesthetic.
+Optional design literacy for Vaelis Core v0.3.0. This is advisory context, not an API contract or mandatory aesthetic.
 
 ## Routing
 
