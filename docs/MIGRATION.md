@@ -10,7 +10,7 @@ This guide covers upgrading to **Vaelis Core v0.3.0** and **Vaelis Agent Skill v
 | :--- | :--- | :--- |
 | **Breaking (Naming)** | Kōshi (`kos-*`) renamed to Vaelis (`vl-*`) | Required for anyone upgrading from Kōshi (`koshi.css` → `vaelis.css`, `.kos-*` → `.vl-*`, `--kos-*` → `--vl-*`, `@layer kos-grid` → `@layer vl-grid`, `skills/koshi/` → `skills/vaelis/`). |
 | **Breaking (Core v0.2.0+)** | Explicit numeric Flexbox spans (`vl-col-span="1..12"`) default to `flex-grow: 0` | Upgrading from Kōshi `v0.1.0`: add `vl-grow="1"` on spanned `.vl-flex-grid` children if you relied on automatic row-filling growth. |
-| **Corrected Behavior (Core v0.3.0)** | `.vl-container[container-type="full-bleed"]` now uses 100% of its parent width (`width: 100%; max-width: none; margin-inline: 0;`) with internal `padding-inline` gutters | Previously retained the base container's outer margin offset (`calc(100% - 2 * var(--grid-container-offset))`). If your layout relied on that unintended outer gap, add an outer wrapper or margin explicitly. |
+| **Corrected Behavior (Core v0.3.0)** | `.vl-container[container-type="full-bleed"]` sets `--max-width: 100%; width: 100%; margin-inline: 0; padding-inline: calc(var(--grid-container-offset) / 2);` | Previously inherited the base container's `width: min(var(--max-width), calc(100% - var(--grid-container-offset)))`, leaving an outer width reduction. If your layout relied on that unintended outer gap, add an outer wrapper or margin explicitly. |
 | **Corrected Behavior (Core v0.3.0)** | `vl-debug` badges no longer hardcode `/ 12` on non-12-track grids, custom spans, or collapsed compositions | Visual change in debug overlays only. Note that `vl-debug` is pure CSS and reflects declared attributes and Vaelis collapse rules, not unlayered native CSS overrides. |
 | **Additive (Core v0.3.0)** | `vl-offset="custom"` with nonnegative integer `--vl-offset` | Enables explicit offsets at `0` or beyond column 6 (e.g., `vl-offset="custom" style="--vl-offset: 8"`). Existing `vl-offset="1..6"` behavior is preserved. |
 | **Additive (Distribution)** | Deterministic `vaelis.min.css`, optional standalone `vaelis-validate.mjs`, and `.sha256` checksum manifests | Re-pin any hardcoded stylesheet checksums to the `v0.3.0` SHA-256 values. |
@@ -37,10 +37,10 @@ For the full historical rename checklist, see [`docs/migration-vaelis-rename.md`
 ## 2. Migrating from Vaelis Core v0.2.0 to Core v0.3.0
 
 1. **Stylesheet & Checksums:**
-   - Choose `vaelis.css` (readable, `18,552 B` CRLF) for development or `vaelis.min.css` (minified with full MIT notice, `12,384 B` raw) for production.
+   - Choose `vaelis.css` (readable with full MIT notice, `19,634 B` CRLF) for development or `vaelis.min.css` (minified with full MIT notice, `12,384 B` raw) for production.
    - If you pin checksums or Subresource Integrity hashes, update them from the `.sha256` files shipped with `v0.3.0`.
 2. **Full-Bleed Containers:**
-   - Audit any `.vl-container[container-type="full-bleed"]` usage. It now occupies 100% of its parent's available width with internal `padding-inline: var(--grid-container-offset)` gutters (parent-relative, not `100vw` viewport breakout).
+   - Audit any `.vl-container[container-type="full-bleed"]` usage. It now sets `--max-width: 100%; width: 100%; margin-inline: 0; padding-inline: calc(var(--grid-container-offset) / 2);`—occupying 100% of its parent's available width with internal inline gutters (parent-relative, not `100vw` viewport breakout).
 3. **Custom Offsets (Optional Addition):**
    - Existing `vl-offset="1..6"` rules are unchanged.
    - To start at track 1 (`0`) or beyond track 7 (e.g., columns 9–12 on a 12-track grid), use explicit `vl-offset="custom" style="--vl-offset: 8;"`. Setting `--vl-offset` without `vl-offset="custom"` does **not** activate an offset.
@@ -59,7 +59,7 @@ The Agent Skill is optional and versioned independently from Core. To upgrade:
 
 1. **Replace the installed folder completely** rather than overlaying files:
    - Delete your existing `vaelis/` skill directory (`.claude/skills/vaelis/`, `.cursor/skills/vaelis/`, `.agents/skills/vaelis/`, or `~/.gemini/config/skills/vaelis/`).
-   - Extract `vaelis-skill-v0.2.0.zip` or `vaelis-skill-v0.2.0.tar.gz` (or copy `skills/vaelis/` from the repository) into that directory.
+   - Create a fresh `vaelis/` directory at that path and extract the contents of `vaelis-skill-v0.2.0.zip` or `vaelis-skill-v0.2.0.tar.gz` into it (the archives store `SKILL.md` and its subdirectories directly at archive root), or copy `skills/vaelis/` from the repository.
 2. **What changed in Skill v0.2.0:**
    - Reconciled all technical contracts with Core `v0.3.0` in `references/api-contracts.md`.
    - Replaced framework-first workflow prompts with an intent-first sequence that treats native CSS, Vaelis, and hybrid implementations as equal choices.

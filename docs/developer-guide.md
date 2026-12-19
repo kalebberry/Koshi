@@ -12,7 +12,7 @@ Vaelis is designed to fit your exact workflow. You do not need AI, Astro, Vue, o
 
 | Entry Point | What It Is | Best For | Prerequisites |
 | :--- | :--- | :--- | :--- |
-| **1. Vaelis Core** | Standalone CSS stylesheet (`vaelis.css` readable: `17,897 B` LF / `18,552 B` CRLF / `3,664 B` gzip / `3,000 B` Brotli; `vaelis.min.css` minified with full MIT license notice: `12,384 B` raw / `3,078 B` gzip / `2,496 B` Brotli). | Any web project (HTML, React, Svelte, Vue, Django, Rails, static sites). | None. Just a `<link>` tag. |
+| **1. Vaelis Core** | Standalone CSS stylesheet (`vaelis.css` readable with full MIT notice: `18,958 B` LF / `19,634 B` CRLF / `4,274 B` gzip / `3,411 B` Brotli; `vaelis.min.css` minified with full MIT notice: `12,384 B` raw / `3,078 B` gzip / `2,496 B` Brotli). | Any web project (HTML, React, Svelte, Vue, Django, Rails, static sites). | None. Just a `<link>` tag. |
 | **2. Public Documentation** | In-depth technical guides, API reference, and architectural laws. | Understanding grid math, subgrid baselines, and container query responsive behavior. | Browser. |
 | **3. Composition Lab** | Interactive visual sandbox with real-time resizing and lattice overlay. | Exploring spatial relationships, testing responsive breakpoints, and visual prototyping. | Modern browser (`/lab/`). |
 | **4. Exported Compositions** | Curated, self-contained HTML/CSS specimens. | Copy-pasting production-ready magazine layouts, bento grids, and hero sections. | None. Copy HTML/CSS. |
@@ -169,7 +169,7 @@ The agent reads `SKILL.md`, consults `references/api-contracts.md` and `referenc
 ## 5. Distributions & Consumer Markup Validator
 
 ### Readable and Minified Distributions
-- **`public/downloads/vaelis.css`** — Readable canonical stylesheet (`17,897 B` LF / `18,552 B` CRLF; `3,664 B` gzip / `3,000 B` Brotli at gzip level 9 / Brotli quality 11) with `.sha256` checksum.
+- **`public/downloads/vaelis.css`** — Readable canonical stylesheet with full MIT copyright and permission notice (`18,958 B` LF / `19,634 B` CRLF; `4,274 B` gzip / `3,411 B` Brotli at gzip level 9 / Brotli quality 11) with `.sha256` checksum.
 - **`public/downloads/vaelis.min.css`** — Deterministic `esbuild`-minified stylesheet with full MIT copyright and permission notice (`12,384 B` raw / `3,078 B` gzip / `2,496 B` Brotli) and `.sha256` checksum, verified across the full cross-engine Playwright regression suite.
 
 ### Optional Standalone Consumer Markup Validator

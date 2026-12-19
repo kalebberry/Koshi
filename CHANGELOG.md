@@ -31,7 +31,7 @@ Coordinated release of **Vaelis Core v0.3.0** and optional **Vaelis Agent Skill 
 - **Composition Lab and Layout Studies:** restyled with the new tokens and more space; labels are at least 12px.
 
 ### Fixed
-- **Full-bleed container width:** `.vl-container[container-type="full-bleed"]` now fills 100% of its parent's available width with internal inline gutters (`padding-inline: var(--grid-container-offset)`) rather than retaining the base container's outer margin offset.
+- **Full-bleed container width:** `.vl-container[container-type="full-bleed"]` now sets `--max-width: 100%; width: 100%; margin-inline: 0; padding-inline: calc(var(--grid-container-offset) / 2);`, filling 100% of its parent's available width with internal inline gutters rather than inheriting the base container's `width: min(var(--max-width), calc(100% - var(--grid-container-offset)))`.
 - **Debug visualizer accuracy (`vl-debug`):** Removed hardcoded `/ 12` denominators on non-12-track grids, custom spans, and collapsed compositions, and documented pure-CSS limitations regarding unlayered native CSS overrides.
 - **Dropped CSS rules in the Lab styles:** 19 rules written with Sass-style `&--modifier` nesting are not valid native CSS nesting and were silently discarded by the bundler. They are now written as valid selectors.
 - **Landing page horizontal overflow:** the hero plan drawing could push guide columns into implicit grid tracks on narrow screens; each guide now takes an explicit column.

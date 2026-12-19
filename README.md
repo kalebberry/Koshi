@@ -89,10 +89,10 @@ Download `vaelis.css` or link it directly in your HTML `<head>`:
 
 Vaelis is organized so you can adopt only what you need:
 
-1. **[Vaelis Core (`vaelis.css` / `vaelis.min.css`)](public/downloads/vaelis.min.css):** Standalone, zero-runtime stylesheet (`vaelis.css` readable: `18,552 B` CRLF / `3,664 B` gzip / `3,000 B` Brotli; `vaelis.min.css` minified with full MIT notice: `12,384 B` raw / `3,078 B` gzip / `2,496 B` Brotli; compressed artifact sizes measured at gzip level 9 / Brotli quality 11).
+1. **[Vaelis Core (`vaelis.css` / `vaelis.min.css`)](public/downloads/vaelis.min.css):** Standalone, zero-runtime stylesheet (`vaelis.css` readable with full MIT notice: `19,634 B` CRLF / `4,274 B` gzip / `3,411 B` Brotli; `vaelis.min.css` minified with full MIT notice: `12,384 B` raw / `3,078 B` gzip / `2,496 B` Brotli; compressed artifact sizes measured at gzip level 9 / Brotli quality 11).
 2. **[Optional Markup Validator (`vaelis-validate.mjs`)](public/downloads/vaelis-validate.mjs):** Zero-dependency, development-time CLI checking deterministic Vaelis HTML/CSS contracts (`node vaelis-validate.mjs <path>`).
-3. **[Documentation (`/docs/`)](https://koshi.eien.studio/docs/):** Comprehensive API reference, mathematical formulas, downloads, and tutorial guides.
-4. **[Composition Lab (`/lab/`)](https://koshi.eien.studio/lab/):** Interactive visual sandbox with live lattice grid overlay and responsive container resizing.
+3. **[Documentation (`/docs/`)](https://vaelis.eien.studio/docs/):** Comprehensive API reference, mathematical formulas, downloads, and tutorial guides on [vaelis.eien.studio](https://vaelis.eien.studio/).
+4. **[Composition Lab (`/lab/`)](https://vaelis.eien.studio/lab/):** Interactive visual sandbox with live lattice grid overlay and responsive container resizing.
 5. **[Optional Agent Skill v0.2.0 (`skills/vaelis/`)](docs/agent-skill-installation.md):** Intent-first, progressive-disclosure context package for AI coding assistants.
 
 For details on each entry point, see the **[Developer Guide](docs/developer-guide.md)**.
@@ -163,8 +163,8 @@ To run the documentation website and interactive Composition Lab locally:
 
 ```bash
 # Clone the repository
-git clone https://github.com/kalebberry/koshi.git
-cd koshi
+git clone https://github.com/kalebberry/Vaelis.git
+cd Vaelis
 
 # Install dependencies (Node.js LTS 20+ or 22+ recommended)
 npm install

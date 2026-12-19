@@ -19,7 +19,7 @@
  *    - Normalized LF line endings for packaged skill text files
  * 3. Dual-integrity verification:
  *    - Source Integrity: Canonical source LF hash verified against Core v0.3.0 baseline.
- *    - Distribution Baseline Integrity: Exact published byte baseline (18,552 bytes, CRLF)
+ *    - Distribution Baseline Integrity: Exact published byte baseline (19,634 bytes, CRLF)
  *      preserved and verified for downloadable assets.
  * 4. Isolated extraction and post-packaging validation in temporary directory.
  */
@@ -43,11 +43,11 @@ const PINNED_UNIX_TIME = 1704067200; // 2024-01-01T00:00:00Z
 const PINNED_DOS_TIME = 0;
 const PINNED_DOS_DATE = ((2024 - 1980) << 9) | (1 << 5) | 1;
 
-// Core v0.3.0 CSS Integrity Baselines (explicit vl-offset="custom" + esbuild minified + full MIT notice)
-// 1. Canonical Source LF Hash (17,897 bytes)
-const CANONICAL_SOURCE_LF_HASH = 'ecd80e5b783a5dd9000c6529dbb592b8952553d3b1bf292f3a555fc3d73a43d4';
-// 2. Distribution Asset Baseline (18,552 bytes, CRLF)
-const PUBLISHED_DISTRIBUTION_BASELINE_HASH = 'f781a2b3719c107cb02ec86ca72af511ffbe4449c51d30a43dfb2bb2833d2942';
+// Core v0.3.0 CSS Integrity Baselines (explicit vl-offset="custom" + full MIT notices + esbuild minified)
+// 1. Canonical Source LF Hash (18,958 bytes)
+const CANONICAL_SOURCE_LF_HASH = '5794978d32289e31fd243275349f03e348de90ac5681ce19f575a3eaae35c598';
+// 2. Distribution Asset Baseline (19,634 bytes, CRLF)
+const PUBLISHED_DISTRIBUTION_BASELINE_HASH = '9f64b133c826fcd8b604b5939f6fd39319a63b9180e0019b77767d4c635782ed';
 // 3. Deterministic Minified Distribution Baseline (12,384 bytes, LF, esbuild + full MIT notice)
 const MINIFIED_DISTRIBUTION_BASELINE_HASH = 'ca19dcbf2732ea862be754cb83bb3096f12d53346cbba22d9ad7772d4ac1a23e';
 
